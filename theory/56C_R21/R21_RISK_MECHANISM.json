@@ -1,0 +1,68 @@
+{
+  "scope": "synthetic exact finite distribution; not D1/EGO/STAG evidence",
+  "alpha": 0.1,
+  "layouts": {
+    "A": {
+      "bayes_mse": 0.0,
+      "affine_mse": 0.25,
+      "mse_excess": 0.25,
+      "affine_cvar90": 0.5,
+      "optimal_cvar90": 0.0,
+      "affine_tail_action_gap": 0.0,
+      "affine_tail_threshold_gap": 0.5,
+      "tau_affine": 0.5,
+      "tau_optimal": 0.0,
+      "observations": [
+        -2.0,
+        -1.0,
+        1.0,
+        2.0
+      ]
+    },
+    "B": {
+      "bayes_mse": 0.16000000000000003,
+      "affine_mse": 0.16,
+      "mse_excess": 3.8518598887744717e-32,
+      "affine_cvar90": 0.8000000000000002,
+      "optimal_cvar90": 0.5,
+      "affine_tail_action_gap": 3.3306690738754696e-16,
+      "affine_tail_threshold_gap": 0.2999999999999998,
+      "tau_affine": 0.7999999999999998,
+      "tau_optimal": 0.5,
+      "observations": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "paired_tail_scores": {
+    "same_marginal_variance": 0.03083333333333333,
+    "independent_difference_variance": 0.06166666666666666,
+    "identical_loss_pair_variance": 0.0,
+    "opposite_loss_pair_variance": 0.06666666666666667,
+    "note": "Exact population moments: L_A=U; L_B=U or 1-U; disjoint exceedances in opposite case. Applies to fixed optimal thresholds, not arbitrary fitted ones."
+  },
+  "tail_difference_counterexample": {
+    "difference_of_cvars": 0.0,
+    "cvar_of_difference": 1.0
+  },
+  "m4a_topk": {
+    "n": 101,
+    "k": 11,
+    "effective_tail_mass": 0.10891089108910891,
+    "top_k": 0.9500000000000001,
+    "nominal_cvar": 0.9544554455445549
+  },
+  "random_finite_state_check": {
+    "seed": 5621,
+    "cases": 40,
+    "max_decomposition_residual": 0.0,
+    "min_action_and_threshold_gaps": [
+      0.0,
+      0.00024724267225384455
+    ],
+    "both_gaps_positive_cases": 27,
+    "scope": "algebraic/numerical consistency, not physical or predictive validation"
+  },
+  "status": "all assertions passed"
+}

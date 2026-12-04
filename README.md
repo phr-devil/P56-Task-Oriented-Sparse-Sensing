@@ -2,8 +2,9 @@
 
 **用少量压力读出区估计 14 个手部关节的 2D 坐标，并回答"预算锁死时读出点该放在哪、被推动或脱落时会怎样坏"。**
 
-冻结版本 **R72（2026-12-03）**。算法开发已停止；本仓库是**可复现的交付面**，不是活跃开发分支。
-全 CPU、零训练即可复现全部主表（复用冻结权重）。
+冻结版本 **R72（2026-12-03）**，理论副线 **T05-C（2026-12-04）** 已合入 `theory/`。
+算法开发已停止；本仓库是**可复现的交付面**，不是活跃开发分支。
+全 CPU、零训练即可复现全部主表（复用冻结权重）；理论包按原结构合入、字节未改。
 
 ---
 
@@ -45,6 +46,9 @@
 
 退役 ≠ 删除。`ECR`、`DiffRob`、`plainrob`、`rob6`、`rob12` 的代码与结果都留着，
 因为**"它不行"本身是可引用的证据**。
+
+**理论副线另有一套等级**（T 条件性数学命题 / N 合成数值 / R 报告级真实证据 / S 待核证转述 / H 假设），
+与上面四档**不可互换**。理论包的入口是 `theory/THEORY_HANDOFF.md`，其证据等级与成立条件见 `theory/README.md` §3。
 
 ---
 
@@ -91,19 +95,30 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 ├── HANDOFF.md                    交接手册（规则、坑、下一步）
 ├── KNOWLEDGE.md                  116 条硬事实（带证据路径）
 ├── STATE.md                      逐轮状态账本
-├── theory/                       ← 理论副线预留（当前为空，见其 README）
+├── theory/                       理论副线（T05-C 冻结包，28 文件，字节未改）
+│   ├── README.md                 合入说明 + 外部源映射 + 阅读顺序（**先读这个**）
+│   ├── THEORY_HANDOFF.md         **最新实证口径**（覆盖 T05-A 的临时表述）
+│   ├── THEORY_CLAIMS.md          主张筛选：保留 / 降级 / 删除
+│   ├── THEORY_MASTER.md          数学正文与附录
+│   ├── 56_sub_T01…T04/, 56C_R21/ 各子任务推导 + 脚本 + EVIDENCE.json
+│   ├── REFERENCES_INDEX.md       文献索引（未做全文优先权核证）
+│   └── history/                  早期交接（只追溯，不是现行指令）
+├── ARCHIVE_INDEX.md              根目录历史档案导航（R12–R20 早期路线）
+├── .github/workflows/verify.yml  CI：哈希 + 120 项协议测试 + SEALED 校验
 ├── tools/
 │   ├── verify_release.py         交付校验入口（纯标准库，不需要数据）
 │   └── build_manifest.py         生成仓库面清单（读 git ls-files）
 ├── p_b/                          SEALED 协议 + 120 项门禁测试（**不要改**）
 ├── _release/                     机器可读交付：ENV / MODEL_INDEX / DATA_SPLITS
-│                                 / ASSET_MANIFEST.json（交付面 118）
-│                                 / REPO_MANIFEST.json（仓库面 506）/ FIGDATA72 / RUNBOOK.sh
+│                                 / ASSET_MANIFEST.json（交付面 151）
+│                                 / REPO_MANIFEST.json（仓库面 539）/ FIGDATA72 / RUNBOOK.sh
 ├── _evidence/
 │   ├── r55_data.py … r72_pack.py 全部脚本（含已退役方法，按轮次命名）
 │   ├── R*_RESULTS_*.md           27 份轮次报告（含失败轮）
 │   └── r62_out/                  36 个交付产物 + 30 个冻结权重
-└── _data_staging/README.md       数据放置点（**目录内无数据**）
+└── _data_staging/
+    ├── README.md                 数据放置点（**目录内无数据**）
+    └── tools/r32_slp_cache.py    **SLP 预处理脚本**（从原始数据重建缓存，D1 已关闭）
 ```
 
 根目录其余 `A0_*` / `H8_REVIEW_*` / `G4_*` / `E7_*` 等是 R20 之前的**立项与门禁记录**，
@@ -120,6 +135,7 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 3. `ALGORITHM_MASTER.md` §2–§4 — 25 min，知道怎么做的
 4. `LIMITATIONS_AND_FAILURES.md` §1–§4 — 20 min，知道哪里不可信
 5. `REPRODUCIBILITY.md` §6 — 10 min，知道怎么验
+6. **理论线**：`theory/THEORY_HANDOFF.md` → `theory/THEORY_CLAIMS.md` §3 — 25 min，知道理论主张的**成立条件**（不是"已证规律"）
 
 **AI（按需检索，不要通读）**
 
@@ -146,6 +162,8 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 | 某条结论显不显著 | `r62_out/RESTAT72.json` | `ALG71[...]["verdict"/"mdd_re"]` |
 | 审计过没过 | `r62_out/AUDIT72.json` | `checks[]`（126 条） |
 | 图怎么画 | `_release/FIGDATA72.json` | `F1_* … F9_*` |
+| 理论命题的成立条件 | `theory/THEORY_MASTER.md` | 按 C1/C2/C3 分节，条件写在命题旁 |
+| 理论包完整性 | `theory/SHA256SUMS.txt` | `cd theory && sha256sum -c SHA256SUMS.txt` |
 
 `KNOWLEDGE.md` 的每条都带 `证据：...` 后缀，可直接照抄路径。
 
@@ -160,7 +178,10 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 | **U3** | 没有**强**交叉解码器（岭只比零信息好 6%） | X1/X2 的最终裁决还差一步 |
 | **U4** | 统计功效不足（nF=5，MDD≈0.2–0.5 px） | 小效应不可判定 |
 | **U5** | 次可加性只有 4 个点 | 不能拟合，只能陈述 |
-| **D1** | 数据缓存构建脚本不在本仓库 | 合作者需自行从 SLP v2022 重建（见 `_data_staging/README.md` §4） |
+| ~~D1~~ | ~~数据缓存构建脚本不在本仓库~~ | **R74 已关闭**：`_data_staging/tools/r32_slp_cache.py` 已入仓，并实测重建后 7 个数组逐元素一致 |
+| **T1** | C3.1 的 `J_loss` / `J_output` 占比未在真实 JAPI 上闭环 | 输出分解仍是代数恒等式，不能说"哪一项主导" |
+| **T2** | C3.3 的有限测量锐界未在真实数据上验证形状约束 | 不能把它当"未知扰动风险保证" |
+| **T3** | 参考文献只到摘要级，未做全文优先权核证 | 不能宣称数学首创 |
 
 完整清单与优先级见 `LIMITATIONS_AND_FAILURES.md` §9 与 `HANDOFF.md` §11.5。
 
@@ -184,9 +205,12 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 - **不重新分发数据。** SLP 仅授权非商业科研使用；仓库只含代码、权重（本项目训练）、结果与文档。
 - **`p_b/` 是 SEALED。** `p_b/protocol.py` 的 sha256 `14678def…3c2` 是冻结标记，任何改动都会使历史数字失效。
 - **权重是本项目产出**（30 个 `.pt`，共 113.6 MB），随仓库分发，MIT 许可（见 `LICENSE`）。
+- **理论包 T05-C 由合作方提供**（zip 206,968 B，sha256 `5ce108e1…`），按原结构合入、**字节未改**；
+  修订请新增文件并记录差异，不要原地编辑（否则 `SHA256SUMS.txt` 失效）。
 - 代码许可 MIT；文档 CC BY 4.0；数据遵循原数据集条款。
 
 ---
 
-**版本**：R72 · 2026-12-03 · 冻结
-**提交**：见 `git log -1`；`CODE_VERSION.json` 的 `revision` 字段为 `R72`
+**版本**：R72（主线）+ T05-C（理论）· R74 合并交付 · 2026-12-04
+**标签**：`v1.0-r72-frozen`（主线冻结）、`v1.1-r74-final`（主副线合并交付）
+**提交**：见 `git log -1`

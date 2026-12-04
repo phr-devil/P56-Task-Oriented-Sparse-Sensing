@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-04T16:12:40",
+ "generated": "2026-12-04T23:49:53",
  "root": ".",
  "counts": {
-  "code": 37,
+  "code": 38,
   "tests": 5,
-  "artifacts": 36,
-  "docs": 13,
+  "artifacts": 65,
+  "docs": 16,
   "reports": 27
  },
  "code": [
@@ -180,8 +180,8 @@
   {
    "path": "_evidence/r72_pack.py",
    "role": "R72 新增",
-   "size": 18896,
-   "sha256": "de215e06b76ed5ee797aab2db53814f8d0477a6e66e849f40abe6c5fc54535ee"
+   "size": 19697,
+   "sha256": "33db8c97607af025aa98949687c4d09f90333209984c4d26ff77c46df239ba84"
   },
   {
    "path": "_evidence/r56_lib.py",
@@ -228,8 +228,14 @@
   {
    "path": "tools/verify_release.py",
    "role": "交付校验工具",
-   "size": 6260,
-   "sha256": "64e828655ecfa7064dd5ddd785263a1a7773f7c95862dabbad2e939765076794"
+   "size": 8068,
+   "sha256": "7decff0b8edb1aa13dbfff0feabbaf7067726635afd707bacf16944c8ff70b5b"
+  },
+  {
+   "path": "_data_staging/tools/r32_slp_cache.py",
+   "role": "SLP 预处理（R74 从项目55逐字节恢复，缺口 D1）",
+   "size": 4606,
+   "sha256": "18cb0a5ab0f0153ccff5ac9122bb394c8ba52d5a9b493e53ccebd090d32031bc"
   }
  ],
  "tests": [
@@ -480,6 +486,180 @@
    "role": "R67 唯一权威数字源",
    "size": 21405,
    "sha256": "687d3be2b10158fe80c08a79d02e323db4728cd526fe9df1749e1134add2b77e"
+  },
+  {
+   "path": "theory/ASSET_MANIFEST.json",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 6870,
+   "sha256": "b9dcb30bbb66e0935f8988bcf69114126c8a2bfb18d65eae2a7213bed3bdbb6c"
+  },
+  {
+   "path": "theory/FILE_LIST.md",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 1024,
+   "sha256": "582ed5fad7ba9f248a71cb45e2fe53d5362c377c7f5efe559a9cce59195336bc"
+  },
+  {
+   "path": "theory/README.md",
+   "role": "理论包入口（本仓库撰写）",
+   "size": 6668,
+   "sha256": "ebd18bf29b2ef05e71f9772f66ecddb943795a35bc7aa9c09eb9baae5144c159"
+  },
+  {
+   "path": "theory/REFERENCES_INDEX.md",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 12864,
+   "sha256": "dcd5d7444a001def4842a53a1e3a4d9330641b097923af9c3ee119a1cd25f2c7"
+  },
+  {
+   "path": "theory/SHA256SUMS.txt",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 2528,
+   "sha256": "ebe06f4b38df825063fa4e4c4c736cb0488c3aa48831ff6acdaf3f01631551b5"
+  },
+  {
+   "path": "theory/THEORY_CLAIMS.md",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 16144,
+   "sha256": "c5f547c46b67e8d89bfe6e552786ce4ba054ac3b90d5562147a272890f95eb95"
+  },
+  {
+   "path": "theory/THEORY_HANDOFF.md",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 18383,
+   "sha256": "1e03ba9b26f49e0ed8708bb182aa6c7d4566d5e53808659a2770a598b413805f"
+  },
+  {
+   "path": "theory/THEORY_MASTER.md",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 42646,
+   "sha256": "3ad551e68ed705642bb2ef62e028a9747e1f370a40812feba00312931444ef18"
+  },
+  {
+   "path": "theory/56C_R21/R21_RISK_MECHANISM.json",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 1945,
+   "sha256": "365d043ac21838e742df9fda0734465f9598a2b721b871fd005b5464929b2238"
+  },
+  {
+   "path": "theory/56C_R21/r21_risk_mechanism.py",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 6303,
+   "sha256": "1ff5d79fd277377a89b542c9c2e16e633567fb70f84166b381ca1be03f9170fd"
+  },
+  {
+   "path": "theory/56_sub_T01/T01_EVIDENCE.json",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 7619,
+   "sha256": "5a253a29ddfb6adb8619a6dcbabed31a46cfbe30e7be3ae31c42150080f6e1a4"
+  },
+  {
+   "path": "theory/56_sub_T01/T01_THEORY.md",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 16366,
+   "sha256": "5259bba0717db2c6c14144c82e33dec80af97aa8b3e6391a922d63f25777d328"
+  },
+  {
+   "path": "theory/56_sub_T01/t01_conditional_value.py",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 7448,
+   "sha256": "63726d696839cf2d76d0ca01bfb9c57da500ec3dd3944e625d989fa3d757e620"
+  },
+  {
+   "path": "theory/56_sub_T02/T02_EVIDENCE.json",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 36875,
+   "sha256": "85d7aa8c1f9cc04764ad9c0ac9bb4568591192c03cc6c9db004891f167494d7c"
+  },
+  {
+   "path": "theory/56_sub_T02/T02_THEORY.md",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 20355,
+   "sha256": "05811b68622f7e87a416275d349ddc006467aa6419dc1f05337552e52564b5f6"
+  },
+  {
+   "path": "theory/56_sub_T02/t02_reliability.py",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 7382,
+   "sha256": "e8d6161cc5e268732742a1934e89069f9c1ed8b626fda5e4c3f024612b1a6511"
+  },
+  {
+   "path": "theory/56_sub_T03/T03_EVIDENCE.json",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 11209,
+   "sha256": "0785bcc5e2a16e039f25c655b0febf1e403c60ee6ff02f3088e26ee7fa3f6895"
+  },
+  {
+   "path": "theory/56_sub_T03/T03_THEORY.md",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 18024,
+   "sha256": "e1c0d08fa57295ea157f9692ed09575f863ae3823308b3401af404f867b4c5f1"
+  },
+  {
+   "path": "theory/56_sub_T03/t03_nonlinear_reliability.py",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 10999,
+   "sha256": "7fac1f6bcd3ab36d86bb3303ce63419fae0ddcc995a0c9893210246da91298dd"
+  },
+  {
+   "path": "theory/56_sub_T03_increment/T03_INCREMENT_EVIDENCE.json",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 87955,
+   "sha256": "e9dcf434fc940208c63a28864e2a8f05d98ce62239cef561ff97eb6f8c20bb8c"
+  },
+  {
+   "path": "theory/56_sub_T03_increment/T03_INCREMENT_THEORY.md",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 17856,
+   "sha256": "3d41c1b2f2efd577ff82e68e889154c73b09e5f5f0504c2225603bc8c45aa2aa"
+  },
+  {
+   "path": "theory/56_sub_T03_increment/t03_interactions.py",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 9546,
+   "sha256": "8484e367993ec9816526fd1091405ae743e324f1466c59f16d8b7317d0a1cf0d"
+  },
+  {
+   "path": "theory/56_sub_T04/T04_EVIDENCE.json",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 47511,
+   "sha256": "16fe97450842b0fcabb6881fa87ca5eefc625d986692dfcb3fec420fcc0ac85a"
+  },
+  {
+   "path": "theory/56_sub_T04/T04_THEORY.md",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 18609,
+   "sha256": "97ec4de30539dcfe9ba9f97ccbc63c97a0074ea4542b50b1751f128d733aa86a"
+  },
+  {
+   "path": "theory/56_sub_T04/t04_subset_risk.py",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 6527,
+   "sha256": "568db852bf4abf34912a07008c1a672bea82ac80325d78c54b0a75a23e3ba3dc"
+  },
+  {
+   "path": "theory/history/HANDOFF.md",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 20856,
+   "sha256": "52df9d12c5c957777381c06675ddebeeb6f9ba19a5cd5738a5c70a17df91bc1e"
+  },
+  {
+   "path": "theory/history/KNOWLEDGE.md",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 42179,
+   "sha256": "812c0574b7e57cfc1cf7831f70844f6efb94a74ab6c56771c03a534b89dd2609"
+  },
+  {
+   "path": "theory/history/R21_KNOWLEDGE.md",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 28266,
+   "sha256": "008f78269ad1e7b38f4e6c4e7453dbcf84f2420d21bf28c0a8a445b762fb5e7b"
+  },
+  {
+   "path": "theory/history/SUPPORT_HANDOFF.md",
+   "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
+   "size": 3401,
+   "sha256": "c923e4d1e806777639bfe1d84529fa2cfabb36f90d7f59d440104ab1d0f4926b"
   }
  ],
  "docs": [
@@ -504,8 +684,8 @@
   {
    "path": "REPRODUCIBILITY.md",
    "role": "交付文档",
-   "size": 13392,
-   "sha256": "77438bce554278ad26d4b38ed0c3c65870aedcc2dd5bce77f1ce57045f59d898"
+   "size": 13435,
+   "sha256": "4d5487a6b12d54de1b4b1978d04cfd2c803ee8964b931d9b8f4b511895d11f29"
   },
   {
    "path": "LIMITATIONS_AND_FAILURES.md",
@@ -516,50 +696,68 @@
   {
    "path": "ASSET_MANIFEST.md",
    "role": "交付文档",
-   "size": 13348,
-   "sha256": "d2fd9a9b78765e7ab35abfa021f2e3a968c013890fddd4d039280df2b3b9bd04"
+   "size": 13942,
+   "sha256": "1ba9820d29f38f9ad62ffcb21eba7f7d35a4341e07963b14898e630c83112848"
   },
   {
    "path": "HANDOFF.md",
    "role": "交付文档",
-   "size": 68019,
-   "sha256": "c056baf373545d282d097be7e034b793526f8f560e6ec0bcdf0e03a5d56cf2d8"
+   "size": 72394,
+   "sha256": "3636c3d74cdda161d6441f7322e32038822cbd305bdffaf7dbabf7a011592cb8"
   },
   {
    "path": "KNOWLEDGE.md",
    "role": "交付文档",
-   "size": 47764,
-   "sha256": "44c875fbe0795ad30603b5cf3589124152b15b247774aeb6b7b2298f92373450"
+   "size": 50498,
+   "sha256": "227a2f85888d0c5172c57c8eb07bd663ca99d6821f4cd8252cf0d6fe1e072175"
   },
   {
    "path": "STATE.md",
    "role": "交付文档",
-   "size": 246819,
-   "sha256": "95acb352896871b72b5cc34a1c600564ad61cd3ef1c666aa058556ea21682a9e"
+   "size": 248063,
+   "sha256": "91a1c487461150e0f0703388a26d2ef437cc81383d5f08c263447dd5a2337561"
   },
   {
    "path": "README.md",
    "role": "交付文档",
-   "size": 9754,
-   "sha256": "5668f69f2accc1418195868aaaa11f196ab220e76a84442052cb33c59152d2a8"
+   "size": 12168,
+   "sha256": "7016e2b828c71d2669139758652c0f1676fb8da4bc05840e26f5e93063338122"
   },
   {
    "path": "AGENTS.md",
    "role": "交付文档",
-   "size": 11794,
-   "sha256": "8caff5ae0bb901063d2c647c471497c6eb85c006bb8df9786262dc1105461682"
+   "size": 14434,
+   "sha256": "31a7bed39a1c049d55209f2fc263c2d2048808a622ef99877555d11aa67dcbdd"
+  },
+  {
+   "path": "ARCHIVE_INDEX.md",
+   "role": "交付文档",
+   "size": 5709,
+   "sha256": "2b03305b66722f9180726697dad829f04eded0e4750fa7390175791def8bfdde"
+  },
+  {
+   "path": "COAUTHOR_GUIDE.md",
+   "role": "交付文档",
+   "size": 6799,
+   "sha256": "458938ad2afd8ccd5020fc3d88c6a4b749cc9af14541ddc901ede5860231b5af"
   },
   {
    "path": "theory/README.md",
    "role": "交付文档",
-   "size": 2567,
-   "sha256": "58a02923691d844b6e1272438143e04da8f535a1f43c0e9d49c94e98a95a08ef"
+   "size": 6668,
+   "sha256": "ebd18bf29b2ef05e71f9772f66ecddb943795a35bc7aa9c09eb9baae5144c159"
   },
   {
    "path": "_data_staging/README.md",
    "role": "交付文档",
-   "size": 5074,
-   "sha256": "8cb37104f298945d413220691b4cea14a83804855fda6360f7c074de46ad734c"
+   "size": 5743,
+   "sha256": "9970a79fafbae4cb7ceffe41ea54d5314b81994eec91e415dc164c7a18ded6a9"
+  },
+  {
+   "path": "_data_staging/tools/README.md",
+   "role": "交付文档",
+   "size": 3461,
+   "sha256": "379dc2f42ccf37fbef2dd46f76084fd8e5a9ce51b71c086b99aaf6f889c94ce1"
   }
  ],
  "reports": [

@@ -23,10 +23,10 @@
 git clone https://github.com/phr-devil/P56-Task-Oriented-Sparse-Sensing.git   # 私有库，需受邀
 cd P56-Task-Oriented-Sparse-Sensing
 git log -1 --format='%H %ci'        # 记录提交 SHA，写进你的复现日志
-python tools/verify_release.py      # 先确认 118 个交付文件没坏
+python tools/verify_release.py      # 先确认 151 个交付文件 + 27 个理论文件没坏
 ```
 
-仓库 **301 MB / 506 文件**，其中 118 个是交付面（`_release/ASSET_MANIFEST.json`），
+仓库 **302 MB / 540 文件**，其中 151 个是交付面（`_release/ASSET_MANIFEST.json`，含理论包 29 个），
 其余 384 个是历史证据（探索/退役/失败脚本与早期文档），**不影响复现**。
 克隆后若只要交付面：
 

@@ -1,7 +1,7 @@
 {
  "created": "2026-11-23",
- "revision": "R72",
- "status": "R72_FROZEN_DELIVERY",
+ "revision": "R74",
+ "status": "R74_FINAL_COAUTHOR_DELIVERY",
  "python": "3.13.14",
  "note": "R59 补产物、补折、把 PIMesh 忠实重建跑到可比较。① 数据区发现 9 个文件内容为全 0x00 字节（含 PIMesh 源码、数据管理任务的清单与报告），从原 tar 在 _vendor 独立解包（94 项完整），未改数据区任何文件；TIP 仍为邮件申请制、作者权重站 210.45.71.78:8888 实测 20 s 超时 ⇒ TIP 与作者权重本轮不可得。② PIMesh 逐层忠实重建（ResNet50 conv1=k5s2p3、TemporalTrans depth2 heads8 mlp512、SPIN n_iter=3 6D 旋转、作者发布版损失 100/100/300/10、零填充+clip512 预处理、AdamW lr3e-4 wd5e-3 cosine），33.54 M 参数，在 BedPress LOSO 13 折得 236.73±50.71 mm，仅比均值姿态基线 247.43 好 4.3%，比岭回归 174.2 差 35.9% ⇒ 死因是容量-数据比（311 样本），不是实现缺陷；不构成对 PIMesh 的方法性否定，也不构成 SOTA 声明。③ 补齐折 1 的 50% 预算，聚合算子两折全齐：mean 复现差 0.24%~1.81%，七算子排序两折一致，mode_mean 与 mean 差 ≤2.7%（更正 R58 记录的 ≤0.5%）。④ 重跑 1/K 律并落盘（THEORY_K.json + KCURVE_f0_b*.npz 含解码姿态）：用 K=1,16 预测 K=2/4/6/8/12，四预算五中间点最大偏差 0.91%。发现并更正 R58 的量纲错误——曾把 RMS 尺度预测与平均绝对误差比较，中间隔着 1.6%~6.3% 的 Jensen 间隙，旧『≤0.7%』不可复现。⑤ 统一量纲后：bias(RMS) 0.0966/0.0849/0.0765/0.0705，K=6 方差占比 10.8/8.9/8.0/5.1%，均值尺度偏差地板距全读出基线 0.06126 为 +53.1/+33.5/+19.3/+8.3%。⑥ 新增逐帧标定关系：相对采样惩罚 g 与 spread/best_err 近似正比（线性斜率 0.575~0.640，R² 0.67~0.80），跨预算外推 50% 反推 mean_err 逐帧误差 4.4%；但 spread 对 e² 的绝对解释力弱（R² 0.04~0.24），只能作相对判据，不能当不确定度估计器。",
  "note_previous_revision_summary": "R27 完成 DCE 深化 + TCSA 开发。三库全折、三预算（B=18/12/6）、共 11 个结果文件。核心修正两处：(1) DP 选项必须逐区取值（此前用 0 号区定序，伪塌缩到均匀角点）；(2) 均值预算不等于逐帧预算——异质周期向量无法紧打包，D1 上均值 18 的方案峰值 23，加峰值约束后实际只用 12.0 sensel/帧（打包损失 Δ=0.5）。结论：DCE 可部署化后 EGO -10.9%(11/11)、STAG -5.1%，D1 仅 -2.5%（事后最优 -4.3% 不可部署）；TCSA 的收益只在 EGO 成立（dep(mse) -40.4%，11/11），D1/STAG 收益 ≤1%；频率轴与逐帧紧迫度选择被否证；cs 收益不是时序平滑（EMA 反而 +1%~+7%），去掉显式整帧上下文分支损失 40% 增益。TaF：任务条件化选点在 6 个目标上全胜 shared，但必须序列内估计（跨序列选点 Fz_c .529 < 不选 .706）；轮转/混合读出再次全负。理论：T1 异质收益判据（κ 离散度 + 容量约束）、T2 打包损失 B/(1+Δ)、T3 目标错配（折内 ρ 0.58-0.80 但 argmin 偏一格）。",
@@ -33,23 +33,8 @@
   "preflight --selftest: 11 synthetic gate cases incl. positive control"
  ],
  "tests": {
-  "files": [
-   "p_b/tests/test_protocol.py",
-   "p_b/tests/test_gates.py",
-   "p_b/tests/test_aggregate.py",
-   "p_b/tests/test_aats_core.py",
-   "p_b/tests/test_e7_split.py"
-  ],
   "passed": 120,
-  "failed": 0,
-  "by_module": {
-   "test_protocol": 52,
-   "test_gates": 38,
-   "test_aggregate": 13,
-   "test_aats_core": 6,
-   "test_e7_split": 11
-  },
-  "note_r23": "R23 只读复跑，120/120 通过。台账此前记 103/103 是因为 test_aats_core.py 与 test_e7_split.py 未被列入 files 列表（两者为 R16 加入），本轮一并登记。单文件单独运行 test_e7_split.py 会因缺少 conftest 路径而 error，必须整目录运行。"
+  "failed": 0
  },
  "gate_selftest": {
   "cases": 22,
@@ -2292,7 +2277,7 @@
   ],
   "report": "_evidence/R71_RESULTS_2026-12-02.md"
  },
- "note_current": "见 note_r72（note / note_previous_revision_summary 为历史条目，未改动）",
+ "note_current": "见 note_r74（note / note_r72 为历史条目，未改动）",
  "note_r72": "R72 是收尾轮：零训练、零新增 JAPI 前向，做四件事。① 跨解码器复核：用闭式岭回归（无注意力/无训练/无先验）在完全相同的 5 折 × 34 布局 × 16 条件上重算四类扰动，5 个特征口径（mean/rich/aug2/aug2_mask/pool）× 3 个 k = 15 个格子，fail/partial = 0.32–0.43（反向）、zeromean−partial = −12.6~−19.6 pp（反向），15/15 全部推翻 R71 的两条机制主张；并证明『线性解码器缺掩码信息』这个替代解释不成立（aug2 与 aug2_mask 逐位相同）。② 126 项针对性终审 0 失败：候选池=设计侧 top-34（与测试侧顶部仅重合 21–31/34）、扰动语义逐条正确、se_re 40 条可重算、成本以 6,174 实际前向为准（R71 文档的 6,220 是混合口径）。③ 口径纠正：ALG71F 的 m 应为 12（非 5），据此撤回 failrob3|fail1 的 +0.232；其余 10 条保持。④ 资产冻结与交付：_release/ 六个文件（ENV/MODEL_INDEX 30 权重/DATA_SPLITS/ASSET_MANIFEST/FIGDATA72/RUNBOOK），交付面 183.9 MB，只登记 sha256 不复制；六份自包含交付文档（PROJECT_OVERVIEW/ALGORITHM_MASTER/VERIFIED_DATA_MASTER/REPRODUCIBILITY/LIMITATIONS_AND_FAILURES/ASSET_MANIFEST）。三档：有效 12 / 探索 6 / 撤回 10。算法开发在此停止；未建仓库、未写论文、未投稿、未突破 SEALED。",
  "changes_r72": [
   "新增 _evidence/r72_xdec.py（交叉解码器，5 个特征口径）、r72_xdec_ana.py（§A–§F 分析）、r72_audit.py（126 项终审）、r72_restat.py（m 口径纠正）、r72_pack.py（资产打包）",
@@ -2308,5 +2293,21 @@
   "pytest": "120 passed",
   "protocol_sha256_prefix": "14678defeb929058",
   "sealed_untouched": true
+ },
+ "note_r74": "R74 是整理轮：零实验、零训练、零新 JAPI 前向，做五件事。① 理论包 T05-C（28 文件）按原结构合入 theory/，字节未改，SHA256SUMS 27/27 通过；theory/THEORY_HANDOFF.md 为最新实证口径，覆盖 THEORY_CLAIMS.md（T05-A）的保守表述。② 数据重建链闭合（原缺口 D1）：项目 55 的 analysis/r32_slp_cache.py 逐字节入仓，实测重建 13,770 帧后 7 个数组与仓内缓存逐元素一致；npz 哈希因压缩版本不同而不同（21eb… vs f1d9…），属正常。③ 新增 CI（.github/workflows/verify.yml）与 verify_release 的 theory 段。④ 新增 ARCHIVE_INDEX.md（30 个早期文件导航）与 COAUTHOR_GUIDE.md（访问与接续研发）。⑤ README/AGENTS/HANDOFF 统一主副线阅读顺序、证据优先级与缺口表（D1/D4 关闭，新增 T1–T3）。未建新仓库、未写论文、未改数学结论、未触碰 SEALED。",
+ "changes_r74": [
+  "新增 theory/：T05-C 包 28 文件（THEORY_HANDOFF/CLAIMS/MASTER/REFERENCES_INDEX/FILE_LIST/ASSET_MANIFEST/SHA256SUMS + 56C_R21 + 56_sub_T01…T04 + history），加 theory/README.md 入口",
+  "新增 _data_staging/tools/：r32_slp_cache.py（逐字节恢复）与 README.md（重建与验证记录）",
+  "新增 .github/workflows/verify.yml、ARCHIVE_INDEX.md、COAUTHOR_GUIDE.md",
+  "修改 tools/verify_release.py（+[5] theory 段）、_evidence/r72_pack.py（theory/** 入清单）、.gitignore（放行 _data_staging/tools）",
+  "修改 README.md、AGENTS.md、HANDOFF.md（§12）、STATE.md（R74 段）、KNOWLEDGE.md（117–121）、_data_staging/README.md（dtype 与重建链）",
+  "标签：保留 v1.0-r72-frozen，新增 v1.1-r74-final"
+ ],
+ "r74_gates": {
+  "verify_release": "交付面+仓库面+theory 全通过",
+  "pytest": "120 passed",
+  "protocol_sha256_prefix": "14678defeb929058",
+  "sealed_untouched": true,
+  "theory_sha256sums": "27/27 OK"
  }
 }

@@ -15922,5 +15922,104 @@
    "U6 设计工具只有 ε=14/16",
    "U7 rob6 满足率 +5 pp 未检验"
   ]
+ },
+ "r74": {
+  "instruction": "R74 主副线资产合并与最终合作交付",
+  "decided_at": "2026-12-04",
+  "stage": "R74",
+  "nature": "整理 + 合并 + 校验；零实验、零训练、零新前向",
+  "theory_merge": {
+   "source_zip": "56_THEORY_FINAL_T05C.zip",
+   "zip_bytes": 206968,
+   "zip_sha256": "5ce108e1404938d2727cb67430141b1c3cf186d59a5d1e550432f1b333eed86c",
+   "files": 28,
+   "target": "theory/",
+   "structure_preserved": true,
+   "bytes_modified": false,
+   "hash_check": "27/27 OK",
+   "authority": "theory/THEORY_HANDOFF.md（T05-C）覆盖 THEORY_CLAIMS.md（T05-A）的保守表述；C1–C3/A01–A09 不变",
+   "added_by_repo": [
+    "theory/README.md（本仓库撰写的入口，不在包内）"
+   ]
+  },
+  "data_chain": {
+   "gap_closed": "D1",
+   "script_src": "D:/workbuddy-work/55/analysis/r32_slp_cache.py",
+   "script_dst": "_data_staging/tools/r32_slp_cache.py",
+   "script_bytes": 4606,
+   "script_sha256": "18cb0a5ab0f0153ccff5ac9122bb394c8ba52d5a9b493e53ccebd090d32031bc",
+   "verbatim": true,
+   "rebuild_verified": {
+    "entries": 13770,
+    "arrays": [
+     "P",
+     "J",
+     "V",
+     "sid",
+     "cov",
+     "frm",
+     "site"
+    ],
+    "result": "7/7 逐元素一致",
+    "npz_sha256_rebuilt": "21eb6963f50cb1f8da0ce8a975a006e3363af81b6ff193c84af12eb7b088b07a",
+    "npz_sha256_recorded": "f1d9708870eed1c32a0e671e033dd3386f9594467c8b7d13269397345947a144",
+    "npz_bytes_both": 30194068,
+    "explanation": "np.savez_compressed 字节输出依赖 NumPy/zlib 版本；判同一份数据必须比数组"
+   },
+   "doc_fix": "_data_staging/README.md §3.1 dtype：sid int16、cov/frm/site uint8、V uint8（原文误写 int32）"
+  },
+  "automation": {
+   "ci": ".github/workflows/verify.yml（哈希 + 120 协议测试 + py_compile + SEALED sha256 + 理论外部源存在性）",
+   "verify_release": "新增 [5] theory/SHA256SUMS 段（27 条 + 额外文件检测）",
+   "pack": "_evidence/r72_pack.py 自动纳入 theory/**、预处理脚本、ARCHIVE_INDEX、COAUTHOR_GUIDE"
+  },
+  "archive_nav": {
+   "file": "ARCHIVE_INDEX.md",
+   "entries": 30,
+   "superseded": [
+    "G4_PROTOCOL_REVIEW_v1.3.md",
+    "G4_PROTOCOL_REVIEW_v1.4.md",
+    "PROTOCOL_CONFIRMATION_REQUEST_v1.4.md",
+    "PROTOCOL_CONFIRMATION_REQUEST_v1.5.md"
+   ],
+   "not_effective": [
+    "G2_WAIVER_PROPOSAL_2026-11-23.md"
+   ]
+  },
+  "docs_unified": {
+   "files": [
+    "README.md",
+    "AGENTS.md",
+    "HANDOFF.md §12",
+    "COAUTHOR_GUIDE.md"
+   ],
+   "evidence_priority": "VDM > _evidence/R*_RESULTS_*.md > 其他行文；图表以 FIGDATA72.json；理论以 THEORY_HANDOFF.md",
+   "grades": "主线四档（有效12/探索6/退役9/撤回1）与理论 T/N/R/S/H 不可互换"
+  },
+  "gates": {
+   "verify_release": "交付面 + 仓库面 + theory 27/27 全通过",
+   "pytest": "120 passed",
+   "py_compile": "OK",
+   "protocol_sha256_prefix": "14678defeb929058"
+  },
+  "tags": {
+   "kept": "v1.0-r72-frozen",
+   "added": "v1.1-r74-final"
+  },
+  "boundaries": {
+   "new_repo": false,
+   "paper": false,
+   "new_experiment": false,
+   "math_changed": false,
+   "sealed_touched": false
+  },
+  "unresolved": [
+   "D2 单数据集",
+   "D3 无强交叉解码器",
+   "T1 C3.1 输出分解未闭环",
+   "T2 C3.3 锐界形状约束未实证",
+   "T3 文献未做全文优先权核证",
+   "D5 轮次报告格式不统一"
+  ]
  }
 }

@@ -453,3 +453,39 @@
     （FIN71 2,017 + FAIL71 510 + PERT71 560，每侧 ×2），条件 6,378，**缓存命中 204**
     （FIN71 f0 缺 22、PERT71 每折 16×5）；文档里写的 6,220 是**混合口径**（3,110×2，未扣缓存）。
     ⇒ 台账必须逐折核"实际 ≤ 条件 且 差 = 缓存命中"。证据：`AUDIT72.json[cost_recount/D.total]`。
+
+---
+
+## I. R74：主副线合并与交付补链（117–121）
+
+> 117–118 是理论包的口径事实，119–120 是数据链的事实，121 是档案导航。
+
+117. **理论包 T05-C 已合入 `theory/`，27 个文件哈希全部通过，字节未改**。包内两代文本并存：
+    `THEORY_CLAIMS.md`（T05-A，写于 R71/R72 报告未取得时）与 `THEORY_HANDOFF.md`（T05-C，已核证 R72）。
+    **冲突时以 `THEORY_HANDOFF.md` 为准**——它明确写"覆盖该历史状态"。C1–C3 / A01–A09 的数学筛选不变，
+    变的是 X1/X2 的措辞：从"数据规律"降为"**仅 JAPI 条件**"。
+    证据：`theory/SHA256SUMS.txt`、`theory/THEORY_HANDOFF.md` §2–§4。
+
+118. **理论包声明的"外部源"在本仓库内全部可直达**，这是合入带来的最大便利。包内
+    `ASSET_MANIFEST.json[external_sources]` 只给了 Library 的 `file_id`（定位符，不是路径），
+    而 `VERIFIED_DATA_MASTER.md`、`R72/R71/R69_RESULTS_*.md`、`FINAL67/KSTAR66/XDECANA72/AUDIT72/RESTAT72.json`、
+    `_release/DATA_SPLITS|MODEL_INDEX|FIGDATA72|ASSET_MANIFEST` 都在仓库里。
+    ⇒ 包内 §8 第一条缺口"主线原始证据不在 ZIP"在**仓库层面已闭合**（包内字节不因此变更）。
+    证据：`theory/README.md` §4 映射表。
+
+119. **SLP 预处理脚本已恢复，数据重建链闭合（原缺口 D1 关闭）**。脚本原属项目 55：
+    `D:/workbuddy-work/55/analysis/r32_slp_cache.py`（4,606 B，sha256 `18cb0a5a…`），
+    逐字节放入 `_data_staging/tools/`，未重构、未改常量。实测重建 13,770 帧后，
+    `P/J/V/sid/cov/frm/site` 七个数组与仓内缓存**逐元素一致**。
+    证据：`_data_staging/tools/README.md` §4。
+
+120. **npz 的 sha256 不能用来判"是不是同一份数据"**。同一脚本、同一原始数据，重建出的 npz 是
+    `21eb6963…`，而 `_release/DATA_SPLITS.json` 记录的是 `f1d97088…`，**字节数完全相同（30,194,068）**。
+    原因是 `np.savez_compressed` 的输出依赖 NumPy/zlib 版本。⇒ 判同一份数据要**逐数组比对**；
+    哈希只用于确认"你手上这个文件是不是主线当年那一个"。
+    证据：`_data_staging/tools/README.md` §4。
+
+121. **根目录 30 个早期文件里有 5 个"已作废/勿用"**：`G4_PROTOCOL_REVIEW_v1.3.md`（被 v1.4 取代）、
+    `G4_PROTOCOL_REVIEW_v1.4.md`（R8 作废，现行 v1.5）、`PROTOCOL_CONFIRMATION_REQUEST_v1.4.md`（已作废）、
+    `PROTOCOL_CONFIRMATION_REQUEST_v1.5.md`（**勿签**）、`G2_WAIVER_PROPOSAL`（`NOT_EFFECTIVE`）。
+    这些文件头部自己写了作废原因，但**顺读 `G4_*` 会先读到作废版**。导航见 `ARCHIVE_INDEX.md`。

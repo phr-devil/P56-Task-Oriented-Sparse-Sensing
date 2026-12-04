@@ -20,6 +20,9 @@ _DATA_STAGING/*
 !_DATA_STAGING/README.md
 _data_staging/*
 !_data_staging/README.md
+!_data_staging/tools/
+!_data_staging/tools/*.py
+!_data_staging/tools/*.md
 
 # --- 训练仓库 / 消融产物：体量大，非交付面 ---
 _runs/

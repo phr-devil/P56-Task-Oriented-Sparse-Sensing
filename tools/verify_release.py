@@ -150,6 +150,47 @@ def main() -> int:
     else:
         print("[4] 数据缓存              跳过（--data 启用）")
 
+    # ---------- 5. 理论面（T05-C 冻结包） ----------
+    theory = os.path.join(ROOT, "theory")
+    sums = os.path.join(theory, "SHA256SUMS.txt")
+    if os.path.exists(sums):
+        n5 = ok5 = 0
+        listed5 = set()
+        with open(sums, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                parts = line.split(None, 1)
+                if len(parts) != 2:
+                    fails.append("THEORY   行格式错误: %s" % line[:60])
+                    continue
+                want, rel = parts[0], parts[1].lstrip("*").replace("\\", "/")
+                listed5.add(rel)
+                n5 += 1
+                p = os.path.join(theory, rel)
+                if not os.path.exists(p):
+                    fails.append("THEORY   MISSING %s" % rel)
+                    continue
+                if sha256(p) != want.lower():
+                    fails.append("THEORY   SHA256  %s" % rel)
+                    continue
+                ok5 += 1
+        # 包内允许的唯一额外文件：本仓库加的入口 README.md
+        extra5 = []
+        for base, _, files in os.walk(theory):
+            for fn in files:
+                rel = os.path.relpath(os.path.join(base, fn), theory).replace("\\", "/")
+                if rel in listed5 or rel in ("SHA256SUMS.txt", "README.md"):
+                    continue
+                extra5.append(rel)
+        if extra5:
+            fails.append("THEORY   有 %d 个未进 SHA256SUMS 的文件，例：%s"
+                         % (len(extra5), sorted(extra5)[:3]))
+        print("[5] theory/SHA256SUMS    %d/%d 通过（额外文件 %d）" % (ok5, n5, len(extra5)))
+    else:
+        print("[5] theory/SHA256SUMS    跳过（无理论包）")
+
     # ---------- 汇总 ----------
     if fails:
         print("\n失败 %d 项：" % len(fails))

@@ -1,8 +1,8 @@
 # AGENTS.md — 给 AI 协作者的仓库协议
 
-> 你正在接手一个**已冻结**的科研项目（R72，2026-12-03）。算法开发已停止，
-> 本仓库是交付面：**代码 + 权重 + 结果 + 文档**。你的任务通常是"理解 / 核验 / 复用"，
-> 而不是"改进指标"。
+> 你正在接手一个**已冻结**的科研项目（主线 R72，2026-12-03；理论副线 T05-C，2026-12-04）。
+> 算法开发已停止，本仓库是交付面：**代码 + 权重 + 结果 + 文档 + 理论**。
+> 你的任务通常是"理解 / 核验 / 复用"，而不是"改进指标"。
 >
 > 读完本文件（约 10 分钟）你应当能：在不问原作者的前提下，判断哪些结论可信、
 > 找到任何数字的出处、跑通复现、并知道哪些事**绝对不能做**。
@@ -23,8 +23,10 @@
 | 地板 | 常数均值姿态 **27.15 px**（同口径 5 折） |
 | 上限 | k=72 读满 **9.58 px** |
 | 状态 | 冻结；零训练可复现；全 CPU；无 GPU 依赖 |
+| 理论副线 | **T05-C**（`theory/`，28 文件，字节未改）；**`theory/THEORY_HANDOFF.md` 是最新实证口径** |
 
-**当前版本**：R72。任何与本文件冲突的旧文档，以本文件 + `VERIFIED_DATA_MASTER.md` 为准。
+**当前版本**：R74（主线 R72 + 理论 T05-C 合并交付）。任何与本文件冲突的旧文档，
+以本文件 + `VERIFIED_DATA_MASTER.md`（实验数字）+ `theory/THEORY_HANDOFF.md`（理论口径）为准。
 
 ---
 
@@ -63,10 +65,14 @@
 | 查某条硬事实 | `KNOWLEDGE.md`（116 条，带证据路径） | — |
 | 接手开发 | `HANDOFF.md` §11（规则 31–33、未解决、三条路） | — |
 | 查历史轮次 | `_evidence/R*_RESULTS_*.md`（27 份） | 根目录 `H8_REVIEW_*` |
+| 知道理论主张能不能引用 | `theory/THEORY_HANDOFF.md` §3（成立条件 + 缺口列） | `theory/history/*` |
+| 知道某条理论命题怎么证 | `theory/THEORY_MASTER.md` 对应节 | `theory/history/*` |
+| 知道理论包有没有被改过 | `cd theory && sha256sum -c SHA256SUMS.txt` | — |
+| 翻早期（R12–R20）档案 | `ARCHIVE_INDEX.md`（按用途索引，含"哪些已作废"） | 直接读 `G4_*`/`H8_*` |
 
 **根目录的 `A0_*` / `A1A4_*` / `E7_*` / `G2_*` / `G4_*` / `G5_*` / `H8_*` / `PB_S0_*` /
 `PROTOCOL_CONFIRMATION_*` / `R19/R20_RESULTS`** 是 R20 之前的立项、评审与门禁记录。
-它们**不影响复现**，除非你要追溯"为什么选了这个任务"。
+它们**不影响复现**，除非你要追溯"为什么选了这个任务"——索引见 `ARCHIVE_INDEX.md`（含"哪些已被取代/作废"）。
 
 ---
 
@@ -80,6 +86,9 @@
 | **撤回**（1 条） | 口径修正后不显著 | 不要引用；若要提，写"R71 报过，R72 撤回" |
 
 具体条目见 `VERIFIED_DATA_MASTER.md` 的分档表与 `LIMITATIONS_AND_FAILURES.md` §3–§4。
+
+**理论侧是另一套等级**（不可与上表互换）：**T** 条件性数学命题 / **N** 合成数值 / **R** 报告级真实证据 /
+**S** 待核证转述 / **H** 假设。C1–C3 是 T+N，**不是**"已证规律"；引用必须带成立条件。
 
 ---
 
@@ -107,6 +116,9 @@
 | 审计 126 项 | `AUDIT72.json` | `checks[]`（`id` / `expect` / `got`） |
 | 成本台账 | `AUDIT72.json` | `cost_recount` |
 | 图数据 | `_release/FIGDATA72.json` | `F1_*` … `F9_*` |
+| 理论命题与证明 | `theory/THEORY_MASTER.md` | 按 C1 / C2 / C3 分节 |
+| 理论合成证据 | `theory/56_sub_T0*/T0*_EVIDENCE.json` | 键名见 `THEORY_MASTER.md` §6 |
+| 理论包文件哈希 | `theory/SHA256SUMS.txt` | 27 条，`sha256sum -c` |
 
 ### 5.2 一致性检查（引用前的 30 秒自检）
 
@@ -121,9 +133,10 @@
 
 ```bash
 # 0) 完整性（不需要数据，5 分钟）
-python tools/verify_release.py
+python tools/verify_release.py            # 交付面 + 仓库面 + theory/SHA256SUMS
 pytest p_b/tests -q                      # 期望 120 passed
 python -m py_compile _evidence/r7*.py
+cd theory && sha256sum -c SHA256SUMS.txt && cd ..   # 期望 27 条 OK
 
 # 1) 数据（第三方，需自备；见 _data_staging/README.md）
 python tools/verify_release.py --data    # sha256 必须匹配 DATA_SPLITS.json
@@ -176,6 +189,13 @@ PY
 9. **`_evidence/` 有 336 个脚本**，多数是历史探索。只跑 `RUNBOOK.sh` 里列的，别乱跑（会烧算力）。
 10. **`_release/ASSET_MANIFEST.json` 的 sha256 会随文档编辑失效** —— 改了 `.md` 就要重跑
     `python _evidence/r72_pack.py`，否则校验必失败。
+11. **不要在 `theory/` 里直接跑包内脚本**：`t0*.py` / `r21_*.py` 会**覆盖同目录的 `*_EVIDENCE.json`**。
+    要复现请整目录复制到独立工作副本。
+12. **理论包内字节不可编辑**：改一个字节 `SHA256SUMS.txt` 就失效。修订请**新增文件**并在
+    `theory/README.md` 记录差异。
+13. **包里的 `file_id` 是 Library 定位符，不是路径**；仓库内一律用相对路径 + sha256。
+14. **`ARCHIVE_INDEX.md` 里标"已作废"的文件不要引用**（尤其 `G4_PROTOCOL_REVIEW_v1.3/v1.4`、
+    `PROTOCOL_CONFIRMATION_REQUEST_v1.4/v1.5`）。
 
 ---
 
@@ -183,11 +203,14 @@ PY
 
 | 编号 | 缺口 | 后果 |
 |---|---|---|
-| **D1** | `slp_cache.npz` 的构建脚本不在仓库（由项目 55 的 `runs/r32` 生成） | 合作者无法从原始 SLP 一键重建缓存 |
+| ~~D1~~ | ~~缓存构建脚本不在仓库~~ | **R74 已关闭**：`_data_staging/tools/r32_slp_cache.py` 入仓；重建后 7 数组逐元素一致（npz 哈希会因压缩版本不同而不同，属正常） |
 | **D2** | 只有 SLP 一个数据集 | 无外部效度 |
-| **D3** | 无强交叉解码器 | X1/X2 的最终裁决未完成 |
-| **D4** | `theory/` 为空 | 理论副线尚未成文 |
+| **D3** | 无强交叉解码器（岭只比零信息好 6%） | X1/X2 的最终裁决未完成 |
+| ~~D4~~ | ~~`theory/` 为空~~ | **R74 已关闭**：T05-C 已合入，27/27 哈希通过 |
 | **D5** | 27 份轮次报告是中文、未统一格式 | 机器解析困难，需人工读 |
+| **T1** | C3.1 的 `J_loss`/`J_output` 未在真实 JAPI 闭环 | 输出分解只是代数恒等式，不能说"哪项主导" |
+| **T2** | C3.3 锐界未在真实数据验证形状约束 | 不能当"未知扰动风险保证" |
+| **T3** | 参考文献只到摘要级 | 不能宣称数学首创 |
 
 ---
 
@@ -197,7 +220,7 @@ PY
 
 - 复核任何数字（按 §5 检索，指出不一致 —— 这是最有价值的贡献）
 - 补第二数据集、训强交叉解码器（新分支，不改主线）
-- 把 `theory/` 里的线索写成正式命题与证明
+- 补 `theory/` 的 T1–T3 缺口（C3.1 输出缓存闭环、C3.3 形状约束实证、全文优先权核证）
 - 用 `FIGDATA72.json` 重画图、改写论文骨架
 - 修文档错误（改完必须重跑 `r72_pack.py`）
 
@@ -218,7 +241,8 @@ PY
 | 数字对不上 | `VERIFIED_DATA_MASTER.md` 的口径注脚（每张表下面都有） |
 | 不知道该不该信 | `LIMITATIONS_AND_FAILURES.md` §2 的分档判据 |
 | 想改代码 | `HANDOFF.md` §11.4 的规则 31–33 |
-| 历史决策 | `p_b/DECISIONS.json` 的 `r72` 段；`STATE.md` 的 R72 段 |
+| 历史决策 | `p_b/DECISIONS.json` 的 `r72` 段；`STATE.md` 的 R72/R74 段 |
+| 理论口径冲突 | `theory/THEORY_HANDOFF.md`（后出，覆盖 `THEORY_CLAIMS.md` 早期的保守表述） |
 
 ---
 

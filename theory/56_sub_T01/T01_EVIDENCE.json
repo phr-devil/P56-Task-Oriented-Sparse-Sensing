@@ -1,0 +1,344 @@
+{
+  "seed": 566601,
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scope": "synthetic exact Gaussian / finite population; no real data",
+  "rank_reversal": [
+    {
+      "epsilon": 0.2,
+      "covariance_operator_shift": 0.19027561765599352,
+      "singletons": [
+        0.0,
+        0.04000000000000001,
+        0.025600000000000015
+      ],
+      "source_conditional": [
+        0.49999999999999956,
+        0.08000000000000002
+      ],
+      "target_conditional": [
+        0.12499999999999999,
+        0.31999999999999984
+      ],
+      "source_abs_gain": [
+        0.23369497725510888,
+        0.03258057507028424
+      ],
+      "target_abs_gain": [
+        0.05153189562263459,
+        0.13993209655491115
+      ]
+    },
+    {
+      "epsilon": 0.1,
+      "covariance_operator_shift": 0.043534003374946555,
+      "singletons": [
+        0.0,
+        0.010000000000000002,
+        0.006400000000000004
+      ],
+      "source_conditional": [
+        0.5000000000000024,
+        0.07999999999999996
+      ],
+      "target_conditional": [
+        0.12499999999999989,
+        0.3200000000000016
+      ],
+      "source_abs_gain": [
+        0.23369497725511046,
+        0.03258057507028415
+      ],
+      "target_abs_gain": [
+        0.0515318956226345,
+        0.13993209655491204
+      ]
+    },
+    {
+      "epsilon": 0.03,
+      "covariance_operator_shift": 0.0038270005897221536,
+      "singletons": [
+        0.0,
+        0.0009,
+        0.0005760000000000001
+      ],
+      "source_conditional": [
+        0.5000000000000242,
+        0.08000000000000018
+      ],
+      "target_conditional": [
+        0.12500000000000028,
+        0.32000000000001555
+      ],
+      "source_abs_gain": [
+        0.23369497725512278,
+        0.03258057507028424
+      ],
+      "target_abs_gain": [
+        0.051531895622634674,
+        0.13993209655491878
+      ]
+    },
+    {
+      "epsilon": 0.01,
+      "covariance_operator_shift": 0.0004243701792994703,
+      "singletons": [
+        0.0,
+        9.999999999999999e-05,
+        6.4e-05
+      ],
+      "source_conditional": [
+        0.49999999999977757,
+        0.08000000000000881
+      ],
+      "target_conditional": [
+        0.12500000000001377,
+        0.3200000000002129
+      ],
+      "source_abs_gain": [
+        0.23369497725498353,
+        0.032580575070287866
+      ],
+      "target_abs_gain": [
+        0.05153189562264043,
+        0.13993209655501426
+      ]
+    },
+    {
+      "epsilon": 0.003,
+      "covariance_operator_shift": 3.818462535143915e-05,
+      "singletons": [
+        0.0,
+        9e-06,
+        5.760000000000001e-06
+      ],
+      "source_conditional": [
+        0.5000000000041259,
+        0.07999999999992
+      ],
+      "target_conditional": [
+        0.124999999999875,
+        0.31999999999869316
+      ],
+      "source_abs_gain": [
+        0.2336949772574369,
+        0.03258057507025093
+      ],
+      "target_abs_gain": [
+        0.05153189562258126,
+        0.13993209655427902
+      ]
+    },
+    {
+      "epsilon": 0.001,
+      "covariance_operator_shift": 4.242651293843881e-06,
+      "singletons": [
+        0.0,
+        1e-06,
+        6.4e-07
+      ],
+      "source_conditional": [
+        0.5000000000133777,
+        0.07999999999992
+      ],
+      "target_conditional": [
+        0.12499999999987499,
+        0.32000000000856177
+      ],
+      "source_abs_gain": [
+        0.23369497726265667,
+        0.03258057507025093
+      ],
+      "target_abs_gain": [
+        0.05153189562258126,
+        0.1399320965590534
+      ]
+    }
+  ],
+  "noise_crossover": {
+    "tau_star_over_epsilon2": 8.666666666666668,
+    "sweep": [
+      {
+        "tau_over_epsilon2": 0.0,
+        "conditional_gains": [
+          0.12499999999999989,
+          0.3200000000000016
+        ]
+      },
+      {
+        "tau_over_epsilon2": 0.5,
+        "conditional_gains": [
+          0.11764705882352931,
+          0.25600000000000217
+        ]
+      },
+      {
+        "tau_over_epsilon2": 1.0,
+        "conditional_gains": [
+          0.11111111111111116,
+          0.213333333333334
+        ]
+      },
+      {
+        "tau_over_epsilon2": 2.0,
+        "conditional_gains": [
+          0.10000000000000003,
+          0.16000000000000036
+        ]
+      },
+      {
+        "tau_over_epsilon2": 4.0,
+        "conditional_gains": [
+          0.08333333333333334,
+          0.10666666666666681
+        ]
+      },
+      {
+        "tau_over_epsilon2": 8.666666666666668,
+        "conditional_gains": [
+          0.05999999999999994,
+          0.060000000000000074
+        ]
+      },
+      {
+        "tau_over_epsilon2": 16.0,
+        "conditional_gains": [
+          0.04166666666666666,
+          0.03555555555555556
+        ]
+      },
+      {
+        "tau_over_epsilon2": 32.0,
+        "conditional_gains": [
+          0.025,
+          0.018823529411764715
+        ]
+      },
+      {
+        "tau_over_epsilon2": 100.0,
+        "conditional_gains": [
+          0.009259259259259259,
+          0.006274509803921571
+        ]
+      }
+    ]
+  },
+  "checks": {
+    "cases": 1000,
+    "perturbation_bound_violations": 0,
+    "max_bound_utilization": 0.09208294834448608,
+    "pair_formula_max_abs_error": 9.769962616701378e-15,
+    "pair_sign_counts": {
+      "positive": 485,
+      "negative": 515
+    },
+    "positive_to_negative_noise_flips": 151
+  },
+  "high_order": {
+    "identical_joint_marginals_count": 11,
+    "third_sensor_values": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "worst_case_randomized_regret_at_least": 0.5
+  },
+  "layout": {
+    "values": {
+      "()": 0.0,
+      "(0,)": 0.009900009900009901,
+      "(1,)": 0.009900009900009901,
+      "(2,)": 0.4000000000000001,
+      "(0, 1)": 0.9950248756218874,
+      "(0, 2)": 0.4035781731438227,
+      "(1, 2)": 0.4035781731438227,
+      "(0, 1, 2)": 0.9950413223140465
+    },
+    "greedy": [
+      0,
+      2
+    ],
+    "optimal": [
+      0,
+      1
+    ],
+    "greedy_value": 0.4035781731438227,
+    "optimal_value": 0.9950248756218874,
+    "greedy_regret": 0.5914467024780646,
+    "multilinear_max_abs_error": 2.220446049250313e-16,
+    "survival_crossover": 0.6321757938166187,
+    "reliability": [
+      {
+        "pair_channel_survival": 1.0,
+        "pair_value": 0.9950248756218874,
+        "decoy_plus_one_value": 0.4035781731438227,
+        "best": [
+          0,
+          1
+        ]
+      },
+      {
+        "pair_channel_survival": 0.9,
+        "pair_value": 0.8077521510357306,
+        "decoy_plus_one_value": 0.40322035582944044,
+        "best": [
+          0,
+          1
+        ]
+      },
+      {
+        "pair_channel_survival": 0.7,
+        "pair_value": 0.4917201932127289,
+        "decoy_plus_one_value": 0.40250472120067593,
+        "best": [
+          0,
+          1
+        ]
+      },
+      {
+        "pair_channel_survival": 0.5,
+        "pair_value": 0.2537062238554768,
+        "decoy_plus_one_value": 0.40178908657191137,
+        "best": [
+          0,
+          2
+        ]
+      },
+      {
+        "pair_channel_survival": 0.3,
+        "pair_value": 0.09371024296397401,
+        "decoy_plus_one_value": 0.4010734519431468,
+        "best": [
+          0,
+          2
+        ]
+      },
+      {
+        "pair_channel_survival": 0.1,
+        "pair_value": 0.011732250538220659,
+        "decoy_plus_one_value": 0.40035781731438236,
+        "best": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  "saturation_counterexample": {
+    "source_risks": [
+      1.0,
+      0.0
+    ],
+    "target_risks": [
+      10.0,
+      9.0
+    ],
+    "both_gains": 1.0,
+    "interpretation": "risk offset need not shrink gains"
+  }
+}

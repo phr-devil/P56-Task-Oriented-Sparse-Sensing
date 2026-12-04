@@ -1,6 +1,6 @@
 # ASSET MANIFEST
 
-**版本**：R72（2026-12-03）· 冻结
+**版本**：R74（2026-12-04）· 主副线合并交付（主线 R72 + 理论 T05-C）
 **机器可读版**：`_release/ASSET_MANIFEST.json`（逐文件 sha256）。**本文是人读版，冲突时以 JSON 为准。**
 **校验命令**：见 §7；三段校验（清单完整性 / 划分可重建 / 结论可重算）全部可离线跑。
 
@@ -10,17 +10,18 @@
 
 | 类别 | 数量 | 体积 | 位置 |
 |---|---|---|---|
-| 代码 | **37** 个 `.py`（30 主线 + 6 依赖 + 1 校验工具） | 0.39 MB | `_evidence/r*.py`、`tools/` |
+| 代码 | **38** 个 `.py`（30 主线 + 6 依赖 + 1 校验工具 + 1 数据预处理） | 0.40 MB | `_evidence/r*.py`、`tools/`、`_data_staging/tools/` |
 | 门禁测试 | **5** 个 `.py`（120 项） | 0.05 MB | `p_b/tests/` |
 | 冻结协议 | 1 个（SEALED） | 21.9 KB | `p_b/protocol.py` |
 | 数据产物 | **36** 个 `.json` | **182.5 MB** | `_evidence/r62_out/` |
+| 理论包（T05-C） | **29** 个（27 包内 + 1 包清单 + 1 仓库入口） | 0.53 MB | `theory/` |
 | 模型权重 | **30** 个 `.pt` | **113.6 MB** | `_evidence/r62_out/` |
 | 交付文档 | **6** 份 | 0.31 MB | `<ROOT>/*.md` |
-| 仓库入口文档 | **2** 份 + 2 个目录说明 | 0.05 MB | `README.md`、`AGENTS.md`、`theory/README.md`、`_data_staging/README.md` |
+| 仓库入口文档 | **4** 份 + 3 个目录说明 | 0.09 MB | `README.md`、`AGENTS.md`、`ARCHIVE_INDEX.md`、`COAUTHOR_GUIDE.md`、`theory/README.md`、`_data_staging/{README,tools/README}.md` |
 | 台账 | 3 份 | 0.12 MB | `HANDOFF.md`/`KNOWLEDGE.md`/`STATE.md` |
 | 轮次报告 | **27** 份（R21–R72） | 0.61 MB | `_evidence/R*_RESULTS_*.md` |
 | 机器可读交付 | **7** 个 | 0.13 MB | `_release/` |
-| **合计（清单内）** | **118** 个 | **297.7 MB** | 含 30 权重 113.6 + 36 产物 182.5 + 代码文档 1.6 |
+| **合计（清单内）** | **151** 个 | **184.6 MB**（+30 权重 113.6 ⇒ 交付全量 **298.2 MB**） | 38 + 5 + 65 + 16 + 27 |
 
 > **不复制大文件**：只登记路径 + sha256。任何拿到本仓库的人可以验证"我手里的文件就是当初产生这些数字的文件"。
 
@@ -158,7 +159,7 @@ print('checked', n, 'bad', bad)
 PY
 ```
 
-期望：`checked 118 bad 0`（**37** + 5 + 36 + **13** + **27**）。
+期望：`checked 151 bad 0`（**38** + 5 + **65** + **16** + **27**），另外 `theory 27/27`。
 
 ### 段 2｜划分可重建
 
@@ -201,15 +202,15 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 
 ## 9. 仓库面（R73 · GitHub 交付）
 
-前面 §0–§8 描述的是**交付面**（R72 冻结时人工核定的有效资产，118 个）。
+前面 §0–§8 描述的是**交付面**（人工核定的有效资产，R74 为 **151** 个，其中含理论包 29 个）。
 本节描述**仓库面**——`git ls-files` 实际收录的每一个文件，由 `tools/build_manifest.py` 机器生成，
 逐项 sha256 写在 `_release/REPO_MANIFEST.json`。
 
 | 项 | 值 |
 |---|---|
-| 受版本控制文件 | **506** 个 |
-| 总体积 | **301.4 MB** |
-| 分层 | **frozen 118**（交付面）/ **history 384**（历史证据）/ **support 3**（LICENSE、requirements、.gitignore） |
+| 受版本控制文件 | **540** 个（清单 539 + 清单自身） |
+| 总体积 | **302.0 MB** |
+| 分层 | **frozen 150**（交付面 + 理论包 + 新增入口）/ **history 385**（历史证据）/ **support 4**（LICENSE、requirements、.gitignore、.gitattributes） |
 | 最大单文件 | 31.8 MB（`XDEC72_{mean,rich,pool,mean_aug2,mean_aug2_mask}.json`） |
 | 单文件上限 | 远低于 GitHub 100 MB 硬限，**不需要 Git LFS** |
 
@@ -217,10 +218,11 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 
 | 组成 | 文件数 | 说明 |
 |---|---|---|
-| 交付面（§0 的 118 个） | 118 | 与 `ASSET_MANIFEST.json` 完全一致 |
-| `_evidence/*.py` 的其余部分 | 314 | R6–R62 的探索/失败/退役脚本，**保留作阴性证据**，不进 manifest 但可读 |
-| 根目录历史文档 | 45 | `A0_*` / `H8_REVIEW_*` / `G4_*` 等 R20 前的立项与门禁记录 |
-| 仓库支撑 | 3 | `LICENSE`（MIT）、`requirements.txt`、`.gitignore` |
+| 交付面（§0 的 151 个） | 151 | 与 `ASSET_MANIFEST.json` 完全一致 |
+| `_evidence/*.py` 的其余部分 | 315 | R6–R62 的探索/失败/退役脚本，**保留作阴性证据**，不进 manifest 但可读 |
+| 根目录历史文档 | 45 | `A0_*` / `H8_REVIEW_*` / `G4_*` 等 R20 前的立项与门禁记录（导航见 `ARCHIVE_INDEX.md`） |
+| 仓库支撑 | 4 | `LICENSE`（MIT）、`requirements.txt`、`.gitignore`、`.gitattributes` |
+| CI 与工具 | 2 | `.github/workflows/verify.yml`、`tools/build_manifest.py` |
 
 **为什么把 336 个脚本全传**：退役方法与失败轮次是**可引用的证据**（`LIMITATIONS_AND_FAILURES.md` §4）。
 删掉它们，读者无法核验"这条真的试过并且失败了"。代价只有 3.5 MB。
@@ -237,17 +239,18 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 | `_evidence/*.log`、`*.txt` | 6.1 MB | 运行日志（含本机路径），信息已在轮次报告中 |
 | `.workbuddy/` | — | 本地工具状态 |
 
-### 9.3 与 R72 清单的差异（本轮唯一实质改动）
+### 9.3 与 R73 清单的差异（R74 改动）
 
-| 项 | R72 | R73 | 原因 |
+| 项 | R73 | R74 | 原因 |
 |---|---|---|---|
-| `code` | 30 | **37** | 补 6 个 import 依赖 + `tools/verify_release.py` |
-| `docs` | 9 | **13** | 新增 `README.md`、`AGENTS.md`、`theory/README.md`、`_data_staging/README.md` |
-| 清单总数 | 107 | **118** | — |
-| `REPRODUCIBILITY.md` §3.3 | 键名 `P/Y/sid`（错） | `P/J/V/sid/cov/frm/site`（实测） | 与 `r55_data.SLP.__init__` 对齐 |
-| 数据目录名 | 大小写混用 | 统一小写 `_data_staging/` | Linux 上会分裂成两个目录 |
+| `artifacts` | 36 | **65** | 理论包 T05-C 的 29 个文件入清单 |
+| `code` | 37 | **38** | 新增 `_data_staging/tools/r32_slp_cache.py`（恢复的数据预处理脚本） |
+| `docs` | 13 | **16** | 新增 `ARCHIVE_INDEX.md`、`COAUTHOR_GUIDE.md`、`_data_staging/tools/README.md` |
+| 清单总数 | 118 | **151** | — |
+| 仓库面 | 506 | **539** | 同上 + CI 工作流 |
+| `_data_staging/README.md` §3.1 | dtype 写 int32 | `sid` int16，`cov`/`frm`/`site`/`V` uint8（实测） | 与重建产物一致 |
 
-除上述五项，**没有改动任何数字、协议、权重或产物**。
+除上述各项，**没有改动任何数字、协议、权重、产物或理论包字节**。
 
 ---
 

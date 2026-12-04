@@ -2457,3 +2457,51 @@ E 证据追溯 24 项（20 条主结论 + 4 条满足率逐条重算）、F 泄�
 **边界**：未建 GitHub 仓库、未写正式论文、未投稿、未突破 SEALED。
 **未解决（优先级）**：① 无第二数据集（外部效度）；② `dropm` 只改掩码不改压力场（工程真实性）；
 ③ 无**强**交叉解码器（岭只比零信息好 6%，X1/X2 的最终裁决还差一步）；④ 统计功效不足；⑤ 次可加只有 4 点。
+
+## R74｜主副线资产合并与最终合作交付（2026-12-04）
+
+**性质**：整理 + 合并 + 校验。**零实验、零训练、零新前向**；未改任何数字、权重、冻结算法与 `p_b/`。
+
+**A｜理论包合入（T05-C）**
+- 来源 `56_THEORY_FINAL_T05C.zip`（206,968 B，sha256 `5ce108e1…`），**28 文件**按原结构入 `theory/`，**字节未改**。
+- `sha256sum -c SHA256SUMS.txt` → **27/27 OK**；包内 `ASSET_MANIFEST.json` / `FILE_LIST.md` 原样保留。
+- `theory/README.md` 重写为仓库级入口：外部源映射表（包内声明"未包含"的 VDM/R72/R71/R69 与全部 JSON，仓库内均可直达）、
+  阅读顺序、三条纪律（不在包内跑脚本 / 不改包内字节 / 引用先看成立条件）。
+- **口径权威**：`theory/THEORY_HANDOFF.md`（T05-C）为最新实证口径，覆盖 `THEORY_CLAIMS.md`（T05-A）
+  "R71/R72 未取得"时期的保守表述；C1–C3/A01–A09 的数学筛选不变。
+
+**B｜数据重建链闭合（原缺口 D1）**
+- 找到并恢复 `D:/workbuddy-work/55/analysis/r32_slp_cache.py`（4,606 B，sha256 `18cb0a5a…`），
+  **逐字节**复制到 `_data_staging/tools/`，未重构、未改路径常量。
+- 实测重建（原始数据 `D:/Research-Datasets/SLP/v2022`，102 人 × 45 帧 × 3 档）：7 个数组
+  （`P/J/V/sid/cov/frm/site`）与仓内缓存**逐元素一致**。
+- ⚠ npz 字节不同：重建 `21eb6963…` vs 记录 `f1d97088…`，字节数同为 30,194,068 ——
+  原因是 `np.savez_compressed` 输出依赖 NumPy/zlib 版本。**判同一份数据看数组，不看哈希。**
+- 顺带修正 `_data_staging/README.md` §3.1 的 dtype（原文写 int32，实际 `sid` int16、其余 uint8）。
+
+**C｜自动校验**
+- 新增 `.github/workflows/verify.yml`：交付面哈希 + 120 项协议测试 + `py_compile` + SEALED sha256 断言 + 理论外部源存在性。
+- `tools/verify_release.py` 新增 `[5] theory/SHA256SUMS` 段（27 条 + 额外文件检测）。
+- `_evidence/r72_pack.py` 扩展：入库代码加预处理脚本，产物段自动纳入 `theory/**`，文档段加 `ARCHIVE_INDEX` / `COAUTHOR_GUIDE`。
+
+**D｜历史档案导航**
+- 新增 `ARCHIVE_INDEX.md`：根目录 30 个 R12–R20 早期文件按"协议与签署 / 门禁扩权 / 战略评审 / 设计与结果 / 更正与规划"分组，
+  逐项标注**终态 / 已作废 / 被取代**（例：`G4_PROTOCOL_REVIEW_v1.3/v1.4` 已作废，`PROTOCOL_CONFIRMATION_REQUEST_v1.4/v1.5` 勿签）。
+
+**E｜文档统一**
+- `README.md` / `AGENTS.md` / `HANDOFF.md §12` / `COAUTHOR_GUIDE.md` 四处口径对齐：
+  统一阅读顺序（主线 90 min + 理论 25 min）、统一证据优先级（VDM > 轮次报告 > 其他；理论以 HANDOFF 为准）、
+  两套证据等级不许混用（主线四档 vs 理论 T/N/R/S/H）、缺口表合并（D1/D4 关闭，新增 T1–T3）。
+
+**校验（全绿）**
+- `python tools/verify_release.py`：交付面 **151/151**、仓库面 **539/539**、theory **27/27**、未登记 0。
+- `pytest p_b/tests -q` → **120 passed**；`py_compile` 全过；
+  `p_b/protocol.py` sha256 `14678def…3c2` **未变**（SEALED 未触碰）。
+
+**交付**
+- 提交与标签：`v1.0-r72-frozen` 保留，新增 **`v1.1-r74-final`**。
+- 未做：不建新仓库、不写论文、不开展新实验、不改数学结论。
+
+**未解决（按优先级）**
+① D2 单数据集（外部效度）；② D3 无强交叉解码器（岭只比零信息好 6%）；③ T1 C3.1 输出分解未闭环；
+④ T2 C3.3 锐界形状约束未实证；⑤ T3 参考文献未做全文优先权核证；⑥ D5 轮次报告格式不统一。

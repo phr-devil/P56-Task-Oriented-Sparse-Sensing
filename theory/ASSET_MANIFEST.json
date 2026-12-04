@@ -1,0 +1,211 @@
+{
+  "version": "T05-C",
+  "frozen_date": "2026-12-04",
+  "scope": "theory assets only; no new scientific computation",
+  "external_sources": [
+    {
+      "name": "VERIFIED_DATA_MASTER.md",
+      "file_id": "file_00000000004c820ba11d4c100df52428",
+      "lines_read": "1–345",
+      "raw_bytes_included": false
+    },
+    {
+      "name": "R72_RESULTS_2026-12-03.md",
+      "file_id": "file_000000001178820bb7ad4197b247b96c",
+      "lines_read": "1–274",
+      "raw_bytes_included": false
+    }
+  ],
+  "validation": {
+    "json_files": [
+      "56_sub_T04/T04_EVIDENCE.json",
+      "56_sub_T02/T02_EVIDENCE.json",
+      "56C_R21/R21_RISK_MECHANISM.json",
+      "56_sub_T03/T03_EVIDENCE.json",
+      "56_sub_T03_increment/T03_INCREMENT_EVIDENCE.json",
+      "56_sub_T01/T01_EVIDENCE.json"
+    ],
+    "python_ast_files": [
+      "56_sub_T04/t04_subset_risk.py",
+      "56_sub_T02/t02_reliability.py",
+      "56C_R21/r21_risk_mechanism.py",
+      "56_sub_T03/t03_nonlinear_reliability.py",
+      "56_sub_T03_increment/t03_interactions.py",
+      "56_sub_T01/t01_conditional_value.py"
+    ],
+    "original_bytes_equal": [
+      "THEORY_CLAIMS.md",
+      "THEORY_MASTER.md",
+      "56_sub_T04/T04_THEORY.md",
+      "56_sub_T04/t04_subset_risk.py",
+      "56_sub_T04/T04_EVIDENCE.json",
+      "56_sub_T02/t02_reliability.py",
+      "56_sub_T02/T02_THEORY.md",
+      "56_sub_T02/T02_EVIDENCE.json",
+      "56C_R21/r21_risk_mechanism.py",
+      "56C_R21/R21_RISK_MECHANISM.json",
+      "56_sub_T03/t03_nonlinear_reliability.py",
+      "56_sub_T03/T03_EVIDENCE.json",
+      "56_sub_T03/T03_THEORY.md",
+      "56_sub_T03_increment/T03_INCREMENT_EVIDENCE.json",
+      "56_sub_T03_increment/t03_interactions.py",
+      "56_sub_T03_increment/T03_INCREMENT_THEORY.md",
+      "56_sub_T01/t01_conditional_value.py",
+      "56_sub_T01/T01_THEORY.md",
+      "56_sub_T01/T01_EVIDENCE.json"
+    ],
+    "master_index_paths": [
+      "56_sub_T01/T01_THEORY.md",
+      "56_sub_T01/t01_conditional_value.py",
+      "56_sub_T01/T01_EVIDENCE.json",
+      "56_sub_T02/T02_THEORY.md",
+      "56_sub_T02/t02_reliability.py",
+      "56_sub_T02/T02_EVIDENCE.json",
+      "56_sub_T03/T03_THEORY.md",
+      "56_sub_T03/t03_nonlinear_reliability.py",
+      "56_sub_T03/T03_EVIDENCE.json",
+      "56_sub_T03_increment/T03_INCREMENT_THEORY.md",
+      "56_sub_T03_increment/t03_interactions.py",
+      "56_sub_T03_increment/T03_INCREMENT_EVIDENCE.json",
+      "56_sub_T04/T04_THEORY.md",
+      "56_sub_T04/t04_subset_risk.py",
+      "56_sub_T04/T04_EVIDENCE.json"
+    ]
+  },
+  "files": [
+    {
+      "path": "56C_R21/R21_RISK_MECHANISM.json",
+      "bytes": 1945,
+      "sha256": "365d043ac21838e742df9fda0734465f9598a2b721b871fd005b5464929b2238"
+    },
+    {
+      "path": "56C_R21/r21_risk_mechanism.py",
+      "bytes": 6303,
+      "sha256": "1ff5d79fd277377a89b542c9c2e16e633567fb70f84166b381ca1be03f9170fd"
+    },
+    {
+      "path": "56_sub_T01/T01_EVIDENCE.json",
+      "bytes": 7619,
+      "sha256": "5a253a29ddfb6adb8619a6dcbabed31a46cfbe30e7be3ae31c42150080f6e1a4"
+    },
+    {
+      "path": "56_sub_T01/T01_THEORY.md",
+      "bytes": 16366,
+      "sha256": "5259bba0717db2c6c14144c82e33dec80af97aa8b3e6391a922d63f25777d328"
+    },
+    {
+      "path": "56_sub_T01/t01_conditional_value.py",
+      "bytes": 7448,
+      "sha256": "63726d696839cf2d76d0ca01bfb9c57da500ec3dd3944e625d989fa3d757e620"
+    },
+    {
+      "path": "56_sub_T02/T02_EVIDENCE.json",
+      "bytes": 36875,
+      "sha256": "85d7aa8c1f9cc04764ad9c0ac9bb4568591192c03cc6c9db004891f167494d7c"
+    },
+    {
+      "path": "56_sub_T02/T02_THEORY.md",
+      "bytes": 20355,
+      "sha256": "05811b68622f7e87a416275d349ddc006467aa6419dc1f05337552e52564b5f6"
+    },
+    {
+      "path": "56_sub_T02/t02_reliability.py",
+      "bytes": 7382,
+      "sha256": "e8d6161cc5e268732742a1934e89069f9c1ed8b626fda5e4c3f024612b1a6511"
+    },
+    {
+      "path": "56_sub_T03/T03_EVIDENCE.json",
+      "bytes": 11209,
+      "sha256": "0785bcc5e2a16e039f25c655b0febf1e403c60ee6ff02f3088e26ee7fa3f6895"
+    },
+    {
+      "path": "56_sub_T03/T03_THEORY.md",
+      "bytes": 18024,
+      "sha256": "e1c0d08fa57295ea157f9692ed09575f863ae3823308b3401af404f867b4c5f1"
+    },
+    {
+      "path": "56_sub_T03/t03_nonlinear_reliability.py",
+      "bytes": 10999,
+      "sha256": "7fac1f6bcd3ab36d86bb3303ce63419fae0ddcc995a0c9893210246da91298dd"
+    },
+    {
+      "path": "56_sub_T03_increment/T03_INCREMENT_EVIDENCE.json",
+      "bytes": 87955,
+      "sha256": "e9dcf434fc940208c63a28864e2a8f05d98ce62239cef561ff97eb6f8c20bb8c"
+    },
+    {
+      "path": "56_sub_T03_increment/T03_INCREMENT_THEORY.md",
+      "bytes": 17856,
+      "sha256": "3d41c1b2f2efd577ff82e68e889154c73b09e5f5f0504c2225603bc8c45aa2aa"
+    },
+    {
+      "path": "56_sub_T03_increment/t03_interactions.py",
+      "bytes": 9546,
+      "sha256": "8484e367993ec9816526fd1091405ae743e324f1466c59f16d8b7317d0a1cf0d"
+    },
+    {
+      "path": "56_sub_T04/T04_EVIDENCE.json",
+      "bytes": 47511,
+      "sha256": "16fe97450842b0fcabb6881fa87ca5eefc625d986692dfcb3fec420fcc0ac85a"
+    },
+    {
+      "path": "56_sub_T04/T04_THEORY.md",
+      "bytes": 18609,
+      "sha256": "97ec4de30539dcfe9ba9f97ccbc63c97a0074ea4542b50b1751f128d733aa86a"
+    },
+    {
+      "path": "56_sub_T04/t04_subset_risk.py",
+      "bytes": 6527,
+      "sha256": "568db852bf4abf34912a07008c1a672bea82ac80325d78c54b0a75a23e3ba3dc"
+    },
+    {
+      "path": "FILE_LIST.md",
+      "bytes": 1024,
+      "sha256": "582ed5fad7ba9f248a71cb45e2fe53d5362c377c7f5efe559a9cce59195336bc"
+    },
+    {
+      "path": "REFERENCES_INDEX.md",
+      "bytes": 12864,
+      "sha256": "dcd5d7444a001def4842a53a1e3a4d9330641b097923af9c3ee119a1cd25f2c7"
+    },
+    {
+      "path": "THEORY_CLAIMS.md",
+      "bytes": 16144,
+      "sha256": "c5f547c46b67e8d89bfe6e552786ce4ba054ac3b90d5562147a272890f95eb95"
+    },
+    {
+      "path": "THEORY_HANDOFF.md",
+      "bytes": 18383,
+      "sha256": "1e03ba9b26f49e0ed8708bb182aa6c7d4566d5e53808659a2770a598b413805f"
+    },
+    {
+      "path": "THEORY_MASTER.md",
+      "bytes": 42646,
+      "sha256": "3ad551e68ed705642bb2ef62e028a9747e1f370a40812feba00312931444ef18"
+    },
+    {
+      "path": "history/HANDOFF.md",
+      "bytes": 20856,
+      "sha256": "52df9d12c5c957777381c06675ddebeeb6f9ba19a5cd5738a5c70a17df91bc1e"
+    },
+    {
+      "path": "history/KNOWLEDGE.md",
+      "bytes": 42179,
+      "sha256": "812c0574b7e57cfc1cf7831f70844f6efb94a74ab6c56771c03a534b89dd2609"
+    },
+    {
+      "path": "history/R21_KNOWLEDGE.md",
+      "bytes": 28266,
+      "sha256": "008f78269ad1e7b38f4e6c4e7453dbcf84f2420d21bf28c0a8a445b762fb5e7b"
+    },
+    {
+      "path": "history/SUPPORT_HANDOFF.md",
+      "bytes": 3401,
+      "sha256": "c923e4d1e806777639bfe1d84529fa2cfabb36f90d7f59d440104ab1d0f4926b"
+    }
+  ],
+  "excluded_from_self_hash": [
+    "ASSET_MANIFEST.json",
+    "SHA256SUMS.txt"
+  ]
+}

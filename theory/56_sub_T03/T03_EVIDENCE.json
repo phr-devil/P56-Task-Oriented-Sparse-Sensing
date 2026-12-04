@@ -1,0 +1,395 @@
+{
+  "seed": 566803,
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scope": "synthetic smooth frozen nonlinear decoder, no JAPI, no real data; finite empirical bounds only",
+  "odd_even_max_error": 1.3322676295501878e-15,
+  "examples": {
+    "zero_residual": {
+      "h": 0.1,
+      "R_plus": 0.1,
+      "R_minus": 0.1,
+      "R0": 0
+    },
+    "zero_first_derivative": {
+      "h": 0.1,
+      "R_plus": 1.001,
+      "R_minus": 0.999,
+      "R0": 1
+    },
+    "linear_plus_residual": {
+      "h": 0.1,
+      "R_plus": 1.1,
+      "R_minus": 0.9,
+      "R0": 1
+    }
+  },
+  "budget_nonmonotone": [
+    {
+      "k": 1,
+      "nominal_layout": [
+        0
+      ],
+      "robust_layout": [
+        0
+      ],
+      "gain": 0.0,
+      "nominal_cost": 0.0,
+      "nominal_best_robust_risk": 0.5900000000000001,
+      "robust_risk": 0.5900000000000001
+    },
+    {
+      "k": 2,
+      "nominal_layout": [
+        0,
+        1
+      ],
+      "robust_layout": [
+        0,
+        2
+      ],
+      "gain": 0.22999999999999998,
+      "nominal_cost": 0.010000000000000009,
+      "nominal_best_robust_risk": 0.53,
+      "robust_risk": 0.30000000000000004
+    },
+    {
+      "k": 3,
+      "nominal_layout": [
+        0,
+        1,
+        2
+      ],
+      "robust_layout": [
+        0,
+        1,
+        2
+      ],
+      "gain": 0.0,
+      "nominal_cost": 0.0,
+      "nominal_best_robust_risk": 0.24,
+      "robust_risk": 0.24
+    }
+  ],
+  "persistent_family": [
+    {
+      "k": 2,
+      "nominal_cost": 0.010000000000000009,
+      "absolute_gain": 0.22999999999999998
+    },
+    {
+      "k": 4,
+      "nominal_cost": 0.009999999999999787,
+      "absolute_gain": 0.22999999999999998
+    },
+    {
+      "k": 8,
+      "nominal_cost": 0.009999999999999787,
+      "absolute_gain": 0.22999999999999998
+    },
+    {
+      "k": 16,
+      "nominal_cost": 0.010000000000001563,
+      "absolute_gain": 0.22999999999999998
+    },
+    {
+      "k": 32,
+      "nominal_cost": 0.00999999999999801,
+      "absolute_gain": 0.22999999999999998
+    }
+  ],
+  "synthetic": {
+    "train": 320,
+    "test": 96,
+    "layout_count": 120,
+    "nominal_tolerance": 0.1,
+    "eligible": 11,
+    "nominal_min": 0.9492251002962834,
+    "results": [
+      {
+        "radius": 0.02,
+        "layouts": 120,
+        "eligible": 11,
+        "scenarios": 16,
+        "pointwise_bound_violations": 0,
+        "max_error_minus_bound": -3.592413072880303e-06,
+        "chord_second_order": {
+          "mae": 3.676424347059948e-06,
+          "max_abs": 2.1330228253235717e-05,
+          "rho": 1.0
+        },
+        "chord_bound_violations": 0,
+        "chord_certified_signs": 925,
+        "chord_wrong_signs": 0,
+        "chord_screen_survivors": 1,
+        "race_calls": {
+          "nominal_order_fixed_directions": 16,
+          "nominal_order_global_direction": 16,
+          "proxy_order_fixed_directions": 16,
+          "proxy_order_proxy_directions": 16,
+          "chord_order_chord_directions": 16
+        },
+        "first_order": {
+          "mae": 8.443547965547212e-05,
+          "max_abs": 0.00047475955022946437,
+          "rho": 0.9999791652198068
+        },
+        "second_order": {
+          "mae": 3.9536149712156765e-06,
+          "max_abs": 2.0246668170686988e-05,
+          "rho": 1.0
+        },
+        "unsigned_direction_norm": {
+          "mae": 0.034207794265521556,
+          "max_abs": 0.06269454388059104,
+          "rho": 0.9935759427738036
+        },
+        "nominal_only": {
+          "mae": 0.004008937412320862,
+          "max_abs": 0.013226710881827142,
+          "rho": 0.9991943884992011
+        },
+        "odd_gap": {
+          "mae": 4.44405434375401e-06,
+          "max_abs": 6.448256181013079e-05,
+          "rho": 0.9999970296191726
+        },
+        "certified_sign_count": 111,
+        "wrong_certified_signs": 0,
+        "opposite_pairs": 960,
+        "screen_survivors": 2,
+        "scenario_forward_calls_exhaustive": 176,
+        "scenario_forward_calls_after_screen": 32,
+        "proxy_selected_regret": 0.0,
+        "first_order_selected_regret": 0.0,
+        "nominal_selected_regret": 0.0,
+        "nominal_best_worst": 0.9577364967001073,
+        "robust_best_worst": 0.9577364967001073,
+        "exact_best_layout": [
+          1,
+          3,
+          8
+        ],
+        "proxy_best_layout": [
+          1,
+          3,
+          8
+        ],
+        "elapsed_combined_seconds": 0.3348548810000125
+      },
+      {
+        "radius": 0.08,
+        "layouts": 120,
+        "eligible": 11,
+        "scenarios": 16,
+        "pointwise_bound_violations": 0,
+        "max_error_minus_bound": -0.00022988561478822923,
+        "chord_second_order": {
+          "mae": 0.0003828637527629112,
+          "max_abs": 0.004378342384231848,
+          "rho": 0.9999027710257654
+        },
+        "chord_bound_violations": 0,
+        "chord_certified_signs": 481,
+        "chord_wrong_signs": 0,
+        "chord_screen_survivors": 4,
+        "race_calls": {
+          "nominal_order_fixed_directions": 26,
+          "nominal_order_global_direction": 18,
+          "proxy_order_fixed_directions": 26,
+          "proxy_order_proxy_directions": 18,
+          "chord_order_chord_directions": 18
+        },
+        "first_order": {
+          "mae": 0.0016192496559468065,
+          "max_abs": 0.006474954174338743,
+          "rho": 0.9995971942496005
+        },
+        "second_order": {
+          "mae": 0.00041572457467355014,
+          "max_abs": 0.004516712486539731,
+          "rho": 0.9998819362455725
+        },
+        "unsigned_direction_norm": {
+          "mae": 0.12783492280559228,
+          "max_abs": 0.2358703119715302,
+          "rho": 0.945669838183207
+        },
+        "nominal_only": {
+          "mae": 0.025032003905777363,
+          "max_abs": 0.06502083115599011,
+          "rho": 0.9880130564622541
+        },
+        "odd_gap": {
+          "mae": 0.00024845739713727814,
+          "max_abs": 0.002427591900376447,
+          "rho": 0.999768703633576
+        },
+        "certified_sign_count": 0,
+        "wrong_certified_signs": 0,
+        "opposite_pairs": 960,
+        "screen_survivors": 11,
+        "scenario_forward_calls_exhaustive": 176,
+        "scenario_forward_calls_after_screen": 176,
+        "proxy_selected_regret": 0.0,
+        "first_order_selected_regret": 0.0,
+        "nominal_selected_regret": 0.0,
+        "nominal_best_worst": 1.0035395059865309,
+        "robust_best_worst": 1.0035395059865309,
+        "exact_best_layout": [
+          1,
+          3,
+          8
+        ],
+        "proxy_best_layout": [
+          1,
+          3,
+          8
+        ],
+        "elapsed_combined_seconds": 0.331874895999988
+      },
+      {
+        "radius": 0.2,
+        "layouts": 120,
+        "eligible": 11,
+        "scenarios": 16,
+        "pointwise_bound_violations": 0,
+        "max_error_minus_bound": -0.0035911831794849976,
+        "chord_second_order": {
+          "mae": 0.008243759118766845,
+          "max_abs": 0.07985288522479839,
+          "rho": 0.9896242794638516
+        },
+        "chord_bound_violations": 0,
+        "chord_certified_signs": 32,
+        "chord_wrong_signs": 0,
+        "chord_screen_survivors": 11,
+        "race_calls": {
+          "nominal_order_fixed_directions": 85,
+          "nominal_order_global_direction": 41,
+          "proxy_order_fixed_directions": 85,
+          "proxy_order_proxy_directions": 41,
+          "chord_order_chord_directions": 41
+        },
+        "first_order": {
+          "mae": 0.012336559779966894,
+          "max_abs": 0.04852500921220759,
+          "rho": 0.9875338565178137
+        },
+        "second_order": {
+          "mae": 0.009231846714697983,
+          "max_abs": 0.08324674014001632,
+          "rho": 0.9890270157649834
+        },
+        "unsigned_direction_norm": {
+          "mae": 0.2806624136980943,
+          "max_abs": 0.5079400085557639,
+          "rho": 0.841704285019793
+        },
+        "nominal_only": {
+          "mae": 0.10150490308032972,
+          "max_abs": 0.2321428820785667,
+          "rho": 0.8816931731370233
+        },
+        "odd_gap": {
+          "mae": 0.003174337819744381,
+          "max_abs": 0.03795232535156212,
+          "rho": 0.9948261933877964
+        },
+        "certified_sign_count": 0,
+        "wrong_certified_signs": 0,
+        "opposite_pairs": 960,
+        "screen_survivors": 11,
+        "scenario_forward_calls_exhaustive": 176,
+        "scenario_forward_calls_after_screen": 176,
+        "proxy_selected_regret": 0.014225483302372277,
+        "first_order_selected_regret": 0.005084110736102376,
+        "nominal_selected_regret": 0.005084110736102376,
+        "nominal_best_worst": 1.1412147043484575,
+        "robust_best_worst": 1.1361305936123551,
+        "exact_best_layout": [
+          1,
+          6,
+          8
+        ],
+        "proxy_best_layout": [
+          3,
+          7,
+          8
+        ],
+        "elapsed_combined_seconds": 0.32961850200001663
+      },
+      {
+        "radius": 0.4,
+        "layouts": 120,
+        "eligible": 11,
+        "scenarios": 16,
+        "pointwise_bound_violations": 0,
+        "max_error_minus_bound": -0.028721900070951382,
+        "chord_second_order": {
+          "mae": 0.07797643521768813,
+          "max_abs": 0.5616033829508214,
+          "rho": 0.8443641919577748
+        },
+        "chord_bound_violations": 0,
+        "chord_certified_signs": 0,
+        "chord_wrong_signs": 0,
+        "chord_screen_survivors": 11,
+        "race_calls": {
+          "nominal_order_fixed_directions": 95,
+          "nominal_order_global_direction": 56,
+          "proxy_order_fixed_directions": 87,
+          "proxy_order_proxy_directions": 44,
+          "chord_order_chord_directions": 44
+        },
+        "first_order": {
+          "mae": 0.05680684132189718,
+          "max_abs": 0.22084126208955324,
+          "rho": 0.8442669629835404
+        },
+        "second_order": {
+          "mae": 0.09619033832815634,
+          "max_abs": 0.6416969557261536,
+          "rho": 0.810014584346135
+        },
+        "unsigned_direction_norm": {
+          "mae": 0.47316613278298447,
+          "max_abs": 0.877588143193728,
+          "rho": 0.7796513646781026
+        },
+        "nominal_only": {
+          "mae": 0.2911685007738638,
+          "max_abs": 0.5934505918615143,
+          "rho": 0.5730467393568998
+        },
+        "odd_gap": {
+          "mae": 0.021461456397885496,
+          "max_abs": 0.257904968419709,
+          "rho": 0.9390090484039151
+        },
+        "certified_sign_count": 0,
+        "wrong_certified_signs": 0,
+        "opposite_pairs": 960,
+        "screen_survivors": 11,
+        "scenario_forward_calls_exhaustive": 176,
+        "scenario_forward_calls_after_screen": 176,
+        "proxy_selected_regret": 0.019845123325999525,
+        "first_order_selected_regret": 0.019845123325999525,
+        "nominal_selected_regret": 0.05043029292646284,
+        "nominal_best_worst": 1.4024957998552068,
+        "robust_best_worst": 1.352065506928744,
+        "exact_best_layout": [
+          1,
+          4,
+          8
+        ],
+        "proxy_best_layout": [
+          1,
+          4,
+          6
+        ],
+        "elapsed_combined_seconds": 0.32762728099999094
+      }
+    ]
+  }
+}

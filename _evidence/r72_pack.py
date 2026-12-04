@@ -238,6 +238,9 @@ def manifest():
     tools_py = os.path.join(ROOT, "tools", "verify_release.py")
     if os.path.exists(tools_py):
         code.append(entry(tools_py, "交付校验工具"))
+    prep = os.path.join(ROOT, "_data_staging", "tools", "r32_slp_cache.py")
+    if os.path.exists(prep):
+        code.append(entry(prep, "SLP 预处理（R74 从项目55逐字节恢复，缺口 D1）"))
     tests = []
     for nm in sorted(os.listdir(os.path.join(ROOT, "p_b", "tests"))):
         if nm.endswith(".py"):
@@ -253,13 +256,24 @@ def manifest():
             p = os.path.join(DEST, pat)
             if os.path.exists(p):
                 art.append(entry(p, role))
+    th = os.path.join(ROOT, "theory")
+    if os.path.isdir(th):
+        for base, dirs, files in os.walk(th):
+            dirs.sort()
+            for fn in sorted(files):
+                p = os.path.join(base, fn)
+                r = os.path.relpath(p, th).replace("\\", "/")
+                role = ("理论包 T05-C（原始包，SHA256SUMS 内）"
+                        if r not in ("README.md",) else "理论包入口（本仓库撰写）")
+                art.append(entry(p, role))
     docs = []
     for nm in ("PROJECT_OVERVIEW.md", "ALGORITHM_MASTER.md", "VERIFIED_DATA_MASTER.md",
                "REPRODUCIBILITY.md", "LIMITATIONS_AND_FAILURES.md", "ASSET_MANIFEST.md",
                "HANDOFF.md", "KNOWLEDGE.md", "STATE.md",
-               "README.md", "AGENTS.md",
+               "README.md", "AGENTS.md", "ARCHIVE_INDEX.md", "COAUTHOR_GUIDE.md",
                os.path.join("theory", "README.md"),
-               os.path.join("_data_staging", "README.md")):
+               os.path.join("_data_staging", "README.md"),
+               os.path.join("_data_staging", "tools", "README.md")):
         p = os.path.join(ROOT, nm)
         if os.path.exists(p):
             docs.append(entry(p, "交付文档"))
