@@ -1,0 +1,192 @@
+# P56 — Task-Oriented Sparse Sensing
+
+**用少量压力读出区估计 14 个手部关节的 2D 坐标，并回答"预算锁死时读出点该放在哪、被推动或脱落时会怎样坏"。**
+
+冻结版本 **R72（2026-12-03）**。算法开发已停止；本仓库是**可复现的交付面**，不是活跃开发分支。
+全 CPU、零训练即可复现全部主表（复用冻结权重）。
+
+---
+
+## 1. 三条结论
+
+1. **恢复能力有一条经验边界。** 5 折受试者隔离、102 人、13,770 帧，14 关节平均误差从 k=1 的 **17.79 px**
+   单调降到 k=72 的 **9.58 px**；要 12 px 需约 **20 个区**（27.8%），要 9.5 px 在 72 区内**不可达**。
+   加容量、加训练轮次都不动这条边界 ⇒ 是**数据**给的，不是模型给的。
+2. **选点必须用数据优化，"几何直觉"会输。** 同成本 + 严格嵌套（内层 4 组受试者隔离，选点只用训练折）下，
+   `nomopt` 在 5 条扰动轴上全部 Pareto 最优；最远点采样 / 均匀网格 / 随机 / QR / k-means 等 6 个外部基线
+   在评估侧全更差（**+0.11 ~ +2.53 px**，5 个线性口径 × 3 个 k = **15/15 全同向**）。
+   **这是唯一跨解码器稳健的算法结论。**
+3. **鲁棒性不能靠"重排"换。** 所有扰动感知选择器（ECR / plainrob / rob6 / rob12 / DiffRob）都要付
+   **+0.31 ~ +0.54 px** 名义代价，换来 0 或负的鲁棒收益；`plainrob` 在真实失效轴上**显著更差 +0.686 px**。
+   ⇒ 本任务上没有免费午餐，**鲁棒重排整线已关闭**。
+
+### 1.1 一条必须带前缀引用的否证
+
+> R71 曾报「丢失 6 区比移动 6 区严重 **4.6 倍**」「净零形变比同向位移更糟 **+2.90 pp**」。
+> **R72 用闭式岭回归（无注意力 / 无训练 / 无先验）在完全相同的 5 折 × 34 布局 × 16 条件上复算，两条都不复现**：
+> fail/partial = **0.32–0.43**（反而更轻 2.3–3.1 倍），zeromean−partial = **−12.6 ~ −19.6 pp**（反而更轻）。
+> **5 个特征口径 × 3 个 k = 15/15 全部反向。**
+> 即使给线性解码器补上「每槽读数指示位 + 训练期丢槽增广」（`aug2_mask` 口径），结论一字不变
+> ⇒ **不是"线性模型缺掩码信息"**，而是 JAPI 注意力/掩码通道的具体行为。
+> **引用时必须写成"在 JAPI 上"**，不得当作数据的内在性质。详见 `LIMITATIONS_AND_FAILURES.md` §2。
+
+---
+
+## 2. 科研状态分层（本仓库的核心约定）
+
+所有内容按**证据强度**分四档，不混写。分界线是：**换个解码器 / 换批受试者，它还成立吗？**
+
+| 档 | 含义 | 数量 | 在哪 |
+|---|---|---|---|
+| **有效** | 跨解码器或跨折同向，可进论文 | 12 条 | `VERIFIED_DATA_MASTER.md` §2–§7 |
+| **探索性** | 只在 JAPI 上成立，或样本不足（n<5） | 6 条 | `VERIFIED_DATA_MASTER.md` §9、`LIMITATIONS_AND_FAILURES.md` §2 |
+| **退役** | 方法被否，代码保留作阴性证据 | 9 项 | `ALGORITHM_MASTER.md` §7、`LIMITATIONS_AND_FAILURES.md` §4 |
+| **撤回** | 口径修正后不再显著 | 1 条 | `LIMITATIONS_AND_FAILURES.md` §3 |
+
+退役 ≠ 删除。`ECR`、`DiffRob`、`plainrob`、`rob6`、`rob12` 的代码与结果都留着，
+因为**"它不行"本身是可引用的证据**。
+
+---
+
+## 3. 快速开始
+
+### 3.1 没有数据（5 分钟，验证交付完整性）
+
+```bash
+pip install -r requirements.txt          # 实际只需 numpy + torch(cpu) + pytest
+python tools/verify_release.py           # 校验全部交付文件的 sha256
+pytest p_b/tests -q                      # 120 项协议测试，不读数据
+python -m py_compile _evidence/r7*.py    # 语法门禁
+```
+
+### 3.2 有数据（30 分钟，复现 8 个关键数字）
+
+数据**不在仓库里**（第三方许可，仅非商业科研）。放置方式见 `_data_staging/README.md`：
+
+```
+<ROOT>/_data_staging/R55/slp_cache.npz     # 30,194,068 B，sha256 见 _release/DATA_SPLITS.json
+```
+
+```bash
+python tools/verify_release.py --data    # 先确认数据 sha256 对得上
+bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复用冻结权重）
+```
+
+> 数据版本不同也能跑，但**不要**声称复现了本文档数字——见 `REPRODUCIBILITY.md` §3.4。
+
+---
+
+## 4. 仓库地图
+
+```
+.
+├── README.md                     ← 你在这里
+├── AGENTS.md                     ← 给 AI 协作者的规则与检索协议
+├── PROJECT_OVERVIEW.md           ① 研究背景 / 问题 / 技术路线 / 成果
+├── ALGORITHM_MASTER.md           ② 有效算法：原理、结构、实现、创新点
+├── VERIFIED_DATA_MASTER.md       ③ 可信数字：每个数都能反查到 JSON
+├── REPRODUCIBILITY.md            ④ 环境、数据、命令、复现路径
+├── LIMITATIONS_AND_FAILURES.md   ⑤ 局限、失败方法、撤回结论、交付缺口
+├── ASSET_MANIFEST.md             ⑥ 资产清单（人读版）
+├── HANDOFF.md                    交接手册（规则、坑、下一步）
+├── KNOWLEDGE.md                  116 条硬事实（带证据路径）
+├── STATE.md                      逐轮状态账本
+├── theory/                       ← 理论副线预留（当前为空，见其 README）
+├── tools/
+│   ├── verify_release.py         交付校验入口（纯标准库，不需要数据）
+│   └── build_manifest.py         生成仓库面清单（读 git ls-files）
+├── p_b/                          SEALED 协议 + 120 项门禁测试（**不要改**）
+├── _release/                     机器可读交付：ENV / MODEL_INDEX / DATA_SPLITS
+│                                 / ASSET_MANIFEST.json（交付面 118）
+│                                 / REPO_MANIFEST.json（仓库面 506）/ FIGDATA72 / RUNBOOK.sh
+├── _evidence/
+│   ├── r55_data.py … r72_pack.py 全部脚本（含已退役方法，按轮次命名）
+│   ├── R*_RESULTS_*.md           27 份轮次报告（含失败轮）
+│   └── r62_out/                  36 个交付产物 + 30 个冻结权重
+└── _data_staging/README.md       数据放置点（**目录内无数据**）
+```
+
+根目录其余 `A0_*` / `H8_REVIEW_*` / `G4_*` / `E7_*` 等是 R20 之前的**立项与门禁记录**，
+不影响复现，按需查阅即可。
+
+---
+
+## 5. 阅读顺序
+
+**人（合作作者，约 90 分钟）**
+
+1. `PROJECT_OVERVIEW.md` — 15 min，知道在做什么
+2. `VERIFIED_DATA_MASTER.md` §2–§7 — 20 min，知道哪些数可信
+3. `ALGORITHM_MASTER.md` §2–§4 — 25 min，知道怎么做的
+4. `LIMITATIONS_AND_FAILURES.md` §1–§4 — 20 min，知道哪里不可信
+5. `REPRODUCIBILITY.md` §6 — 10 min，知道怎么验
+
+**AI（按需检索，不要通读）**
+
+1. `AGENTS.md` → 仓库协议、禁止事项、检索方法
+2. 需要某个数字的出处 → `VERIFIED_DATA_MASTER.md` 的「证据路径」列
+3. 需要某条结论的强度 → `KNOWLEDGE.md` 对应编号（109–116 是 R72 新增的纠错条目）
+
+---
+
+## 6. 证据怎么查
+
+任何数字都能在三步内落到文件：
+
+```
+数字 → VERIFIED_DATA_MASTER.md 的证据路径列 → _evidence/r62_out/*.json 的具体键
+```
+
+例：
+
+| 想查 | 打开 | 键 |
+|---|---|---|
+| k=4 的 14.92 px | `r62_out/FINAL67.json` | `table["4"]["plain"]["err_px"]` |
+| 外部基线差多少 | `r62_out/XDECANA72.json` | `q4_external` |
+| 某条结论显不显著 | `r62_out/RESTAT72.json` | `ALG71[...]["verdict"/"mdd_re"]` |
+| 审计过没过 | `r62_out/AUDIT72.json` | `checks[]`（126 条） |
+| 图怎么画 | `_release/FIGDATA72.json` | `F1_* … F9_*` |
+
+`KNOWLEDGE.md` 的每条都带 `证据：...` 后缀，可直接照抄路径。
+
+---
+
+## 7. 未解决问题
+
+| 编号 | 问题 | 影响 |
+|---|---|---|
+| **U1** | **只有一个数据集**（SLP 102 人） | 所有"普适"宣称都受此限制；外部效度缺口 |
+| **U2** | `dropm` 只改掩码、不改压力场 | "真实脱落"的信息结构与物理脱落不同 |
+| **U3** | 没有**强**交叉解码器（岭只比零信息好 6%） | X1/X2 的最终裁决还差一步 |
+| **U4** | 统计功效不足（nF=5，MDD≈0.2–0.5 px） | 小效应不可判定 |
+| **U5** | 次可加性只有 4 个点 | 不能拟合，只能陈述 |
+| **D1** | 数据缓存构建脚本不在本仓库 | 合作者需自行从 SLP v2022 重建（见 `_data_staging/README.md` §4） |
+
+完整清单与优先级见 `LIMITATIONS_AND_FAILURES.md` §9 与 `HANDOFF.md` §11.5。
+
+---
+
+## 8. 后续研发入口
+
+三条路，按性价比排序（理由见 `HANDOFF.md` §11.5）：
+
+1. **补第二数据集** —— 唯一能救"普适性"的动作。
+2. **训一个强交叉解码器**（≪1M 参数的小 Transformer，CPU 数小时）—— 裁决 X1/X2。
+3. **投方法学短文** —— E9（选择-评估耦合造出 −0.30 px 假效应）+ X1/X2 的 15/15 反向 +
+   E6 的 15/15 同向，三条都是**与任务无关**的方法学证据，最可能被引用。
+
+**不要**把"JAPI 鲁棒性"当主贡献投 —— 它已被本项目自己的验证打回。
+
+---
+
+## 9. 边界与许可
+
+- **不重新分发数据。** SLP 仅授权非商业科研使用；仓库只含代码、权重（本项目训练）、结果与文档。
+- **`p_b/` 是 SEALED。** `p_b/protocol.py` 的 sha256 `14678def…3c2` 是冻结标记，任何改动都会使历史数字失效。
+- **权重是本项目产出**（30 个 `.pt`，共 113.6 MB），随仓库分发，MIT 许可（见 `LICENSE`）。
+- 代码许可 MIT；文档 CC BY 4.0；数据遵循原数据集条款。
+
+---
+
+**版本**：R72 · 2026-12-03 · 冻结
+**提交**：见 `git log -1`；`CODE_VERSION.json` 的 `revision` 字段为 `R72`

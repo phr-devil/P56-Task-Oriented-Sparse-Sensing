@@ -1,0 +1,730 @@
+{
+ "generated": "2026-12-04T16:12:40",
+ "root": ".",
+ "counts": {
+  "code": 37,
+  "tests": 5,
+  "artifacts": 36,
+  "docs": 13,
+  "reports": 27
+ },
+ "code": [
+  {
+   "path": "_evidence/r63_japi3.py",
+   "role": "主线训练/评估",
+   "size": 31494,
+   "sha256": "04c7740f42dc5a80c450562ecd2324ec0033eb1604f8ccbfd9fea0f2905a8944"
+  },
+  {
+   "path": "_evidence/r63_audit.py",
+   "role": "主线训练/评估",
+   "size": 5193,
+   "sha256": "2d0bc3e06263209379b84666f5381018df2f2a234ecda7a50f04f115070d031d"
+  },
+  {
+   "path": "_evidence/r63_flip.py",
+   "role": "主线训练/评估",
+   "size": 10396,
+   "sha256": "ad0244a9830cf4c712dd4d297d6d6446f3978937f51292bf965b7f37c2987ff2"
+  },
+  {
+   "path": "_evidence/r63_layout.py",
+   "role": "主线训练/评估",
+   "size": 11605,
+   "sha256": "950d7f12cf6c1d35d573151d1e221d2d89a5bafc7fc923795741fb57b7fdfc00"
+  },
+  {
+   "path": "_evidence/r65_oof.py",
+   "role": "OOF 与选点",
+   "size": 7251,
+   "sha256": "c830422e030c0ad78f86174903a6e5fa46685ced6ddeb6f3a34e149c1b4ce83f"
+  },
+  {
+   "path": "_evidence/r66_oof2.py",
+   "role": "OOF 与选点",
+   "size": 16091,
+   "sha256": "6ecf6301dfec103e32e6f783146e1d6378f069df70be565d2da8dda1f8a9de98"
+  },
+  {
+   "path": "_evidence/r67_sel.py",
+   "role": "OOF 与选点",
+   "size": 17072,
+   "sha256": "f41b85b8f96babcbc58c37dfc79269912de374977d8fe9acc35bf47994ba7180"
+  },
+  {
+   "path": "_evidence/r67_final.py",
+   "role": "OOF 与选点",
+   "size": 8361,
+   "sha256": "57b702c7710638d4813d3d9996f680fc49a8b6664f1278a473bd199f12b7fc8b"
+  },
+  {
+   "path": "_evidence/r68_lib.py",
+   "role": "可靠性/扰动（R68–R71）",
+   "size": 8708,
+   "sha256": "ae9b5d521e7a183555eed441a1225bf980277b8d923b251e207dff68d10bd54d"
+  },
+  {
+   "path": "_evidence/r68_pool.py",
+   "role": "可靠性/扰动（R68–R71）",
+   "size": 8250,
+   "sha256": "c67e28809fff801528befa39a29e2884f16f1639e7121b2319490e9eb0e32712"
+  },
+  {
+   "path": "_evidence/r68_valid.py",
+   "role": "可靠性/扰动（R68–R71）",
+   "size": 7332,
+   "sha256": "275e9fb30fe9bf3f24005fefe04d3fa439ad488a33cad84b9e7cb96ef347a472"
+  },
+  {
+   "path": "_evidence/r69_eval.py",
+   "role": "可靠性/扰动（R68–R71）",
+   "size": 5703,
+   "sha256": "087ed2e1c63ce761594107c35f8951249364ecd46007c35f754b7d6a9f0c14ce"
+  },
+  {
+   "path": "_evidence/r70_lib.py",
+   "role": "可靠性/扰动（R68–R71）",
+   "size": 7739,
+   "sha256": "8e858f61651746e91b533e4f00b9e50e5ecf50ee6cba5bf7469ffe12fec9da1f"
+  },
+  {
+   "path": "_evidence/r70_sig.py",
+   "role": "可靠性/扰动（R68–R71）",
+   "size": 7112,
+   "sha256": "5074542a91b8a32c1e40a0ecea239ddc3504213ad9a0e7237949430460a94c24"
+  },
+  {
+   "path": "_evidence/r71_lib.py",
+   "role": "可靠性/扰动（R68–R71）",
+   "size": 10898,
+   "sha256": "d5652ff99a547b06125687acb44096d649b1cedc018cfb91b8393d1052a11360"
+  },
+  {
+   "path": "_evidence/r71_final.py",
+   "role": "可靠性/扰动（R68–R71）",
+   "size": 5032,
+   "sha256": "111da0f0817f28d3f3352cede2263b06cde769a85a912d4105620f2bd7786e38"
+  },
+  {
+   "path": "_evidence/r71_pert.py",
+   "role": "可靠性/扰动（R68–R71）",
+   "size": 4279,
+   "sha256": "69105a3f92d5f4982632fce9cee0377ce37875fe7cd7b5c94c0827477ddbda52"
+  },
+  {
+   "path": "_evidence/r71_fail.py",
+   "role": "可靠性/扰动（R68–R71）",
+   "size": 3652,
+   "sha256": "cdb6f2319a8375550bdfc11c7a6e37c52c80c11bb5fbd0e08f1c6e15a6d64a56"
+  },
+  {
+   "path": "_evidence/r71_alg.py",
+   "role": "可靠性/扰动（R68–R71）",
+   "size": 11781,
+   "sha256": "4322157ab4b04a0ac10cb883cf21bddfc51406dee5ad31319ed579cc67a2464e"
+  },
+  {
+   "path": "_evidence/r71_alg4.py",
+   "role": "可靠性/扰动（R68–R71）",
+   "size": 6694,
+   "sha256": "f7ceb18f4450ed0334051db53a34d87ea60a2bf9586316909993ffa878916678"
+  },
+  {
+   "path": "_evidence/r71_stat.py",
+   "role": "可靠性/扰动（R68–R71）",
+   "size": 12841,
+   "sha256": "973c507f93413b434b6a5f70a98f6b478801c5cf3c255359206a1a01bd515bf4"
+  },
+  {
+   "path": "_evidence/r71_pert_ana.py",
+   "role": "可靠性/扰动（R68–R71）",
+   "size": 8902,
+   "sha256": "b591d678450de5566416aed8e97ef4be6d02471c27145b0c13db6782c9a3b257"
+  },
+  {
+   "path": "_evidence/r71_design.py",
+   "role": "可靠性/扰动（R68–R71）",
+   "size": 4711,
+   "sha256": "996cdfc25f7bae888233a7aed34af472f6c3a0d42d7e6e14b3eacefcc5fabfd4"
+  },
+  {
+   "path": "_evidence/r71_ledger.py",
+   "role": "可靠性/扰动（R68–R71）",
+   "size": 8213,
+   "sha256": "653ab1e632406efc33b6cefccd05c74042997e62dcdc4fc36db51113db136fb6"
+  },
+  {
+   "path": "_evidence/r72_xdec.py",
+   "role": "R72 新增",
+   "size": 20530,
+   "sha256": "1c631299e067de404a121db492c1c8b778ff2fcf27aba8aabac14db44399c6c2"
+  },
+  {
+   "path": "_evidence/r72_xdec_ana.py",
+   "role": "R72 新增",
+   "size": 19354,
+   "sha256": "379f221fbff05d7a514fec26a5f488d2e8c8e031004892419929c17c6dc0c6dc"
+  },
+  {
+   "path": "_evidence/r72_audit.py",
+   "role": "R72 新增",
+   "size": 17155,
+   "sha256": "6dacabf1b0ce283bbf57b7130af5d79f7ff94b19d88f8a63ea55ec7076207eee"
+  },
+  {
+   "path": "_evidence/r72_restat.py",
+   "role": "R72 新增",
+   "size": 5073,
+   "sha256": "880909f117a25882a8e3455f648037ec110a2e1aebdce30cd4dba14593536da1"
+  },
+  {
+   "path": "_evidence/r72_pack.py",
+   "role": "R72 新增",
+   "size": 18896,
+   "sha256": "de215e06b76ed5ee797aab2db53814f8d0477a6e66e849f40abe6c5fc54535ee"
+  },
+  {
+   "path": "_evidence/r56_lib.py",
+   "role": "依赖库（被上述脚本 import，R73 补齐）",
+   "size": 11717,
+   "sha256": "a1c7f4434acb75a5f5324979077ca52a917f2752aca5fbcf32f6ef4cd8dcc6c3"
+  },
+  {
+   "path": "_evidence/r55_sparse.py",
+   "role": "依赖库（被上述脚本 import，R73 补齐）",
+   "size": 4739,
+   "sha256": "c8a6d208bfbf98e52a3137bd634c8ece96d062c32c13f92204ff0a39e17353c1"
+  },
+  {
+   "path": "_evidence/r55_data.py",
+   "role": "依赖库（被上述脚本 import，R73 补齐）",
+   "size": 5059,
+   "sha256": "2631918503558e35ba9f1c03c0f4aa5fc2a76c811fed3622f7ba3ef1904d2c55"
+  },
+  {
+   "path": "_evidence/r55_models.py",
+   "role": "依赖库（被上述脚本 import，R73 补齐）",
+   "size": 7384,
+   "sha256": "59c4d3254fc9faae93a90e31d1dfbb47a7aa5636ac08d9c7e61074ca4f02a75e"
+  },
+  {
+   "path": "_evidence/r69_lib.py",
+   "role": "依赖库（被上述脚本 import，R73 补齐）",
+   "size": 11019,
+   "sha256": "4e2a8803677e80dee1ee09267f89046484b7a7e9ac08e75c673799523633ea9d"
+  },
+  {
+   "path": "_evidence/r65_layout.py",
+   "role": "依赖库（被上述脚本 import，R73 补齐）",
+   "size": 15011,
+   "sha256": "829a0d4696de1e68ceda34e95678d3312278a3788c5238b5fe9d8b5063d0de7c"
+  },
+  {
+   "path": "p_b/protocol.py",
+   "role": "冻结协议（sha256 不可变）",
+   "size": 21934,
+   "sha256": "14678defeb9290586495c8b997f14a580ff235250de347860a9c046d99deb3c2"
+  },
+  {
+   "path": "tools/verify_release.py",
+   "role": "交付校验工具",
+   "size": 6260,
+   "sha256": "64e828655ecfa7064dd5ddd785263a1a7773f7c95862dabbad2e939765076794"
+  }
+ ],
+ "tests": [
+  {
+   "path": "p_b/tests/test_aats_core.py",
+   "role": "门禁测试",
+   "size": 2922,
+   "sha256": "3d5432a44f351c8645899334c43636743cdf5c98f34d919428522b093a479dc9"
+  },
+  {
+   "path": "p_b/tests/test_aggregate.py",
+   "role": "门禁测试",
+   "size": 11015,
+   "sha256": "423bc88b6f146b31d9cdb7ebe25cdec55dda235c6adb7a5db4da343fb3a3fb75"
+  },
+  {
+   "path": "p_b/tests/test_e7_split.py",
+   "role": "门禁测试",
+   "size": 3121,
+   "sha256": "38dc15433cbb2831f0fbc719bae0ef34fe6c1025292103d2fa58391ab2c0abfa"
+  },
+  {
+   "path": "p_b/tests/test_gates.py",
+   "role": "门禁测试",
+   "size": 14611,
+   "sha256": "4ad1c5cd4e77da335c9e4ed7077da2de9c8ad51940e5392395a276d46ffb6975"
+  },
+  {
+   "path": "p_b/tests/test_protocol.py",
+   "role": "门禁测试",
+   "size": 20538,
+   "sha256": "ff7fdddf48f36a6a4d3c5d752476a932fbbe3e43ed27cf4726a9d8f747ff89b2"
+  }
+ ],
+ "artifacts": [
+  {
+   "path": "_evidence/r62_out/E69_f0.json",
+   "role": "候选池 + 两端标称/共模（R69，5 折）",
+   "size": 2461525,
+   "sha256": "f867bacf4dbc58dc19a66dc6f16b057f624d447efa683abcc3f6d0e266a934d8"
+  },
+  {
+   "path": "_evidence/r62_out/E69_f1.json",
+   "role": "候选池 + 两端标称/共模（R69，5 折）",
+   "size": 2453653,
+   "sha256": "b5bd91544177fbe79a7be81cc598e42ba09838b80c2707eda7c873a576f4c31a"
+  },
+  {
+   "path": "_evidence/r62_out/E69_f2.json",
+   "role": "候选池 + 两端标称/共模（R69，5 折）",
+   "size": 2461389,
+   "sha256": "bc11e33a5c7cac9560da661b38426b64de648b5e7db6d0589a00cadd5acf4b6b"
+  },
+  {
+   "path": "_evidence/r62_out/E69_f3.json",
+   "role": "候选池 + 两端标称/共模（R69，5 折）",
+   "size": 2456896,
+   "sha256": "f8b537f4111c0d6731528eb8836ff3d013cf52980c893156533d14fe987a86ed"
+  },
+  {
+   "path": "_evidence/r62_out/E69_f4.json",
+   "role": "候选池 + 两端标称/共模（R69，5 折）",
+   "size": 2463294,
+   "sha256": "043b5bc376511b2cfd1f24c0e072a12c1df65676c1d3539f9ebe3a10fd0a3a96"
+  },
+  {
+   "path": "_evidence/r62_out/FIN71_f0.json",
+   "role": "DiffRob 终验 13 条件（R71，5 折）",
+   "size": 1393507,
+   "sha256": "a94df0922d4a8c960933ed5b6fa44e74de3707531a1d40beac6eff50f0b197ed"
+  },
+  {
+   "path": "_evidence/r62_out/FIN71_f1.json",
+   "role": "DiffRob 终验 13 条件（R71，5 折）",
+   "size": 1395240,
+   "sha256": "4b3ebbaab4245946e59e2d90ecada661b77b67e1cdfa32475717e46621408953"
+  },
+  {
+   "path": "_evidence/r62_out/FIN71_f2.json",
+   "role": "DiffRob 终验 13 条件（R71，5 折）",
+   "size": 1397694,
+   "sha256": "9885bfa776df9aaea1dccc34639b98f775baab223c1f395336a8086964a96d89"
+  },
+  {
+   "path": "_evidence/r62_out/FIN71_f3.json",
+   "role": "DiffRob 终验 13 条件（R71，5 折）",
+   "size": 1397954,
+   "sha256": "479613ad42cd5baa7b18879d7f79fabc3e75fcbe238830c4d14cf633280691a4"
+  },
+  {
+   "path": "_evidence/r62_out/FIN71_f4.json",
+   "role": "DiffRob 终验 13 条件（R71，5 折）",
+   "size": 1396824,
+   "sha256": "67cd47d347bba428ed4a78a0365e6067c5560d8b6a24a4a52f40fab615f13c72"
+  },
+  {
+   "path": "_evidence/r62_out/PERT71_f0.json",
+   "role": "四类扰动 16 布局（R71，5 折）",
+   "size": 445478,
+   "sha256": "9e29e4474f0d51e27da1447c04e0baf7332aa70e4de8bd92e0181c8dbfcf6e54"
+  },
+  {
+   "path": "_evidence/r62_out/PERT71_f1.json",
+   "role": "四类扰动 16 布局（R71，5 折）",
+   "size": 445507,
+   "sha256": "14e06927b259d893b7a2e9d6bff8fcf1097efd2a49314e05aa5752b3eae3259e"
+  },
+  {
+   "path": "_evidence/r62_out/PERT71_f2.json",
+   "role": "四类扰动 16 布局（R71，5 折）",
+   "size": 445680,
+   "sha256": "4e80de4772e7f9e1963a706fd29a4a08dc2fa578f9ab24695d78af7d8c3f77b9"
+  },
+  {
+   "path": "_evidence/r62_out/PERT71_f3.json",
+   "role": "四类扰动 16 布局（R71，5 折）",
+   "size": 445837,
+   "sha256": "506778232d6c4dc792291251be4d8978122622786458363eeaed5a5f0b6d0ebd"
+  },
+  {
+   "path": "_evidence/r62_out/PERT71_f4.json",
+   "role": "四类扰动 16 布局（R71，5 折）",
+   "size": 445574,
+   "sha256": "a65a2217c18752ec4d58a6db9919d33ae13a47d3b335e07426b72c6797538389"
+  },
+  {
+   "path": "_evidence/r62_out/FAIL71_f0.json",
+   "role": "真实失效 3 条件（R71，5 折）",
+   "size": 344022,
+   "sha256": "b37a1654ce218c499a9d64535575a1ffedc3969c5e45d7f5ccb0ea256fa6446c"
+  },
+  {
+   "path": "_evidence/r62_out/FAIL71_f1.json",
+   "role": "真实失效 3 条件（R71，5 折）",
+   "size": 344444,
+   "sha256": "0e68a092c9f3b2753d3f5b62f5a86b7e72bd8387709ee40dd8594abc55014d99"
+  },
+  {
+   "path": "_evidence/r62_out/FAIL71_f2.json",
+   "role": "真实失效 3 条件（R71，5 折）",
+   "size": 344252,
+   "sha256": "466a2b05d5169e8cec720a38887a218f717c447c7b154e59afc5c29e560ea641"
+  },
+  {
+   "path": "_evidence/r62_out/FAIL71_f3.json",
+   "role": "真实失效 3 条件（R71，5 折）",
+   "size": 344358,
+   "sha256": "c1b1893811b9098328a1d7e5fc0c25f8b5b8176f96ec697b0ca4f1e6056e5a07"
+  },
+  {
+   "path": "_evidence/r62_out/FAIL71_f4.json",
+   "role": "真实失效 3 条件（R71，5 折）",
+   "size": 344065,
+   "sha256": "5cc41c8c8fd60555c236e56c44c67f7299fbe04f610bf37dc7e6a0ee86c98e5a"
+  },
+  {
+   "path": "_evidence/r62_out/ALG71.json",
+   "role": "9 方法 × 5 轴同成本竞争",
+   "size": 38699,
+   "sha256": "7feb4c39a9fbfd77e68f204921e3960947612c15d8444074c07582701de8d979"
+  },
+  {
+   "path": "_evidence/r62_out/ALG71F.json",
+   "role": "失效轴竞争",
+   "size": 8656,
+   "sha256": "efb8bfc712e6938216e57fa5c14345ace69144837062fa8304bcabd75fbed0e3"
+  },
+  {
+   "path": "_evidence/r62_out/STAT71.json",
+   "role": "平行性/敏感性/MDD-TOST/迁移/可改善空间",
+   "size": 15188,
+   "sha256": "c90ea5d760f6b4ec21b7875d43794570b58b9a76cb9e48d2426a38852ce3e08a"
+  },
+  {
+   "path": "_evidence/r62_out/PERTANA71.json",
+   "role": "四类扰动分解与排序一致性",
+   "size": 9883,
+   "sha256": "b01ea11e09edb56e4449e196b76f30c03167fcd00e459328324b9664ee282ae8"
+  },
+  {
+   "path": "_evidence/r62_out/DESIGN71.json",
+   "role": "逆向设计工具定稿表",
+   "size": 9426,
+   "sha256": "068768b8b843d55db6d202ec4915b080e2cd745e971d56cba2b6b53e76465f89"
+  },
+  {
+   "path": "_evidence/r62_out/RESTAT72.json",
+   "role": "m 口径纠正后的显著性（R72）",
+   "size": 14380,
+   "sha256": "3074ef6ea8cb9e54e37ed9e5919a854aed9b742f5bb4c0b834f7b1e46f60c60d"
+  },
+  {
+   "path": "_evidence/r62_out/AUDIT72.json",
+   "role": "126 项针对性终审（R72）",
+   "size": 23106,
+   "sha256": "fa42a2a2c6c3a86f50ae5faf5549d7e9ade3270557fc65772e06f5de500116a6"
+  },
+  {
+   "path": "_evidence/r62_out/XDEC72_mean.json",
+   "role": "交叉解码器（线性，区均值）全部读数",
+   "size": 31774623,
+   "sha256": "280b92516e87cdbd164c1dc51bdbb541ec93b7d355ebe3f24578a3cc874e6ed7"
+  },
+  {
+   "path": "_evidence/r62_out/XDEC72_rich.json",
+   "role": "交叉解码器（线性，均值/最大/标准差）全部读数",
+   "size": 31775572,
+   "sha256": "e0abb41e92de22c1f8697bd4d630ecb79fbec80db50bd8ae9819ddc10a6d334f"
+  },
+  {
+   "path": "_evidence/r62_out/XDEC72_mean_aug2.json",
+   "role": "交叉解码器（区均值 + 训练期随机丢槽增广）",
+   "size": 31773948,
+   "sha256": "badadedf0ec85c9ec5878d56445796f0870a3689eb7a3e3330824c75aefc4330"
+  },
+  {
+   "path": "_evidence/r62_out/XDEC72_mean_aug2_mask.json",
+   "role": "交叉解码器（增广 + 每槽读数指示位）",
+   "size": 31774758,
+   "sha256": "0430c8d4a4b537fb600d38b261e5263aa9bb0a2cd0b11500a458450ca3172db0"
+  },
+  {
+   "path": "_evidence/r62_out/XDEC72_pool.json",
+   "role": "交叉解码器（区内 4×2 分块池化，8 维/区）",
+   "size": 31779217,
+   "sha256": "dc17e29e6a9fdc16df6ecdd5d55a5b38477ae88d6ba73b14ee597e0ebcf2c439"
+  },
+  {
+   "path": "_evidence/r62_out/XDECANA72.json",
+   "role": "交叉解码器分析（R72）",
+   "size": 251778,
+   "sha256": "6e126a4efd1b88cf1c67eaa48ccd140852836074c7e5a7791f7d774b2ff205fd"
+  },
+  {
+   "path": "_evidence/r62_out/THEORY68.json",
+   "role": "MDD/TOST/δ 恒等式",
+   "size": 7892,
+   "sha256": "8431bd4153292573b4074005dfcc36a75ab4e0a747ffcd7384593d81beee64ad"
+  },
+  {
+   "path": "_evidence/r62_out/KSTAR66.json",
+   "role": "k*(ε) 经验表",
+   "size": 11415,
+   "sha256": "ba3a1bc5b09efdaeef217b0015847bdead42511b559b475f35bfdc082c09c1dd"
+  },
+  {
+   "path": "_evidence/r62_out/FINAL67.json",
+   "role": "R67 唯一权威数字源",
+   "size": 21405,
+   "sha256": "687d3be2b10158fe80c08a79d02e323db4728cd526fe9df1749e1134add2b77e"
+  }
+ ],
+ "docs": [
+  {
+   "path": "PROJECT_OVERVIEW.md",
+   "role": "交付文档",
+   "size": 16749,
+   "sha256": "98eba2199a02be35f8f0dd09c7037c09635e09d969c615061332c67ae0e9d7a5"
+  },
+  {
+   "path": "ALGORITHM_MASTER.md",
+   "role": "交付文档",
+   "size": 19404,
+   "sha256": "a94148ad6f81e217f72486c856b488901c5a7dcfee8defbb58d3bf0753fe90c6"
+  },
+  {
+   "path": "VERIFIED_DATA_MASTER.md",
+   "role": "交付文档",
+   "size": 19514,
+   "sha256": "da264ecae08800d1678178a1774ec1c2884a9c24324a78d249eb5ab567d73ea1"
+  },
+  {
+   "path": "REPRODUCIBILITY.md",
+   "role": "交付文档",
+   "size": 13392,
+   "sha256": "77438bce554278ad26d4b38ed0c3c65870aedcc2dd5bce77f1ce57045f59d898"
+  },
+  {
+   "path": "LIMITATIONS_AND_FAILURES.md",
+   "role": "交付文档",
+   "size": 16869,
+   "sha256": "fc9572db252abbec0e7d203b6525bbd76a5768cfebb8efb3ef8e681b22c8cfa7"
+  },
+  {
+   "path": "ASSET_MANIFEST.md",
+   "role": "交付文档",
+   "size": 13348,
+   "sha256": "d2fd9a9b78765e7ab35abfa021f2e3a968c013890fddd4d039280df2b3b9bd04"
+  },
+  {
+   "path": "HANDOFF.md",
+   "role": "交付文档",
+   "size": 68019,
+   "sha256": "c056baf373545d282d097be7e034b793526f8f560e6ec0bcdf0e03a5d56cf2d8"
+  },
+  {
+   "path": "KNOWLEDGE.md",
+   "role": "交付文档",
+   "size": 47764,
+   "sha256": "44c875fbe0795ad30603b5cf3589124152b15b247774aeb6b7b2298f92373450"
+  },
+  {
+   "path": "STATE.md",
+   "role": "交付文档",
+   "size": 246819,
+   "sha256": "95acb352896871b72b5cc34a1c600564ad61cd3ef1c666aa058556ea21682a9e"
+  },
+  {
+   "path": "README.md",
+   "role": "交付文档",
+   "size": 9754,
+   "sha256": "5668f69f2accc1418195868aaaa11f196ab220e76a84442052cb33c59152d2a8"
+  },
+  {
+   "path": "AGENTS.md",
+   "role": "交付文档",
+   "size": 11794,
+   "sha256": "8caff5ae0bb901063d2c647c471497c6eb85c006bb8df9786262dc1105461682"
+  },
+  {
+   "path": "theory/README.md",
+   "role": "交付文档",
+   "size": 2567,
+   "sha256": "58a02923691d844b6e1272438143e04da8f535a1f43c0e9d49c94e98a95a08ef"
+  },
+  {
+   "path": "_data_staging/README.md",
+   "role": "交付文档",
+   "size": 5074,
+   "sha256": "8cb37104f298945d413220691b4cea14a83804855fda6360f7c074de46ad734c"
+  }
+ ],
+ "reports": [
+  {
+   "path": "_evidence/R21_RESULTS_2026-11-24.md",
+   "role": "轮次报告",
+   "size": 21301,
+   "sha256": "f0e6b470219a0c5f8461fc69585c0b0d57b6562e2a031659a9df76c65fe0fa07"
+  },
+  {
+   "path": "_evidence/R22_RESULTS_2026-11-24.md",
+   "role": "轮次报告",
+   "size": 19464,
+   "sha256": "8c8ce48f8519b9b3259877ecb920936135ae93fb0079b90e27a45136820ef8a2"
+  },
+  {
+   "path": "_evidence/R23_RESULTS_2026-11-24.md",
+   "role": "轮次报告",
+   "size": 21214,
+   "sha256": "ddab5ee874750acbceb88eda94422b8779009dfab4bc7cea3920bea19721b988"
+  },
+  {
+   "path": "_evidence/R24_RESULTS_2026-11-24.md",
+   "role": "轮次报告",
+   "size": 18975,
+   "sha256": "76526e8cff5b350c92fa3715d523b3f079870cc4f9d6c71c81b4101ca3eaf360"
+  },
+  {
+   "path": "_evidence/R25_RESULTS_2026-11-24.md",
+   "role": "轮次报告",
+   "size": 21086,
+   "sha256": "a018d17068b1db12bf364cb5c519cd51bc81d5c3970b53c33e44225f403651a7"
+  },
+  {
+   "path": "_evidence/R26_RESULTS_2026-11-25.md",
+   "role": "轮次报告",
+   "size": 14927,
+   "sha256": "d2fe75c912c7eb505c274d80ac5be505c52ce14b86452d2d5d021e7d767ffe36"
+  },
+  {
+   "path": "_evidence/R27_RESULTS_2026-11-26.md",
+   "role": "轮次报告",
+   "size": 12939,
+   "sha256": "82d50c96954af8cfdb4b840cd28063367b2d7d83d9f401a7737d0e2719da737a"
+  },
+  {
+   "path": "_evidence/R28_RESULTS_2026-11-26.md",
+   "role": "轮次报告",
+   "size": 13292,
+   "sha256": "68ba230675e1461b31855e57205a34aa983b6fb5e223f554e127954fdc7c6f89"
+  },
+  {
+   "path": "_evidence/R29_RESULTS_2026-11-26.md",
+   "role": "轮次报告",
+   "size": 22233,
+   "sha256": "3882310553c0af6004767de2a2fd3d9554a2d68f1b3c61f6066527c67b43a697"
+  },
+  {
+   "path": "_evidence/R55B_RESULTS_2026-11-27.md",
+   "role": "轮次报告",
+   "size": 7941,
+   "sha256": "339c462ec13e7f458dd10fd1947a4c2946c41bfef071aa8a377378da933261df"
+  },
+  {
+   "path": "_evidence/R55C_RESULTS_2026-11-27.md",
+   "role": "轮次报告",
+   "size": 20942,
+   "sha256": "48b6594f85b5e8cf465258ea9b69afb9207fdc2ee50454f2aa575d0b274bf0d1"
+  },
+  {
+   "path": "_evidence/R55_RESULTS_2026-11-27.md",
+   "role": "轮次报告",
+   "size": 7685,
+   "sha256": "98b674329f3212b5aaceb9afa178d07458098acedf3efab55c6460ae2d112f90"
+  },
+  {
+   "path": "_evidence/R58_RESULTS_2026-11-29.md",
+   "role": "轮次报告",
+   "size": 14654,
+   "sha256": "9309711253bbeff3d4d35c0740540a962faf1bae2c206149963daeb11b7061bf"
+  },
+  {
+   "path": "_evidence/R59_RESULTS_2026-11-29.md",
+   "role": "轮次报告",
+   "size": 13133,
+   "sha256": "7974e9684d380cbd3f02a185a369722b3e431a212fdd2656ec01f25aec436a24"
+  },
+  {
+   "path": "_evidence/R60_RESULTS_2026-11-29.md",
+   "role": "轮次报告",
+   "size": 30659,
+   "sha256": "e25d53c1fa5196222f6e5cccbd3c324b8ab8868ba966f10c30ede86975869cb5"
+  },
+  {
+   "path": "_evidence/R61_RESULTS_2026-11-29.md",
+   "role": "轮次报告",
+   "size": 20995,
+   "sha256": "a35e7ad5b6b9b1445a7a52e513e212cb3e85fc9fac9df560bcf699f1ec3598ad"
+  },
+  {
+   "path": "_evidence/R62_RESULTS_2026-11-29.md",
+   "role": "轮次报告",
+   "size": 39242,
+   "sha256": "398762c88fd591a8c96d77e75bffeab550fabaaed957d02c266971cb1ba6c638"
+  },
+  {
+   "path": "_evidence/R63_RESULTS_2026-11-30.md",
+   "role": "轮次报告",
+   "size": 22185,
+   "sha256": "d05f6ec4a8186ae583f5594beb4980987183843f0753e968cbca632c7eba098a"
+  },
+  {
+   "path": "_evidence/R64_RESULTS_2026-12-01.md",
+   "role": "轮次报告",
+   "size": 15665,
+   "sha256": "82157494b11b40f73e02c538c0004c5e22bbfa323fa66e63d88c4b9dcd382a14"
+  },
+  {
+   "path": "_evidence/R65_RESULTS_2026-12-01.md",
+   "role": "轮次报告",
+   "size": 20581,
+   "sha256": "e02d122d0e6351c1f8db3b83d792998d4958bae09d525561d01a4eca3df3fb29"
+  },
+  {
+   "path": "_evidence/R66_RESULTS_2026-12-01.md",
+   "role": "轮次报告",
+   "size": 23062,
+   "sha256": "7e0a7ecbd8640e337da9d68cb633fae39a76c39156efa6ccb0eec6c7bebfc593"
+  },
+  {
+   "path": "_evidence/R67_RESULTS_2026-12-01.md",
+   "role": "轮次报告",
+   "size": 40476,
+   "sha256": "769419929d3b6ed1c0c679613779409a811e6c800ac25edad4ee70d3f51ea32e"
+  },
+  {
+   "path": "_evidence/R68_RESULTS_2026-12-01.md",
+   "role": "轮次报告",
+   "size": 39626,
+   "sha256": "52dce3d5ed80e91ab955a590dbfdec263ec2f60e88ed6a273d2020f648c7cea6"
+  },
+  {
+   "path": "_evidence/R69_RESULTS_2026-12-02.md",
+   "role": "轮次报告",
+   "size": 48230,
+   "sha256": "74151498858a98e7456be7374c4b0eda70b78a11c25ce127dcb3c5b30b063d4b"
+  },
+  {
+   "path": "_evidence/R70_RESULTS_2026-12-02.md",
+   "role": "轮次报告",
+   "size": 31586,
+   "sha256": "662cee22d56c301c433ec2162a6bc44c733a4388ade80f26cd86e5b15a441f30"
+  },
+  {
+   "path": "_evidence/R71_RESULTS_2026-12-02.md",
+   "role": "轮次报告",
+   "size": 26958,
+   "sha256": "64ff2c6852b965120874c8b79fcf898b08575aad472d10313cd69786c57a4a8c"
+  },
+  {
+   "path": "_evidence/R72_RESULTS_2026-12-03.md",
+   "role": "轮次报告",
+   "size": 16151,
+   "sha256": "a1fe40ca34d2f62af18330f3b3c410eea563d7fda7962b1545b448d7c4fd5ea8"
+  }
+ ],
+ "verify": "python -c \"import json,hashlib,os;m=json.load(open('_release/ASSET_MANIFEST.json'));[print(f['path'], hashlib.sha256(open(f['path'],'rb').read()).hexdigest()==f['sha256']) for g in ('code','tests','artifacts','docs','reports') for f in m[g]]\""
+}

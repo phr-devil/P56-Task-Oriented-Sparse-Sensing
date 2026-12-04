@@ -1,0 +1,32 @@
+# ============================================================
+# P56 — 换行符策略：**禁止任何自动转换**
+# ============================================================
+#
+# 原因：本仓库用 sha256 做逐文件交付校验（_release/ASSET_MANIFEST.json
+# 与 REPO_MANIFEST.json）。若 git 在 checkout 时改写换行（CRLF↔LF），
+# 校验会在 Linux/macOS 上全量失败，而数字本身没变 —— 这是最坏的假警报。
+#
+# 因此：`text` 属性一律关闭，git 按原始字节存储与检出。
+# `diff` 属性保留，使 git diff / git log -p 仍按文本显示。
+#
+# 已实测：505 个文件中 216 个原本含 CRLF（早期 Windows 写入），
+# 统一转换反而会让 R72 冻结时记录的 sha256 全部失效，故选择"不转换"。
+
+* -text
+
+*.py    diff
+*.md    diff
+*.json  diff
+*.sh    diff
+*.txt   diff
+*.cfg   diff
+
+# 二进制产物：明确标注，避免被误当文本处理
+*.pt    binary
+*.npz   binary
+*.npy   binary
+*.mat   binary
+*.tar.gz binary
+*.png   binary
+*.gif   binary
+*.pdf   binary

@@ -1,0 +1,2312 @@
+{
+ "created": "2026-11-23",
+ "revision": "R72",
+ "status": "R72_FROZEN_DELIVERY",
+ "python": "3.13.14",
+ "note": "R59 补产物、补折、把 PIMesh 忠实重建跑到可比较。① 数据区发现 9 个文件内容为全 0x00 字节（含 PIMesh 源码、数据管理任务的清单与报告），从原 tar 在 _vendor 独立解包（94 项完整），未改数据区任何文件；TIP 仍为邮件申请制、作者权重站 210.45.71.78:8888 实测 20 s 超时 ⇒ TIP 与作者权重本轮不可得。② PIMesh 逐层忠实重建（ResNet50 conv1=k5s2p3、TemporalTrans depth2 heads8 mlp512、SPIN n_iter=3 6D 旋转、作者发布版损失 100/100/300/10、零填充+clip512 预处理、AdamW lr3e-4 wd5e-3 cosine），33.54 M 参数，在 BedPress LOSO 13 折得 236.73±50.71 mm，仅比均值姿态基线 247.43 好 4.3%，比岭回归 174.2 差 35.9% ⇒ 死因是容量-数据比（311 样本），不是实现缺陷；不构成对 PIMesh 的方法性否定，也不构成 SOTA 声明。③ 补齐折 1 的 50% 预算，聚合算子两折全齐：mean 复现差 0.24%~1.81%，七算子排序两折一致，mode_mean 与 mean 差 ≤2.7%（更正 R58 记录的 ≤0.5%）。④ 重跑 1/K 律并落盘（THEORY_K.json + KCURVE_f0_b*.npz 含解码姿态）：用 K=1,16 预测 K=2/4/6/8/12，四预算五中间点最大偏差 0.91%。发现并更正 R58 的量纲错误——曾把 RMS 尺度预测与平均绝对误差比较，中间隔着 1.6%~6.3% 的 Jensen 间隙，旧『≤0.7%』不可复现。⑤ 统一量纲后：bias(RMS) 0.0966/0.0849/0.0765/0.0705，K=6 方差占比 10.8/8.9/8.0/5.1%，均值尺度偏差地板距全读出基线 0.06126 为 +53.1/+33.5/+19.3/+8.3%。⑥ 新增逐帧标定关系：相对采样惩罚 g 与 spread/best_err 近似正比（线性斜率 0.575~0.640，R² 0.67~0.80），跨预算外推 50% 反推 mean_err 逐帧误差 4.4%；但 spread 对 e² 的绝对解释力弱（R² 0.04~0.24），只能作相对判据，不能当不确定度估计器。",
+ "note_previous_revision_summary": "R27 完成 DCE 深化 + TCSA 开发。三库全折、三预算（B=18/12/6）、共 11 个结果文件。核心修正两处：(1) DP 选项必须逐区取值（此前用 0 号区定序，伪塌缩到均匀角点）；(2) 均值预算不等于逐帧预算——异质周期向量无法紧打包，D1 上均值 18 的方案峰值 23，加峰值约束后实际只用 12.0 sensel/帧（打包损失 Δ=0.5）。结论：DCE 可部署化后 EGO -10.9%(11/11)、STAG -5.1%，D1 仅 -2.5%（事后最优 -4.3% 不可部署）；TCSA 的收益只在 EGO 成立（dep(mse) -40.4%，11/11），D1/STAG 收益 ≤1%；频率轴与逐帧紧迫度选择被否证；cs 收益不是时序平滑（EMA 反而 +1%~+7%），去掉显式整帧上下文分支损失 40% 增益。TaF：任务条件化选点在 6 个目标上全胜 shared，但必须序列内估计（跨序列选点 Fz_c .529 < 不选 .706）；轮转/混合读出再次全负。理论：T1 异质收益判据（κ 离散度 + 容量约束）、T2 打包损失 B/(1+Δ)、T3 目标错配（折内 ρ 0.58-0.80 但 argmin 偏一格）。",
+ "changes_r9": [
+  "G2 hardened into a load-bearing gate: STATE.md 单行自述不再能放行（此前改一个字符串即可通过 G2）",
+  "preflight.validate_g2(): 要求 attested_by=HOST、H3/H4/H6 各一条、三个 message_id 互异、id 可在被哈希锁定的导出原文中逐字命中、导出哈希相符",
+  "preflight.load_g2_bundle(): 从 _evidence/g2/ 组装证据包，缺文件返回 None，含 ../ 逃逸防护",
+  "waiver 路径不再是裸标记：需 DECISIONS.json.g2.waiver_quote + waived_at",
+  "preflight --selftest: 11 -> 17 例（新增 6 例专测 G2）",
+  "test_gates.py: 19 -> 26（新增 TestG2EvidenceIsLoadBearing 7 例）",
+  "_evidence/r9_gate_check.py: 11 项静态核查，证明 validate_g2 接在承重位置而非仅有定义"
+ ],
+ "changes_r8": [
+  "Z-10: retracted the false claim 'M4a_pool >= M4a holds universally' (both directions have counterexamples)",
+  "Z-10: minimal counterexample test at protocol level + two-direction test at aggregate level",
+  "Z-11: layout hotness switched to ACTIVITY_EQUAL (record-equal) to match the M4a evaluation target",
+  "Z-11: train_scores demoted to DEPRECATED frame-weighted sensitivity alias",
+  "Z-11: hotness normalization h/mean(h) documented as representation-only (layout-invariant, single-test locked)",
+  "Z-11: per-fold frame-weighted layouts kept as layout-level diagnostics only (folds.json.hotness, Jaccard >= 0.90)",
+  "consistency checker: _evidence/r8_consistency_check.py (31 checks, spec <-> code)"
+ ],
+ "changes_r7": [
+  "zero-mass prediction reads as CS_hat=0 (uniform fill FORBIDDEN)",
+  "ZFR reported alongside M4a",
+  "CVaR population: M4a=ACTIVITY_EQUAL (primary), M4a_pool=FRAME_POOLED (sensitivity)",
+  "M3 aligned to the same population as M4a; M3_pool added",
+  "M4a_cond / M2_cond / n_act_dropped_cond for failure-rate decomposition",
+  "preflight refactored to pure evaluate(); G5 gate added (was entirely missing)",
+  "preflight --selftest: 11 synthetic gate cases incl. positive control"
+ ],
+ "tests": {
+  "files": [
+   "p_b/tests/test_protocol.py",
+   "p_b/tests/test_gates.py",
+   "p_b/tests/test_aggregate.py",
+   "p_b/tests/test_aats_core.py",
+   "p_b/tests/test_e7_split.py"
+  ],
+  "passed": 120,
+  "failed": 0,
+  "by_module": {
+   "test_protocol": 52,
+   "test_gates": 38,
+   "test_aggregate": 13,
+   "test_aats_core": 6,
+   "test_e7_split": 11
+  },
+  "note_r23": "R23 只读复跑，120/120 通过。台账此前记 103/103 是因为 test_aats_core.py 与 test_e7_split.py 未被列入 files 列表（两者为 R16 加入），本轮一并登记。单文件单独运行 test_e7_split.py 会因缺少 conftest 路径而 error，必须整目录运行。"
+ },
+ "gate_selftest": {
+  "cases": 22,
+  "passed": 22
+ },
+ "consistency_check": {
+  "scripts": [
+   "_evidence/r8_consistency_check.py",
+   "_evidence/r9_gate_check.py",
+   "_evidence/r10_wiring_check.py",
+   "_evidence/r11_admission_check.py",
+   "_evidence/r12_authorization_check.py"
+  ],
+  "checks": 116,
+  "passed": 116,
+  "breakdown": {
+   "_evidence/r8_consistency_check.py": 31,
+   "_evidence/r9_gate_check.py": 12,
+   "_evidence/r10_wiring_check.py": 14,
+   "_evidence/r11_admission_check.py": 26,
+   "_evidence/r12_authorization_check.py": 33
+  }
+ },
+ "files": {
+  "_evidence/r10_wiring_check.py": {
+   "sha256": "1ada046a76bfb0bc2c521324907e5b02383554e7db424758e4c02f33811fa2c4",
+   "bytes": 5641,
+   "lines": 113
+  },
+  "_evidence/r11_admission_check.py": {
+   "sha256": "04918bdb83499e877e71c187669e0cb65a8da90f6065f5b0f7d68e58a9f3323d",
+   "bytes": 9125,
+   "lines": 186
+  },
+  "_evidence/r11_s3_count_audit.py": {
+   "sha256": "d03468e06cd2f81a63aca5beeffe6a0a88ce1d401265d5f8fd0b27afe6a71d7d",
+   "bytes": 5572,
+   "lines": 123
+  },
+  "_evidence/r12_authorization_check.py": {
+   "sha256": "4b8fd7713e7a821da63bab140c9d763e6ca00bf21487e74a1ea4b3244a7a3033",
+   "bytes": 6644,
+   "lines": 125
+  },
+  "_evidence/r12_s0_readout.py": {
+   "sha256": "755eb477d78b2b80cddb1eca2f9c388edbf77acbac1a1b093e171fed0cae1345",
+   "bytes": 6500,
+   "lines": 150
+  },
+  "_evidence/r12_smoke.py": {
+   "sha256": "77490855a6fe5e9e90e7b81c613c8667e2461e058b073ae1adad9d4ce92d095f",
+   "bytes": 1814,
+   "lines": 61
+  },
+  "_evidence/r12_timing_probe.py": {
+   "sha256": "1c5351927af60a3257ae224c30d6da9f901bb7453851dc68d39428c007ea7629",
+   "bytes": 2719,
+   "lines": 77
+  },
+  "_evidence/r8_consistency_check.py": {
+   "sha256": "893eaa5486aa52d4594d834c2b8a6ec6ae5d076f52826f401bda22dbcb8ea67a",
+   "bytes": 7945,
+   "lines": 154
+  },
+  "_evidence/r9_gate_check.py": {
+   "sha256": "e23b2a8a57003f0aab7a2fe89881bbf1f4a98935153ca6dd88639785a86e0da1",
+   "bytes": 4451,
+   "lines": 104
+  },
+  "p_b/preflight.py": {
+   "sha256": "3a845fcf6e64c86933bb4f06344851da3b5d99ec99d03edf023a2a0bad350df5",
+   "bytes": 29913,
+   "lines": 609
+  },
+  "p_b/protocol.py": {
+   "sha256": "14678defeb9290586495c8b997f14a580ff235250de347860a9c046d99deb3c2",
+   "bytes": 21934,
+   "lines": 439
+  },
+  "p_b/run_pb.py": {
+   "sha256": "2609abc4373fc975c148c4deb53023fc104d655ecf1558607951c9df0bd1418b",
+   "bytes": 27377,
+   "lines": 548
+  },
+  "p_b/tests/test_aggregate.py": {
+   "sha256": "423bc88b6f146b31d9cdb7ebe25cdec55dda235c6adb7a5db4da343fb3a3fb75",
+   "bytes": 11015,
+   "lines": 213
+  },
+  "p_b/tests/test_gates.py": {
+   "sha256": "4ad1c5cd4e77da335c9e4ed7077da2de9c8ad51940e5392395a276d46ffb6975",
+   "bytes": 14611,
+   "lines": 325
+  },
+  "p_b/tests/test_protocol.py": {
+   "sha256": "ff7fdddf48f36a6a4d3c5d752476a932fbbe3e43ed27cf4726a9d8f747ff89b2",
+   "bytes": 20538,
+   "lines": 439
+  },
+  "p_b/exp_core.py": {
+   "sha256": "6219392bb0f5c52de5fed233d926183992c77978bc436a083d14d0e97c2b07e5",
+   "bytes": 11996,
+   "lines": 280
+  },
+  "p_b/run_exp.py": {
+   "sha256": "ca29e3c13502059c0ce736882fbbfb1d6ff04c203d79f82232283c20388bc98e",
+   "bytes": 15444,
+   "lines": 317
+  },
+  "p_b/exp_gate.py": {
+   "sha256": "c62cc759f2d28838e38abd4376998bf11c5df6eda451cd443c686ce59755ee6e",
+   "bytes": 7559,
+   "lines": 172
+  },
+  "_evidence/r14b_tail_robust.py": {
+   "sha256": "bd0c16fc9e87b7a242ceac50cf30fd61f65987ee283c1fb61a8aaea8c9626a67",
+   "bytes": 8471,
+   "lines": 178
+  },
+  "_evidence/r14c_headroom.py": {
+   "sha256": "6ac353d175b1f3f384a8d1d729100a7cdd82014da7917d78f94bc6aab1ef73a2",
+   "bytes": 6455,
+   "lines": 120
+  },
+  "_evidence/r14d_consolidated.py": {
+   "sha256": "32b8d3752d2340f93d570f39d64b9b4ea569638b6acb59b36dd94375ca5279ec",
+   "bytes": 4036,
+   "lines": 99
+  },
+  "_evidence/R14D_CONSOLIDATED.json": {
+   "sha256": "334ba5ee4deab350df14e796408e3a1d6f9036187834f7854523870581cfdd6a",
+   "bytes": 13097,
+   "lines": 533
+  },
+  "_evidence/R14B_TAIL_ROBUST.json": {
+   "sha256": "34f1275aade59fddcff85fe424a9be8c7ea71a7d36f0a9a2608b403106404cc7",
+   "bytes": 8338,
+   "lines": 317
+  },
+  "_evidence/R14C_HEADROOM.json": {
+   "sha256": "0e2facfa7fda3a991d5d8dd22c586142fb51c71bcdf2760624c7369219ea515e",
+   "bytes": 18674,
+   "lines": 729
+  },
+  "_evidence/r23_lib.py": {
+   "sha256": "6c5acb8f5c73de3c4e1c9c10e491cf919e62bc67c9ae4f2bd1fe3d060827fad4",
+   "bytes": 18736,
+   "lines": 472
+  },
+  "_evidence/r23_valid.py": {
+   "sha256": "24d6368ab44b695acfd5890f37790ca578f1ac9f476d20028a572210a0c65662",
+   "bytes": 15559,
+   "lines": 300
+  },
+  "_evidence/r23_base.py": {
+   "sha256": "e0b59a0d79b7662b248d5fbeb42ae301894401c1dd53a81e41bb109795254af5",
+   "bytes": 18979,
+   "lines": 422
+  },
+  "_evidence/r23_tara.py": {
+   "sha256": "deb54cbc37fa1cc9d7e3086d00aa02c7f0eaedcbac8af5a31de9c0e903d940b2",
+   "bytes": 13898,
+   "lines": 287
+  },
+  "_evidence/r23_mech.py": {
+   "sha256": "7bb10e92c9eeea21da6c8505a0e75682cac4baa4cc682d9c9809fcfbef9c867a",
+   "bytes": 13535,
+   "lines": 276
+  },
+  "_evidence/r23_gamma.py": {
+   "sha256": "c45a1d7c17e54ec622f7e664a47814ea994410fccb1c815edc807ad49bd4a8b2",
+   "bytes": 2994,
+   "lines": 71
+  }
+ },
+ "protocol_snapshot": {
+  "file": "TASKSPEC_v1.md",
+  "version": "v1.5",
+  "sha256": "f7e2b131fcd56a9d9540b1d536c13cea9afdd78b14721fc450f5b3e8d3e0db43",
+  "bytes": 42486,
+  "lines": 429
+ },
+ "changes_r10": [
+  "S3 fixed: VERSIONS['S3']['drop_clipped_frames'] was never read by run_pb -> S3 silently equalled S0 (fake sensitivity)",
+  "protocol.frames_within_cap(): whole-frame drop when any sensel reaches CAP; same mask applied to inputs and targets",
+  "run_pb: per-record mask precomputed once (fold-independent), records with < CVAR_MIN_N frames dropped and counted",
+  "manifest.s3_frame_filter: enabled / frames_in / frames_kept / records_dropped (first run must show frames_kept < frames_in)",
+  "tests: +6 TestS3FrameFilter (only S3 enables the flag; a single clipped sensel drops the whole frame)",
+  "_evidence/r10_wiring_check.py: 14 checks (S3 wiring, G4 four-way hash, no G2 evidence file, gate still refuses)"
+ ],
+ "changes_r11": [
+  "G2 waiver hardened: validate_g2_waiver() requires authentication==UNAUTHENTICATED (literal), author quote >= 12 chars, YYYY-MM-DD date, scope exactly {H6A-GLOVE, H3/H4/H6, gates=[G2]}",
+  "any HOST_AUTHENTICATED / HOST_VERIFIED string inside the waiver block (or g2.status) is an outright reject",
+  "waiver must set manifest_label=PROVENANCE_UNAUTHENTICATED_AUTHOR_WAIVER",
+  "provenance_label(): three states (waiver / host / UNRESOLVED); default no longer claims HOST",
+  "run_pb writes provenance + provenance_authenticated into manifest.json AND summary.json",
+  "preflight --selftest: 17 -> 22 cases (1 positive waiver + 4 negative)",
+  "test_gates.py: 26 -> 38 (TestG2WaiverIsRestricted, 12 cases)",
+  "_evidence/r11_s3_count_audit.py: read-only frame count via production frames_within_cap() -> 8114/324747 frames (2.50%), 246/462 records, 1 fully dropped",
+  "_evidence/r11_admission_check.py: 26 checks (G4 five-way hash, G2 not effective, waiver rejections, no _runs, gate exit 2)"
+ ],
+ "changes_r12": [
+  "FIX: `prov` was referenced in summary but defined later -> UnboundLocalError at end of any successful run",
+  "FIX: grid_rc block used np.array(f['dataset']['presRaw'][0,0]) without outer f[...] -> 0-d object array, axis=1 AxisError",
+  "FIX: closing print loop assumed every dict value had ci_lo/ci_hi -> KeyError after files were already written",
+  "PERF(memoization): split recon_ridge into recon_ridge_fit + apply; y_tr depends only on (fold, arm), not on the test record -> 1386 calls collapsed to 66 unique fits (6.3 h -> 18.3 min)",
+  "ADD: _json_default for numpy scalars only (raises on anything else; no silent str())",
+  "ADD: tests test_aggregate.py TestRidgeFitMemoization x3 (bitwise equality vs direct call, determinism, held-out isolation)",
+  "ADD: _evidence/r12_timing_probe.py (measured 16.3 s/call before fix), r12_smoke.py (3-subject end-to-end), r12_authorization_check.py (33 checks), r12_s0_readout.py"
+ ],
+ "executed": {
+  "run": "_runs/PB_S0_20261123",
+  "version": "S0",
+  "arms": [
+   "region1",
+   "freq",
+   "freq_matched"
+  ],
+  "k": 18,
+  "cv": "LOSO",
+  "folds": 22,
+  "elapsed_s": 1099.2,
+  "protocol_sha256": "f7e2b131fcd56a9d9540b1d536c13cea9afdd78b14721fc450f5b3e8d3e0db43",
+  "data_md5": "b1c5d467036bbc71cb9f900ad2588b89",
+  "provenance": "PROVENANCE_UNAUTHENTICATED_AUTHOR_WAIVER",
+  "artifacts": [
+   "per_subject.json",
+   "summary.json",
+   "folds.json",
+   "manifest.json"
+  ],
+  "verdict": "H1_DECOUPLING_WITH_PLACEMENT_EFFECT",
+  "coverage_bound_reached": false
+ },
+ "changes_r14": [
+  "ADD p_b/exp_core.py: augmented-Gram sufficient statistics (G additive over frames and subjects); any (fold, arm, alpha) needs only a 19x19 solve",
+  "VALIDATED: EXP_REPRO_S0_20261124 reproduces R12 S0 per-subject M4a to 5.6e-17 (all other metrics <=3.9e-16; paired deltas/CIs identical to 6 dp; alpha 66/66 identical); 15.5 s vs 1099.2 s (71x)",
+  "FIX(external to frozen code) p_b/exp_core.py::clip_mask: S3 mask must be judged on UNCAPPED values (np.float32(517.11) < 517.11 makes frames_within_cap a no-op on capped input)",
+  "STOP CONDITION FIRED: first E2 run gave frames_kept == frames_in -> aborted with no output (R10's abort rule working as designed)",
+  "ADD p_b/exp_gate.py: R14 expansion gate, 10 synthetic cases (positive control + protocol/data/scope/new-arm/duplicate-run negatives)",
+  "ADD p_b/run_exp.py: four modes (repro/e2/e1/e3); layouts for the three original arms are taken from the frozen S0 folds.json (dopt from the fold Gram)",
+  "FINDING: protocol.fit_ridge penalizes the intercept (G.flat[::k+2] hits all k+1 diagonal entries), contrary to its comment; invisible at alpha<=100, dominant at alpha~2e7. exp_core exposes penalize_intercept; primary uses the documented intent, as-coded reported as sensitivity",
+  "FINDING: D-optimal (greedy QR) has the LOWEST M1 but is 0.0062 worse than the heat heuristic on M4a (20/22) -> design criterion must match the evaluation functional in aggregation weights and scale invariance",
+  "FINDING: A-B (coverage) is 0.0020-0.0029 and loses significance under proper regularization; B-C (placement) is 0.0313-0.0320 with 22/22 in all four variants"
+ ],
+ "gate_selftest_r14": {
+  "script": "p_b/exp_gate.py",
+  "cases": 10,
+  "passed": 10
+ },
+ "executed_r14": [
+  {
+   "run": "_runs/EXP_REPRO_S0_20261124",
+   "elapsed_s": 15.5
+  },
+  {
+   "run": "_runs/EXP_E2_S3_20261124",
+   "elapsed_s": 21.4
+  },
+  {
+   "run": "_runs/EXP_E1_DOPT_20261124",
+   "elapsed_s": 21.6
+  },
+  {
+   "run": "_runs/EXP_E3_RHO_20261124",
+   "elapsed_s": 104.2
+  }
+ ],
+ "files_r15": {
+  "_evidence/r15a_tail_axes.py": "f02dd7885fec586a1e6af40b86aa361bed5dff86930e0d68c9fad31718ae8ff7",
+  "_evidence/R15A_TAIL_AXES.json": "f6a363cb67402f1113660d92385b058b80b486803c409ab3dc0275076adabfc9",
+  "_evidence/r15b_mismatch_law.py": "5056d7f904a465b22b25a629eeef62351e290073439aa79d831631eaa723b534",
+  "_evidence/R15B_MISMATCH_LAW.json": "61a742c5f96c3688da443f6850a5e365ad919ba6aa2a782d48285e8502c7cfe4",
+  "_evidence/r15c_indiv_headroom.py": "c3d41fd43dae4f92a30cded209240f920b3ab78545b2182edffa4e64bd536f2b",
+  "_evidence/R15C_INDIV_HEADROOM.json": "03fff5cc76d9a0caed77759ee72989862dc8d870a92d8fda03a42588c89f71c2",
+  "H8_REVIEW_R15_2026-11-24.md": "a14301f52e67aa224d97fe491b331b9f08461c9ab324bad3e840176e9ebea249",
+  "E7_DESIGN_R15_2026-11-24.md": "b22ff1de94b9e4e52c946731337bdb5500cf2bf7a2dc148a18de16a88f7e97d7"
+ },
+ "changes_r15": [
+  "新增 _evidence/r15a_tail_axes.py：四轴（帧/区域/活动/受试者）尾部聚合分解；含边际还原自检（<1e-12）、臂排序、配对统计、尾部身份稳定性（静态捕获 vs 穷举随机空对照）、覆盖-误差秩相关。",
+  "新增 _evidence/r15b_mismatch_law.py：用真值区域质量份额 w_r 拟合逐区误差，得到 err≈2.0·w 的定量定律（R² 0.87–0.92），并给出精确恒等式 M4a=(1/18)Σ w_r·ρ_r 及各臂对 M4a 的贡献分解。",
+  "新增 _evidence/r15c_indiv_headroom.py：质量剖面失配（TV=0.302）与零覆盖区质量 U_s（均值 0.099，与 M4a 相关 −0.108）——**证伪**'接触落在布局盲区'这一解释个体化收益的机制。",
+  "新增 H8_REVIEW_R15：四轴分解、区域轴反号、错配定律、三路线对比与推荐；H8-4 撤回理由（Fieller 退化）。",
+  "新增 E7_DESIGN_R15：2×2 + 三对照、块分割 60/40、J1–J6 预注册判据、先验预期；**DESIGN_ONLY_NO_RUN**。",
+  "未改任何生产代码与合同；未创建 _runs/ 目录；未调用 exp_gate（只读分析不产生 Run）。"
+ ],
+ "readonly_check_r15": {
+  "runs_created": 0,
+  "gate_invocations": 0,
+  "model_fits": 0,
+  "protocol_sha256_unchanged": true,
+  "protocol_sha256": "f7e2b131fcd56a9d9540b1d536c13cea9afdd78b14721fc450f5b3e8d3e0db43",
+  "provenance": "PROVENANCE_UNAUTHENTICATED_AUTHOR_WAIVER"
+ },
+ "files_r16": {
+  "p_b/e7_split.py": "f96e143dfb2cc9644322cd0954af4fe04e2ea9dd9b5c3925dec5d836eb9acbe1",
+  "p_b/tests/test_e7_split.py": "38dc15433cbb2831f0fbc719bae0ef34fe6c1025292103d2fa58391ab2c0abfa",
+  "E7_DESIGN_R16_2026-11-24.md": "982a0be14135622367e72c2950ceca3961a5f08408a346fe346067cce506aba5",
+  "DATASET_SCAN_R16_2026-11-24.md": "90354f7a371c030ba778d3f8889ed09b766e7f371f1b97ceeee0232d31b89119",
+  "H8_REVIEW_R16_2026-11-24.md": "79afacc984c133f0d2b7976c41b5c501c8363a09ddf0ac6781167f09f55582bf"
+ },
+ "changes_r16": [
+  "新增 p_b/e7_split.py：活动级留出（LPT 均衡 + 钉住 3 折）+ 留一活动 + 时间块（5 平移）+ k 一致性检查；--selftest 14 条全通过；**不含任何拟合代码**。",
+  "新增 p_b/tests/test_e7_split.py：11 条合成单测（钉住折划分、互补性、全长 k=19、块路线 k=11、5 平移互异）。",
+  "新增 E7_DESIGN_R16：主设计改活动级留出（M4a 代数恒等）、时间块降为辅助并披露 k 变化、DAC/SOC 两种部署假设分建、五条执行期隔离断言、J1–J8 + Holm 主家族。",
+  "新增 DATASET_SCAN_R16：TouchScale(24 人/880 taxel/牛顿/几何 JSON)=首选；EgoTactile(12 人/137 独立通道/90 帧每 clip)=低成本先跑；STAG 无 subjectId 判 FAIL；PressureVisionDB 非穿戴判 FAIL；并给出 S0–S2 最小验证路径。",
+  "新增 H8_REVIEW_R16：三路线具名最近邻（含 REFIT 2610.08991 与 EgoTactile PIFR 的占位）、空位判定=参照密度依赖性、A1–A7 授权事项。",
+  "未改任何生产代码与合同；未创建 _runs/；未调用 exp_gate；未下载任何数据。"
+ ],
+ "readonly_check_r16": {
+  "runs_created": 0,
+  "gate_invocations": 0,
+  "model_fits": 0,
+  "downloads": 0,
+  "tests_total": 114,
+  "e7_split_selftest": "14/14",
+  "protocol_sha256_unchanged": true,
+  "protocol_sha256": "f7e2b131fcd56a9d9540b1d536c13cea9afdd78b14721fc450f5b3e8d3e0db43",
+  "provenance": "PROVENANCE_UNAUTHENTICATED_AUTHOR_WAIVER"
+ },
+ "files_r17": {
+  "p_b/aats_core.py": "c61f6b8ade3203697ce028c2a02fec02dec42f54c1b8cd55cb7d4d2985de3d86",
+  "p_b/tests/test_aats_core.py": "3d5432a44f351c8645899334c43636743cdf5c98f34d919428522b093a479dc9",
+  "_evidence/r17a_ambiguity_scan.py": "16d31b69185efdf6ee2467f65cf31ec748d6d82c53f0529edfb06ed27790226d",
+  "_evidence/R17A_AMBIGUITY.json": "91bf1292efe035a19ccdd63f3865ba4b8a90fe8b7518ee9ac5dd6577ca89cfd9",
+  "_evidence/r17b_regime.py": "43c84ea103843c611dafdad41371ff01f5cae0cf5bd3ecf2390024fdddf8fc42",
+  "_evidence/R17B_REGIME.json": "1f24e0bb7ae90cb9256732b605ae2ca314470b7118c57463955f78e616fea1d4",
+  "H8_REVIEW_R17_2026-11-24.md": "7ce0dca0df76ffe94c4d5740f8bf2ec39caa44fd1ae468d02abe33ca9b05e895",
+  "AATS_SPEC_R17_2026-11-24.md": "7185cffc1b58237634c736e16a8cd359b92ffa40540a414a92a344bcff4a36d7",
+  "A1A4_DESIGN_R17_2026-11-24.md": "f57c748e0fbe2e61b67f3dab91fc35407edd172a8be319d381d87a90f9d13cdf"
+ },
+ "changes_r17": [
+  "新增 p_b/aats_core.py：功能泛函（含 F(λx)=F(x)）、(ε,δ)-歧义对、命题 3.1 的 p(δ) 与 CVaR 下界、贪心判别选点、幂律拟合；8 条合成自检全通过；不含任何真实数据拟合。",
+  "新增 p_b/tests/test_aats_core.py：6 条合成单测（径向不变、单纯形、碰撞界、p(δ) 值域、幂律、贪心优于随机）。",
+  "新增 _evidence/r17a_ambiguity_scan.py -> R17A_AMBIGUITY.json：k=18 下四臂的盲率/歧义率/p(δ)、最坏情况界（全部 1.0000，证实空洞）、节点价值与压力份额的秩相关、与 M1/M4a 的关系（n=88）。",
+  "新增 _evidence/r17b_regime.py -> R17B_REGIME.json：先验地板（P0/P1/P2 与四臂对比）、k in {3..24} 的三条选点链相变、盲率幂律指数（-0.472 / -0.054 / -0.005）。",
+  "新增 H8_REVIEW_R17 / AATS_SPEC_R17 / A1A4_DESIGN_R17：六条最近邻差额、定理与实测划界、A0-A4 设计与泄漏规则。",
+  "未改任何生产代码与合同；未创建 _runs/；未调用 exp_gate；未下载数据。"
+ ],
+ "readonly_check_r17": {
+  "runs_created": 0,
+  "gate_invocations": 0,
+  "real_data_fits": 0,
+  "downloads": 0,
+  "tests_total": 120,
+  "aats_selftest": "8/8",
+  "protocol_sha256_unchanged": true,
+  "protocol_sha256": "f7e2b131fcd56a9d9540b1d536c13cea9afdd78b14721fc450f5b3e8d3e0db43",
+  "provenance": "PROVENANCE_UNAUTHENTICATED_AUTHOR_WAIVER"
+ },
+ "files_r18": {
+  "CORRECTION_R18_INDEXING_2026-11-24.md": "250cdc94706bf4f852504b727b1135e1b89642bb2440480d680627b39816acef",
+  "A0_PROTOCOL_R18_2026-11-24.md": "71b3cd59b846ae747210ed2c370e777dfbf83451c29e46aea919237d4007a855",
+  "G5_EXPANSION_R18_2026-11-24.md": "b098cd696f84a6792b724ba8d32e9a41ed2f1c1244ee7ab2fa1b02e33df148fd",
+  "H8_REVIEW_R18_2026-11-24.md": "498d3f6b76f44fe0d25018334063fa18dd108338d805cc11b1d116ca79346980",
+  "_evidence/r18a_events.py": "b72f06c74ccbf9519ed225a157e5898722d1ad4a25e06547c5279a6911cb23e5",
+  "_evidence/R18A_EVENTS.json": "7ea6d80000c0bd50067e83403e87980c5ece0c512db2cafff21ebcf35f8777c8",
+  "_evidence/r18b_models.py": "7f24284e9a230bb2a6f60b02a69154875a4cfbccd2ed3bf42b20fa990495e43e",
+  "_evidence/R18B_MODELS.json": "4c7492795649e9c9b8975151242890f6bc9698dbfb243bee880ec12420212396",
+  "_evidence/r18c_layout_frontier.py": "9b16c25004065c090b74b9603cefe9f1fea8cae48feaaf763372eb5aa8e6cbd3",
+  "_evidence/R18C_LAYOUT_FRONTIER.json": "5aaf57bac9a29bc2ce796c41b8b9d2910c755adb83052bc4660618bed8df17a7",
+  "_evidence/r17a_ambiguity_scan.py": "aadd644fed6429854cce4b888da0204dfcae568526d894f2c753573e84ca02fd",
+  "_evidence/R17A_AMBIGUITY.json": "7679d091ed23ea8c6fb594dc68ba3303f968d81f1f3a41ab5d02d5f2dd42d6c1",
+  "_evidence/r17b_regime.py": "7fbbbc69064468ff94a6743d10c54adc7202f42c751e168118a2ba61601fab3b",
+  "_evidence/R17B_REGIME.json": "c4ce5fac00898f1f69a4e7a5fcc6ecc5bd8b33a12b808fe99e0de871ce685b92"
+ },
+ "changes_r18": [
+  "【缺陷】p_b/exp_core.iter_subject(s, act) 的第二参数是**原始行号数组**（load_geom()[0]，361 个非连续行号 15,16,17,18,20,…,724），不是 np.arange(361)。四个只读脚本传错，等价于把 sensel 布局随机替换。",
+  "【发现路径】r18c 报 hot 18 点观测率 0.783，与 folds.json 的 freq 布局实测 0.089 矛盾 -> 用 run_pb.load_all(cap=True) 重算 region1 的区内 argmax，正确路径 18/18 一致、错误路径 0/18 -> 确认为索引错误而非布局错误。",
+  "【修正】r17a/r17b/r18a/r18c 全部改为 act = EC.load_geom()[0]；删除 _evidence/r17_frames_cache.npz 重建；四个脚本重跑（93/25/27/5 s），R17A/R17B/R18A/R18B/R18C 五个 JSON 覆盖。",
+  "【影响面】p_b/exp_core.build_grams、p_b/run_exp.py、_evidence/r15b_mismatch_law.py 与全部五个 Run 均使用正确的 act，不受污染。",
+  "【新硬规则】任何脚本首次使用 iter_subject 前必须用自身数据通路重算 region1 并与 _runs/PB_S0_20261123/folds.json 比对，要求 18/18 一致，否则中止。已写入 A0_PROTOCOL_R18 泄漏规则第 6 条与 G18 门禁。",
+  "【撤回】R17 L1 的方向消失（identity 0.0145 vs sensing 0.0031 -> 修正后 0.0151 vs 0.0165，两者相当）；R17 L2 的指数 -0.472/-0.054/-0.005 全部作废（幂律仅 3/18 case 为 AIC 最优）；R17 L3 \"歧义可忽略、AATS 前提被否证\"撤回（盲/歧义与 M4a 正相关 rho=+0.731/+0.750，R17 报的 0.0008 说反了方向）。",
+  "【R18A_EVENTS.json】四事件四分母：O 观测率 0.856/0.954/0.759/0.951；C 质量捕获 0.293/0.391/0.053/0.345；U 未覆盖质量 0/0.115/0.115/0.116；A 歧义（池化）amb|seen 1.2-2.2% 除 freq_matched 的 35.9%。freq_matched 是唯一病态臂（质量捕获 5.3% ≈ 随机 18 点 5.2%）。",
+  "【R18B_MODELS.json】四族饱和模型（幂律/指数饱和/Logistic/Hill-MM）x AIC/BIC/留一 k CV；幂律仅 3/18 case 为 AIC 最优；但端点降幅（k=3->24）在四族间稳定（spread/median 小），故只报模型无关的端点降幅，不报指数。",
+  "【R18C_LAYOUT_FRONTIER.json】五种排序规则 x 5 个 k 的 obs x cap 前沿：obs 在 k≈18 饱和（0.952）而 cap 仍近似线性（0.385->0.514 @k=36）；obs x cap 跨规则 CV 0.43-0.66、max/min 8.6-44.7，不是不变量。",
+  "【A0_PROTOCOL_R18】七个基线 B0-B7（新增 B7 const_input 用于同模型类内的测量增量 d_inclass）+ 六级置乱 S1-S6（新增 S4 受试者+活动内时间平移 >=5 s）+ P1-P8 预声明判据 + 14 点预算扫描（1848 次拟合）。",
+  "【G5_EXPANSION_R18】G18-1..G18-6，总估 35-50 min、0 新数据、0 GPU；G18-6 约束只允许 ridge + 1-NN 两族模型。",
+  "【STAG 准入】自定义 Research License（禁商用/禁再分发/必须引用/麻州法）；metadata.mat 无 subjectId；压力 int16 500-1024 无 kPa 标定；32x32 仅 548 像素有效 -> 只能做单受试者预算曲线复现，不能作第二数据集。",
+  "未改任何生产代码与合同；未创建 _runs/；未调用 exp_gate；未下载任何数据。"
+ ],
+ "readonly_check_r18": {
+  "runs_created": 0,
+  "gate_invocations": 0,
+  "real_data_fits": 0,
+  "downloads": 0,
+  "tests_total": 120,
+  "aats_selftest": "8/8",
+  "scripts_corrected": 4,
+  "scripts_added": 3,
+  "jsons_regenerated": 5,
+  "layout_anchor": "18/18",
+  "protocol_sha256_unchanged": true,
+  "protocol_sha256": "f7e2b131fcd56a9d9540b1d536c13cea9afdd78b14721fc450f5b3e8d3e0db43",
+  "provenance": "PROVENANCE_UNAUTHENTICATED_AUTHOR_WAIVER"
+ },
+ "retraction_r18": {
+  "retracted": [
+   "R17 L1 direction (identity/sensing decomposition)",
+   "R17 L2 power-law exponents (-0.472/-0.054/-0.005)",
+   "R17 L3 AATS premise falsified"
+  ],
+  "revised": [
+   "R17 L1 prior floor magnitudes (0.1669/0.1636/0.1524 -> 0.1809/0.1755/0.1658)"
+  ],
+  "standing": [
+   "R17 创新差额六零件全被占（不受索引影响，纯文献判定）",
+   "R17 A0-A4 设计与五条泄漏规则（设计层，不受污染）"
+  ],
+  "cause": "sensel index mismatch in four read-only scripts; all five Runs unaffected",
+  "history_policy": "DECISIONS.json 的历史块 aats_verdict_r17 原样保留，仅由 retracted_by_r18 标记撤回"
+ },
+ "files_r19": {
+  "R19_RESULTS_2026-11-24.md": "e873d5fc8ff3de02c04f81bdb4c1715bf1529773582f7bd871aba6ac7fcc13da",
+  "H8_REVIEW_R19_2026-11-24.md": "be367dffcd44ced90869e35ba08185d3800c304ad1a384ebea79b3fcb28f0c7e",
+  "_evidence/r19_a0.py": "1e45778254ab695761a91781fbf5331157a178485d256ac63685e0f93e00749a",
+  "_evidence/R19A_A0.json": "0e6b93e21f42fbed5bbebe341678394a47cf93d0ced2d155b498741b52548032",
+  "_evidence/R19A_ANCHOR.json": "7cdfb9fc6a9bdc634886c092d56b1897302488d52482cc5727bf3f330278c5d7",
+  "_evidence/r19b_nonlin_amb.py": "96f356c337ab76aa0b8e7011066cdd729db70c515209af0989bbf5081da87952",
+  "_evidence/R19B_NONLIN_AMB.json": "1b8bd795c7e08c4250e50abe3f4920c1735a8ab531a87c60b5afe9ec3f031595",
+  "_evidence/r19_diag_nn.py": "43777261a18badbf46796b7a2431e08bd80cba3fa7183f663a8112f9f3ff9f51"
+ },
+ "changes_r19": [
+  "执行 G18-1/G18-2/G18-5：新增 _evidence/r19_a0.py，实现两道锚定（布局 22/22、S0 M4a 复现 2.78e-17）+ B0–B7 八基线 + 逐帧事件（盲/未覆盖质量/歧义对/帧误差）。",
+  "B0=0.1869、B1=0.1796、B2=0.1727、B3=0.1493、B4=0.1475、B6=0.1631、B5=0.2090、B7=0.1869（region1）。",
+  "d_total=+0.0376（22/22，7.8 MDD）；拆分 活动先验 0.0073 / 身份 0.0141 / 测量 0.0235（对 B1 计 0.0303=81%）。R17 的 0.0031 作废。",
+  "B7 与 B0 逐受试者 max|Δ|=2.0e-6：输入=训练均值且含截距时最小二乘恒等于均值预测器 ⇒ d_inclass ≡ d_total，类内对照在本模型类下为空。",
+  "双跑修正记录：B4 首版把目标 Gram 当输入 Gram（导致 B4≈B0），已改为 _design_gram 取选点读数子块；1-NN 首版未做特征尺度归一（比 B0 还差），已加训练池标准差缩放（标准化 0.2090 vs 未标准化 0.2091，无实质差别）。",
+  "d_nonlin = −0.0615/−0.0502/−0.0545（三布局，0/22），但 M2 上 1-NN 最好（0.0505 vs 岭 0.0545）⇒ 指标选择反转解码器排序。",
+  "d_pipeline = −0.0018/+0.0004/+0.0011 ⇒ P2 不成立（两阶段重建几乎无代价）。",
+  "歧义：仅已观测帧 ρ=+0.207/+0.284；2×2 已观测帧均值误差 0.0463→0.0624（+35%）、尾部率 3.4 倍；盲帧上 −1%。对总误差贡献 1.8%。",
+  "低压力高价值节点：dopt 18 点在 22/22 折中 0 个落在训练热度最低四分位 ⇒ 不存在；且 dopt 的 M4a 最差。",
+  "机制候选自证伪：歧义对岭/1-NN 的尾部放大倍数 3.37 vs 3.76，且 1-NN 在已观测帧绝对尾部率更低 ⇒ 歧义不解释线性/非线性分化。新增 _evidence/r19b_nonlin_amb.py + R19B_NONLIN_AMB.json 记录。",
+  "未改任何生产代码与合同；未创建 _runs/（仍 5 个）；未调用 exp_gate；未下载数据；未新增单测。"
+ ],
+ "executed_r19": {
+  "authorization": "g5_authorization_r19 (G18-1 + G18-2 + G18-5, APPROVED)",
+  "elapsed_s": 474,
+  "items": [
+   "G18-1",
+   "G18-2",
+   "G18-5"
+  ],
+  "anchors": {
+   "layout_match": "22/22",
+   "s0_m4a_max_abs_dev": 2.7755575615628914e-17
+  },
+  "frames": 324747,
+  "nn_pool_rows": 22176,
+  "layouts": [
+   "region1",
+   "freq",
+   "dopt"
+  ],
+  "models": [
+   "B0",
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6",
+   "B7"
+  ],
+  "model_families": [
+   "ridge",
+   "1-NN"
+  ],
+  "not_executed": [
+   "G18-3",
+   "G18-4"
+  ],
+  "runs_created": 0,
+  "downloads": 0,
+  "gate_invocations": 0,
+  "gpu": 0
+ },
+ "readonly_check_r19": {
+  "runs_created": 0,
+  "gate_invocations": 0,
+  "downloads": 0,
+  "real_data_fits": "B0–B7 × 22 折 × 3 布局",
+  "tests_total": 120,
+  "tests_passed": 120,
+  "protocol_sha256_unchanged": true,
+  "protocol_sha256": "f7e2b131fcd56a9d9540b1d536c13cea9afdd78b14721fc450f5b3e8d3e0db43",
+  "provenance": "PROVENANCE_UNAUTHENTICATED_AUTHOR_WAIVER"
+ },
+ "files_r20": {
+  "R20_RESULTS_2026-11-24.md": "393f34f1f15d5369f4606b63153108a29af10b63f2d050efb759bca73c5e543b",
+  "H8_REVIEW_R20_2026-11-24.md": "fdf90935fb0c6cb27ae960d769e484b01761588a42c8ab003b660f3e70112355",
+  "_evidence/r20_s4.py": "d88713f773a7e2ea1aaf09a580e30a5c68a316577fca0dbfdda27d70fbcb9155",
+  "_evidence/r20_calprior.py": "7c7b64ca4de33f9a543632deb27da6c646e3a03d051e9ef65b78aafc3b1e1d12",
+  "_evidence/r20_budget.py": "6c6c7acf4f45a51ec7a3ec1cba5de09e5e05f1d852a65b89ec9288df82428985",
+  "_evidence/r20_grid.py": "8076650dc1a0e965f2d2aa41c1d712aab79747c9c2cc50ba2202de622fa7468c",
+  "_evidence/r20_admission.py": "becc8fdca7acdd748e213b3c60709530e338ffb7c7213d15738bfda8f0ad5d75",
+  "_evidence/r20_newdb.py": "8f5ae76e114cbde860666a54cb1bab5265632284da3e690f0faf1db9fa4f52c5",
+  "_evidence/r20_law.py": "41f6df3cf8d3d87207872cc6ed675f95e69603b5ab13f0e597eb0012ebc8b68a",
+  "_evidence/r20_tars.py": "9967a3d174499cd82b3edef1c4400f743b2e394168a4ca8f439864b9c99f9ce1",
+  "_evidence/r20_prune.py": "3a2708f028d495922b653e17cc823bbb6a73a9a3d173af77e0eda02d8a2ba03a",
+  "_evidence/R20A_S4.json": "a1d973373c8175532cbbc4cdf318a0c8d3f826fdf3a1bb33fc0dfae831bd063f",
+  "_evidence/R20B_BUDGET.json": "56e6e5dbb56c01f433453c91bc7ffdf559f64d6db22b0d98cdb35f2a0c114139",
+  "_evidence/R20C_CALPRIOR.json": "a1d45f5013e154ff80814d0687c46227e3ae6597f00582bd0108fc5aa86977d1",
+  "_evidence/R20D_ADMISSION.json": "52d655500c5714dc75e4df056173666222eefb4200574f09ee6481a4960ad50e",
+  "_evidence/R20E_EGOTACTILE.json": "85b4a70178b696f743b83e81c2a0cee7a28454f50e5e90d1bcb13f4152943b60",
+  "_evidence/R20F_STAG.json": "359ff0736dcd21b694ca1c683ce2f33e5c31d88734fbc0bc23759fd8877b5276",
+  "_evidence/R20G_GRID.json": "9bef2d2e096bb4a85c35ba5cd334741e7708b6795c1f248c76e6481fbe5adc35",
+  "_evidence/R20H_LAW.json": "fd9bb011a30b2cac8a84ee499fc6511ecc5db9011a731e3ed790a5ff986e5005",
+  "_evidence/R20I_TARS.json": "fa1f964778103ca803986747c005a8f29d1777bb78a0f3dc81d3c8ed94a5ac7d",
+  "_evidence/R20J_PRUNE.json": "908126eea1f27e6274012c1618b5b2e5d1143aecd55bd30cf47e323b6dc35b35"
+ },
+ "changes_r20": [
+  "S4 设计前提：B3 的 W=argmin‖x−W·x_sel‖² 是纯自重建、不含 y；循环平移保持每通道平方和与通道间叉积 ⇒ 设计 Gram 不变 ⇒ W 对平移不变。故只需改测试输入（B3test），另加 B4both 作为替代解释对照。",
+  "S4 实测（12 条件 × LOSO 22 折，B3test）：0.1493(L0) → 0.1577(20ms) → 0.1681(100ms) → 0.1844(500ms) → 0.1939(2s) → 0.1947(5s) → 0.1929(10s)；5 个随机偏移种子 0.1949–0.1950（极差 ≤0.0002）。",
+  "S4 判定：饱和值 0.1947 差于 B0 0.1869 与 B1 0.1796 ⇒ **错位输入是负价值而非零价值**；半程点 250–300 ms（13–15 帧 @50 Hz）。B4both 饱和 0.1908–0.1912 仍高于 L0 ⇒ “W 也需对齐”不能解释 L0 优势。",
+  "温启动因果对照（前缀均值预测，训练侧同前缀长度；qFull 只在与 q25 相同的评估帧上打分以避免泄漏）：q=10% warmup_gain −0.0027（6/22）而 realtime_gain +0.0315（22/22）；q=25% +0.0059/+0.0214；q=50% +0.0171/+0.0107；qFull +0.0299/−0.0026 ⇒ 交叉点 ~5 s，泄漏对照会翻转结论。",
+  "4×4 面 R(k,q)：W 在 k≈8 饱和（0.1504/0.1475/0.1410/0.1404），B3k 持续改善（0.1501/0.1402/0.1256/0.1173）；realtime_gain@q50 = +0.0003(k=4) / +0.0074 / +0.0154 / +0.0231 ⇒ k=4 是“能感知、不能实时”的门槛。",
+  "预算扫描 k=1…120 × 四规则：hot 0.1805(1)→0.1755(2)→0.1770(3)→0.1776(4)→0.1667(8)→0.1526(18)→0.1409(36)→0.0768(120)；reg 0.1475@18 / 0.1307@36；dopt 0.1720@18 但 0.1291@36 反超 hot；rand 0.1802@18。obs 0.022→0.965（k≈18 后基本平），cap 0.044→0.992。",
+  "留一逐 sensel 边际：hot|18 mean +0.00224、frac_worse 24.5%、ρ(份额,边际) −0.148；reg|18 +0.00339、6.8%、+0.465；hot|36 −0.144、reg|36 +0.423 ⇒ R19 的 A2 定论只在均衡布局下成立，在热度布局下高压力节点恰是冗余的（同一判据反号）。",
+  "新库准入：DATA_HANDOFF.json 逐文件 sha256 复核，STAG 11/11 + EgoTactile 1404/1404（共 1415）全部通过；只读接收、未下载。STAG 177,592 帧 / 548 有效 taxel / 无 subjectId；EgoTactile 281,185 帧 / 137 唯一通道（162 位置）/ 11 区 / ~15 fps。",
+  "实现陷阱（已修）：STAG 的 P32.std(axis=0) 若走 int16→float32 会灾难性抵消（恒定通道 std≈1.03），把 548 有效 taxel 报成 1024，必须 float64；EgoTactile 须先从 supplementary_tactile_note.json 解析 162→137 唯一通道映射，否则重复计数 25 个通道。",
+  "跨库五判据：cap 随 k 上升 —— 三库复现；obs 早饱和 —— 后两库恒 1（不可检验，非反证）；k=2→4 非单调 —— 未复现（ego −0.0145、stag −0.0008）；hot 优于 rand —— 未复现（stag 0.95× 更差）；M4a 幅度尺度不变 —— 定义层成立。",
+  "延迟律（本轮主发现）：M4a(τ)−M4a(0)=(1−ρ_y(τ))·Δ∞，Δ∞ 单参数；D1 R²=0.980（Δ∞=0.0425，max 相对残差 4.21%，n=12）、EgoTactile R²=0.968（0.0043，0.31%，n=7）、STAG R²=0.991（0.0014，0.18%，n=7）。M4a 绝对值不可跨库比较（区数 18/11/18），只比形状。",
+  "集中度调节：有效区数/区数（逆 Simpson）0.552 / 0.779 / 0.930，top3 份额 0.430 / 0.474 / 0.238，hot/rand @k=18 = 1.18× / 1.06× / 0.95× ⇒ “多布点更好”与“按热点布点”都不是普适建议，两者都是集中度的函数。",
+  "算法尝试一 TARS（选点准则 α 由均方换尾部）：ΔM4a 全 k 为 +0.0000（0/22 更优），same_alpha_frac=1.00 ⇒ “α 与指标错配”假设否证、撤回。",
+  "算法尝试二 PMP（按训练侧均方边际剪枝）：训练侧负边际 0.00/18；剪 1/2/3 使 M4a 变差 +0.0008/+0.0049/+0.0112（19/22、20/22、22/22）⇒ 测试侧 24.5% 的冗余无法由训练侧一阶量预测（负面定理式陈述，不构成方向失败）。",
+  "未改任何生产代码与合同；未创建 _runs/（仍 5 个）；未调用 exp_gate；未下载数据；未新增单测（只读执行器）；56-data 零写入。"
+ ],
+ "executed_r20": {
+  "authorization": "普通 DEV 自主连续推进（作者 R20 指令第 1–6 条）",
+  "items": [
+   "G19-1/S4 时间错位对照",
+   "G18-4 预算扫描（k=1…120）",
+   "温启动因果对照",
+   "4×4 面 R(k,q)",
+   "EgoTactile / STAG 只读准入",
+   "跨库延迟律 + 集中度调节",
+   "TARS / PMP 两个算法尝试"
+  ],
+  "anchors": {
+   "l0_vs_r19_b3_region1_max_abs_dev": 0.0,
+   "budget_reg_k18_vs_r19_b4": {
+    "r20": 0.1475,
+    "r19": 0.1475,
+    "equal": true
+   },
+   "layout_match": "22/22"
+  },
+  "databases": [
+   "D1 (Zenodo 4607289)",
+   "EgoTactile",
+   "STAG"
+  ],
+  "new_data_admission": {
+   "STAG": "11/11",
+   "EgoTactile": "1404/1404",
+   "total_files": 1415,
+   "downloaded": 0
+  },
+  "law_fit": {
+   "D1": {
+    "delta_inf": 0.042547,
+    "r2": 0.979949,
+    "max_rel_resid": 0.042106,
+    "n": 12
+   },
+   "EgoTactile": {
+    "delta_inf": 0.004349,
+    "r2": 0.96817,
+    "max_rel_resid": 0.00307,
+    "n": 7
+   },
+   "STAG": {
+    "delta_inf": 0.001407,
+    "r2": 0.991075,
+    "max_rel_resid": 0.001763,
+    "n": 7
+   }
+  },
+  "algorithm_attempts": {
+   "TARS": {
+    "delta_m4a": 0.0,
+    "better_folds": 0,
+    "same_alpha_frac": 1.0,
+    "verdict": "NULL_RESULT"
+   },
+   "PMP": {
+    "train_negative_marginals": "0/18",
+    "delta_by_r": [
+     0.0008,
+     0.0049,
+     0.0112
+    ],
+    "verdict": "NULL_RESULT"
+   }
+  },
+  "criteria": {
+   "C1_law_cross_db": "HOLDS",
+   "C2_negative_value": "HOLDS (D1 only, L1-type metric)",
+   "C3_concentration_modulation": "HOLDS (3-point monotone)",
+   "D1_nonmonotone_k2_k4_replicated": "FAILS",
+   "D2_hot_beats_rand_replicated": "FAILS",
+   "D3_A2_unconditional": "FAILS"
+  },
+  "runs_created": 0,
+  "downloads": 0,
+  "gate_invocations": 0,
+  "gpu": 0
+ },
+ "readonly_check_r20": {
+  "runs_created": 0,
+  "gate_invocations": 0,
+  "downloads": 0,
+  "data_dir_writes": 0,
+  "sha256_recheck": "1415/1415 PASS",
+  "tests_total": 120,
+  "tests_passed": 120,
+  "protocol_sha256_unchanged": true,
+  "protocol_sha256": "f7e2b131fcd56a9d9540b1d536c13cea9afdd78b14721fc450f5b3e8d3e0db43",
+  "provenance": "PROVENANCE_UNAUTHENTICATED_AUTHOR_WAIVER"
+ },
+ "files_r21": {
+  "_evidence/R21_RESULTS_2026-11-24.md": {
+   "sha256": "f0e6b470219a0c5f8461fc69585c0b0d57b6562e2a031659a9df76c65fe0fa07",
+   "bytes": 21301
+  },
+  "_evidence/H8_REVIEW_R21_2026-11-24.md": {
+   "sha256": "38ee4e7f92cf2928b7951bfa51ce99c5fd91aff2e6f4b028ef33db4af4261972",
+   "bytes": 12839
+  },
+  "_evidence/R21_NEIGHBOR_GAP_2026-11-24.md": {
+   "sha256": "75e9c33b91a581bb9d8c454f4430a59878a54c3c1736d6335b5c359cee7cfe11",
+   "bytes": 11668
+  },
+  "_evidence/r21_theory.py": {
+   "sha256": "1b2dd76823d6aa859e3dab95ad15549cd715dfa39c65e51989957ce55fb3a288",
+   "bytes": 23850
+  },
+  "_evidence/r21_g21.py": {
+   "sha256": "b163979bc00c8822e58d1f9328cca966c2f31aaba611ac70b099a728594aab76",
+   "bytes": 15623
+  },
+  "_evidence/r21_design.py": {
+   "sha256": "d6b96c4c9d3f4e23f5d47dfccdb2b426f94b20e68e2ef98b818194799346c3ca",
+   "bytes": 10160
+  },
+  "_evidence/r21_compensate.py": {
+   "sha256": "7cda7cfa97b0ae5294ce10b0e3722ed8c2faa2132a07b00a8033f00ae130d220",
+   "bytes": 19542
+  },
+  "_evidence/r21_realph.py": {
+   "sha256": "44d9c28d8a0e7dbf634a46254c894531bc0d0661ebb278639fd6b1fa5947cfe9",
+   "bytes": 12103
+  },
+  "_evidence/r21_dynamic.py": {
+   "sha256": "68018af8e989634635f2cc3a5d71cf610d6dac5e23a4d6e1d6d2b7543e2d8cb6",
+   "bytes": 5752
+  },
+  "_evidence/r21_drift.py": {
+   "sha256": "9475f72acb081c76681152f849f47bf317ba3028a70efac0024fc5fa60486f61",
+   "bytes": 2197
+  },
+  "_evidence/R21A_THEORY.json": {
+   "sha256": "4379a7a578a00832135c1873676ff0d5f1f56363da2553fef1e7cf65453604ba",
+   "bytes": 346255
+  },
+  "_evidence/R21B_G21.json": {
+   "sha256": "952b45dc366b3f572f0a95ef3348646e2313afd7b8ef57547bfd7ceab5083c5a",
+   "bytes": 51030
+  },
+  "_evidence/R21C_DESIGN.json": {
+   "sha256": "f82ccb371cc1058bbca24a226f6f966ae087bce0bfbcecc8848a39832cdc4053",
+   "bytes": 75626
+  },
+  "_evidence/R21D_COMPENSATE.json": {
+   "sha256": "03dc5138582c6db3930b76824ac7bcd34488ecbcb9c49eefb218ace8a025ed7a",
+   "bytes": 6845
+  },
+  "_evidence/R21E_REALPHA.json": {
+   "sha256": "b28055847d3da7e61fc7ea9c6077a7201086c838bb7f8ce098547cf2f4c8d8bd",
+   "bytes": 19198
+  },
+  "_evidence/R21F_DYNAMIC.json": {
+   "sha256": "789ef6bf2030ca26026fad6815f3d2421c4dc909432701b61e40d5738c6dbc5c",
+   "bytes": 4325
+  },
+  "_evidence/R21G_DRIFT.json": {
+   "sha256": "b36196369fa85c498d6c1c1561799c3954097586f4951f74690ac307f262cd99",
+   "bytes": 440
+  },
+  "_runs_R21A.log": {
+   "sha256": "077e1fd0d9014354b536dbb65b542e30fda63ac7e09d91051f0da0f5590e2b69",
+   "bytes": 2996
+  },
+  "_runs_R21B.log": {
+   "sha256": "b641a0004bd2ffe0887b9f494fad350e56ab28a0c85f39b2d3dd6521704a0058",
+   "bytes": 1979
+  },
+  "_runs_R21C.log": {
+   "sha256": "dff1b804ce5b50aca58a51e7191455cfe2f5a608c915c9c4d2b485aefb9bf282",
+   "bytes": 1772
+  },
+  "_runs_R21D.log": {
+   "sha256": "1448e78b9b082822d501b89edcd9f0c191db33a0967d53a0d7ad41591c4aa2e6",
+   "bytes": 2025
+  },
+  "_runs_R21E.log": {
+   "sha256": "9cc305df6590fecb142064d4d23a1622b5cec9110945c79edb61f9e395fcaebe",
+   "bytes": 5732
+  },
+  "_runs_R21F.log": {
+   "sha256": "3a4de4e2408f5c08e848fe21c864fe63443a4e8f851387abe42d853e62a2a100",
+   "bytes": 1851
+  }
+ },
+ "changes_r21": [
+  "方法修正 1：循环平移 → 线性延迟。R20 用 np.roll；D1 记录 181–2561 帧（中位 662），平移 250 帧对 703 帧记录是 35%、对 300 帧记录是 83%，同一 lag 不是同一件事；且循环自相关在 lag→N/2 处被强制为负。改为公共评估窗 W=[0,N−dmax)，y(t) 与 x(t+d) 同批帧配对。R21 首跑即复现假象（lag=250 处 κ² 0.277→0.316）；改正后 κ² 从 1.000 单调降到 0.201，无回升。",
+  "方法修正 2：κ² 的无穷远基线。用 tr(YY) 时 κ² 在 ρ→0 处停在 0.43；改用去均值误差降为 0.29；再用份额空间均值基线 B1s（M4a 0.16841，而非 kPa 空间 B1 的 0.17276）才真正归零。三基线 B0/B1/B1s = 0.18018/0.17276/0.16841。",
+  "R21A 模型比较（LOSO 22 折，14 lag，逐点留一）：B3|M4a 最优 A_linear_1-rho_y loo=0.00173，指数饱和 E_exp_tau 0.00256（多一参数仍更差，T0 仅 9 帧≈180 ms）⇒ 指数饱和被否证。",
+  "R21A 二次/开方理论推论被否证：B_quad 0.00560、C_sqrt 0.00591、D_sqrt_g2 0.00635，是线性形的 3.2–3.7 倍 ⇒ L1 份额风险对相关近似线性，L2 的二次律不传递。",
+  "R21A 零参数外推：两端点定死、中间 12 点不拟合，Z5(1−gp) interior_mae=0.00149（pass_A）、Z1(1−ρ_y)=0.00121（pass_B）⇒ 律的形状不是拟合出来的。",
+  "R21B（G21-1）：D1 发布包无 sensel→(row,col) 映射，固定 4×5 几何网格三库不可实现；唯一通用规则是按平均质量排名切 G 个连续等数分组。三库用记录组口径，D1 数值不可与协议 0.1493 直接比。",
+  "R21B 跨库：R²(M4a) 0.055–0.986；EgoTactile G3 出现负 D∞（−0.0134，M4a 0.3158→0.2901）；R²(M2) 普遍 0.87–0.999。⇒ 律不跨库普适；STAG 有效区数 0.99（近乎退化）不算独立验证。",
+  "R21B（G21-2）噪声：1%/3%/10% ⇒ D∞ 0.0472→0.0432→0.0339→0.0093，R²(M4a) 0.645→0.593→0.377→−0.789，R²(M2) 恒 0.982。预声明「噪声只平移端点、Δ∞ 应上升」被否证：噪声压缩横轴并抬高地板，且失效恰好发生在风险敏感的尾部指标上。",
+  "R21C 设计压平：10 布局 × 7 延迟 × LOSO 22 折，布局展布 37.0%(τ=0) → 3.3%(500 ms) → 5.4%(2.4 s)，压缩 11 倍。延迟损失正比于零延迟余量（reg36 +46.5%、reg18 +29.0%、rand18s31 +2.9%）。",
+  "R21C 后悔值：忽略延迟的布局选择在 K=8 组 0.00%、K=18 组 +2.88%、跨预算 +4.9% ⇒「布局必须与延迟联合设计」的卖点不成立。",
+  "R21C 误差地板：2.4 s 时全部 10 个布局最好仅 0.1814（τ=0 时 0.1299）⇒ 存在任何传感器预算都无法越过的下限，逆设计的正确问题是可行性而非最优性。",
+  "R21D 风险因果预测成立：严格因果（仅见 x(≤τ+t)）、8 个线上特征、跨折外推，R²=0.460/0.393/0.288/0.204、top-decile AUC=0.832/0.772/0.689/0.628（τ=0/100/240/500 ms）。",
+  "R21D 补偿被否证：风险门控 C2 相对最优固定低通 gain_vs_best_C1 全负（−0.00176/−0.00045/−0.00028/−0.00016），τ=0 时补偿变差（+0.0018），神谕上限仅 0.0011–0.0051。预声明失败判据 PASS=false 全部触发。",
+  "R21D 反常识：风险与观测总力负相关（Spearman −0.695/−0.625/−0.580/−0.530），与预声明方向相反。机制：误差是份额量，总力越大份额越由被观测热点区主导 ⇒「负载越大越危险」是错的。",
+  "R21E 判别：α 改为标度无关 α=λ·tr(G)/d（单折预扫描 λ∈[1e-6,1e-2] 内 M4a 近乎不变，最佳 λ≈1e-3）。H-reg 否证（逐 lag 重选 λ 不改变排序，M4a 变化 <0.0005）、H-dec 否证（直解解码器同样反转）；剩 H-info 但幅度仅 1–2%。⇒ 排序反转不作为结论。",
+  "R21E 附带：λ*(τ) 不单调（dopt18 0.071→0.084→0.088→0.075→0.063→0.042→0.018，随延迟下降）⇒ 预声明 P3 不成立，「延迟自适应正则」这一算法成分不存在。",
+  "R21E 附带：生产 α 用质量空间 SSE 选择、评价用份额空间 L1 CVaR，两者选出的 λ 差 1–2 个数量级 ⇒ 依赖 α 的历史结论可比性受影响（方法论缺陷，非科学发现）。",
+  "R21F 误差主项是区内空间混叠：解码器不训练（逐区取一个代表点求和），仅换「选哪个点」——static_mean 0.1534、static_mse 0.1969(−28.4%)、rand_rep 0.2385(−55.5%)、peak_lag1 0.0760(−50.4%)、peak_oracle 0.0368(−76.0%)。这解释了 R21C 的悖论：所有布局都覆盖 18 区，故彼此只差 2–3%。",
+  "R21F 约束声明：peak_lag1 需在 361 点上取 argmax 才能决定读哪 18 个，与 K=18 预算冲突；「可读全部点、预算指通道数」的解读下被片上按区求和平凡解支配。⇒ 50% 是上界与诊断量，不是可交付收益。",
+  "R21F 附带：MSE 准则选点比均值准则更差（−28.4%），与 R21E 的 α 错配同源——L2 与 L1 份额度量方向不一致。",
+  "R21G 接触漂移（459 条）：相邻帧区标签一致率 0.890（p5 0.801、p95 0.969），每条记录经历 7.8 个不同区（中位 8、max 14），每 500 ms 窗口切换 2.66 次 ⇒ 接触位置确实在动。"
+ ],
+ "executed_r21": {
+  "authorization": "G21-1、G21-2 及必要的本地 CPU 拟合、评价与科学分析，限现有三个已验收数据库（作者 R21 指令）",
+  "items": [
+   "G21-1 统一区定义（三库 × G∈{3,6,9,原生}）",
+   "G21-2 指标敏感性与噪声（1%/3%/10%）",
+   "延迟律模型比较（6 个参数族 + 5 个零参数族，逐点留一）",
+   "布局 × 延迟（10 布局 × 7 延迟 × LOSO 22）",
+   "风险因果预测 + 4 种补偿 + 神谕上限",
+   "排序反转判别（双解码器 × 4 种 λ 规则）",
+   "区内代表点策略（5 变体）",
+   "接触位置帧间漂移"
+  ],
+  "anchors": {
+   "layout_rebuilt": "22/22",
+   "reg18_tau0_m4a": 0.1446,
+   "b1s_m4a": 0.16841,
+   "kappa2_cv_lag0_vs_end": [
+    1.0,
+    0.2014
+   ]
+  },
+  "predeclared_refutations_triggered": [
+   "噪声只平移端点（Δ∞ 应随噪声上升）→ 否证，Δ∞ 随噪声下降至 0.0093",
+   "补偿有效（C2 优于 C0 且优于固定低通）→ 否证，全 lag 不如固定低通",
+   "联合设计有价值（忽略延迟后悔 >10%）→ 否证，≤2.9%/4.9%",
+   "延迟自适应正则（λ*(τ) 单调上升）→ 否证，dopt18 随延迟下降",
+   "排序反转是稳定信息效应 → 不成立，幅度 1–2%、方向不一致",
+   "二次/开方理论推论 → 否证，3.2–3.7 倍误差",
+   "跨库普适（R² 均 >0.95）→ 否证，0.055–0.986"
+  ]
+ },
+ "readonly_check_r21": {
+  "runs_created": 0,
+  "gate_invocations": 0,
+  "downloads": 0,
+  "data_dir_writes": 0,
+  "runs_dir_count": 5,
+  "tests_total": 120,
+  "tests_passed": 120,
+  "production_files_unchanged": true,
+  "production_sha256": {
+   "TASKSPEC_v1.md": "f7e2b131fcd56a9d9540b1d536c13cea9afdd78b14721fc450f5b3e8d3e0db43",
+   "p_b/protocol.py": "14678defeb9290586495c8b997f14a580ff235250de347860a9c046d99deb3c2",
+   "p_b/run_pb.py": "2609abc4373fc975c148c4deb53023fc104d655ecf1558607951c9df0bd1418b",
+   "p_b/exp_core.py": "6219392bb0f5c52de5fed233d926183992c77978bc436a083d14d0e97c2b07e5",
+   "p_b/run_exp.py": "ca29e3c13502059c...",
+   "p_b/exp_gate.py": "c62cc759f2d28838...",
+   "p_b/e7_split.py": "f96e143dfb2cc964...",
+   "p_b/aats_core.py": "c61f6b8ade320369..."
+  },
+  "provenance": "PROVENANCE_UNAUTHENTICATED_AUTHOR_WAIVER"
+ },
+ "retraction_r21": {
+  "claim": "R20：延迟 2 s 后 κ² 由 0.277 回升到 0.316，解释为周期性接触导致的信息部分恢复",
+  "status": "RETRACTED",
+  "reason": "循环平移（np.roll）使自相关在 lag→N/2 处被强制为负，产生与物理延迟无关的假回升；且记录长度不一时同一 lag 对应不同的记录比例。改线性延迟（公共评估窗 W=[0,N−dmax)）后 κ² 单调下降至 0.201，无回升。",
+  "scope": "仅撤回该条解释；R20 其余结论（S4 错位=负价值、k 扫描、跨库延迟律形状、TARS/PMP 零结果）不受影响，但 R20 延迟律的数值应在 R21 的线性延迟口径下重新引用。"
+ },
+ "files_r22": {
+  "_evidence/R22_RESULTS_2026-11-24.md": {
+   "sha256": "8c8ce48f8519b9b3259877ecb920936135ae93fb0079b90e27a45136820ef8a2",
+   "bytes": 19464
+  },
+  "_evidence/H8_REVIEW_R22_2026-11-24.md": {
+   "sha256": "7f4ae6d8642580f53b739562139b658135cc4a6959408445a97b6ef1a7dd11f9",
+   "bytes": 6562
+  },
+  "_evidence/r22_mde.py": {
+   "sha256": "6f0dc0c8865ecae1ce41e3d378c62075324d235e52c93f5f8575f369f6c74e0e",
+   "bytes": 19034
+  },
+  "_evidence/r22_alloc.py": {
+   "sha256": "541dc207d3b8ee6d3993bcf9f956653c2728ef4b8acec14a6d527e5bc070c4ca",
+   "bytes": 9472
+  },
+  "_evidence/r22_mech.py": {
+   "sha256": "d85b313ab0af1ce95a1c52a691db3bd7fb156dbb4c0f33505cffb7ec218b673d",
+   "bytes": 8863
+  },
+  "_evidence/R22A_MDE.json": {
+   "sha256": "e93a6d1366f39dafaa296ab369e372ec2121892899860cc69d664cd769456597",
+   "bytes": 59460
+  },
+  "_evidence/R22B_ALLOC.json": {
+   "sha256": "91c20d5f2a99c9069231cd1b3f5fe0be603bbdf5a8b63135379ff46c1c3ba508",
+   "bytes": 43730
+  },
+  "_evidence/R22C_MECH.json": {
+   "sha256": "1dd876092170f9c0a4a652e3665e2fe3fd5c4cf14defe0ee65912c04ace9c1fd",
+   "bytes": 7628
+  },
+  "_runs_R22A.log": {
+   "sha256": "df72e948f2af4ea814e65ecab2af99c8f8ab09242fe2db6c24e9ae77dc95178d",
+   "bytes": 8177
+  },
+  "_runs_R22B.log": {
+   "sha256": "3747032a5e10c790eea7475c02f830a43d590c3c5d52da9270a32235e9a20d73",
+   "bytes": 2918
+  },
+  "_runs_R22C.log": {
+   "sha256": "db4317c96beba7125d50dbd0fbe944f560dcbea9309c2d67a4e7247e1aaa40b7",
+   "bytes": 1474
+  }
+ },
+ "changes_r22": [
+  "预算模型四分（P 物理节点 / R1 单点读出 / R2 聚合读出 / C 通信）。R2 下 18 通道 = 18 区精确和 ⇒ M4a = M2 = M3 = 0，问题完全退化。R21 的 'K=18' 未指定模型，故 R21F 的 50.4% 在字面上不可执行；R22A 静态结论在 P/R1 下成立，动态结论只在 R1 下成立。",
+  "族 B 不可实现被确证：检验 19×19 行主序假设，18 个解剖区在该网格下 4-邻接连通分量为 1–8，全部不连通 ⇒ 索引与空间位置无可用对应；区内'分散'只能由数据二阶矩定义。",
+  "因果性自纠：向量化动态策略若用'帧 t−1 全部 18 区得分'排序，等于假设每帧读 18k 个节点，与 18 节点预算冲突（与 R21F 被批评的错误同类）。改为严格顺序因果：候选 = {活跃区：上帧实读解码值} ∪ {非活跃区：训练侧先验 b_r}。",
+  "误差分解口径更正：R21F 的 50.4% 既非严格分解也非理论上限，是 R2 口径的诊断量。R22 改为三项可加分解 M2 = cov + ali + imp，第三项是先验插补与份额重归一化的残差；两项之和**不**等于 M2。R21 的'精确分解'表述作废。",
+  "MDE-R21-1 按字面执行：F1–F4 全部触发（最优 m 恰为 m=18 的退化端点；m=9 0.1570、m=6 0.1699、m=3 0.1945 均劣于参考 0.1535）。A_dyn_m* 与 A_stat_m* 逐折数值完全相同。",
+  "自锁固定点（本轮核心机制之一）：活跃区解码值 ≈ b_r + a_r·f_r（f_r>0, a_r>0）恒大于任何未读区先验 b_r ⇒ 一旦进入活跃集永不离场，未进入的永不被读。'自适应选择'与'用观测值比先验'不相容，必须给未观测区乐观（上置信）先验。",
+  "修正后全部通过：① 排序准则由均值改为 q90（A_stat_m9_tail 0.1502，+2.2%，配对 t=3.45，15/22 折）；② 未观测区改乐观先验 b_r + βσ_r（A_dyn_m9_ucb0.5 0.1423，+7.3%，t=11.83，22/22 折，M2 0.0588→0.0503、M3 0.4766→0.4067）。F3 对随机 0.1721 领先 17.3%。",
+  "交叉验证式选择（T3）：13 个候选（m∈{3,6,9}×β∈{0.5,1,2} + A_stat_m9_tail）中，每折只用其余 21 折选，22 折全部选中 A_dyn_m9_ucb0.5 ⇒ 该点非折间噪声挑出。β ∈ {0.5,1,2} 在 m=9 时分别 0.1423/0.1428/0.1460，全部低于参考。但'加 UCB'这一决定本身仍属探索性，已在文档标注。",
+  "预算阶梯（P 模型，18 通道）：M4a 从 Np=18 的 0.1535 单调降到 Np=180 的 0.0624（−59%），Np=361 精确 0（自洽性检验）。非均匀分配（uniform/prop_mean/prop_tail/prop_sd/wf_mean/wf_tail × 6 规则）在实际区间只值 1–3%（Np≤54），Np=108 才 12%。⇒ 节点数是主变量，分配规则是二阶旋钮。",
+  "区内分散选点被支配：贪心最大-最小相关（数据驱动，不依赖几何）在 Np=36/54 的全部 12 个组合上使 M4a 与 M2 同时变差（M4a −1.5%~−16.0%、M2 −0.1%~−29.0%）。若区间质量是区内分布的有噪采样，分散应降方差；实测相反 ⇒ 区内质量集中在少数节点。",
+  "'空间混叠'应改称'定位误差'：误差来自代表点不在当前受载位置，不是采样点数不足。与 R21F 的 peak_lag1 大幅优于静态、R21G 的接触漂移（相邻帧区标签一致率 0.890、每 500 ms 切换 2.66 次）一致。R22 自己的一条假设（混叠感知选点 = 空间分散）被否证。",
+  "集中度三重口径（本轮核心机制之二）：有效区数（逆 Simpson）均值 10.68、q90 6.36、q99.9 16.02；top-6 份额均值 0.678、q90 0.888（top-9 达 0.999）。M4a 是逐区等权 CVaR90，用的是 q99.9 那一档 ⇒ R21B 的'有效区数 2.18–2.4'与 M4a 的集中度不是同一对象，不能据此推断'读 3–6 区就够'。",
+  "三类平均化操作以均值换尾部：区域聚焦（M2 更好/M4a 更差）、通道聚合 9 通道 2 区共用（M2 0.0432 更好 / M4a 0.1567 更差，配对 t=9.14）、区内分散（双向变差）。机制：平均降方差但不降尾部事件概率。唯一双赢是 UCB 动态聚焦，它提高'尾帧发生时该区恰被观测'的概率而非增加平均样本数。",
+  "解码器错配否证：稳健收缩探针 a/(1+κ·cv)，κ=0/0.25/0.5/1.0 → 0.1535/0.1557/0.1583/0.1621，κ=0 最优。M2 与 M4a 的分歧来自指标（均值 vs 尾部），不是解码器缺陷，无需为 L1 目标额外收缩斜率。",
+  "区域聚合（多分辨率）在尾部指标下不值得：Np=36 固定，Nc=18 分离 0.1368 vs Nc=9 聚合 0.1567（差 0.0199，12.7%，配对 t=9.14）；聚合臂拿的是最好情形（按训练侧先验份额拆分）。",
+  "最近邻新增四条具名：ACTS（arXiv 2410.13847，1024 像素自适应选 M，M≈55 达 1000 FPS，一热行行列复用，R1 硬件，重建保真度目标）、ReLACS/LACS（DCC 2026，学习型自适应采样器，超随机/均匀 1–4 dB PSNR，已报告探索+细化行为）、CVaR 子模 WSN 布局（太原工大，lazy greedy）、Fisher 极小极大触觉布局（N=4 后饱和）。⇒ 算法机位被占，机制结论仍有空位。",
+  "H8-R22 = PARTIAL，建议 A（REFRAME 为'预算-指标分辨的稀疏触觉设计原则'），并以 R23-3（任务导向读出对照，40 min）作为 B 的探针。"
+ ],
+ "executed_r22": {
+  "authorization": "D1 上的 MDE 及必要 CPU 轻量实验与原型拟合（MDE ≤40 min，扩展总计 ≤2 h CPU）",
+  "items": [
+   "MDE-R21-1 族 A（m∈{3,6,9,18} × 静态/动态/随机/轮转/UCB/q90 排序）",
+   "三项可加误差分解 + T0–T3 分层判据",
+   "静态非均匀分配（6 规则 × Np∈{18,22,26,30,36,45,54,72,108,180,361}）",
+   "区内选点 hot vs disp（数据驱动最大-最小相关）",
+   "集中度三重口径（均值 / q90 / q99.9）",
+   "稳健收缩探针（κ 网格）",
+   "区域聚合 vs 分离（Nc=9 vs Nc=18，Np=36）"
+  ],
+  "actual_cpu": "≈3 min（R22A 65 s + R22B 37 s + R22C 8 s）",
+  "anchors": {
+   "base_region1_raw": 0.1542667,
+   "base_region1_affine": 0.153505,
+   "R21F_static_mean_ref": 0.1533705,
+   "delta": 0.0009,
+   "best_focus": 0.1422961,
+   "random_m9": 0.1720853,
+   "eff_regions": {
+    "mean": 10.68,
+    "q90": 6.36,
+    "q999": 16.02
+   }
+  },
+  "predeclared_refutations_triggered": [
+   "F1（最优 m 优于参考）→ 字面族 ✗",
+   "F2（相对改善 ≥5%）→ 字面族 ✗，T1 ✗（2.2%）",
+   "F3（与随机差距 ≥3%）→ 字面族 ✗（0%）",
+   "F4（最优 m ≠ 18）→ 字面族 ✗",
+   "假设'分散选点降混叠' → 否证（双向变差）",
+   "假设'需为 L1 收缩斜率' → 否证（κ=0 最优）",
+   "假设'区域聚合省钱' → 否证（尾部差 12.7%，t=9.14）",
+   "假设'R21B 的 2.18 适用 M4a' → 否证（q99.9 口径 16.02）"
+  ]
+ },
+ "readonly_check_r22": {
+  "runs_created": 0,
+  "gate_invocations": 0,
+  "downloads": 0,
+  "data_dir_writes": 0,
+  "runs_dir_count": 5,
+  "tests_total": 120,
+  "tests_passed": 120,
+  "production_files_unchanged": true,
+  "production_sha256": {
+   "TASKSPEC_v1.md": "f7e2b131fcd56a9d9540b1d536c13cea9afdd78b14721fc450f5b3e8d3e0db43",
+   "p_b/protocol.py": "14678defeb9290586495c8b997f14a580ff235250de347860a9c046d99deb3c2",
+   "p_b/run_pb.py": "2609abc4373fc975c148c4deb53023fc104d655ecf1558607951c9df0bd1418b",
+   "p_b/exp_core.py": "6219392bb0f5c52de5fed233d926183992c77978bc436a083d14d0e97c2b07e5"
+  },
+  "provenance": "PROVENANCE_UNAUTHENTICATED_AUTHOR_WAIVER",
+  "new_artifacts": "2 文档 + 3 只读脚本 + 3 JSON + 3 日志"
+ },
+ "corrections_r22": [
+  {
+   "target": "R21 的'精确可加分解'表述",
+   "status": "CORRECTED",
+   "reason": "未读区被填先验 b_r>0，份额被重归一化，故 cov + ali ≠ M2。R22 改为三项（含 imp 残差）。"
+  },
+  {
+   "target": "R21B 的'有效区数 2.18–2.4 ⇒ 读 3–6 区就够'",
+   "status": "QUALIFIED",
+   "reason": "该数是 G3 分组后的**均值**集中度。同一批数据的 q99.9 集中度为 16.02，而 M4a 用的是那一档。结论不适用于 M4a。"
+  },
+  {
+   "target": "R21 的'区内空间混叠'术语",
+   "status": "REFRAME_SUGGESTED",
+   "reason": "分散取点在 M4a 与 M2 上双向变差，否证了采样噪声模型；应改称'定位误差'。待作者裁决 H8-R22-2。"
+  }
+ ],
+ "executed_r23": {
+  "label": "EXPLORATORY_POST_HOC_AUTHORIZED_2026-11-24",
+  "authorization": "D1 上 CPU 实验、轻量拟合与原型开发，总预算 <=2 h CPU",
+  "actual_minutes": 6.2,
+  "breakdown_s": {
+   "R23A_VALID": 52.5,
+   "R23B_BASE": 173.3,
+   "R23C_TARA": 105.5,
+   "R23D_MECH": 7.9,
+   "R23F_GAMMA": 8.1
+  },
+  "folds": 22,
+  "window": "W = n-120",
+  "budget_per_frame_max": 18,
+  "runs_created": 0,
+  "downloads": 0,
+  "gpu": 0,
+  "training": "none (ridge 为闭式解，lambda 由训练侧内层折选)",
+  "json_outputs": [
+   "R23A_VALID",
+   "R23B_BASE",
+   "R23C_TARA",
+   "R23D_MECH",
+   "R23F_GAMMA"
+  ],
+  "logs": [
+   "_runs_R23B.log",
+   "_runs_R23C.log",
+   "_runs_R23D.log"
+  ]
+ },
+ "readonly_check_r23": {
+  "prod_files_sha256_match": true,
+  "prod_files": {
+   "p_b/protocol.py": "14678def",
+   "p_b/run_pb.py": "2609abc4",
+   "p_b/exp_core.py": "6219392b",
+   "p_b/run_exp.py": "ca29e3c1"
+  },
+  "unit_tests": {
+   "passed": 120,
+   "failed": 0
+  },
+  "runs_dir_count": 5,
+  "data_writes": {
+   "56-data": 0,
+   "method": "find -newermt 2026-11-24 18:00 -type f | wc -l"
+  },
+  "taskspec_unchanged": true,
+  "subtask_workspace_untouched": true,
+  "garbled_chars": 0
+ },
+ "changes_r23": [
+  "新增共享库 _evidence/r23_lib.py：29x25 列主序 geom()、region_geom()、loc_in_region()、fit_affine_subset()、top_nodes()、硬读预算 run(plan)、StaticRegion、FocusDynamic(8 种 mode)、TARA、subject_data()/mass_data() 缓存",
+  "新增 r23_valid.py（V1 几何 / V2 预算 / V3 窗 / V4 M4a 尾部审计 / V5 自锁机械验证 / V6 CV 隔离）",
+  "新增 r23_base.py（14 基线 + FIDELITY 忠实度字典；ridge 内层 2 折选 lambda；acts/lacs 代理显式标注）",
+  "新增 r23_tara.py（3 个原创候选 + ucb_b1 稳健性 + TRD + 2x2 交互）",
+  "新增 r23_mech.py（M1 距离-损失 / M2 真几何分散 11 偶折 + 同折配对 SE）",
+  "新增 r23_gamma.py（TRD 的 oracle gamma 曲线，DIAGNOSTIC_ONLY_ORACLE_GAMMA）",
+  "修正 R23D_MECH.json 的折集口径：r1_M4a_same_folds 实为 22 折，拆为 r1_M4a_all22 与 r1_M4a_same_folds_11 并加 note_folds"
+ ],
+ "corrections_r23": [
+  {
+   "target": "R22 几何",
+   "action": "RETRACTED",
+   "detail": "19x19 假设错；真实为 29x25 列主序，18/18 区 4-连通、17/18 严格矩形"
+  },
+  {
+   "target": "R22 误差归因",
+   "action": "RETRACTED_AS_MAIN_CAUSE",
+   "detail": "rho(d,loss)=0.020；尾帧距离 1.8187 vs 非尾帧 1.8195"
+  },
+  {
+   "target": "R22 集中度推理链",
+   "action": "RETRACTED_INFERENCE",
+   "detail": "有效贡献区 10.14、前 5 区 60.2%、最低活动 6 区 8.8%；尾部沿时间"
+  },
+  {
+   "target": "R22 自锁表述",
+   "action": "REWRITTEN",
+   "detail": "只是非负仿射+无探索项的性质；UCB 切换率 99.5%"
+  },
+  {
+   "target": "R22 M4a 措辞",
+   "action": "CORRECTED",
+   "detail": "mean_activity(mean_region(CVaR_90 over frames))，CVaR 不跨区取"
+  },
+  {
+   "target": "fit_affine_subset",
+   "action": "FIXED",
+   "detail": "全局位置未转区内局部下标致 region1=0.1711；修正后 dev=0.0"
+  },
+  {
+   "target": "dyn_ucb9 先验",
+   "action": "FIXED",
+   "detail": "须用 k=2 截距 b2 才能复现 R22；统一后 max|dev|=2.07e-10"
+  }
+ ],
+ "files_r23": {
+  "_evidence/r23_lib.py": {
+   "sha256": "6c5acb8f5c73de3c4e1c9c10e491cf919e62bc67c9ae4f2bd1fe3d060827fad4",
+   "bytes": 18736,
+   "lines": 472
+  },
+  "_evidence/r23_valid.py": {
+   "sha256": "24d6368ab44b695acfd5890f37790ca578f1ac9f476d20028a572210a0c65662",
+   "bytes": 15559,
+   "lines": 300
+  },
+  "_evidence/r23_base.py": {
+   "sha256": "e0b59a0d79b7662b248d5fbeb42ae301894401c1dd53a81e41bb109795254af5",
+   "bytes": 18979,
+   "lines": 422
+  },
+  "_evidence/r23_tara.py": {
+   "sha256": "deb54cbc37fa1cc9d7e3086d00aa02c7f0eaedcbac8af5a31de9c0e903d940b2",
+   "bytes": 13898,
+   "lines": 287
+  },
+  "_evidence/r23_mech.py": {
+   "sha256": "7bb10e92c9eeea21da6c8505a0e75682cac4baa4cc682d9c9809fcfbef9c867a",
+   "bytes": 13535,
+   "lines": 276
+  },
+  "_evidence/r23_gamma.py": {
+   "sha256": "c45a1d7c17e54ec622f7e664a47814ea994410fccb1c815edc807ad49bd4a8b2",
+   "bytes": 2994,
+   "lines": 71
+  }
+ },
+ "files_r24": {
+  "_evidence/R24_RESULTS_2026-11-24.md": "_evidence/R24_RESULTS_2026-11-24.md",
+  "_evidence/H8_REVIEW_R24_2026-11-24.md": "_evidence/H8_REVIEW_R24_2026-11-24.md",
+  "_evidence/r24_lib.py": "_evidence/r24_lib.py",
+  "_evidence/r24_x2x.py": "_evidence/r24_x2x.py",
+  "_evidence/r24_mech.py": "_evidence/r24_mech.py",
+  "_evidence/r24_alg.py": "_evidence/r24_alg.py",
+  "_evidence/r24_alg_fair.py": "_evidence/r24_alg_fair.py",
+  "_evidence/r24_theory.py": "_evidence/r24_theory.py",
+  "_evidence/r24_prior.py": "_evidence/r24_prior.py",
+  "_evidence/r24_confound.py": "_evidence/r24_confound.py",
+  "_evidence/r24_dec.py": "_evidence/r24_dec.py",
+  "_evidence/r24_age.py": "_evidence/r24_age.py"
+ },
+ "changes_r24": [
+  "新增共享库 _evidence/r24_lib.py：跨三库统一端口 DS（D1 18 区/361 sensel/LOSO 22；EgoTactile 11 functional_area/137 物理通道/LOSO 11；STAG 18 k-means 区/548 taxel/82 记录级折），float64 充分统计累加 accum_generic/merge_tot，fit_affine（含 S.size==0 兜底 = 按区均值——本轮混淆来源），bank(ks=(1,2,3))，Static/Dyn(mode in {ucb,rand,rrall,mu,sigma}, age_cap, split)，硬预算 run()，fold_stats，ds_{d1,ego,stag}。K=18，数据根只读。",
+  "新增 _evidence/r24_x2x.py：三库四角 2x2（sbs/sb/rnd/ucb）+ beta 网格 + 覆盖率分解（cov_T/cov_D/err_T/waste/age_at_T）。D1 逐折逐位复现 R23（fold0-2 ucb 0.1310/0.1386/0.1113；全量 0.1570/0.1654/0.1858/0.1423）=> 端口可信。",
+  "新增 _evidence/r24_mech.py：折级状态量 + 合并回归（n=115）。gain_exp_evi1 ~ dcovT(t=7.81) + headroom(t=-2.03) + db 固定效应（db_stag t=-18.75），R2=0.890；interaction ~ icov_pred t=-2.21，R2=0.903。诊断量 G_r/eps_r 标 DIAGNOSTIC，不进策略。",
+  "新增 _evidence/r24_alg.py：8 策略（含 AIE / KalmanUCB / AgeCap）+ run_full（M4a/M2/mass_ratio/share_bias/cov_T）。**存在 beta 口径缺陷**：基线 ucb 用 beta*，三个原型固定 beta=0.5，比较不公平；由 r24_alg_fair.py 修正。",
+  "新增 _evidence/r24_alg_fair.py → R24C2_*.json：同 beta 公平复跑（ucb@beta* / aie@beta* / acap@beta* / kucb@beta* + ucb@0.5 参照）。修正后结论不变：aie +0.0058(0/22)/+0.0174(0/11)/+0.0025(7/82)；kucb +0.0009/+0.0016/+0.0019；acap +0.0005(6/22)/+0.0023(0/11)/-0.0012(62/82，仅 STAG)。",
+  "新增 _evidence/r24_theory.py：交互项恒等式核对 I = ev@1 - leakage（三库 gap<1e-9）；四项检验中 I_negative_all 在 EGO 均值臂 +0.0047 下不成立 => 恒等式保留、解释撤销。",
+  "新增 _evidence/r24_prior.py：尾部先验变体（static_tailset / static_qprior / static_tail_qprior / ucb_qprior）。static_tailset 在 EGO 0.0991 远优于 static_b 0.1496，但仍劣于同库最优策略 0.0958。",
+  "新增 _evidence/r24_confound.py → R24F_*.json：**先验约定混淆检验**。解码先验与策略先验分离；unified_mean（四格全用 Sy/N）与 unified_b2（四格全用 b2 截距）两配置。逐位验证原始 sbs/sb == unified_mean、原始 rnd/ucb == unified_b2 => 混淆确认。",
+  "新增 _evidence/r24_dec.py → R24G_*.json：读/未读误差分解（mae_read/mae_unread/unread%L/prior_gap）。结论：换先验只动未读单元（EGO sb mae_unread 0.1615->0.0731、ucb 0.0266->0.0869，mae_read 变动 <=0.017）=> 指标-解码器依赖。",
+  "新增 _evidence/r24_age.py → R24H_*.json：观测年龄-误差关系。随机探索（age 外生）rho=+0.006/+0.017/+0.002；UCB（age 内生）-0.167/+0.268/-0.148 => **信息年龄假说被否证**，据此不提出 age 条件先验。",
+  "量级结论：同格换解码先验 max|dM4a| vs 同先验 ucb-sbs = D1 0.0296 vs 0.0148(2.0x)、EGO 0.0526 vs 0.0371(1.4x)、STAG 0.0157 vs 0.0023(6.9x) => **解码器恒大于策略**，这是三个原型必然失败的定量原因。"
+ ],
+ "executed_r24": {
+  "label": "EXPLORATORY_POST_HOC_AUTHORIZED_2026-11-24",
+  "authorization": "R24：D1/EgoTactile/STAG 有界 CPU 探索实验 + 轻量拟合；跨库 2x2 <=60 min，总 CPU <=2 h",
+  "actual_minutes": 15.6,
+  "breakdown_s": {
+   "R24A_D1": 59.3,
+   "R24A_EGO": 85.7,
+   "R24A_STAG": 35.4,
+   "R24B_MECH": 73.2,
+   "R24C_D1": 54.5,
+   "R24C_EGO": 55.3,
+   "R24C_STAG": 31.5,
+   "R24D_THEORY": 0.0,
+   "R24E_D1": 28.8,
+   "R24E_EGO": 28.8,
+   "R24E_STAG": 18.8,
+   "R24F_D1": 40.5,
+   "R24F_EGO": 46.4,
+   "R24F_STAG": 35.7,
+   "R24G_D1": 59.5,
+   "R24G_EGO": 55.4,
+   "R24G_STAG": 29.5,
+   "R24H_D1": 28.8,
+   "R24H_EGO": 26.4,
+   "R24H_STAG": 22.0,
+   "R24C2_D1": 44.4,
+   "R24C2_EGO": 47.3,
+   "R24C2_STAG": 28.7
+  },
+  "crossdb_2x2_s": 253.6,
+  "databases": {
+   "D1": {
+    "nreg": 18,
+    "nch": 361,
+    "folds": 22,
+    "unit": "subject"
+   },
+   "EgoTactile": {
+    "nreg": 11,
+    "nch": 137,
+    "folds": 11,
+    "unit": "subject"
+   },
+   "STAG": {
+    "nreg": 18,
+    "nch": 548,
+    "folds": 82,
+    "unit": "recording"
+   }
+  },
+  "interaction_by_convention": {
+   "D1": {
+    "mixed": -0.0518,
+    "unified_mean": -0.033,
+    "unified_b2": -0.0491
+   },
+   "EGO": {
+    "mixed": -0.0441,
+    "unified_mean": 0.0047,
+    "unified_b2": -0.0923
+   },
+   "STAG": {
+    "mixed": -0.0063,
+    "unified_mean": -0.0018,
+    "unified_b2": -0.0063
+   }
+  },
+  "decoder_vs_policy_ratio": {
+   "D1": 2.0,
+   "EGO": 1.4,
+   "STAG": 6.9
+  },
+  "predeclared_refutations_triggered": [
+   "信息年龄假说：随机探索下 rho(age,err)=+0.006/+0.017/+0.002 => 否证",
+   "『证据单独会自锁』作为跨库机制：EGO leakage 符号随先验翻转（-0.0135 vs +0.0346）=> 降级为 D1 局部现象",
+   "『三库交互项一致为负』：EGO 均值先验臂 +0.0047（ns）=> 表述降级为『同解码器下三库均负 + 区间』"
+  ],
+  "not_authorized_and_not_done": [
+   "新下载",
+   "GPU",
+   "大规模训练",
+   "SEALED",
+   "正式绘图",
+   "写稿"
+  ]
+ },
+ "readonly_check_r24": {
+  "prod_files_sha256_match": true,
+  "prod_files": {
+   "p_b/protocol.py": "14678def",
+   "p_b/run_pb.py": "2609abc4",
+   "p_b/exp_core.py": "6219392b",
+   "p_b/run_exp.py": "ca29e3c1"
+  },
+  "protocol_sha256_unchanged": true,
+  "unit_tests": 120,
+  "unit_tests_passed": 120,
+  "runs_dir_count": 5,
+  "data_writes": 0,
+  "data_dir_newest_mtime": "2026-11-24 18:16",
+  "data_write_check": "find 56-data -newermt '2026-11-24 18:20' -type f => 0（数据目录最新 mtime 18:16，早于本轮）",
+  "subtask_workspace_untouched": true,
+  "garbled_chars": 0
+ },
+ "corrections_r24": [
+  {
+   "target": "R22/R23/R24A 的 2x2 四角",
+   "action": "CONFOUNDED_AND_QUALIFIED",
+   "detail": "静态两格未读区先验 = 按区无条件均值（fit_affine 兜底），动态两格 = 按区截距 b2；『探索』因子同时改变解码器。逐位验证：原始 sbs/sb == unified_mean、原始 rnd/ucb == unified_b2。I 只能报区间，不能点估计。"
+  },
+  {
+   "target": "R23『三库交互项一致为负』（R24A 首报）",
+   "action": "DOWNGRADED",
+   "detail": "EGO 在均值先验臂为 +0.0047（t=+1.53，3/11，ns）=> 符号未被识别。改为『同解码器下三库均负 + 区间 0.0018-0.0923』。"
+  },
+  {
+   "target": "R23『探索有益』",
+   "action": "QUALIFIED",
+   "detail": "ucb-sbs 在均值先验下 D1 +0.0148、EGO +0.0371（反向）=> 仅在携带区级水平信息的解码器下成立。"
+  },
+  {
+   "target": "R24D『证据单独会自锁』",
+   "action": "DOWNGRADED_TO_LOCAL",
+   "detail": "恒等式 I=ev@1-leakage 仍成立（gap<1e-9），但 leakage 符号不稳（D1 +0.0057..+0.0084；EGO -0.0135 与 +0.0346 互转；STAG 恒 0）。"
+  },
+  {
+   "target": "R24C 的原型 beta 口径",
+   "action": "CORRECTED",
+   "detail": "原型固定 beta=0.5 而基线用 beta*（EGO/STAG 为 1.0）。R24C2 对齐后重跑；结论不变但数值更新（acap@STAG -0.0018/70-82 -> -0.0012/62-82）。"
+  },
+  {
+   "target": "R23『7.3% 算法余量』的口径",
+   "action": "QUALIFIED",
+   "detail": "该余量含解码器成分。同解码器下策略侧余量仅 0.0004-0.0371（D1 0.0090 / EGO 0.0185 / STAG 0.0023-0.0044）。"
+  }
+ ],
+ "note_r24": "R24 是**只读 + 跨库机制验证 + 解码器混淆自查**（0 新 Run、0 GPU、0 下载、0 训练、0 生产代码改动；CPU 935.9 s = 15.6 min，跨库 2x2 子集 253.6 s = 4.2 min）。三库端口可信：新库 r24_lib.py 在 D1 上逐折逐位复现 R23。**本轮最重要的自我更正**：R22/R23/R24A 的 2x2 存在解码器混淆——静态两格的未读区先验走 fit_affine 兜底分支（S.size==0 => b[r]=Sy[r]/N，按区无条件均值），动态两格用 b2（按区回归截距），即『探索』因子同时改了解码器；三库逐位对齐验证（原始 sbs/sb == unified_mean、原始 rnd/ucb == unified_b2）。两个统一臂都不中立，故 I 只能报区间：D1 -0.0518/-0.0330/-0.0491（均 22/22）、STAG -0.0063/-0.0018/-0.0063、**EGO -0.0441/+0.0047(t=+1.53,3/11,ns)/-0.0923** => EGO 符号未被识别，禁止再写『三库一致为负』。机制定位：换先验只动未读单元（EGO sb 的 mae_unread 0.1615->0.0731，mae_read 变动 <=0.017），未读单元占误差质量 13%-64% => 判定为指标-解码器依赖，非数据依赖、非机制失效。量级：同格换先验 vs 同先验换策略 = 2.0x/1.4x/6.9x（解码器恒大于策略）。信息年龄被否证：随机探索下 rho(age,err)=+0.006/+0.017/+0.002，UCB 下 -0.167/+0.268/-0.148（纯选择性产物）。恒等式 I=ev@1-leakage 仍成立（gap<1e-9），但 leakage 符号在 EGO 翻转=> 『证据单独会自锁』降级为 D1 局部现象。三个原型同 beta 公平复跑后仍全灭（aie +0.0058/+0.0174/+0.0025；kucb +0.0009/+0.0016/+0.0019；acap +0.0005/+0.0023/-0.0012 仅 STAG，62/82，不可迁移）=> 策略轴封闭、解码轴打开，建议 H8-R24=A（DECODER-CENTRIC）。",
+ "files_r25": {
+  "_evidence/R25_RESULTS_2026-11-24.md": "_evidence/R25_RESULTS_2026-11-24.md",
+  "_evidence/H8_REVIEW_R25_2026-11-24.md": "_evidence/H8_REVIEW_R25_2026-11-24.md",
+  "_evidence/r25_lib.py": "_evidence/r25_lib.py",
+  "_evidence/r25_identity.py": "_evidence/r25_identity.py",
+  "_evidence/r25_decoder.py": "_evidence/r25_decoder.py",
+  "_evidence/r25_swap.py": "_evidence/r25_swap.py",
+  "_evidence/r25_joint.py": "_evidence/r25_joint.py",
+  "_evidence/r25_phys.py": "_evidence/r25_phys.py",
+  "_evidence/r25_origin.py": "_evidence/r25_origin.py",
+  "_evidence/R25A_IDENTITY_D1.json": "_evidence/R25A_IDENTITY_D1.json",
+  "_evidence/R25A_IDENTITY_EGO.json": "_evidence/R25A_IDENTITY_EGO.json",
+  "_evidence/R25A_IDENTITY_STAG.json": "_evidence/R25A_IDENTITY_STAG.json",
+  "_evidence/R25B_DEC_D1_static.json": "_evidence/R25B_DEC_D1_static.json",
+  "_evidence/R25B_DEC_D1_ucb.json": "_evidence/R25B_DEC_D1_ucb.json",
+  "_evidence/R25B_DEC_EGO_static.json": "_evidence/R25B_DEC_EGO_static.json",
+  "_evidence/R25B_DEC_EGO_ucb.json": "_evidence/R25B_DEC_EGO_ucb.json",
+  "_evidence/R25B_DEC_STAG_static.json": "_evidence/R25B_DEC_STAG_static.json",
+  "_evidence/R25B_DEC_STAG_ucb.json": "_evidence/R25B_DEC_STAG_ucb.json",
+  "_evidence/R25C_SWAP_D1_static.json": "_evidence/R25C_SWAP_D1_static.json",
+  "_evidence/R25C_SWAP_D1_ucb.json": "_evidence/R25C_SWAP_D1_ucb.json",
+  "_evidence/R25C_SWAP_EGO_static.json": "_evidence/R25C_SWAP_EGO_static.json",
+  "_evidence/R25C_SWAP_STAG_static.json": "_evidence/R25C_SWAP_STAG_static.json",
+  "_evidence/R25D_JOINT_D1.json": "_evidence/R25D_JOINT_D1.json",
+  "_evidence/R25D_JOINT_EGO.json": "_evidence/R25D_JOINT_EGO.json",
+  "_evidence/R25D_JOINT_STAG.json": "_evidence/R25D_JOINT_STAG.json",
+  "_evidence/R25E_PHYS_RG.json": "_evidence/R25E_PHYS_RG.json",
+  "_evidence/R25E_PHYS_TAF.json": "_evidence/R25E_PHYS_TAF.json",
+  "_evidence/R25F_ORIGIN_D1.json": "_evidence/R25F_ORIGIN_D1.json",
+  "_evidence/R25F_ORIGIN_EGO.json": "_evidence/R25F_ORIGIN_EGO.json",
+  "_evidence/R25F_ORIGIN_STAG.json": "_evidence/R25F_ORIGIN_STAG.json"
+ },
+ "changes_r25": [
+  "新增共享库 _evidence/r25_lib.py：沿用 r24_lib.DS，把『选点』与『未读区先验』拆成正交组件——BaseDecoder（与 policy 无关）与 Policy（与 decoder 无关）；run_cfg(recs,pol,dec,nreg,a2,b2) 走 policy.select -> rd=max(a2*sum x+b2,0) -> decoder.decode -> R.score。拆分后六格点与 R24 逐位相同（D1 0.1654/0.1423、EGO 0.0985/0.0965、STAG 0.0513/0.0622）。",
+  "九种解码器：MeanPrior（按区无条件均值 = R24 fit_affine 兜底）、InterceptPrior（b2）、ZeroPrior、N1Scale（标量 gamma 校准 E，L2 闭式 + L1 网格）、DualWeights（份额空间 L1 坐标下降逐区权重 w_r，只调区间相对尺度不动全局尺度）、MaskRidge（已观测区质量 -> 未读区质量，内层留一折选 lambda in {0.01,0.1,1,10,100}）、MaskRidge(log)（log 质量空间 + 内层选零膨胀阈值）、ShareRidge（覆盖率 alpha + 未读成分 q）、过原点变体（r25_origin）。",
+  "新增 _evidence/r25_identity.py -> R25A_IDENTITY_{D1,EGO,STAG}.json：逐帧逐区核份额恒等式、分母条件计数、零真值区损失占比、读/未读损失分解、传播回归（充分统计量 P={n,sx,sy,sxx,sxy,syy} + _ols_from_sums，避免帧级 (T,nreg) 列表爆内存）、_plan_from 把 (policy,decoder) 折成 R.Plan 以复用 R24 评价器。",
+  "新增 _evidence/r25_decoder.py -> R25B_DEC_*_{static,ucb}.json：9 解码器 x 2 策略 x 3 库；内层 fdesc=arange(n) % max(nfold-1,2) 供训练折留一选 lambda；每折只算一次 train_frames（n_per_rec=2, max_frames=200）。",
+  "新增 _evidence/r25_swap.py -> R25C_SWAP_*.json：等预算反事实交换——每帧枚举 9x9 个 in/out 交换，用真值算份额 L1 差 dL，得 oracle 单步增益、有改进候选占比、rho(sigma/prior/age)、sigma top-1 捕获率。神谕仅诊断，不进部署决策。",
+  "新增 _evidence/r25_joint.py -> R25D_JOINT_*.json：greedy_layout(Y,za,prior,nreg,m=9) 训练侧贪心前向选 9 区（目标 = 训练样本份额 L1，允许训练侧密集真值）；8 策略 x 3 解码器；decomposition = decoder_gain / sampling_gain / joint_gain / marginal_sampling_given_best_decoder。",
+  "新增 _evidence/r25_phys.py -> R25E_PHYS_{RG,TAF}.json：RG 读 158 个 sub-*_task-*_tactile.csv，力通道有符号 -> np.maximum(X,0) 整流（记录在案），按共激活谱 kmeans(18) 分区（区大小 1-6 通道），100 Hz 降采样 <=700 帧/文件；TaF 读 24 序列（pyarrow list<list<float>> 需两层 np.stack），3x6 块 -> 18 区（每区 8 taxel）。附 fz_checks / regime_stats。未把 M4a 或 D1 区域定义套用到 TaF。",
+  "新增 _evidence/r25_origin.py -> R25F_ORIGIN_{D1,EGO,STAG}.json：过原点回归 a_r = sum(xy)/sum(xx)（b_r=0）六个格点（affine|mean/zero、origin|mean/zero、origin|mean_ucb/zero_ucb）。事后读数，不作为预注册主张。",
+  "恒等式与分解：五库 max|残差| 7.8e-16 / 2.7e-16 / 8.3e-17 / 1.7e-16 / 8.3e-17；n_frames_den_nonpos=0；D1 1.2% 无接触帧由评价器自带 tot_t>0 掩码剔除，不进入统计。",
+  "关键量：D1 零真值率 0.784、零区占损失 0.423（零区平均虚假份额 0.0297）、已读 0.0814 > 未读 0.0464；EGO 0.257 / 0.19 / 0.0354<0.0736；STAG 0.000 / 0.00 / 0.0176~0.0168（抵消率 0.36 最高）。",
+  "联合与交换：static_greedy 三库全正；oracle 单步增益 20.6% / 13.5% / 24.3% / 16.5%；捕获率 +0.29 / -0.10 / -0.52 / +0.10。",
+  "物理：RG -33%（0.1366 -> 0.0910）；TaF -0.0021（无可用增益）但 fz_spearman_readbudget=0.671；高频接触变化否证（7.1x 份额变动 vs 1.05x 损失）。",
+  "最近邻核查令本轮原创差额归零：ReLACS（Poppert/Slepyan/Thakor/Tran, DCC 2026）联合学习采样器+稀疏重建，是本轮框架的严格更强版本；ACO（ICML 2024）非贪心子集获取被本轮捕获率负值独立复现其贪心短视论点；SEFA（ICML 2025）跨实现期望本轮无对应机制；TADRED（ICLR 2024）任务驱动固定子集 = static_greedy 的有网络版本。"
+ ],
+ "executed_r25": {
+  "label": "EXPLORATORY_POST_HOC_AUTHORIZED_2026-11-24",
+  "authorization": "R25 §6：六个已验收库上的准入检查 + 有界 CPU 探索、轻量拟合、算法原型；总 CPU <=3 h",
+  "actual_minutes": 27.5,
+  "script_reported_s": 1493.9,
+  "wall_clock_s": 1652,
+  "overhead_note": "差额约 158 s = 数据装载 + RG 全量 CSV 解析 + Python 启动（记在实测值里，不摊到脚本自报）",
+  "breakdown_s": {
+   "R25A_D1": 59.6,
+   "R25A_EGO": 55.8,
+   "R25A_STAG": 75.2,
+   "R25B_D1_s": 74.4,
+   "R25B_D1_u": 98.7,
+   "R25B_EGO_s": 72.7,
+   "R25B_EGO_u": 99.0,
+   "R25B_STAG_s": 59.2,
+   "R25B_STAG_u": 77.0,
+   "R25C_D1s": 30.5,
+   "R25C_D1u": 34.5,
+   "R25C_EGO": 17.9,
+   "R25C_STAG": 21.3,
+   "R25D_D1": 223.6,
+   "R25D_EGO": 226.1,
+   "R25D_STAG": 117.1,
+   "R25E_RG": 25.2,
+   "R25E_TAF": 3.6,
+   "R25F_D1": 49.8,
+   "R25F_EGO": 49.9,
+   "R25F_STAG": 22.8
+  },
+  "databases": {
+   "D1": {
+    "nreg": 18,
+    "nch": 361,
+    "folds": 22,
+    "unit": "subject"
+   },
+   "EgoTactile": {
+    "nreg": 11,
+    "nch": 137,
+    "folds": 11,
+    "unit": "subject"
+   },
+   "STAG": {
+    "nreg": 18,
+    "nch": 548,
+    "folds": 82,
+    "unit": "recording"
+   },
+   "ReachGrasp": {
+    "nreg": 18,
+    "files": 158,
+    "channels": 58,
+    "folds": 10,
+    "unit": "subject",
+    "zero_true_rate": 0.775
+   },
+   "TaF": {
+    "nreg": 18,
+    "sequences": 24,
+    "taxels": 144,
+    "folds": 24,
+    "unit": "sequence",
+    "zero_true_rate": 0.093
+   }
+  },
+  "key_numbers": {
+   "identity_max_abs_resid": {
+    "D1": 7.8e-16,
+    "EGO": 2.7e-16,
+    "STAG": 8.3e-17,
+    "RG": 1.7e-16,
+    "TAF": 8.3e-17
+   },
+   "zero_true_rate": {
+    "D1": 0.784,
+    "EGO": 0.257,
+    "STAG": 0.0,
+    "RG": 0.775,
+    "TAF": 0.093
+   },
+   "loss_share_zerotrue": {
+    "D1": 0.423,
+    "EGO": 0.19,
+    "STAG": 0.0
+   },
+   "loss_read_vs_unread": {
+    "D1": [
+     0.0814,
+     0.0464
+    ],
+    "EGO": [
+     0.0354,
+     0.0736
+    ],
+    "STAG": [
+     0.0176,
+     0.0168
+    ]
+   },
+   "propagation_slope_r2": {
+    "D1": [
+     0.227,
+     0.024
+    ],
+    "EGO": [
+     0.341,
+     0.042
+    ],
+    "STAG": [
+     0.381,
+     0.07
+    ]
+   },
+   "E_predictability_r2": {
+    "D1": 0.507,
+    "EGO": 0.803,
+    "STAG": 0.213
+   },
+   "best_decoder_static": {
+    "D1": {
+     "zero": 0.1538
+    },
+    "EGO": {
+     "mean": 0.0985
+    },
+    "STAG": {
+     "mridge_log": 0.0504
+    }
+   },
+   "prior_mismatch_cost_D1": 0.0296,
+   "exploration_net_effect_D1": -0.0147,
+   "static_greedy_gain": {
+    "D1": 0.0069,
+    "EGO": 0.0042,
+    "STAG": 0.0028
+   },
+   "joint_gain": {
+    "D1": 0.0114,
+    "EGO": 0.0042,
+    "STAG": 0.0028
+   },
+   "oracle_single_swap": {
+    "D1_static": 0.0132,
+    "D1_ucb": 0.0077,
+    "EGO_static": 0.0103,
+    "STAG_static": 0.0028
+   },
+   "capture_sigma_top1": {
+    "D1_static": 0.291,
+    "D1_ucb": -0.097,
+    "EGO_static": -0.523,
+    "STAG_static": 0.098
+   },
+   "phys_RG": {
+    "base": 0.1366,
+    "best": 0.091,
+    "relative": -0.333
+   },
+   "phys_TAF": {
+    "base": 0.1001,
+    "best": 0.098,
+    "delta": -0.0021,
+    "fz_spearman": 0.671
+   }
+  },
+  "predeclared_refutations_triggered": [
+   "『未读误差传播到已读区』：若已读区 e_r~0，传播斜率应为 1；实测 0.227-0.381、R2 0.024-0.070 => 否证；D1 已读损失反而大于未读。",
+   "『高频接触变化是可干预主通道』：TaF 高 |dFz| 帧份额变动 7.1x 但损失仅 1.05x => 否证，撤回该假设。",
+   "『质量—份额双目标有独立收益』：dual 三库 -0.0006 / +0.0017 / +0.0001 => 否证；有收益的是拟合空间（log 质量）而非份额目标。",
+   "『sigma 秩可预测 ⇒ 可干预』：捕获率 -0.52（EGO）/ -0.10（D1-ucb）=> 否证，秩预测与可干预必须分开陈述。",
+   "『标量校准（N1）可通用』：STAG 的 E 可预测 R2 仅 0.213，实测 N1 +0.0003 => 否证。"
+  ],
+  "not_authorized_and_not_done": [
+   "新下载",
+   "GPU",
+   "大规模训练",
+   "SEALED",
+   "正式绘图",
+   "写稿",
+   "修改生产代码",
+   "写入数据目录"
+  ]
+ },
+ "readonly_check_r25": {
+  "prod_files_sha256_match": true,
+  "prod_files": {
+   "p_b/protocol.py": "14678def",
+   "p_b/run_pb.py": "2609abc4",
+   "p_b/exp_core.py": "6219392b",
+   "p_b/run_exp.py": "ca29e3c1"
+  },
+  "protocol_sha256_unchanged": true,
+  "unit_tests": 120,
+  "unit_tests_passed": 120,
+  "unit_tests_note": "pytest p_b/tests -q -> 120 passed（R25 只读，未改动 p_b/）",
+  "runs_dir_count": 5,
+  "data_writes": 0,
+  "data_dir_newest_mtime": "2026-11-24 18:16",
+  "data_write_check": "find 56-data -newermt '2026-11-24 22:05' -type f => 0（数据目录最新 mtime 18:16，早于本轮 22:11 起跑）",
+  "subtask_workspace_untouched": true,
+  "garbled_chars": 0,
+  "json_parse_check": "21 个 R25*.json 全部可解析；CODE_VERSION.json / DECISIONS.json 可解析，indent=1 往返逐字节一致"
+ },
+ "corrections_r25": [
+  {
+   "target": "R24 §2『三库交互一致为负』与 R23『探索有益』的口径",
+   "action": "DECOMPOSED",
+   "detail": "R24 的 I=-0.0518 混了『解码先验变化』与『探索』。固定解码器后 D1：static(b2) 0.1570 -> ucb(b2) 0.1423 = 探索净效应 -0.0147；先验净效应 -0.0084..-0.0116；两者不可加（有交互项）。今后报交互必须写明两格的解码器与先验是否同源。"
+  },
+  {
+   "target": "R24 §2『误差主要在未读单元』（mae_unread 口径）",
+   "action": "QUALIFIED_NOT_RETRACTED",
+   "detail": "M4a 份额口径下 D1 已读损失 0.0814 > 未读 0.0464、EGO 反向 0.0354<0.0736。两者不矛盾：mae_unread 是质量口径、逐区标准化前；M4a 是份额口径、逐区 CVaR 后。今后必须标明口径，不得互相引用。"
+  },
+  {
+   "target": "R25 预案『归一化耦合恒等式』的表述",
+   "action": "DOWNGRADED_TO_TOOL",
+   "detail": "恒等式代数恒真（五库残差 <=7.8e-16），只能作为分解工具，不得称为原创理论或新科学机制。"
+  },
+  {
+   "target": "R25 预案『高频接触变化是耦合误差主通道』",
+   "action": "REFUTED",
+   "detail": "TaF 高 |dFz| 帧份额变动 0.264 vs 0.034（7.1x），但损失 0.0359 vs 0.0342（1.05x）=> 它解释的是份额变动量，不是误差。"
+  },
+  {
+   "target": "R24C 的 beta 公平性问题（R24C2 已修）",
+   "action": "CARRIED_FORWARD",
+   "detail": "R25 全部配置不再使用 beta 网格；策略固定同一预算、比较在 (policy, decoder) 格点上做，避免同类不公平。"
+  },
+  {
+   "target": "R25 预案『零先验 vs 均值先验』的解析阈值",
+   "action": "UNRESOLVED_GAP",
+   "detail": "粗略推导给 q=0.5（零率 0.5），实测交叉点在 0.09-0.26。CVaR 尾部聚合与 E 项都可能贡献，本轮未闭合，列为 R26 P3。"
+  }
+ ],
+ "note_r25": "R25 是只读 + 解码器研发 + 采样—解码联合实验 + 外部物理最小验证（0 新 Run、0 GPU、0 下载、0 训练、0 SEALED、0 正式绘图、0 写稿；CPU 脚本自报 1493.9 s = 24.9 min，含装载与 RG 全量 CSV 解析实测 1652 s ≈ 27.5 min，上限 180 min）。口径纪律：所有 M4a 一律 r24_lib.score -> r19_a0.m4a_of -> protocol.cvar_region_activity（逐折逐区 CVaR -> 区等权 -> 折等权），未用全局 CVaR 替代。结构改造：r25_lib.py 把 R24 焊死的『选点』与『未读区先验』拆成 policy.select / decoder.decode 正交组件；拆分后与 R24 六格点逐位相同（D1 0.1654=sb / 0.1423=ucb；EGO 0.0985 / 0.0965；STAG 0.0513 / 0.0622）=> 跨库差异不是端口差异。恒等式 shat_r - s_r = (e_r - s_r·E)/(M+E) 在五库 max|残差| <= 7.8e-16；M+E<=0 出现 0 次（解码输出逐区 max(.,0)）；零真值区不剔除（s_r=0 时损失= shat_r，全额计入）。恒等式代数恒真，不构成原创理论。DISCOVERY（实质修正 R24）：零真值率 D1 0.784 / EGO 0.257 / STAG 0.000；D1 42% 损失落在真值为零的区（截距 b_r>0 在无接触区凭空造质量）；D1 已读损失 0.0814 > 未读 0.0464（EGO 反向 0.0354<0.0736；STAG 持平）=> 『未读误差传播到已读区』被否证（传播斜率 0.227/0.341/0.381、R2 0.024/0.042/0.070，若成立应为 1）；E 可预测 R2 D1 0.507 / EGO 0.803 / STAG 0.213（预告 N1 在 STAG 必败，实测 +0.0003 确认）。DECODER（9 个解码器 x 固定采样）：先验是一阶因素（D1 0.0084-0.0116、EGO 0.0511）；D1 最优 zero 0.1538（-0.0116，t=-4.19，18/22）、mridge_log 0.1553（-0.0101，t=-6.18，19/22）；EGO 最优仍是 mean 0.0985（b2/zero 各 +0.0511）；STAG 最优 mridge_log 0.0504（-0.0008，t=-2.49，45/82）。zero 符号 5/5 与零真值率一致、幅度不单调（D1 0.790->-0.0116、RG 0.775->-0.0097、EGO 0.257->+0.0511、TaF 0.093->+0.0025、STAG 0.000->+0.0388）；理论交叉点 q=0.5 与实测 0.09-0.26 不闭合 => 未闭合的理论缺口。dual（份额均值 L1 重加权）三库 ~0 => 质量—份额双目标无独立收益；但拟合空间有（质量 MSE -> log 空间，D1 +0.0127 -> -0.0101）。先验同源：UCB 用 b2 索引 + mean 解码 D1=0.1719 vs 全 b2=0.1423 => 不一致代价 +0.0296（量化 R24 2x2 混淆）；固定解码器后 D1 探索净效应 -0.0147、先验净效应 -0.0084..-0.0116。JOINT：static_greedy（训练侧按份额 L1 贪心选 9 区，允许训练侧密集真值）三库全正 0.0069/0.0042/0.0028（与 top9 重叠 7.0/8.0/4.5），联合 0.0114/0.0042/0.0028；ncats 仅 D1 优于 UCB（0.1585 vs 0.1719），份额项在 EGO 反向 -0.0098；逐帧闭环（ncats/acap）在 EGO 劣化 0.015-0.050。神谕交换（仅诊断）：单步可消 13%-24% 每帧损失（D1 20.6% / 13.5%、EGO 24.3%、STAG 16.5%），rho(sigma) 全负（-0.155..-0.491）=> 秩可预测；但 sigma top-1 捕获率 D1 static +0.29 / D1-ucb -0.10 / EGO -0.52 / STAG +0.10 => 秩可预测 != 可干预，逐帧贪心不仅无益且有害（独立复现 ACO 的贪心短视论点）。PHYSICAL：RG（158 csv / 10 受试者 / 58 力通道，共激活谱 k-means(18)，零率 0.775）0.1366 -> mridge_log 0.1184 -> zero|ucb 0.0955 -> origin|zero|ucb 0.0910（-0.0455，-33%），两轴都复现且联合更好；TaF（24 序列 / 12x12 压阻 / 3x6 块 18 区，零率 0.093）无可用增益（0.1001 -> 0.0980，-0.0021），但 18 点预算保留 |Fz| 排序（Spearman 0.671）；高频接触变化被否证为主通道（高 |dFz| 帧份额变动 0.264 vs 低 0.037 = 7.1x，损失仅 1.05x：0.0359 vs 0.0342）。NOVELTY：无原创差额。ReLACS（DCC 2026，联合学习采样器+稀疏重建）是本轮框架的严格更强版本；ACTS/ACO/SEFA/TADRED 全部占机位，static_greedy = TADRED 的无网络版本。DECISION：KEEP（仅工程基线）联合线；HOLD 逐帧闭合分配；KEEP/REFRAME 解码先验线（先验一致性 + 区域制式选择）；DROP dual/sridge/n1；REFUTED 高频接触主通道。须提交 H8：本轮无可称原创的算法差额。",
+ "files_r26": {
+  "_evidence/R26_RESULTS_2026-11-25.md": "_evidence/R26_RESULTS_2026-11-25.md",
+  "_evidence/r26_lib.py": "_evidence/r26_lib.py",
+  "_evidence/r26_probe.py": "_evidence/r26_probe.py",
+  "_evidence/r26_space.py": "_evidence/r26_space.py",
+  "_evidence/r26_main.py": "_evidence/r26_main.py",
+  "_evidence/r26_mlp.py": "_evidence/r26_mlp.py",
+  "_evidence/r26_ladder.py": "_evidence/r26_ladder.py",
+  "_evidence/r26_value.py": "_evidence/r26_value.py",
+  "_evidence/r26_hyb.py": "_evidence/r26_hyb.py",
+  "_evidence/r26_family.py": "_evidence/r26_family.py",
+  "_evidence/r26_selftune.py": "_evidence/r26_selftune.py",
+  "_evidence/r26_phys.py": "_evidence/r26_phys.py",
+  "_evidence/r26_final.py": "_evidence/r26_final.py",
+  "_evidence/r26_ridge.py": "_evidence/r26_ridge.py",
+  "_evidence/R26A_PROBE_D1.json": "_evidence/R26A_PROBE_D1.json",
+  "_evidence/R26A_PROBE_EGO.json": "_evidence/R26A_PROBE_EGO.json",
+  "_evidence/R26A_PROBE_STAG.json": "_evidence/R26A_PROBE_STAG.json",
+  "_evidence/R26B_SPACE_D1.json": "_evidence/R26B_SPACE_D1.json",
+  "_evidence/R26B_SPACE_EGO.json": "_evidence/R26B_SPACE_EGO.json",
+  "_evidence/R26B_SPACE_STAG.json": "_evidence/R26B_SPACE_STAG.json",
+  "_evidence/R26C_MAIN_D1.json": "_evidence/R26C_MAIN_D1.json",
+  "_evidence/R26C_MAIN_EGO.json": "_evidence/R26C_MAIN_EGO.json",
+  "_evidence/R26C_MAIN_STAG.json": "_evidence/R26C_MAIN_STAG.json",
+  "_evidence/R26D_FINAL_D1.json": "_evidence/R26D_FINAL_D1.json",
+  "_evidence/R26E_LADDER_D1.json": "_evidence/R26E_LADDER_D1.json",
+  "_evidence/R26E_LADDER_EGO.json": "_evidence/R26E_LADDER_EGO.json",
+  "_evidence/R26E_LADDER_STAG.json": "_evidence/R26E_LADDER_STAG.json",
+  "_evidence/R26F_PHYS.json": "_evidence/R26F_PHYS.json",
+  "_evidence/R26G_VALUE_D1.json": "_evidence/R26G_VALUE_D1.json",
+  "_evidence/R26H_HYB_D1.json": "_evidence/R26H_HYB_D1.json",
+  "_evidence/R26I_FAMILY_D1_SWEEP.json": "_evidence/R26I_FAMILY_D1_SWEEP.json",
+  "_evidence/R26I_FAMILY_EGO_SWEEP.json": "_evidence/R26I_FAMILY_EGO_SWEEP.json",
+  "_evidence/R26I_FAMILY_STAG_SWEEP.json": "_evidence/R26I_FAMILY_STAG_SWEEP.json",
+  "_evidence/R26I_FAMILY_D1.json": "_evidence/R26I_FAMILY_D1.json",
+  "_evidence/R26I_FAMILY_EGO.json": "_evidence/R26I_FAMILY_EGO.json",
+  "_evidence/R26I_FAMILY_STAG.json": "_evidence/R26I_FAMILY_STAG.json",
+  "_evidence/R26I_FAMILY_D1_RW.json": "_evidence/R26I_FAMILY_D1_RW.json",
+  "_evidence/R26I_FAMILY_EGO_RW.json": "_evidence/R26I_FAMILY_EGO_RW.json",
+  "_evidence/R26I_FAMILY_D1_b12.json": "_evidence/R26I_FAMILY_D1_b12.json",
+  "_evidence/R26I_FAMILY_EGO_b12.json": "_evidence/R26I_FAMILY_EGO_b12.json",
+  "_evidence/R26I_FAMILY_STAG_b12.json": "_evidence/R26I_FAMILY_STAG_b12.json",
+  "_evidence/R26J_SELFTUNE_D1.json": "_evidence/R26J_SELFTUNE_D1.json",
+  "_evidence/R26J_SELFTUNE_EGO.json": "_evidence/R26J_SELFTUNE_EGO.json",
+  "_evidence/R26J_SELFTUNE_STAG.json": "_evidence/R26J_SELFTUNE_STAG.json"
+ },
+ "changes_r26": [
+  "构型修正（本轮最重要的一条）：R19–R25 的 9 区 x 2 点 = 18 在 18 区制式下永久放弃 9 个区。R26A/B 先证覆盖可行（c18k1 三库 -7.2%/-8.8%/-6.2%），再把它推广成单参数族（r26_family.py）。",
+  "新增 _evidence/r26_family.py：DCE 族。n_cov=args.budget//s、P=ceil(nreg/n_cov)、phases_balanced 按训练侧 b_r 排序均衡分相位、每区按 s 重新拟合仿射 (a^(s), b^(s))（同深度拟合，避免用 2 点的 a,b 去解释 6 点读数）；解码器三选：pass（先验填）/carry（保持）/cs（TemporalMLP 份额纠正，可 --replace_all 整帧重写）；--budget 控制每帧 sensel 预算。输出 R26I_FAMILY_*。",
+  "新增 _evidence/r26_selftune.py：s* 预测规则。仅用训练折密集真值估 sigma^2_r(s)（仿射估计残差方差）与 D^2_r(L)（份额漂移方差），s* = argmin_s mean[(sigma^2(s)+D^2(P(s)-1))/y^2]。无测试侧标签、无试跑。输出 R26J_SELFTUNE_*。",
+  "新增 _evidence/r26_mlp.py：份额纠正网络（PyTorch CPU）。特征用『份额』而非绝对读数（避免 35 倍幅度差）；训练样本的 carry 值按部署可得量 max(a_r*sum(x_sub)+b_r,0) 现算，不用真值；age=(t-p_r) mod P；mode in {mass,share,joint}；replace_all 控制『只补未读』或『整帧重写』。",
+  "新增 _evidence/r26_value.py：V(H,a) 的直接实现（预测陈旧代价排序 + 每帧读 B 区）与加权相位排班；结果作为 Branch B 原方向的否证记录（val rot wgt 三排对比）。",
+  "新增 _evidence/r26_hyb.py：K 区常驻 + 其余轮转（每区 1 点）；作为『减覆盖腾预算』路线的否证记录。",
+  "重写 _evidence/r26_phys.py 的数值层：y 侧标准化 + lambda*n 归一 + Std 相对下限 + 只评估有方差通道；RG 改为序列内前 50% 标定（留一受试者协议数值发散，改记失败证据）；TaF 双协议 R2（跨序列）/R2w（序列内）。",
+  "口径并行：每个配置同时报 M4a 与 M2。三库上 M2 与 M4a 的最优 s 不一致（D1：M2 最优 s9 -52.9%，M4a 最优 s6 -17.7%），说明 CVaR 尾部偏好更小的 s；这是 §3 预测规则偏差的来源，写进 DECISIONS。"
+ ],
+ "executed_r26": {
+  "label": "EXECUTED_COVERAGE_DEPTH_SPRINT_2026-11-25",
+  "authorization": "R26 §授权：六库 DEV 实验、CPU/GPU 训练、算法开发；CPU <=6 h、GPU <=8 h；不新下载、不 SEALED、不写稿",
+  "actual_minutes": 62,
+  "script_reported_s": 3255.0,
+  "gpu_s": 0,
+  "gpu_note": "torch 为 CPU 版，cuda.is_available()=False；nvidia-smi 有 RTX 4080 但未接入，故 GPU 用量 0",
+  "breakdown_s": {
+   "R26A_D1": 55.4,
+   "R26A_EGO": 55.7,
+   "R26A_STAG": 30.9,
+   "R26B_D1": 80.4,
+   "R26B_EGO": 74.6,
+   "R26B_STAG": 47.0,
+   "R26C_D1": 98.6,
+   "R26C_EGO": 78.5,
+   "R26C_STAG": 52.1,
+   "R26D_D1_3f": 104.0,
+   "R26E_D1": 621.7,
+   "R26E_EGO": 328.3,
+   "R26E_STAG": 643.8,
+   "R26F_phys_both": 203.6,
+   "R26G_D1_3f": 21.8,
+   "R26H_D1_3f": 59.3,
+   "R26I_D1_b18": 121.0,
+   "R26I_EGO_b18": 82.9,
+   "R26I_STAG_b18": 133.6,
+   "R26I_D1_RW": 112.6,
+   "R26I_EGO_RW": 77.3,
+   "R26I_D1_b12": 57.3,
+   "R26I_EGO_b12": 59.2,
+   "R26I_STAG_b12": 32.6,
+   "R26J_D1": 6.6,
+   "R26J_EGO": 4.8,
+   "R26J_STAG": 11.4
+  },
+  "databases": {
+   "D1": {
+    "nreg": 18,
+    "nch": 361,
+    "folds": 22,
+    "unit": "subject",
+    "zero_true_rate": 0.784
+   },
+   "EgoTactile": {
+    "nreg": 11,
+    "nch": 137,
+    "folds": 11,
+    "unit": "subject",
+    "zero_true_rate": 0.257
+   },
+   "STAG": {
+    "nreg": 18,
+    "nch": 548,
+    "folds": 82,
+    "unit": "recording",
+    "zero_true_rate": 0.0
+   },
+   "TaF": {
+    "nreg": 18,
+    "taxels": 144,
+    "sequences": 24,
+    "unit": "sequence",
+    "truth": "ATI 六轴（独立）"
+   },
+   "ReachGrasp": {
+    "nreg": 18,
+    "channels": 58,
+    "files": 40,
+    "unit": "file",
+    "truth": "同源通道（非独立）"
+   }
+  },
+  "key_numbers": {
+   "family_18_sensel": {
+    "D1": {
+     "s1_carry": 0.1535,
+     "s2_carry": 0.1439,
+     "s3_carry": 0.1403,
+     "s6_carry": 0.1361,
+     "s9_carry": 0.1425,
+     "s6_pass": 0.1894,
+     "half2_mean": 0.1654,
+     "half2_ucb": 0.1423
+    },
+    "EGO": {
+     "s3_carry": 0.0917,
+     "s6_carry": 0.0832,
+     "s6_pass": 0.1496,
+     "rot18_cs": 0.0533,
+     "half2_mean": 0.0985,
+     "half2_ucb": 0.0965
+    },
+    "STAG": {
+     "s2_carry": 0.0461,
+     "s3_carry": 0.0453,
+     "s3_cs": 0.0445,
+     "s3_pass": 0.0538,
+     "half2_mean": 0.0513,
+     "half2_ucb": 0.0622
+    }
+   },
+   "family_rel_vs_strong": {
+    "D1_s6carry": -0.043,
+    "EGO_s6carry": -0.109,
+    "EGO_rot18cs": -0.448,
+    "STAG_s3carry": -0.115,
+    "STAG_s3cs": -0.132
+   },
+   "family_rel_vs_protocol": {
+    "D1_s6carry": -0.177,
+    "EGO_s6carry": -0.155,
+    "STAG_s3cs": -0.132
+   },
+   "budget12": {
+    "D1": [
+     0.1465,
+     0.029
+    ],
+    "EGO": [
+     0.0962,
+     -0.004
+    ],
+    "STAG": [
+     0.048,
+     -0.064
+    ]
+   },
+   "selftune": {
+    "D1": [
+     6,
+     6,
+     "22/22"
+    ],
+    "STAG": [
+     3,
+     3,
+     "82/82"
+    ],
+    "EGO": [
+     3,
+     6,
+     "10/11"
+    ]
+   },
+   "taf_r2w_median_static18": {
+    "Fx": 0.499,
+    "Fy": 0.45,
+    "Fz_c": 0.72,
+    "Tx": 0.465,
+    "Ty": 0.214,
+    "Tz": 0.026
+   },
+   "taf_r2_median_cross_seq_static18": {
+    "Fz_c": -0.195
+   },
+   "taf_rot18x8_r2w_median_fz": -0.906,
+   "taf_n_seq_fz_gt_0p5": {
+    "static18": 21,
+    "static36": 23,
+    "static72": 22,
+    "static144": 20,
+    "rot18x8": 0,
+    "rot36x4": 7,
+    "rot72x2": 16
+   },
+   "rg_within": {
+    "sparse18_ch_median": 0.962,
+    "sparse18_file_median": 0.255,
+    "sparse18_q25_files": -4.62,
+    "sparse18_files_gt_0p5": "16/40"
+   },
+   "value_learning_D1_3f": {
+    "val12": 0.1374,
+    "rot12": 0.1372,
+    "wgt12": 0.1409,
+    "val9": 0.1447,
+    "rot9": 0.138,
+    "wgt9": 0.1458
+   },
+   "hybrid_D1_3f": {
+    "hyb12p3_pass": 0.1513,
+    "hyb15p3_pass": 0.1499,
+    "rot18_pass": 0.1357,
+    "hyb12p3_cs": 0.132,
+    "hyb15p3_cs": 0.1312,
+    "rot18_cs": 0.1273
+   }
+  },
+  "predeclared_refutations_triggered": [
+   "『逐帧反事实价值学习 V(H,a) 在等预算下优于均匀轮转』：val12 0.1374 vs rot12 0.1372、wgt12 0.1409 => 否证（D1 3 折）。",
+   "『减少覆盖可以换深度』（K 区常驻 + 轮转，每区 1 点）：hyb 全线劣于 rot18 => 否证。",
+   "『深度 + 学习型纠正可叠加』：s6|cs 在 D1/EGO 全线劣于 s6|carry => 否证。",
+   "『动态轮转读数可用于物理量重建』：TaF rot18x8 中位 R2 -0.906、0/24 序列 >0.5 => 否证。",
+   "『触觉->力标度可跨序列迁移』：留一序列 R2 全负（-0.20~-0.48）=> 否证。",
+   "『同性能下读出量可降至 12（-33%）』：D1 +2.9% 劣化 => 部分否证（仅 EGO/STAG 成立）。"
+  ],
+  "not_authorized_and_not_done": [
+   "新下载",
+   "SEALED",
+   "正式论文写作",
+   "投稿",
+   "修改生产代码",
+   "写入数据目录",
+   "GPU 训练"
+  ]
+ },
+ "readonly_check_r26": {
+  "prod_files_sha256_match": true,
+  "prod_files": {
+   "p_b/protocol.py": "14678def",
+   "p_b/run_pb.py": "2609abc4",
+   "p_b/exp_core.py": "6219392b",
+   "p_b/run_exp.py": "ca29e3c1"
+  },
+  "unit_tests": 120,
+  "unit_tests_passed": 120,
+  "unit_tests_note": "pytest p_b/tests -q -> 120 passed in 0.34s（R26 只读，未改动 p_b/）",
+  "runs_dir_count": 5,
+  "data_writes": 0,
+  "data_write_check": "find ../56-data -newermt '2026-11-25 20:30' -type f => 0（最新 mtime 2026-11-25 19:14，早于本轮 20:50 起跑）；find _DATA_STAGING 同条件 => 0（最新 2026-11-23 19:03）",
+  "subtask_workspace_untouched": true,
+  "json_parse_check": "30 个 R26*.json 全部可解析（含 3 个 _SWEEP 备份与 3 个 b12、2 个 _RW）；CODE_VERSION.json / DECISIONS.json 可解析且 indent=1 文本往返逐字节一致（CRLF 归一后）"
+ },
+ "corrections_r26": [
+  {
+   "target": "R19–R25 的读出制式（9 区 x 2 点 = 18）",
+   "action": "REFORMULATED_AS_ONE_POINT_IN_A_FAMILY",
+   "detail": "9x2 不是『预算 18 的一个选择』，而是『永久放弃 9/18 个区』。同预算 18 区各 1 点三库全正（-7.2%/-8.8%/-6.2%）。但 9x2 也非最差：深度 s=6（3 区 x 6 点）在 D1 上更好（0.1361）。今后报读出配置必须同时给出 (预算, 深度, 覆盖周期)。"
+  },
+  {
+   "target": "R25『逐帧决策不可干预、策略轴收窄为聚合布局』",
+   "action": "CONFIRMED_AND_EXTENDED",
+   "detail": "R26G 在等预算下独立复现：逐帧价值排序 ≈ 均匀轮转（0.1374 vs 0.1372），加权排班更差（0.1409）。但 R25 的『聚合布局』也不是全部答案——R26 表明更大的轴是**深度**，位置是二阶。"
+  },
+  {
+   "target": "R26 早期 3 折结论『s6|carry 在 D1 上 -17.3%』",
+   "action": "DOWNGRADED_BY_FULL_FOLDS",
+   "detail": "3 折（fold 0-2）给出 -17.3%，22 折全量只有 -4.3%。前 3 折偏容易，3 折试跑不得作为结论。本报告所有主张一律以全折为准。"
+  },
+  {
+   "target": "r26_phys.py 首版 RG 的 R2（-1e18 量级）",
+   "action": "NUMERICAL_BUG_FIXED_NOT_A_RESULT",
+   "detail": "kmeans 在样本维聚类（应聚通道）+ lambda 用绝对值配 n=3.6e4 近共线特征 + y 未标准化 => W 爆炸。修正后 TaF 的 Fz_c R2w 中位 0.720（与修正前 0.724 一致），证明修改只影响病态情形。"
+  },
+  {
+   "target": "M4a 与 M2 的一致性假设",
+   "action": "QUALIFIED",
+   "detail": "D1 上 M4a 最优 s=6、M2 最优 s=9（-52.9%）。CVaR 尾部偏好更小 s（尾部由变更后帧主导，staleness 更贵）。今后凡用平方误差目标推出的选择规则，必须声明它对齐的是 M2 而非 M4a。"
+  },
+  {
+   "target": "R26 自校正规则在 EGO 的偏差",
+   "action": "UNRESOLVED_GAP",
+   "detail": "EGO 预测 s*=3（10/11 折），实测最优 6；代价约 9 个百分点（-6.9% vs -15.5%）。EGO 零率 0.257 且 5 个区只有 1 个通道，仿射残差不是主导项，sigma^2+D^2 分解不覆盖这种区大小极不均的情形。"
+  }
+ ],
+ "note_r26": "R26 是『深度—覆盖兑换』算法冲刺（0 新 Run、0 GPU、0 下载、0 训练外部模型、0 SEALED、0 正式绘图、0 写稿；CPU 脚本自报 3255 s ≈ 54.2 min（另有约 20 s 为失败重试），含装载与 RG CSV 解析实测约 62 min，上限 360 min）。口径纪律不变：全部 M4a 走 r24_lib.score -> r19_a0.m4a_of -> protocol.cvar_region_activity（逐折逐区 CVaR -> 区等权 -> 折等权），未用全局 CVaR；另加 M2（逐帧区间份额 L1 均值）作与 CVaR 无关的旁证，防止把 CVaR 尾部的聚合特性误读成重建改善。核心构型修正：R19–R25 一直用 9 区 x 2 点 = 18，在 18 区制式下永久放弃 9 个区。R26 把它换成预算守恒的单参数族 s（深度）：n_cov=18//s 区/帧、每区 s 点、P=ceil(R/n_cov) 帧全覆盖，s=1 即全覆盖薄读、s=2 即半覆盖厚读、s->∞ 即只盯一区。主结果（三库全折，vs 逐折 min(half2|mean, half2|ucb) 强基线）：D1 s6|carry 0.1361（-4.3%，t=-2.5，16/22）；EGO s6|carry 0.0832（-10.9%，t=-3.7，10/11）、rot18|cs 0.0533（-44.8%）；STAG s3|carry 0.0453（-11.5%，t=-13.6，81/82）、s3|cs 0.0445（-13.2%，82/82）。相对 R19–R25 协议基线 half2|mean：-17.7% / -15.5% / -13.2%。三条机制结论：①carry 是使能解码器——s>=2 时 pass 全面崩坏（D1 s6 0.1894 vs 0.1361），s=1 时 pass 与 carry 逐位相同；②深度与网络不可叠加——网络只在 s=1 全帧新鲜（EGO rot18|cs 0.0533）时赢，叠到 s6 上 D1 0.2119/0.2399、EGO 0.1219/0.1306 全输；③逐帧价值排序是二阶——val12 0.1374 vs rot12 0.1372、wgt12 0.1409（D1 3 折），按波动性加权更差。自校正（只用训练侧密集真值）：s* = argmin_s [sigma^2(s) + D^2(P(s)-1)] / mean(y^2)，D1 22/22 折预测 s*=6（实测 6）、STAG 82/82 折预测 s*=3（实测 3）、EGO 10/11 折预测 3（实测 6，偏一格，代价约 9 个百分点）。读出量 12 sensel（-33%）：EGO 0.0962 打平、STAG 0.0480（-6.4%）、D1 0.1465（+2.9% 劣化）=> 只在部分库成立。物理（独立于 D1/M4a）：TaF 序列内标定下 static18（18/144 taxel = -87.5% 读数）的压缩力 Fz_c R2 中位 0.720、q25 0.638、21/24 序列 >0.5，static144 也只 0.824 => 力信息高度冗余；跨序列留一 R2 全负（-0.20~-0.48）=> 触觉->力的绝对标度个体特异、不可迁移；rot18x8 中位 -0.906、0/24 序列 >0.5 => 动态轮转读数在重建任务上被否证。同一传感器、两个任务，最优读出几何相反。NOVELTY：不称新机制。ReLACS(DCC 2026)/ACTS/ACO(ICML 2024)/TADRED(ICLR 2024)/SEFA(ICML 2025) 均占机位；DCE 的增量是 ①预算守恒下的深度轴与覆盖周期显式化 ②只用训练侧噪声/漂移矩预测 s* 的选择律 ③三条互斥性/否证结论。属协议级算法 + 可检验选择律，须提交 H8。",
+ "files_r27": {
+  "_evidence/R27_RESULTS_2026-11-26.md": "_evidence/R27_RESULTS_2026-11-26.md",
+  "_evidence/r27_tcsa.py": "_evidence/r27_tcsa.py",
+  "_evidence/r27_theory.py": "_evidence/r27_theory.py",
+  "_evidence/r27_taf.py": "_evidence/r27_taf.py",
+  "_evidence/r27_csabl.py": "_evidence/r27_csabl.py",
+  "_evidence/_r27_ledger_patch.py": "_evidence/_r27_ledger_patch.py",
+  "_evidence/R27_TCSA_D1_b18.json": "_evidence/R27_TCSA_D1_b18.json",
+  "_evidence/R27_TCSA_D1_b12.json": "_evidence/R27_TCSA_D1_b12.json",
+  "_evidence/R27_TCSA_D1_b6.json": "_evidence/R27_TCSA_D1_b6.json",
+  "_evidence/R27_TCSA_EGO_b18.json": "_evidence/R27_TCSA_EGO_b18.json",
+  "_evidence/R27_TCSA_EGO_b12.json": "_evidence/R27_TCSA_EGO_b12.json",
+  "_evidence/R27_TCSA_EGO_b6.json": "_evidence/R27_TCSA_EGO_b6.json",
+  "_evidence/R27_TCSA_STAG_b18.json": "_evidence/R27_TCSA_STAG_b18.json",
+  "_evidence/R27_TCSA_STAG_b12.json": "_evidence/R27_TCSA_STAG_b12.json",
+  "_evidence/R27T_THEORY.json": "_evidence/R27T_THEORY.json",
+  "_evidence/R27P3_TAF.json": "_evidence/R27P3_TAF.json",
+  "_evidence/R27C_CSABL_EGO.json": "_evidence/R27C_CSABL_EGO.json",
+  "STATE.md": "STATE.md",
+  "RESEARCH_RECORD.md": "RESEARCH_RECORD.md",
+  ".workbuddy/memory/2026-11-26.md": ".workbuddy/memory/2026-11-26.md",
+  "p_b/CODE_VERSION.json": "p_b/CODE_VERSION.json",
+  "p_b/DECISIONS.json": "p_b/DECISIONS.json"
+ },
+ "changes_r27": [
+  "新增 _evidence/r27_tcsa.py：TCSA 主实现。训练侧风险表 A_r(s,L)=E_t[|m̂_r^{(s)}(t-L)-m_r(t)|/M_t]（M_t 以 0.05×中位数封底，避免空帧放大尾风险），risk_r(s,P)=(1/P)Σ_{L<P}A_r(s,L)；两种目标 mse/cvar(α=0.25)；多选择背包 DP 逐区精确求解 Σs_r/P_r≤B、s_r≤|R_r|；相位按 (sensel 负载, 陈旧权重) 字典序贪心；峰值超限则回退预算重解；变体 tcsa/freq/dep/oracle/urg/dce_sel/dce_cv。",
+  "修正 DP 实现错误：此前 _opt_list 用 risk_of(...)[0] 去重，等于用 0 号区的偏好给 18 个区统一排序，把 (9,9) 等更优选项整体丢弃，伪塌缩到均匀角点。改为逐区选项表后同折同表风险 2.193→1.535。",
+  "修正预算口径：均值预算不等于逐帧预算。异质周期向量无法紧打包（D1 均值 18 的方案峰值 23），加入峰值≤B 的回退后 D1 实际均值 12.0。P≡const 的异质深度族打包无损（Δ=0）。",
+  "新增 _evidence/r27_theory.py：κ_r=σ_r/D_r 的跨区离散度、同 (s,P) 风险向量的跨折秩稳定性、预测风险与实测 M4a 的折内排名保真度。",
+  "新增 _evidence/r27_taf.py：TaF 读出结构扫描（shared/pertask_x/pertask_in × 18/36 + rot18x8 + hyb12+6x8 + hyb9+9x8）、标定帧数曲线（含迹启发式 λ 修正小样本病态）。",
+  "新增 _evidence/r27_csabl.py：cs 机制归因（EMA 一/二阶对照、use_ctx=False）。EMA 全面差于 carry ⇒ cs 非时序平滑。",
+  "新增 R27 结果文件 9 个（TCSA 三库三预算 8 个 + 理论 + 物理 + 消融）。",
+  "新增 _evidence/R27_RESULTS_2026-11-26.md（六节完整版）。"
+ ],
+ "executed_r27": {
+  "label": "R27｜DCE 深化与任务条件化时空分配（TCSA）",
+  "authorization": "R27 指令：六库 DEV、CPU≤6h、GPU≤8h；无新下载、无 SEALED、无正式写作",
+  "actual_minutes": 29,
+  "script_reported_s": 1214.0,
+  "gpu_s": 0.0,
+  "gpu_note": "torch 为 CPU 版（cuda 不可用）；全部实验 CPU 完成",
+  "breakdown_s": {
+   "r27_tcsa_D1_b18": 188.5,
+   "r27_tcsa_D1_b12": 172.7,
+   "r27_tcsa_D1_b6": 133.4,
+   "r27_tcsa_EGO_b18": 138.2,
+   "r27_tcsa_EGO_b12": 128.3,
+   "r27_tcsa_EGO_b6": 125.7,
+   "r27_tcsa_STAG_b18": 99.0,
+   "r27_tcsa_STAG_b12": 47.6,
+   "r27_theory": 43.9,
+   "r27_taf": 65.2,
+   "r27_csabl": 71.5,
+   "exploratory_and_failed_reruns": 486.0
+  },
+  "databases": [
+   "D1(22 折)",
+   "EGO(11 折)",
+   "STAG(82 折)",
+   "TaF(24 序列)",
+   "Reach&Grasp(未新增)"
+  ],
+  "key_numbers": {
+   "D1_B18_posthoc_best": {
+    "cfg": "uni6",
+    "M4a": 0.1361,
+    "rel_strong": -0.043,
+    "win": "16/22"
+   },
+   "D1_B18_deployable": {
+    "cvar_rule": 0.1425,
+    "cv_measured": 0.1387,
+    "dep_mse": 0.1516
+   },
+   "D1_B18_oracle": {
+    "M4a": 0.1287,
+    "rel_strong": -0.096,
+    "win": "20/22"
+   },
+   "EGO_B18": {
+    "uni6": 0.0832,
+    "dep_mse": 0.0557,
+    "rel_strong": -0.404,
+    "win": "11/11",
+    "oracle": 0.051
+   },
+   "STAG_B18": {
+    "uni3": 0.0453,
+    "dep_mse": 0.045,
+    "rel_strong": -0.122,
+    "win": "81/82",
+    "oracle": 0.0418
+   },
+   "EGO_B12": {
+    "dep_cvar": 0.0848,
+    "rel_strong": -0.093,
+    "sensel": 11.6,
+    "saving_vs_18": 0.356
+   },
+   "taf": {
+    "shared18_fz": 0.706,
+    "pertask_in18_fz": 0.738,
+    "pertask_x18_fz": 0.529,
+    "rot18x8_fz": -0.239,
+    "cal200_fz": 0.552,
+    "cal400_fz": 0.649
+   },
+   "cs_ablation_ego": {
+    "carry": 0.1193,
+    "ema0.5": 0.1228,
+    "cs": 0.0823,
+    "cs_noctx": 0.0943
+   },
+   "theory": {
+    "D1": {
+     "kappa_iqr_over_median": 1.55,
+     "fidelity_within": 0.8
+    },
+    "EGO": {
+     "kappa_iqr_over_median": 3.81,
+     "fidelity_within": 0.75,
+     "capacity_binding": 0.45
+    },
+    "STAG": {
+     "kappa_iqr_over_median": 0.83,
+     "fidelity_within": 0.58
+    }
+   }
+  },
+  "predeclared_refutations_triggered": [
+   "freq（频率轴异质）三库全部不优于等深度 ⇒ 频率轴否证",
+   "urg（逐帧紧迫度选位置）三库全部不优于均匀相位 ⇒ 位置无效（R26 的『位置二阶』升级为『位置无效』）",
+   "TaF 轮转与混合读出全目标负 R² ⇒ 重建任务上的动态读出再次否证",
+   "cs 的收益不由时序平滑解释（EMA 反而 +1%~+7%）"
+  ],
+  "not_authorized_and_not_done": [
+   "无新数据下载",
+   "无 SEALED 访问",
+   "无正式论文写作/投稿",
+   "未改动 p_b/ 生产代码",
+   "未修改 R26 冻结结果文件"
+  ]
+ },
+ "readonly_check_r27": {
+  "prod_files_sha256_match": true,
+  "prod_files": {
+   "p_b/protocol.py": "14678def",
+   "p_b/run_pb.py": "2609abc4",
+   "p_b/exp_core.py": "6219392b",
+   "p_b/run_exp.py": "ca29e3c1"
+  },
+  "unit_tests": 120,
+  "unit_tests_passed": 120,
+  "unit_tests_note": "pytest p_b/tests -q -> 120 passed in 0.30s（R27 未改动 p_b/）",
+  "runs_dir_count": 5,
+  "data_writes": 0,
+  "data_write_check": "find ../56-data -newermt '2026-11-25 21:50' -type f => 0（最新 mtime 2026-11-25 19:14）；find _DATA_STAGING 同条件 => 0",
+  "subtask_workspace_untouched": true,
+  "json_parse_check": "11 个 R27*.json 全部可解析；CODE_VERSION.json / DECISIONS.json 可解析且 indent=1 文本往返逐字节一致"
+ },
+ "corrections_r27": [
+  {
+   "id": "E1",
+   "what": "DP 选项按 0 号区定序",
+   "impact": "TCSA 伪塌缩到均匀角点，掩盖异质分配的可行性",
+   "fix": "改为逐区选项表；同折同表风险 2.193→1.535",
+   "status": "FIXED"
+  },
+  {
+   "id": "E2",
+   "what": "均值预算当作逐帧预算",
+   "impact": "D1 上均值 18 的方案峰值 23，不可实现",
+   "fix": "峰值≤B 的预算回退；记录 Δ",
+   "status": "FIXED"
+  },
+  {
+   "id": "E3",
+   "what": "风险表 M_t 未封底",
+   "impact": "空帧（M=0）使尾风险发散到 1e8 量级，权重溢出",
+   "fix": "M_t 以 0.05×中位数封底",
+   "status": "FIXED"
+  },
+  {
+   "id": "E4",
+   "what": "TauF 小样本标定病态",
+   "impact": "n_cal=10 时 R²=-58（18 特征 10 样本）",
+   "fix": "改为迹启发式 λ=tr(XᵀX)·p/n；曲线回到物理合理区间",
+   "status": "FIXED"
+  },
+  {
+   "id": "E5",
+   "what": "聚合按折对齐",
+   "impact": "个别折缺失配置时 boolean 索引长度不匹配",
+   "fix": "per[c] 改为 {fold: value}，取共同折交集",
+   "status": "FIXED"
+  },
+  {
+   "id": "E6",
+   "what": "urg 配置名随折变化",
+   "impact": "urg(2)/urg(4)/urg(6) 分散成三个单折配置，交集为空导致全 NaN",
+   "fix": "统一命名为 urg，逐折 s 记入 meta",
+   "status": "FIXED"
+  }
+ ],
+ "changes_r28": [
+  "r28_lib.Sched: 相位轮转 + 预算补齐（base=B//|Φ|，余数按优先序，相位外按 age×份额权重补读）",
+  "r28_lib.greedy_order/bank_ols: 区间内按 OLS 残差平方和贪心构造嵌套选点序（替代 top-k 均值）",
+  "r28_lib.SRD/SRDRatio/SRDAge: 份额空间 carry 三变体（结论：全部不优于数值空间 carry）",
+  "r28_ects: 候选四轴（P / 相位分配 / 解码 / 选点准则）× 内层 CV 精确选择 × 外层全网格",
+  "r28_struct: 恒等式核验、闭包投影增益 G、跨区误差相关 rho_bar、滞后色散斜率",
+  "r28_dp: R27 TCSA/DP 骨架 + 选点准则替换（mse 风险表，dep/tcsa）",
+  "r28_joint: 等深度族与 DP 族在同一内层 CV 中的联合选择（38 候选）",
+  "r28_replay: R27 存储分配结构的固定重放（只换 bank / 解码）",
+  "r28_taf: TaF 跨序列归一化不变性检验（含单参数重标定诊断）",
+  "r28_base: 逐折 half2|mean / half2|ucb 基线落盘，供配对统计"
+ ],
+ "executed_r28": {
+  "breakdown_s": {
+   "ects_grid": {
+    "files": 12,
+    "s": 2875.2
+   },
+   "struct": {
+    "files": 3,
+    "s": 93.9
+   },
+   "dp": {
+    "files": 3,
+    "s": 2231.8
+   },
+   "joint": {
+    "files": 3,
+    "s": 2472.7
+   }
+  },
+  "script_reported_s": 7673.6,
+  "gpu_s": 0,
+  "gpu_note": "torch 2.15.0+cpu；RTX 4080 在位但无 CUDA 构建，未重装"
+ },
+ "note_r28_archive": "R28 完成 ECTS（误差协同）+ 预算紧致联合优化。三条结构性修正：(1) 预算利用率——R26/R27 的 n_cov=B//s 在 EGO 每帧只用 10.26/18，改为相位内 base+余数+相位外补读后每帧恰用满 B；(2) 选点准则——top-k 按均值改为按区间 SSE 贪心（嵌套序），跨库符号翻转（STAG -11.5%，D1 +7.6%，EGO +20.8%），必须训练侧选择；(3) 选择器——用内层 CV 实跑真实指标取代风险表代理，秩相关 0.79/0.93/0.89。结果：B=18 下 STAG -21.8%(82/82)、EGO -29.4%(11/11)、D1 -3.1%(16/22)；等性能读出节省 STAG >=67%（6 sensel 优于 18 sensel 基线）、EGO >=13%（网格受限）；联合选择（等深度族 + DP 族，38 候选）得 EGO 0.0559(-40.2%, 11/11)。否证：份额空间解码（三库全负，P=6 达 +42%；carry+归一化本就是隐式收缩估计）、相位同步/组成（D1 上 block≡rr）、TaF 归一化迁移（跨序列全负，单参数重标定仅 0.17/0.775）、风险加权深度（P=2 -5% 但 P=6 +8%，不稳定）。理论：恒等式数值核验 6e-15~2e-13；闭包投影增益 G 实测 D1 0.94-0.95 / EGO 0-0.31 / STAG 0.07-0.12，与跨区误差相关 rho_bar（0.70-1.00 / 0.16-0.30 / 0.06-0.15）一致，解释「D1 无论怎么分配都只有 -4%、STAG 能拿两位数」；滞后色散斜率 4e-4~2.8e-3/帧。GPU 未用：环境 torch 2.15.0+cpu，装 CUDA 版属重装核心依赖，按现行规则未执行。",
+ "changes_r29": [
+  "r29_lib.VOI: 功能信息价值分配器（闭包投影 J + 方差替换增益 + 逐 sensel 联选深度）",
+  "r29_lib.order_cv: 留出残差选点准则（A 拟合/B 选点，直接最小化 VoI 分母 v_r(s)）",
+  "r29_lib.share_stat: m = M·y 的分离分解 Cov(m) ≈ E[M²]Cov(y) + Var(M)ȳȳᵀ（修正 R29 首版两个数量级的尺度错误）",
+  "r29_lib.run_voi: VoI 逐帧因果运行器（硬预算、只读已读值）",
+  "r29_diag: 分配-解码拆解（sched_carry / voi_carry / voi_cond / voi_kf）",
+  "r29_node: 三选点准则同调度对照（mean / ols / ols_cv）",
+  "r29_theory: 16 配置可控操纵族 + 训练侧预测检验（G vs H）",
+  "r29_acts: ACTS 独立重实现（regular/random/binary/adaptive + DictionaryLearning + OMP）",
+  "r29_nn: GPU 三臂（joint_fix / joint_lrn）+ ReLACS 适配采样器（REINFORCE）",
+  "r29_agg: 仅在共同折上的配对汇总"
+ ],
+ "executed_r29": {
+  "breakdown_s": {
+   "nn_gpu": 1672.1,
+   "acts": 2004.3,
+   "voi": 15.7,
+   "node": 27.5,
+   "theory": 1.9
+  },
+  "files": {
+   "nn": 12,
+   "acts": 23,
+   "voi": 1,
+   "node": 3
+  },
+  "gpu_s": 1672.1,
+  "cpu_s": 2049.4,
+  "gpu_env": {
+   "venv": "_gpu/venv",
+   "torch": "2.6.0+cu124",
+   "gpu": "RTX 4080 16376 MiB cc(8,9)",
+   "tf32": false,
+   "step_rate": "202.1 step/s (8xLinear256, bs512, fwd+bwd)"
+  }
+ },
+ "executed_r55": {
+  "gpu_sec_reported": 13499.4,
+  "gpu_hours_est": 4.1,
+  "fits_launched": 31,
+  "fits_with_results": 25,
+  "folds": 5,
+  "subjects": 102,
+  "unique_frames": 4590,
+  "primary": {
+   "full_cnx": 0.06221,
+   "scout28": 0.08548,
+   "center28": 0.1,
+   "uniform28": 0.15103,
+   "oracle28_zeroshot": 0.07103,
+   "const": 0.09523,
+   "vit_full": 0.12086
+  },
+  "note": "GPU 墙钟含与项目 55 进程共享时段；拟合计数以训练进程启动为准（含 6 次作废）"
+ },
+ "executed_r55b": {
+  "gpu_sec": 2559.0,
+  "gpu_hours": 0.71,
+  "runs": 25,
+  "training_fits": 11,
+  "cum_fits": 44,
+  "budget_fits": 150,
+  "cum_gpu_hours": 4.85,
+  "budget_gpu_hours": 72,
+  "primary": {
+   "k20": {
+    "center": 0.07564,
+    "scout": 0.07522,
+    "tj": 0.07477,
+    "tprev_true": 0.07233,
+    "oracle": 0.06956
+   },
+   "k10": {
+    "center": 0.08258,
+    "scout": 0.08075,
+    "tj": 0.08319,
+    "tprev_true": 0.07704,
+    "oracle": 0.07324
+   },
+   "full_same_subset": 0.07123,
+   "plain_full": 0.06221,
+   "randmask_full": 0.07135,
+   "leap": 0.07753,
+   "aux_center_k20": 0.07953
+  }
+ },
+ "changes_r55c": [
+  "新增 _evidence/r56_lib.py（2 通道掩码输入、预算 kof、五种策略 eval_budget）",
+  "新增 r56_train.py（arch: plain/mask/mix/distill/phys）、r56_eval.py（三分分解）、r56_gen.py（flow/pt 补全+边缘化）、r56_poseflow.py（姿态空间精确似然）、r56_phys.py（观测区接触一致性）",
+  "新增 r56_probe.py（数据事实/近重复/时序连续性/kNN 可辨识性）、r56_rank.py（掩码对齐线性探针）、r56_bed*.py（BedPress 质心/3D/配置去重/支撑面不变性）",
+  "修正 r56_train.py 的 distill 检查点被存成 mask_* 覆盖真 mask 权重的缺陷（加 tag）",
+  "修正 r55_bedpress.py 抽帧只取前 200 帧的缺陷（改均匀 subsample）",
+  "更正数据口径：评价实例 13,770，唯一帧 4,590；此前 4,600 为误记",
+  "撤回 R55-B 的『28% oracle 优于全读出 2.3%』与『13.9% 信息门槛』",
+  "记录进程级非确定性：同种子同代码两个进程，mask 折 0 全读出 0.08425/0.08476/0.08489（极差 0.7%）"
+ ],
+ "changes_r58": [
+  "新增 _evidence/r58_smpl.py（SMPL v1.0.0 加载 + numpy/torch LBS，含 chumpy 占位反序列化）",
+  "新增 r58_bed3d2.py（BedPress SMPL 参数 -> 三维关节/网格）、r58_bed3d_eval.py（三维 MPJPE 基准）",
+  "新增 r58_contact.py / r58_contact2.py（网格接触正演 v1/v2）",
+  "新增 r58_pagg.py（后验聚合算子对比）、r58_place.py（任务驱动布局）",
+  "新增 r58_theory.py（边缘化律 var = tr(J Sigma J^T)/K）、r58_mof.py（混合条件流）、r58_e2e.py（端到端边缘化训练）",
+  "r58_e2e.py 内实现可微软解码（argmax detach + 窗口内 softmax 质心），与真实解码误差 0.11 px",
+  "更正口径：center 策略 == 能量 top-k 集合，此前作为两个基线重复计数"
+ ],
+ "changes_r59": [
+  "新增 _evidence/r59_datacheck.py -> r59_out/DATA_CORRUPTION.json（零填充文件核验 9/9）",
+  "新增 _evidence/r59_pimesh.py（PIMesh 逐层忠实重建；含 resnet50/resnet18 容量对照）",
+  "新增 _evidence/r59_pagg2f.py -> r59_out/PAGG_2F.json（聚合算子两折复核）",
+  "新增 _evidence/r59_kcurve.py -> r59_out/THEORY_K.json + KCURVE_f0_b*.npz（1/K 律 + 解码姿态落盘）",
+  "新增 _evidence/r59_theory_sum.py -> r59_out/THEORY_SUMMARY.json（统一量纲汇总）",
+  "新增 _evidence/r59_calib.py -> r59_out/CALIB_f0.json（逐帧后验分散->风险标定律）",
+  "新增 _evidence/R59_RESULTS_2026-11-29.md（结果与更正清单）",
+  "新增 _vendor/PIMesh-main/（从 accepted/TIP_PIMesh/PIMesh_main.tar.gz 独立解包，94 项）",
+  "更正 R58 §4：mode_mean 与 mean 差 <=2.7%（非 <=0.5%）",
+  "更正 R58 §5/§8：K 曲线与 bias 全部重跑落盘；量纲错误（RMS vs 均值）已修"
+ ],
+ "r60": {
+  "scope": "零信息基线 + 信息利用率曲线 + 逐关节结构 + BedPress 核回归超越 + SPAN 否证",
+  "gpu_effective_h": 0.0,
+  "gpu_wait_h": 3.0,
+  "cpu_effective_h": 1.1,
+  "note": "GPU 被外部 Agent 进程占用 15.2–15.9 GB / 16.4 GB 达 3 h；HTB 与 SPAN 的 GPU 训练排队未执行，代码与队列已就绪（r60_queue.sh）"
+ },
+ "r60_continuation": {
+  "scope": "误差结构分解 + 逐关节校准 + 多预算专家组合 + 任务相关子空间 + 1/K 系数更正 + HTB(CPU, 训练不足)",
+  "gpu_effective_h": 0.0,
+  "cpu_effective_h": 1.05,
+  "gpu_wait_h": 4.0,
+  "note": "主队列 r60_queue.sh 在 240 次探针（4.0 h）后按设计 exit 2；全部结果在 CPU 上取得，无阻塞环节"
+ },
+ "r61": {
+  "new_scripts": [
+   "r61_theory_euclid.py",
+   "r61_theory_euclid2.py",
+   "r61_japi.py",
+   "r61_nested.py",
+   "r61_cmp.py",
+   "r61_slp3d.py"
+  ],
+  "new_artifacts": "r61_out/ 下 18 个 json/npz/pt",
+  "protocol_unchanged": "p_b/protocol.py sha256 14678def...3c2",
+  "tests": "120 passed",
+  "cpu_h": 3.18,
+  "gpu_effective_h": 0.01,
+  "gpu_wasted_h": 0.83
+ },
+ "note_r61": "JAPI（关节特异性自适应后验推断，0.82M）：五折 0.0760/0.0654/0.0576/0.0511/0.0475，vs 最优基线 -14.7/-21.7/-23.2/-23.5%（CI 不含 0）。归因：5% 与普通 MoE 持平（0.07521 vs 0.07515），14-100% 相对 MoE -7.0/-13.5/-19.1/-22.9%。严格嵌套校准仅 5% 上 -2.31%。理论：欧氏 1/K 律系数为 (trS-u'Su)/(2||b||)，差分检验 K=8 命中 1.5-2.6%，朴素系数错 2.1-3.0 倍。GPU 被外部进程占用，w=48 容量对照终止。",
+ "note_r62": "① 精修 A/B 在 30 轮收敛后反转（6 轮 -5.4%@k72 -> 30 轮 +2.4%），撤回欠训结论。② 直接观测（先验中心斑块+门控）否证 +19%。③ BedPress 口径校准：R60 的 159.92 为 23 关节口径，同口径复现 159.92±11.79；JAPI3D 161.10（+1.05%，CI[-2.18,4.94]，打平）。④ 1/k 律降级为插值；含偏置收缩 b² 项未获支持。⑤ 三项成立：折外后验收缩（k=1 -1.87%，5/5）、σ 外层 OOF 标定（cov95 0.60-0.71->0.95-0.96，样本外成立）、gchain（k>=20 -1.2%，k=20 5/5）。⑥ nolam 判定实验：后验收缩在 nolam 上 +0.04%，nolam 三折 k=1 均值 +1.40%、fold2 塌回先验 => 收缩是训练稳定器，后验收缩的解释收窄为'修复过度收缩'。⑦ 传感器布局：历史 center 实为能量排序；模型在环 greedy 在 k=3/4/10 显著 -2.6%~-3.0%。⑧ 表示层无任何超过 R61 的增益（-0.2%~-0.9% 随 k 收窄）。",
+ "note_r63": "① 结构先验符号由软覆盖率决定，临界 cov*≈0.24（受控回归斜率 -0.854，P=1.00）。② 预算门控的收益由覆盖率介导：观测驱动逐关节门控与预算门控统计等价（±0.6%）。③ 融合系数 λ=(A-C)/(A+B-2C) 逐关节成立（|Δw|<=0.013）；不可取关节均值当全局标量。④ 方向场监督为低预算正则化（k<=4 -2.6%~-3.4%，k>=20 +0.9%~+4.0%）。⑤ 布局：空间均匀最差（+11%~+28%）；等读出量下 TTA 输给单布局 +50%，R62 结论撤回；贪心不满足子模性（边际 0.0060→0.0025→0.0031）。⑥ 修复 donly/noprior 两个空开关；donly +48%~+97%。⑦ BedPress 13k 只有 13 人且与 311 受试者完全重叠 ⇒ 不做充分训练。⑧ noattn 五折补齐：k=72 +8.34%（5/5 折）。",
+ "note_r64": "① 复现性是并发条件的确定性函数：同条件逐位相同，跨并发差 1.2-5.8%（噪声地板 1.80%）。② 覆盖率门控无法分离辅助监督的收益与损害：k=72 门控恒 0 却损害最大（+9.16%），机制为表示漂移。③ 冻结探针与基线逐位相同（max|Δ|=0）⇒ 方向头不进推理，效应全走主干梯度（需分组裁剪）。④ 推理期方向场投影 τ*=0，全投影 +1.7%~+3.0% ⇒ 方向头无独立信息。⑤ 结论降级：gchain_o/gchain/nochain 的 -0.9%~-1.5% 均 <1× 噪声地板，属未分辨。⑥ noattn 是唯一穿过噪声地板的消融：k=72 +8.36%（5/5，3.9×）。",
+ "note_r65": "① 复现性完整归因：同代码同线程逐位可复现；并发/负载 0 效应；线程数 5->3 为 -0.65~+1.88%；代码版本（+2716 参数）为 -1.44~+2.82%；纯种子 sd 0.46-1.23%（4 种子）⇒ R64 的 1.80% 噪声地板过强。② 参数隔离否证：冻结主干 + 残差适配器零效应（+0.01~+0.03%），10× 容量不变，方向监督更差；k>=10 硬旁路逐位一致。U1 偏差上界为负、U2 σ 样本外 R² 为负 ⇒ 后处理无可用信号。③ 价值可迁移性塌陷：单区域 rho=0.94，有上下文 |S|=2 时 rho=-0.222（top5 重叠 0/5）；训练侧边际饱和到 0.16px 而留出侧 1.23px ⇒ 训练集贪心不可用。④ OOF 价值选点（其它折模型 × 其未见受试者）两折一致：k=1 -4.7/-3.4%、k=3 -4.0/-3.6%、k>=7 -2.8~-6.1%。⑤ 融合损失错配：lambda-w_E 由 +0.245 单调降到 -0.050，欧氏权重每预算都优于单路。⑥ 对 R64 的四条过强表述作了书面更正（见 DECISIONS.json[r65].corrections_to_r64）。",
+ "note_r66": "① 审计出 R65 OOF 存在参数级泄漏（M_f 见过 te_F，占其训练集 24.5-25.9%）；② 用 --inner 严格嵌套模型在同批帧重测并判定是否实质；③ 五折 k<=12 的强基线对照；④ 边际价值失效四通道分解；⑤ 最小读出 k*(eps)。",
+ "date": "2026-12-02",
+ "r71": {
+  "scripts": [
+   "r71_alg.py",
+   "r71_alg4.py",
+   "r71_design.py",
+   "r71_fail.py",
+   "r71_final.py",
+   "r71_ledger.py",
+   "r71_lib.py",
+   "r71_pert.py",
+   "r71_pert_ana.py",
+   "r71_stat.py"
+  ],
+  "artifacts": [
+   "ALG71.json",
+   "ALG71F.json",
+   "STAT71.json",
+   "PERTANA71.json",
+   "DESIGN71.json",
+   "FIN71_f0..4.json",
+   "PERT71_f0..4.json",
+   "FAIL71_f0..4.json"
+  ],
+  "report": "_evidence/R71_RESULTS_2026-12-02.md"
+ },
+ "note_current": "见 note_r72（note / note_previous_revision_summary 为历史条目，未改动）",
+ "note_r72": "R72 是收尾轮：零训练、零新增 JAPI 前向，做四件事。① 跨解码器复核：用闭式岭回归（无注意力/无训练/无先验）在完全相同的 5 折 × 34 布局 × 16 条件上重算四类扰动，5 个特征口径（mean/rich/aug2/aug2_mask/pool）× 3 个 k = 15 个格子，fail/partial = 0.32–0.43（反向）、zeromean−partial = −12.6~−19.6 pp（反向），15/15 全部推翻 R71 的两条机制主张；并证明『线性解码器缺掩码信息』这个替代解释不成立（aug2 与 aug2_mask 逐位相同）。② 126 项针对性终审 0 失败：候选池=设计侧 top-34（与测试侧顶部仅重合 21–31/34）、扰动语义逐条正确、se_re 40 条可重算、成本以 6,174 实际前向为准（R71 文档的 6,220 是混合口径）。③ 口径纠正：ALG71F 的 m 应为 12（非 5），据此撤回 failrob3|fail1 的 +0.232；其余 10 条保持。④ 资产冻结与交付：_release/ 六个文件（ENV/MODEL_INDEX 30 权重/DATA_SPLITS/ASSET_MANIFEST/FIGDATA72/RUNBOOK），交付面 183.9 MB，只登记 sha256 不复制；六份自包含交付文档（PROJECT_OVERVIEW/ALGORITHM_MASTER/VERIFIED_DATA_MASTER/REPRODUCIBILITY/LIMITATIONS_AND_FAILURES/ASSET_MANIFEST）。三档：有效 12 / 探索 6 / 撤回 10。算法开发在此停止；未建仓库、未写论文、未投稿、未突破 SEALED。",
+ "changes_r72": [
+  "新增 _evidence/r72_xdec.py（交叉解码器，5 个特征口径）、r72_xdec_ana.py（§A–§F 分析）、r72_audit.py（126 项终审）、r72_restat.py（m 口径纠正）、r72_pack.py（资产打包）",
+  "新增产物 XDEC72_mean/rich/mean_aug2/mean_aug2_mask/pool.json、XDECANA72.json、AUDIT72.json、RESTAT72.json",
+  "新增 _release/：ENV.json、MODEL_INDEX.json（30 权重 sha256）、DATA_SPLITS.json（102 受试者→折）、ASSET_MANIFEST.json（105 文件）、FIGDATA72.json（F1–F9）、RUNBOOK.sh",
+  "新增六份交付文档（仓库根目录）与 _evidence/R72_RESULTS_2026-12-03.md",
+  "KNOWLEDGE.md 新增 109–116；HANDOFF.md 新增 §11（规则 31–33、#59–62、F51–F54）；STATE.md 新增 R72 段；DECISIONS.json 新增 r72",
+  "冻结：JAPI-V3-I + 严格嵌套 OOF 选点 + 逆向设计工具 + 扰动/失效测量协议 + 统计判定",
+  "退役：ECR/ECR-w、DiffRob(3/6)、plainrob、rob6、rob12、mmr/sumrob、布局集成、TTA、覆盖率硬门控（代码保留为阴性证据）"
+ ],
+ "r72_gates": {
+  "py_compile": "5 files OK",
+  "pytest": "120 passed",
+  "protocol_sha256_prefix": "14678defeb929058",
+  "sealed_untouched": true
+ }
+}

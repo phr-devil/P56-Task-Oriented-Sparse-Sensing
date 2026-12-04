@@ -1,0 +1,254 @@
+# ASSET MANIFEST
+
+**版本**：R72（2026-12-03）· 冻结
+**机器可读版**：`_release/ASSET_MANIFEST.json`（逐文件 sha256）。**本文是人读版，冲突时以 JSON 为准。**
+**校验命令**：见 §7；三段校验（清单完整性 / 划分可重建 / 结论可重算）全部可离线跑。
+
+---
+
+## 0. 交付面总览
+
+| 类别 | 数量 | 体积 | 位置 |
+|---|---|---|---|
+| 代码 | **37** 个 `.py`（30 主线 + 6 依赖 + 1 校验工具） | 0.39 MB | `_evidence/r*.py`、`tools/` |
+| 门禁测试 | **5** 个 `.py`（120 项） | 0.05 MB | `p_b/tests/` |
+| 冻结协议 | 1 个（SEALED） | 21.9 KB | `p_b/protocol.py` |
+| 数据产物 | **36** 个 `.json` | **182.5 MB** | `_evidence/r62_out/` |
+| 模型权重 | **30** 个 `.pt` | **113.6 MB** | `_evidence/r62_out/` |
+| 交付文档 | **6** 份 | 0.31 MB | `<ROOT>/*.md` |
+| 仓库入口文档 | **2** 份 + 2 个目录说明 | 0.05 MB | `README.md`、`AGENTS.md`、`theory/README.md`、`_data_staging/README.md` |
+| 台账 | 3 份 | 0.12 MB | `HANDOFF.md`/`KNOWLEDGE.md`/`STATE.md` |
+| 轮次报告 | **27** 份（R21–R72） | 0.61 MB | `_evidence/R*_RESULTS_*.md` |
+| 机器可读交付 | **7** 个 | 0.13 MB | `_release/` |
+| **合计（清单内）** | **118** 个 | **297.7 MB** | 含 30 权重 113.6 + 36 产物 182.5 + 代码文档 1.6 |
+
+> **不复制大文件**：只登记路径 + sha256。任何拿到本仓库的人可以验证"我手里的文件就是当初产生这些数字的文件"。
+
+---
+
+## 1. `_release/` 六个文件
+
+| 文件 | 大小 | sha256（前 24 位） | 内容 |
+|---|---|---|---|
+| `ENV.json` | 687 B | 每次变\* | python 3.13.14 / numpy 2.5.4 / torch 2.15.0+cpu / 线程纪律 / 平台 |
+| `MODEL_INDEX.json` | 9.0 KB | 稳定 `44966b1279c4e020…` | **30 个权重**的路径、角色、折号、参数、sha256 |
+| `DATA_SPLITS.json` | 5.9 KB | 稳定 `7079bf7b0afbc22c…` | 受试者→折完整划分、各折帧数、数据 sha256 |
+| `FIGDATA72.json` | 61.3 KB | 稳定 `196c002fe27cddda…` | **F1–F9 十张图**的数据（可直接画） |
+| `ASSET_MANIFEST.json` | 21.1 KB | 每次变\* | 逐文件 sha256 总清单（**权威**） |
+| `RUNBOOK.sh` | 1.5 KB | 稳定 `20790f8153c4c59d…` | 最短复现路径（bash） |
+
+\* `ENV.json` 与 `ASSET_MANIFEST.json` 内含 `generated` 时间戳，**每跑一次 `r72_pack.py` 就变**。
+校验它们请用**文件内的 `generated` 时间戳**，不要去比对上一版的哈希。其余四个文件是确定性的。
+
+---
+
+## 2. 模型权重（30 个）
+
+| 类别 | 文件名模式 | 数量 | 帧数 | 用途 |
+|---|---|---|---|---|
+| 主线 | `JAPI3_m_f{F}s0.pt` | 5 | 全折训练帧 | 主表（FINAL67 / KSTAR66） |
+| 评估侧 | `JAPI3_rep_m_f{F}.pt` | 5 | 2,000 | R70–R72 全部评估读数 |
+| 内层严格嵌套 | `JAPI3_sn_f{F}i{j}.pt` | 20 | 400/组 | 设计侧选点（5 折 × 4 组） |
+
+- 参数 **926,889**（JAPI-V3-I，`ionly` + refine 0）
+- 合计 **113,621,630 B**（约 3.79 MB/个）
+- 首个文件示例：`_evidence/r62_out/JAPI3_m_f0s0.pt` sha256 前缀 `92a415f114400fb7`
+- **R71/R72 零训练**：本轮未新增任何权重
+
+**不属于交付集**：`_evidence/r62_out/` 下另有 **93 个消融权重**（`ablate` ≠ none），只在复现消融时用，不登记进 `MODEL_INDEX.json`。
+
+---
+
+## 3. 代码（37 个）
+
+| 组 | 文件 | 用途 |
+|---|---|---|
+| 主线训练/评估 | `r63_japi3.py`、`r63_audit.py`、`r63_flip.py`、`r63_layout.py` | JAPI-V3-I 定义、消融、链门控、布局 |
+| OOF 与选点 | `r65_oof.py`、`r66_oof2.py`、`r67_sel.py`、`r67_final.py` | 嵌套 OOF、贪心选点、权威数字 |
+| 可靠性/扰动（R68–R71） | `r68_lib.py`、`r68_pool.py`、`r68_valid.py`、`r69_eval.py`、`r70_lib.py`、`r70_sig.py`、`r71_lib.py`、`r71_final.py`、`r71_pert.py`、`r71_fail.py`、`r71_alg.py`、`r71_alg4.py`、`r71_stat.py`、`r71_pert_ana.py`、`r71_design.py`、`r71_ledger.py` | 四类原语、真实失效、同成本竞争、统计判定、设计工具、成本台账 |
+| **R72 新增** | `r72_xdec.py`、`r72_xdec_ana.py`、`r72_audit.py`、`r72_restat.py`、`r72_pack.py` | 交叉解码器、针对性终审、m 口径纠正、资产打包 |
+
+**依赖闭包（6 个，R73 补齐）**：`r55_data.py`、`r55_models.py`、`r55_sparse.py`、`r56_lib.py`、`r65_layout.py`、`r69_lib.py`。
+R72 定稿时只登记 30 个脚本，缺这 6 个就无法 `import`。现由 `r72_pack.py::_py_deps()` 按 import 图**自动**补齐（不再靠手工名单）。
+复核方式：`python tools/verify_release.py`（会打印清单覆盖数），或见 `AGENTS.md` §9 的闭包检查片段。期望结果 `missing deps: none`。
+
+---
+
+## 4. 数据产物（36 个）
+
+| 文件 | 内容 | 生成脚本 |
+|---|---|---|
+| `E69_f{0..4}.json` ×5 | 候选池 + 两端标称/共模 | `r69_eval.py` |
+| `FIN71_f{0..4}.json` ×5 | DiffRob 终验 13 条件 | `r71_final.py` |
+| `PERT71_f{0..4}.json` ×5 | 四类扰动 16 布局 | `r71_pert.py` |
+| `FAIL71_f{0..4}.json` ×5 | 真实失效 3 条件 | `r71_fail.py` |
+| `ALG71.json` | 9 方法 × 5 轴同成本竞争 | `r71_alg.py` |
+| `ALG71F.json` | 失效轴竞争 | `r71_alg4.py` |
+| `STAT71.json` | 平行性/敏感性/MDD-TOST/迁移/可改善空间 | `r71_stat.py` |
+| `PERTANA71.json` | 四类扰动分解与排序一致性 | `r71_pert_ana.py` |
+| `DESIGN71.json` | 逆向设计工具定稿表 | `r71_design.py` |
+| `RESTAT72.json` | m 口径纠正后的显著性 | `r72_restat.py` |
+| `AUDIT72.json` | **126 项**针对性终审 | `r72_audit.py` |
+| `XDEC72_mean.json` | 交叉解码器（区均值） | `r72_xdec.py` |
+| `XDEC72_rich.json` | 交叉解码器（均值/最大/标准差） | 同上 |
+| `XDEC72_mean_aug2.json` | + 训练期随机丢槽增广 | 同上 |
+| `XDEC72_mean_aug2_mask.json` | + 每槽读数指示位 | 同上 |
+| `XDEC72_pool.json` | 区内 4×2 分块池化 | 同上 |
+| `XDECANA72.json` | 交叉解码器分析（§A–§F） | `r72_xdec_ana.py` |
+| `THEORY68.json` | MDD/TOST/δ 恒等式 | `r68_*.py` |
+| `KSTAR66.json` | k\*(ε) 经验表 | `r66_*` |
+| `FINAL67.json` | R67 唯一权威数字源 | `r67_final.py` |
+
+**最大三个**：`XDEC72_pool.json` / `XDEC72_rich.json` / `XDEC72_mean_aug2_mask.json`，各 **31.8 MB**。
+若要减体积，删掉三个 `XDEC72_*` 大文件不影响任何**已发布数字**（它们只被 `r72_xdec_ana.py` 读）。
+
+---
+
+## 5. 数据与权重的关系图
+
+```
+slp_cache.npz (30,194,068 B, sha256 f1d9708870ee…)
+   │  folds(5, seed=0)  ← 受试者置换后 perm[F::5]
+   ├─ 测试折（21/21/20/20/20 人，2,835 帧） ── 前 2000 帧 ──> JAPI3_rep_m_f{F}.pt ──> 评估侧全部读数
+   └─ 训练折（81/81/82/82/82 人） ── inner_groups(4 组) ──> JAPI3_sn_f{F}i{j}.pt ──> 设计侧选点
+                                        └─ 全训练折 ──> JAPI3_m_f{F}s0.pt ──> 主表 FINAL67/KSTAR66
+```
+
+**关键约束**：设计侧与评估侧的受试者**不交叠**（内层留出 ⊆ 训练折）；帧索引亦不交叠。`AUDIT72.json` F 组逐折验证。
+
+---
+
+## 6. 版本与时间线
+
+| 版本 | 日期 | 净增量 | 报告 |
+|---|---|---|---|
+| R63 | 2026-11-30 | JAPI-V3-I 定稿，架构冻结 | `R63_RESULTS` |
+| R66 | 2026-12-01 | k\*(ε)、1/k 律、内层嵌套代价 | `R66_RESULTS` |
+| R67 | 2026-12-01 | **唯一权威数字源** `FINAL67.json` | `R67_RESULTS` |
+| R68 | 2026-12-01 | MDD/TOST 口径、ECR 尝试 | `R68_RESULTS` |
+| R69 | 2026-12-02 | 候选池 + 两端标称 | `R69_RESULTS` |
+| R70 | 2026-12-02 | 四类扰动、两轴假设 | `R70_RESULTS` |
+| R71 | 2026-12-02 | **否证 DiffRob**、四类原语、同成本竞争 | `R71_RESULTS` |
+| **R72** | **2026-12-03** | **交叉解码器否证 X1/X2、126 项终审、m 口径撤销 1 条、六份交付文档、`_release/`** | `R72_RESULTS_2026-12-03.md` |
+
+**冻结标记**：
+- `p_b/protocol.py` sha256 = `14678defeb9290586495c8b997f14a580ff235250de347860a9c046d99deb3c2`（**SEALED，不得修改**）
+- `p_b/tests` **120 passed**
+- `p_b/CODE_VERSION.json[revision]` = `R72`
+
+---
+
+## 7. 校验（三段）
+
+### 段 1｜清单完整性
+
+```bash
+cd <ROOT>
+python - <<'PY'
+import json, hashlib
+m = json.load(open('_release/ASSET_MANIFEST.json', encoding='utf-8'))
+bad = n = 0
+for g in ('code','tests','artifacts','docs','reports'):
+    for f in m[g]:
+        n += 1
+        h = hashlib.sha256(open(f['path'],'rb').read()).hexdigest()
+        if h != f['sha256']:
+            print('MISMATCH', f['path']); bad += 1
+print('checked', n, 'bad', bad)
+PY
+```
+
+期望：`checked 118 bad 0`（**37** + 5 + 36 + **13** + **27**）。
+
+### 段 2｜划分可重建
+
+```bash
+python - <<'PY'
+import json
+d = json.load(open('_release/DATA_SPLITS.json', encoding='utf-8'))
+allsub = [s for f in d['folds'].values() for s in f['test_subjects']]
+print('slots', len(allsub), 'unique', len(set(allsub)))
+PY
+```
+
+期望：`slots 102 unique 102`。
+
+### 段 3｜结论可重算
+
+```bash
+cd _evidence && python -u r72_audit.py     # 126 项逐条重算
+```
+
+期望：`126 / 0 失败`。
+
+---
+
+## 8. 已知不完整处（如实登记）
+
+| # | 项 | 影响 | 处置 |
+|---|---|---|---|
+| 1 | ~~只登记 30 个主代码，缺 6 个依赖模块~~ | ~~裸机复现无法 import~~ | **R73 已修**：`r72_pack.py` 按 import 图自动补闭包，现 37 个，`missing deps: none` |
+| 2 | 93 个消融权重未登记 | 只能复现主结论，不能复现消融表 | 有意为之（体积） |
+| 3 | 原始 SLP 数据不在仓库 | 需自行按许可获取 | 见 `REPRODUCIBILITY` §3 |
+| 4 | `R72_RESULTS_2026-12-03.md` 与本文的生成/打包有先后依赖 | `reports`/`docs` 段会短暂过期 | 已解决：最后一次打包在两者写完之后运行（`reports`=27、`docs`=13） |
+| 5 | 六份 `.md` 与 `README`/`AGENTS` 在打包时刚写完 | `docs` 段的 sha256 会随最后一次编辑变化 | 最终交付前必须**重跑 pack** |
+| 6 | `_release/REPO_MANIFEST.json` 不登记自己 | 无法用清单校验清单自身 | 有意为之（自引用会让 sha256 永远对不上）；用 `git ls-files` 与文件内 `generated` 交叉验证 |
+
+> **交付前最后一步永远是**：`cd _evidence && python -u r72_pack.py && cd .. && python tools/build_manifest.py`，
+> 然后跑 §7 段 1 校验（或直接 `python tools/verify_release.py`）。
+
+---
+
+## 9. 仓库面（R73 · GitHub 交付）
+
+前面 §0–§8 描述的是**交付面**（R72 冻结时人工核定的有效资产，118 个）。
+本节描述**仓库面**——`git ls-files` 实际收录的每一个文件，由 `tools/build_manifest.py` 机器生成，
+逐项 sha256 写在 `_release/REPO_MANIFEST.json`。
+
+| 项 | 值 |
+|---|---|
+| 受版本控制文件 | **506** 个 |
+| 总体积 | **301.4 MB** |
+| 分层 | **frozen 118**（交付面）/ **history 384**（历史证据）/ **support 3**（LICENSE、requirements、.gitignore） |
+| 最大单文件 | 31.8 MB（`XDEC72_{mean,rich,pool,mean_aug2,mean_aug2_mask}.json`） |
+| 单文件上限 | 远低于 GitHub 100 MB 硬限，**不需要 Git LFS** |
+
+### 9.1 仓库 = 交付面 + 历史证据
+
+| 组成 | 文件数 | 说明 |
+|---|---|---|
+| 交付面（§0 的 118 个） | 118 | 与 `ASSET_MANIFEST.json` 完全一致 |
+| `_evidence/*.py` 的其余部分 | 314 | R6–R62 的探索/失败/退役脚本，**保留作阴性证据**，不进 manifest 但可读 |
+| 根目录历史文档 | 45 | `A0_*` / `H8_REVIEW_*` / `G4_*` 等 R20 前的立项与门禁记录 |
+| 仓库支撑 | 3 | `LICENSE`（MIT）、`requirements.txt`、`.gitignore` |
+
+**为什么把 336 个脚本全传**：退役方法与失败轮次是**可引用的证据**（`LIMITATIONS_AND_FAILURES.md` §4）。
+删掉它们，读者无法核验"这条真的试过并且失败了"。代价只有 3.5 MB。
+
+### 9.2 明确**没有**进仓库的东西
+
+| 路径 | 体积 | 原因 |
+|---|---|---|
+| `_data_staging/` | 1.3 GB | 第三方数据，许可只覆盖非商业科研；只留 `README.md` |
+| `_gpu/` | 4.8 GB | 本地 venv（含 CUDA DLL），与复现无关；项目本身不需要 GPU |
+| `_evidence/r55_out/`、`r56_out/`、`r61_out/` | 3.2 GB | 早期训练仓库 |
+| `_evidence/r62_out/` 的其余 93 个 `.pt` + 404 个 `.json` | ≈ 1.4 GB | 消融权重与中间件，只保留 30 权重 + 36 产物 |
+| `_runs/`、`_runs_R60/`、`_vendor/` | 383 MB | 训练临时目录与第三方源码镜像 |
+| `_evidence/*.log`、`*.txt` | 6.1 MB | 运行日志（含本机路径），信息已在轮次报告中 |
+| `.workbuddy/` | — | 本地工具状态 |
+
+### 9.3 与 R72 清单的差异（本轮唯一实质改动）
+
+| 项 | R72 | R73 | 原因 |
+|---|---|---|---|
+| `code` | 30 | **37** | 补 6 个 import 依赖 + `tools/verify_release.py` |
+| `docs` | 9 | **13** | 新增 `README.md`、`AGENTS.md`、`theory/README.md`、`_data_staging/README.md` |
+| 清单总数 | 107 | **118** | — |
+| `REPRODUCIBILITY.md` §3.3 | 键名 `P/Y/sid`（错） | `P/J/V/sid/cov/frm/site`（实测） | 与 `r55_data.SLP.__init__` 对齐 |
+| 数据目录名 | 大小写混用 | 统一小写 `_data_staging/` | Linux 上会分裂成两个目录 |
+
+除上述五项，**没有改动任何数字、协议、权重或产物**。
+
+---
+
+**本文件最后更新**：2026-12-04（R73 GitHub 交付）· 数字以 `_release/ASSET_MANIFEST.json` 与 `_release/REPO_MANIFEST.json` 为准

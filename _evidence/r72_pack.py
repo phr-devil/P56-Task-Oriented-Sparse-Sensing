@@ -1,0 +1,435 @@
+# -*- coding: utf-8 -*-
+r"""R72 · 资产打包与图表数据（只建索引，不复制大文件）。
+
+产出 `_release/`：
+  ENV.json            运行环境（python / numpy / torch / 线程 / 平台）
+  MODEL_INDEX.json    权威权重索引（30 个：5 主线 + 5 评估 + 20 内层严格嵌套）
+  DATA_SPLITS.json    受试者→折 的完整划分（可据此重建 5 折）+ 数据文件 sha256
+  ASSET_MANIFEST.json 全部交付资产：代码 / 模型 / 数据 / 证据产物，逐项 sha256
+  FIGDATA72.json      论文图表数据（每张图一个可直接画的表）
+  RUNBOOK.sh          最短复现路径
+
+原则：**不复制** 500 MB 权重与 1.6 GB 产物，只记录路径 + 校验；任何拿到本仓库的人
+可以用 sha256 验证"我手里的文件就是当初产生这些数字的文件"。
+"""
+import ast
+import hashlib
+import json
+import os
+import platform
+import sys
+import time
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+DEST = os.path.join(HERE, "r62_out")
+REL = os.path.join(ROOT, "_release")
+
+FOLDS = [0, 1, 2, 3, 4]
+
+
+def jl(p):
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def jd(p, o):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(o, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, p)
+
+
+def sha(p, blocks=1 << 20):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        while True:
+            b = f.read(blocks)
+            if not b:
+                break
+            h.update(b)
+    return h.hexdigest()
+
+
+def rel(p):
+    return os.path.relpath(p, ROOT).replace("\\", "/")
+
+
+def entry(p, role, extra=None):
+    e = {"path": rel(p), "role": role, "size": os.path.getsize(p), "sha256": sha(p)}
+    if extra:
+        e.update(extra)
+    return e
+
+
+# ---------------------------------------------------------------- ENV
+def env():
+    import importlib.metadata as md
+    pkgs = {}
+    for nm in ("numpy", "torch", "scipy", "pandas", "scikit-learn", "matplotlib"):
+        try:
+            pkgs[nm] = md.version(nm)
+        except Exception:
+            pkgs[nm] = None
+    o = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S"),
+         "python": sys.version.split()[0], "platform": platform.platform(),
+         "machine": platform.machine(), "processor": platform.processor(),
+         "cpu_count": os.cpu_count(), "packages": pkgs,
+         "threads": "所有评估脚本用 --threads 4~5；并发峰值 3 进程 × 5 线程 = 14（纪律上限）",
+         "device": "CPU only（R63 起；无 GPU 依赖，无 CUDA 调用）",
+         "note": "线程数与代码版本会改变浮点归约顺序（HANDOFF §3.7）；同结论比较必须同线程数"}
+    jd(os.path.join(REL, "ENV.json"), o)
+    print("ENV.json  python %s  numpy %s  torch %s" % (o["python"], pkgs["numpy"], pkgs["torch"]))
+
+
+# ---------------------------------------------------------------- MODELS
+def models():
+    rows = []
+    roles = []
+    for F in FOLDS:
+        roles.append(("JAPI3_m_f%ds0.pt" % F, "main", F))
+        roles.append(("JAPI3_rep_m_f%d.pt" % F, "eval_model(R71/R70 评估侧)", F))
+        for j in range(4):
+            roles.append(("JAPI3_sn_f%di%d.pt" % (F, j), "inner_strict(设计侧)", F))
+    for nm, role, F in roles:
+        p = os.path.join(DEST, nm)
+        if not os.path.exists(p):
+            print("  缺失：%s" % nm)
+            continue
+        meta = {}
+        js = p[:-3] + ".json"
+        if os.path.exists(js):
+            try:
+                m = jl(js)
+                for k in ("params", "fold", "seed", "epochs", "ablate", "refine", "threads"):
+                    if k in m:
+                        meta[k] = m[k]
+            except Exception:
+                pass
+        rows.append(entry(p, role, dict(meta, fold=F)))
+    o = {"n": len(rows), "params_main": 926889, "arch": "JAPI-V3-I (ionly, refine 0)",
+         "grid": "72 区 = 12 行 × 6 列", "files": rows,
+         "note": "R71/R72 全部为**零训练**复用；本轮未新增任何权重"}
+    jd(os.path.join(REL, "MODEL_INDEX.json"), o)
+    print("MODEL_INDEX.json  %d 个权重" % len(rows))
+
+
+# ---------------------------------------------------------------- DATA
+def data():
+    import r56_lib as L
+    ds = L.Data()
+    npz = os.path.join(ROOT, "_data_staging", "R55", "slp_cache.npz")
+    folds = {}
+    allsub = []
+    for F in FOLDS:
+        tr, te = ds.folds(5, 0)[F]
+        s_te = sorted(int(x) for x in np.unique(ds.sid[te]))
+        s_tr = sorted(int(x) for x in np.unique(ds.sid[tr]))
+        folds[str(F)] = {"test_subjects": s_te, "train_subjects": s_tr,
+                         "n_test_frames": int(len(te)), "n_train_frames": int(len(tr))}
+        allsub += s_te
+    o = {"dataset": "SLP（卧床压力 → 14 关节），本地缓存 _data_staging/R55/slp_cache.npz",
+         "n_records": int(ds.n), "n_subjects": int(len(np.unique(ds.sid))),
+         "grid": [192, 84], "regions": [12, 6], "n_regions": 72,
+         "joints": 14, "diag_px": 209.57,
+         "fold_rule": "SLP.folds(k=5, seed=0)：受试者随机置换后 perm[f::5] 为测试折",
+         "folds": folds,
+         "subject_coverage": {"n_test_subject_slots": len(allsub),
+                              "n_unique": len(set(allsub))},
+         "data_sha256": sha(npz) if os.path.exists(npz) else None,
+         "data_size": os.path.getsize(npz) if os.path.exists(npz) else None,
+         "license_note": "SLP 允许非商业科研使用（项目 55 r24 审计）；本仓库不重新分发原始数据"}
+    jd(os.path.join(REL, "DATA_SPLITS.json"), o)
+    print("DATA_SPLITS.json  %d 受试者 · 5 折 · 测试折人数 %s"
+          % (o["n_subjects"], [len(folds[str(F)]["test_subjects"]) for F in FOLDS]))
+
+
+# ---------------------------------------------------------------- MANIFEST
+CODE_GROUPS = [
+    ("主线训练/评估", ["r63_japi3.py", "r63_audit.py", "r63_flip.py", "r63_layout.py"]),
+    ("OOF 与选点", ["r65_oof.py", "r66_oof2.py", "r67_sel.py", "r67_final.py"]),
+    ("可靠性/扰动（R68–R71）", ["r68_lib.py", "r68_pool.py", "r68_valid.py", "r69_eval.py",
+                        "r70_lib.py", "r70_sig.py", "r71_lib.py", "r71_final.py",
+                        "r71_pert.py", "r71_fail.py", "r71_alg.py", "r71_alg4.py",
+                        "r71_stat.py", "r71_pert_ana.py", "r71_design.py", "r71_ledger.py"]),
+    ("R72 新增", ["r72_xdec.py", "r72_xdec_ana.py", "r72_audit.py", "r72_restat.py",
+                "r72_pack.py"]),
+]
+ART = [
+    ("E69_f%d.json", "候选池 + 两端标称/共模（R69，5 折）"),
+    ("FIN71_f%d.json", "DiffRob 终验 13 条件（R71，5 折）"),
+    ("PERT71_f%d.json", "四类扰动 16 布局（R71，5 折）"),
+    ("FAIL71_f%d.json", "真实失效 3 条件（R71，5 折）"),
+    ("ALG71.json", "9 方法 × 5 轴同成本竞争"),
+    ("ALG71F.json", "失效轴竞争"),
+    ("STAT71.json", "平行性/敏感性/MDD-TOST/迁移/可改善空间"),
+    ("PERTANA71.json", "四类扰动分解与排序一致性"),
+    ("DESIGN71.json", "逆向设计工具定稿表"),
+    ("RESTAT72.json", "m 口径纠正后的显著性（R72）"),
+    ("AUDIT72.json", "126 项针对性终审（R72）"),
+    ("XDEC72_mean.json", "交叉解码器（线性，区均值）全部读数"),
+    ("XDEC72_rich.json", "交叉解码器（线性，均值/最大/标准差）全部读数"),
+    ("XDEC72_mean_aug2.json", "交叉解码器（区均值 + 训练期随机丢槽增广）"),
+    ("XDEC72_mean_aug2_mask.json", "交叉解码器（增广 + 每槽读数指示位）"),
+    ("XDEC72_pool.json", "交叉解码器（区内 4×2 分块池化，8 维/区）"),
+    ("XDECANA72.json", "交叉解码器分析（R72）"),
+    ("THEORY68.json", "MDD/TOST/δ 恒等式"),
+    ("KSTAR66.json", "k*(ε) 经验表"),
+    ("FINAL67.json", "R67 唯一权威数字源"),
+]
+
+
+def _py_deps(seed):
+    """补全 seed 的本地 import 闭包（只看 _evidence/ 与 p_b/ 下的 .py）。
+
+    R72 定稿时 ASSET_MANIFEST 只登记了 30 个脚本，但其中 5 个依赖
+    r55_data / r55_models / r55_sparse / r56_lib / r69_lib —— 缺它们无法运行。
+    这里按 import 图自动补齐，避免手工名单再漏。
+    """
+    local = {}
+    for d in (HERE, os.path.join(ROOT, "p_b")):
+        if not os.path.isdir(d):
+            continue
+        for fn in os.listdir(d):
+            if fn.endswith(".py"):
+                local.setdefault(fn[:-3], os.path.join(d, fn))
+    def _key(q):
+        return os.path.normcase(os.path.abspath(q))
+
+    abs_seed = [q if os.path.isabs(q) else os.path.join(ROOT, q) for q in seed]
+    have = {_key(q) for q in abs_seed}
+    stack = list(abs_seed)
+    extra = []
+    while stack:
+        p = stack.pop()
+        try:
+            tree = ast.parse(open(p, encoding="utf-8").read())
+        except Exception:
+            continue
+        for n in ast.walk(tree):
+            names = []
+            if isinstance(n, ast.Import):
+                names = [a.name.split(".")[0] for a in n.names]
+            elif isinstance(n, ast.ImportFrom) and n.module and n.level == 0:
+                names = [n.module.split(".")[0]]
+            for nm in names:
+                q = local.get(nm)
+                if q and _key(q) not in have:
+                    have.add(_key(q))
+                    stack.append(q)
+                    extra.append(q)
+    return extra
+
+
+def manifest():
+    code = []
+    for grp, files in CODE_GROUPS:
+        for nm in files:
+            p = os.path.join(HERE, nm)
+            if os.path.exists(p):
+                code.append(entry(p, grp))
+    for p in _py_deps([e["path"] for e in code]):
+        code.append(entry(p, "依赖库（被上述脚本 import，R73 补齐）"))
+    proto = os.path.join(ROOT, "p_b", "protocol.py")
+    code.append(entry(proto, "冻结协议（sha256 不可变）"))
+    tools_py = os.path.join(ROOT, "tools", "verify_release.py")
+    if os.path.exists(tools_py):
+        code.append(entry(tools_py, "交付校验工具"))
+    tests = []
+    for nm in sorted(os.listdir(os.path.join(ROOT, "p_b", "tests"))):
+        if nm.endswith(".py"):
+            tests.append(entry(os.path.join(ROOT, "p_b", "tests", nm), "门禁测试"))
+    art = []
+    for pat, role in ART:
+        if "%d" in pat:
+            for F in FOLDS:
+                p = os.path.join(DEST, pat % F)
+                if os.path.exists(p):
+                    art.append(entry(p, role))
+        else:
+            p = os.path.join(DEST, pat)
+            if os.path.exists(p):
+                art.append(entry(p, role))
+    docs = []
+    for nm in ("PROJECT_OVERVIEW.md", "ALGORITHM_MASTER.md", "VERIFIED_DATA_MASTER.md",
+               "REPRODUCIBILITY.md", "LIMITATIONS_AND_FAILURES.md", "ASSET_MANIFEST.md",
+               "HANDOFF.md", "KNOWLEDGE.md", "STATE.md",
+               "README.md", "AGENTS.md",
+               os.path.join("theory", "README.md"),
+               os.path.join("_data_staging", "README.md")):
+        p = os.path.join(ROOT, nm)
+        if os.path.exists(p):
+            docs.append(entry(p, "交付文档"))
+    res = []
+    for p in sorted(os.listdir(HERE)):
+        if p.startswith("R") and "_RESULTS_2026-" in p and p.endswith(".md"):
+            res.append(entry(os.path.join(HERE, p), "轮次报告"))
+    o = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S"), "root": rel(ROOT),
+         "counts": {"code": len(code), "tests": len(tests), "artifacts": len(art),
+                    "docs": len(docs), "reports": len(res)},
+         "code": code, "tests": tests, "artifacts": art, "docs": docs, "reports": res,
+         "verify": "python -c \"import json,hashlib,os;m=json.load(open('_release/ASSET_MANIFEST.json'));"
+                   "[print(f['path'], hashlib.sha256(open(f['path'],'rb').read()).hexdigest()==f['sha256']) "
+                   "for g in ('code','tests','artifacts','docs','reports') for f in m[g]]\""}
+    jd(REL + "/ASSET_MANIFEST.json", o)
+    print("ASSET_MANIFEST.json  代码 %d · 测试 %d · 产物 %d · 文档 %d"
+          % (len(code), len(tests), len(art), len(docs)))
+
+
+# ---------------------------------------------------------------- FIGDATA
+def figdata():
+    out = {}
+    P = jl(os.path.join(DEST, "PERTANA71.json"))
+    A = jl(os.path.join(DEST, "ALG71.json"))
+    AF = jl(os.path.join(DEST, "ALG71F.json"))
+    S = jl(os.path.join(DEST, "STAT71.json"))
+    D = jl(os.path.join(DEST, "DESIGN71.json"))
+    R = jl(os.path.join(DEST, "RESTAT72.json"))
+
+    # F1 四类扰动的量级（k=12, m=6）
+    out["F1_class_magnitude"] = {
+        "x": ["whole(移全部)", "partial(移一半,同向)", "zeromean(移一半,净零)", "failure(丢一半)"],
+        "y": [P["summary"]["whole"]["mean"], P["summary"]["partial"]["mean"],
+              P["summary"]["zeromean"]["mean"], P["summary"]["fail_h"]["mean"]],
+        "sd": [P["summary"]["whole"]["sd"], P["summary"]["partial"]["sd"],
+               P["summary"]["zeromean"]["sd"], P["summary"]["fail_h"]["sd"]],
+        "n": 30, "unit": "%Δ vs 标称", "src": "PERTANA71.json[summary]"}
+
+    # F2 两族风险的散点（whole vs failure，逐布局）
+    sc = {"whole": [], "fail": [], "layout": []}
+    for r in P.get("rows", []):
+        if r.get("whole") is not None and r.get("fail_h") is not None:
+            sc["whole"].append(r["whole"])
+            sc["fail"].append(r["fail_h"])
+            sc["layout"].append(r.get("layout"))
+    out["F2_axis_scatter"] = dict(sc, rho=P["order_corr"][P["order_keys"].index("whole")][
+        P["order_keys"].index("fail_h")], src="PERTANA71.json[rows/order_corr]")
+
+    # F3 同成本竞争（Δ vs nomopt）
+    ax = ["common", "diff_sel", "diff_unseen", "zeromean", "nom"]
+    out["F3_algorithm"] = {
+        "methods": list(A["method"].keys()),
+        "axes": ax,
+        "delta": {m: [A["method"][m].get(a) for a in ax] for m in A["method"]},
+        "cost_fwd": A.get("cost"),
+        "sig": {k: {"mu": v.get("mu"), "mdd": v.get("mdd_re"), "ci": v.get("ci_cluster"),
+                    "verdict": R["ALG71"].get(k, {}).get("verdict")}
+                for k, v in A["sig"].items() if v.get("se_re") is not None},
+        "src": "ALG71.json + RESTAT72.json"}
+
+    # F4 选择-评估耦合
+    out["F4_coupling"] = {
+        "note": "同一方法在『与选择条件重合』与『未见规则』两列上的差 = 耦合的量",
+        "rows": [{"method": m, "diff_sel": A["method"][m].get("diff_sel"),
+                  "diff_unseen": A["method"][m].get("diff_unseen")}
+                 for m in A["method"]],
+        "alt_vs_blk_r": S["parallel"]["alt_vs_blk"]["pearson"],
+        "src": "ALG71.json[method] + STAT71.json[parallel]"}
+
+    # F5 设计工具满足率（只画**实测过**的 ε：14 与 16；其余 ε 无逐候选库）
+    ks = [e for e in D["eps"] if ("sat%d" % int(e)) in D["rows"][0]]
+    out["F5_design_satisfaction"] = {
+        "eps": ks,
+        "rows": [{"method": r["method"],
+                  "sat": [r.get("sat%d" % int(e)) for e in ks]} for r in D["rows"]],
+        "note": "ε=12/13/15/18 无逐候选库（需要重新扫候选池），本图不含",
+        "src": "DESIGN71.json[rows]"}
+
+    # F6 显著性森林
+    out["F6_forest"] = [{"label": k, "mu": v["mu"], "lo": v["ci_cluster"][0],
+                         "hi": v["ci_cluster"][1], "mdd": v["mdd_re"],
+                         "verdict": R["ALG71"].get(k, {}).get("verdict")}
+                        for k, v in A["sig"].items()
+                        if v.get("se_re") not in (None, 0) and v.get("ci_cluster")]
+    out["F6_forest_fail"] = [{"label": k, "mu": v["mu"], "mdd_m12": v["mdd_re_m12"],
+                              "verdict": v["verdict"]}
+                             for k, v in R["ALG71F"].items() if not v.get("degenerate")]
+
+    # F7 交叉解码器（若已跑）
+    xp = os.path.join(DEST, "XDECANA72.json")
+    if os.path.exists(xp):
+        XA = jl(xp)
+        out["F7_cross_decoder"] = {
+            "magnitude": XA["q1_magnitude"],
+            "transfer": XA["q2_transfer"],
+            "selection": {k: {m: v.get(m) for m in ("nomopt", "plainrob", "partialrob",
+                                                    "failrob", "rob6")}
+                          for k, v in XA["q3_selection"].items()},
+            "src": "XDECANA72.json"}
+
+    # F8 次可加（来自 R71 §3.3 / MODEL70）
+    out["F8_subadditive"] = {
+        "m": [2, 3, 6, 11],
+        "measured_D": [2.22, 3.14, 5.07, 6.41],
+        "first_order_D": [3.10, 4.80, 9.44, 16.99],
+        "r2_first_order_D": [0.053, -0.770, -4.849, -19.155],
+        "src": "R71_RESULTS §3.3（原始读数 E69/CTXANA70）"}
+
+    # F9 k*(ε)（R66）
+    kp = os.path.join(DEST, "KSTAR66.json")
+    if os.path.exists(kp):
+        out["F9_kstar"] = jl(os.path.join(DEST, "KSTAR66.json"))
+    jd(os.path.join(REL, "FIGDATA72.json"), out)
+    print("FIGDATA72.json  %d 张图的数据" % len(out))
+
+
+# ---------------------------------------------------------------- RUNBOOK
+def runbook():
+    txt = """#!/usr/bin/env bash
+# R72 RUNBOOK — 最短复现路径（CPU，零训练）
+# 前置：python 3.13 + numpy/torch；数据在 _data_staging/R55/slp_cache.npz；
+#       权重在 _evidence/r62_out/（见 _release/MODEL_INDEX.json）。
+set -e
+cd "$(dirname "$0")/../_evidence"
+
+# 0) 门禁（必须先过）
+python -m py_compile r7*.py && (cd ../ && pytest p_b/tests -q)
+python - <<'PY'
+import hashlib;print(hashlib.sha256(open('../p_b/protocol.py','rb').read()).hexdigest())
+PY
+
+# 1) 候选池与两端标称（R69）—— 若已有 E69_f*.json 可跳过
+#    python r69_eval.py --folds 0 --ks 4,8,12,16 --threads 5
+
+# 2) DiffRob 终验 / 四类扰动 / 真实失效（R71；每折 408/112/102 次前向）
+for f in 0 1 2 3 4; do python -u r71_final.py --fold $f --k 4 --threads 5; done
+for f in 0 1 2 3 4; do python -u r71_pert.py  --fold $f --threads 4;     done
+for f in 0 1 2 3 4; do python -u r71_fail.py  --fold $f --threads 4;     done
+
+# 3) 汇总（零前向）
+python -u r71_alg.py && python -u r71_alg4.py && python -u r71_stat.py
+python -u r71_pert_ana.py && python -u r71_design.py
+
+# 4) R72 交叉解码器（零 JAPI 前向，纯线性代数，约 5 分钟）
+python -u r72_xdec.py --folds 0,1,2,3,4 --ks 4,8,12 --feats mean
+python -u r72_xdec.py --folds 0,1,2,3,4 --ks 4,8,12 --feats rich
+python -u r72_xdec_ana.py
+
+# 5) R72 终审与口径纠正
+python -u r72_restat.py && python -u r72_audit.py
+
+# 6) 资产清单（重新生成 sha256）
+python -u r72_pack.py
+"""
+    p = os.path.join(REL, "RUNBOOK.sh")
+    with open(p, "w", encoding="utf-8", newline="\n") as f:
+        f.write(txt)
+    print("RUNBOOK.sh")
+
+
+def main():
+    os.makedirs(REL, exist_ok=True)
+    env()
+    models()
+    data()
+    manifest()
+    figdata()
+    runbook()
+    print("\n_release/ 就绪")
+
+
+if __name__ == "__main__":
+    main()

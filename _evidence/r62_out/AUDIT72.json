@@ -1,0 +1,1048 @@
+{
+ "n_checks": 126,
+ "n_fail": 0,
+ "checks": [
+  {
+   "id": "A.0.k4.len",
+   "item": "f0 k4 full 数 = 34",
+   "pass": true,
+   "expect": 34,
+   "got": 34,
+   "note": ""
+  },
+  {
+   "id": "A.0.k4.order",
+   "item": "f0 k4 full 按设计侧标称升序",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.0.k4.cut",
+   "item": "f0 k4 full == 设计侧 top-34",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.0.k4.counter",
+   "item": "f0 k4 测试侧 top-34 与设计侧重合 < 34",
+   "pass": true,
+   "expect": "<34",
+   "got": 29,
+   "note": "重合 29/34（若=34 说明两侧排序一致，无法区分来源）"
+  },
+  {
+   "id": "A.0.k8.len",
+   "item": "f0 k8 full 数 = 34",
+   "pass": true,
+   "expect": 34,
+   "got": 34,
+   "note": ""
+  },
+  {
+   "id": "A.0.k8.order",
+   "item": "f0 k8 full 按设计侧标称升序",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.0.k8.cut",
+   "item": "f0 k8 full == 设计侧 top-34",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.0.k8.counter",
+   "item": "f0 k8 测试侧 top-34 与设计侧重合 < 34",
+   "pass": true,
+   "expect": "<34",
+   "got": 27,
+   "note": "重合 27/34（若=34 说明两侧排序一致，无法区分来源）"
+  },
+  {
+   "id": "A.0.k12.len",
+   "item": "f0 k12 full 数 = 34",
+   "pass": true,
+   "expect": 34,
+   "got": 34,
+   "note": ""
+  },
+  {
+   "id": "A.0.k12.order",
+   "item": "f0 k12 full 按设计侧标称升序",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.0.k12.cut",
+   "item": "f0 k12 full == 设计侧 top-34",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.0.k12.counter",
+   "item": "f0 k12 测试侧 top-34 与设计侧重合 < 34",
+   "pass": true,
+   "expect": "<34",
+   "got": 23,
+   "note": "重合 23/34（若=34 说明两侧排序一致，无法区分来源）"
+  },
+  {
+   "id": "A.1.k4.len",
+   "item": "f1 k4 full 数 = 34",
+   "pass": true,
+   "expect": 34,
+   "got": 34,
+   "note": ""
+  },
+  {
+   "id": "A.1.k4.order",
+   "item": "f1 k4 full 按设计侧标称升序",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.1.k4.cut",
+   "item": "f1 k4 full == 设计侧 top-34",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.1.k4.counter",
+   "item": "f1 k4 测试侧 top-34 与设计侧重合 < 34",
+   "pass": true,
+   "expect": "<34",
+   "got": 28,
+   "note": "重合 28/34（若=34 说明两侧排序一致，无法区分来源）"
+  },
+  {
+   "id": "A.1.k8.len",
+   "item": "f1 k8 full 数 = 34",
+   "pass": true,
+   "expect": 34,
+   "got": 34,
+   "note": ""
+  },
+  {
+   "id": "A.1.k8.order",
+   "item": "f1 k8 full 按设计侧标称升序",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.1.k8.cut",
+   "item": "f1 k8 full == 设计侧 top-34",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.1.k8.counter",
+   "item": "f1 k8 测试侧 top-34 与设计侧重合 < 34",
+   "pass": true,
+   "expect": "<34",
+   "got": 29,
+   "note": "重合 29/34（若=34 说明两侧排序一致，无法区分来源）"
+  },
+  {
+   "id": "A.1.k12.len",
+   "item": "f1 k12 full 数 = 34",
+   "pass": true,
+   "expect": 34,
+   "got": 34,
+   "note": ""
+  },
+  {
+   "id": "A.1.k12.order",
+   "item": "f1 k12 full 按设计侧标称升序",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.1.k12.cut",
+   "item": "f1 k12 full == 设计侧 top-34",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.1.k12.counter",
+   "item": "f1 k12 测试侧 top-34 与设计侧重合 < 34",
+   "pass": true,
+   "expect": "<34",
+   "got": 31,
+   "note": "重合 31/34（若=34 说明两侧排序一致，无法区分来源）"
+  },
+  {
+   "id": "A.2.k4.len",
+   "item": "f2 k4 full 数 = 34",
+   "pass": true,
+   "expect": 34,
+   "got": 34,
+   "note": ""
+  },
+  {
+   "id": "A.2.k4.order",
+   "item": "f2 k4 full 按设计侧标称升序",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.2.k4.cut",
+   "item": "f2 k4 full == 设计侧 top-34",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.2.k4.counter",
+   "item": "f2 k4 测试侧 top-34 与设计侧重合 < 34",
+   "pass": true,
+   "expect": "<34",
+   "got": 28,
+   "note": "重合 28/34（若=34 说明两侧排序一致，无法区分来源）"
+  },
+  {
+   "id": "A.2.k8.len",
+   "item": "f2 k8 full 数 = 34",
+   "pass": true,
+   "expect": 34,
+   "got": 34,
+   "note": ""
+  },
+  {
+   "id": "A.2.k8.order",
+   "item": "f2 k8 full 按设计侧标称升序",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.2.k8.cut",
+   "item": "f2 k8 full == 设计侧 top-34",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.2.k8.counter",
+   "item": "f2 k8 测试侧 top-34 与设计侧重合 < 34",
+   "pass": true,
+   "expect": "<34",
+   "got": 27,
+   "note": "重合 27/34（若=34 说明两侧排序一致，无法区分来源）"
+  },
+  {
+   "id": "A.2.k12.len",
+   "item": "f2 k12 full 数 = 34",
+   "pass": true,
+   "expect": 34,
+   "got": 34,
+   "note": ""
+  },
+  {
+   "id": "A.2.k12.order",
+   "item": "f2 k12 full 按设计侧标称升序",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.2.k12.cut",
+   "item": "f2 k12 full == 设计侧 top-34",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.2.k12.counter",
+   "item": "f2 k12 测试侧 top-34 与设计侧重合 < 34",
+   "pass": true,
+   "expect": "<34",
+   "got": 25,
+   "note": "重合 25/34（若=34 说明两侧排序一致，无法区分来源）"
+  },
+  {
+   "id": "A.3.k4.len",
+   "item": "f3 k4 full 数 = 34",
+   "pass": true,
+   "expect": 34,
+   "got": 34,
+   "note": ""
+  },
+  {
+   "id": "A.3.k4.order",
+   "item": "f3 k4 full 按设计侧标称升序",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.3.k4.cut",
+   "item": "f3 k4 full == 设计侧 top-34",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.3.k4.counter",
+   "item": "f3 k4 测试侧 top-34 与设计侧重合 < 34",
+   "pass": true,
+   "expect": "<34",
+   "got": 24,
+   "note": "重合 24/34（若=34 说明两侧排序一致，无法区分来源）"
+  },
+  {
+   "id": "A.3.k8.len",
+   "item": "f3 k8 full 数 = 34",
+   "pass": true,
+   "expect": 34,
+   "got": 34,
+   "note": ""
+  },
+  {
+   "id": "A.3.k8.order",
+   "item": "f3 k8 full 按设计侧标称升序",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.3.k8.cut",
+   "item": "f3 k8 full == 设计侧 top-34",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.3.k8.counter",
+   "item": "f3 k8 测试侧 top-34 与设计侧重合 < 34",
+   "pass": true,
+   "expect": "<34",
+   "got": 28,
+   "note": "重合 28/34（若=34 说明两侧排序一致，无法区分来源）"
+  },
+  {
+   "id": "A.3.k12.len",
+   "item": "f3 k12 full 数 = 34",
+   "pass": true,
+   "expect": 34,
+   "got": 34,
+   "note": ""
+  },
+  {
+   "id": "A.3.k12.order",
+   "item": "f3 k12 full 按设计侧标称升序",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.3.k12.cut",
+   "item": "f3 k12 full == 设计侧 top-34",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.3.k12.counter",
+   "item": "f3 k12 测试侧 top-34 与设计侧重合 < 34",
+   "pass": true,
+   "expect": "<34",
+   "got": 25,
+   "note": "重合 25/34（若=34 说明两侧排序一致，无法区分来源）"
+  },
+  {
+   "id": "A.4.k4.len",
+   "item": "f4 k4 full 数 = 34",
+   "pass": true,
+   "expect": 34,
+   "got": 34,
+   "note": ""
+  },
+  {
+   "id": "A.4.k4.order",
+   "item": "f4 k4 full 按设计侧标称升序",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.4.k4.cut",
+   "item": "f4 k4 full == 设计侧 top-34",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.4.k4.counter",
+   "item": "f4 k4 测试侧 top-34 与设计侧重合 < 34",
+   "pass": true,
+   "expect": "<34",
+   "got": 21,
+   "note": "重合 21/34（若=34 说明两侧排序一致，无法区分来源）"
+  },
+  {
+   "id": "A.4.k8.len",
+   "item": "f4 k8 full 数 = 34",
+   "pass": true,
+   "expect": 34,
+   "got": 34,
+   "note": ""
+  },
+  {
+   "id": "A.4.k8.order",
+   "item": "f4 k8 full 按设计侧标称升序",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.4.k8.cut",
+   "item": "f4 k8 full == 设计侧 top-34",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.4.k8.counter",
+   "item": "f4 k8 测试侧 top-34 与设计侧重合 < 34",
+   "pass": true,
+   "expect": "<34",
+   "got": 22,
+   "note": "重合 22/34（若=34 说明两侧排序一致，无法区分来源）"
+  },
+  {
+   "id": "A.4.k12.len",
+   "item": "f4 k12 full 数 = 34",
+   "pass": true,
+   "expect": 34,
+   "got": 34,
+   "note": ""
+  },
+  {
+   "id": "A.4.k12.order",
+   "item": "f4 k12 full 按设计侧标称升序",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.4.k12.cut",
+   "item": "f4 k12 full == 设计侧 top-34",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  },
+  {
+   "id": "A.4.k12.counter",
+   "item": "f4 k12 测试侧 top-34 与设计侧重合 < 34",
+   "pass": true,
+   "expect": "<34",
+   "got": 27,
+   "note": "重合 27/34（若=34 说明两侧排序一致，无法区分来源）"
+  },
+  {
+   "id": "B.keys",
+   "item": "FIN71 条件键集可由 r71_final.conditions 逐条重算（34×5 行）",
+   "pass": true,
+   "expect": "0 不匹配",
+   "got": 0,
+   "note": "匹配 170 行"
+  },
+  {
+   "id": "B.dropm.charged",
+   "item": "dropm: charged == k（预算仍记全部贴片）",
+   "pass": true,
+   "expect": 4,
+   "got": 4,
+   "note": ""
+  },
+  {
+   "id": "B.dropm.actual",
+   "item": "dropm: actual == k-m",
+   "pass": true,
+   "expect": 2,
+   "got": 2,
+   "note": ""
+  },
+  {
+   "id": "B.dropm.zerosigma",
+   "item": "dropm: sigma == 0（不是加噪）",
+   "pass": true,
+   "expect": 0.0,
+   "got": 0.0,
+   "note": ""
+  },
+  {
+   "id": "B.shift.ood",
+   "item": "shift 越界 → 丢区（不是环绕）",
+   "pass": true,
+   "expect": "actual=[]",
+   "got": "0 区",
+   "note": "首行区全越界"
+  },
+  {
+   "id": "B.zm.net",
+   "item": "zeromean 净位移 = 0（全 34×5 布局）",
+   "pass": true,
+   "expect": 0,
+   "got": 0,
+   "note": ""
+  },
+  {
+   "id": "B.zm.oob",
+   "item": "zeromean 无越界丢区",
+   "pass": true,
+   "expect": 0,
+   "got": 0,
+   "note": ""
+  },
+  {
+   "id": "B.rule.size",
+   "item": "alt/blk/tail 尺寸 = ceil(k/2)",
+   "pass": true,
+   "expect": "全部相等",
+   "got": [
+    [
+     "alt",
+     2,
+     2
+    ],
+    [
+     "blk",
+     2,
+     2
+    ],
+    [
+     "tail",
+     2,
+     2
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "id": "B.fail.keys",
+   "item": "FAIL71 条件键集可重算（34×5 行）",
+   "pass": true,
+   "expect": 0,
+   "got": 0,
+   "note": ""
+  },
+  {
+   "id": "C.recompute",
+   "item": "se_re 可独立重算（40 条）",
+   "pass": true,
+   "expect": 0,
+   "got": 0,
+   "note": ""
+  },
+  {
+   "id": "C.mult",
+   "item": "ALG71F 的 m 应为 12（4 方法×3 轴），产物存的是 m=5 的 MDD",
+   "pass": true,
+   "expect": "m=12",
+   "got": "m=5",
+   "note": "过线 5 条(m5) → 4 条(m12)"
+  },
+  {
+   "id": "C.degen",
+   "item": "退化自比较（Δ=0,se=0）已被识别并剔出通过列表",
+   "pass": true,
+   "expect": ">=3",
+   "got": 8,
+   "note": ""
+  },
+  {
+   "id": "C.direction",
+   "item": "ALG71 的显著结论无一是\"显著变好\"（6 变差 / 0 变好）",
+   "pass": true,
+   "expect": 0,
+   "got": 0,
+   "note": ""
+  },
+  {
+   "id": "C.retract",
+   "item": "m 口径纠正后需要撤回的条目已登记（1 条）",
+   "pass": true,
+   "expect": "登记",
+   "got": "failrob3|fail1",
+   "note": ""
+  },
+  {
+   "id": "D.FIN71.0",
+   "item": "FIN71 f0 实际前向 ≤ 条件数 且 差值 = 缓存命中",
+   "pass": true,
+   "expect": "<=408",
+   "got": "386（差 22）",
+   "note": ""
+  },
+  {
+   "id": "D.FIN71.1",
+   "item": "FIN71 f1 实际前向 ≤ 条件数 且 差值 = 缓存命中",
+   "pass": true,
+   "expect": "<=407",
+   "got": "407（差 0）",
+   "note": ""
+  },
+  {
+   "id": "D.FIN71.2",
+   "item": "FIN71 f2 实际前向 ≤ 条件数 且 差值 = 缓存命中",
+   "pass": true,
+   "expect": "<=408",
+   "got": "408（差 0）",
+   "note": ""
+  },
+  {
+   "id": "D.FIN71.3",
+   "item": "FIN71 f3 实际前向 ≤ 条件数 且 差值 = 缓存命中",
+   "pass": true,
+   "expect": "<=408",
+   "got": "408（差 0）",
+   "note": ""
+  },
+  {
+   "id": "D.FIN71.4",
+   "item": "FIN71 f4 实际前向 ≤ 条件数 且 差值 = 缓存命中",
+   "pass": true,
+   "expect": "<=408",
+   "got": "408（差 0）",
+   "note": ""
+  },
+  {
+   "id": "D.FAIL71.0",
+   "item": "FAIL71 f0 实际前向 ≤ 条件数 且 差值 = 缓存命中",
+   "pass": true,
+   "expect": "<=102",
+   "got": "102（差 0）",
+   "note": ""
+  },
+  {
+   "id": "D.FAIL71.1",
+   "item": "FAIL71 f1 实际前向 ≤ 条件数 且 差值 = 缓存命中",
+   "pass": true,
+   "expect": "<=102",
+   "got": "102（差 0）",
+   "note": ""
+  },
+  {
+   "id": "D.FAIL71.2",
+   "item": "FAIL71 f2 实际前向 ≤ 条件数 且 差值 = 缓存命中",
+   "pass": true,
+   "expect": "<=102",
+   "got": "102（差 0）",
+   "note": ""
+  },
+  {
+   "id": "D.FAIL71.3",
+   "item": "FAIL71 f3 实际前向 ≤ 条件数 且 差值 = 缓存命中",
+   "pass": true,
+   "expect": "<=102",
+   "got": "102（差 0）",
+   "note": ""
+  },
+  {
+   "id": "D.FAIL71.4",
+   "item": "FAIL71 f4 实际前向 ≤ 条件数 且 差值 = 缓存命中",
+   "pass": true,
+   "expect": "<=102",
+   "got": "102（差 0）",
+   "note": ""
+  },
+  {
+   "id": "D.PERT71.0",
+   "item": "PERT71 f0 实际前向 ≤ 条件数 且 差值 = 缓存命中",
+   "pass": true,
+   "expect": "<=128",
+   "got": "112（差 16）",
+   "note": ""
+  },
+  {
+   "id": "D.PERT71.1",
+   "item": "PERT71 f1 实际前向 ≤ 条件数 且 差值 = 缓存命中",
+   "pass": true,
+   "expect": "<=128",
+   "got": "112（差 16）",
+   "note": ""
+  },
+  {
+   "id": "D.PERT71.2",
+   "item": "PERT71 f2 实际前向 ≤ 条件数 且 差值 = 缓存命中",
+   "pass": true,
+   "expect": "<=128",
+   "got": "112（差 16）",
+   "note": ""
+  },
+  {
+   "id": "D.PERT71.3",
+   "item": "PERT71 f3 实际前向 ≤ 条件数 且 差值 = 缓存命中",
+   "pass": true,
+   "expect": "<=128",
+   "got": "112（差 16）",
+   "note": ""
+  },
+  {
+   "id": "D.PERT71.4",
+   "item": "PERT71 f4 实际前向 ≤ 条件数 且 差值 = 缓存命中",
+   "pass": true,
+   "expect": "<=128",
+   "got": "112（差 16）",
+   "note": ""
+  },
+  {
+   "id": "D.total",
+   "item": "实际前向 = 6,174（条件 6378，缓存命中 204）",
+   "pass": true,
+   "expect": 6174,
+   "got": 6174,
+   "note": ""
+  },
+  {
+   "id": "D.ledger",
+   "item": "台账 n_forward_test+design = 实际前向",
+   "pass": true,
+   "expect": 6174,
+   "got": 6174,
+   "note": ""
+  },
+  {
+   "id": "E.PERTANA.summary.whole",
+   "item": "PERTANA.summary.whole ≈ 5.370",
+   "pass": true,
+   "expect": 5.37,
+   "got": 5.367904064126702,
+   "note": ""
+  },
+  {
+   "id": "E.PERTANA.summary.partial",
+   "item": "PERTANA.summary.partial ≈ 5.140",
+   "pass": true,
+   "expect": 5.14,
+   "got": 5.137149578916913,
+   "note": ""
+  },
+  {
+   "id": "E.PERTANA.summary.zeromean",
+   "item": "PERTANA.summary.zeromean ≈ 8.040",
+   "pass": true,
+   "expect": 8.04,
+   "got": 8.039680205776685,
+   "note": ""
+  },
+  {
+   "id": "E.PERTANA.summary.fail_h",
+   "item": "PERTANA.summary.fail_h ≈ 23.900",
+   "pass": true,
+   "expect": 23.9,
+   "got": 23.901943918391435,
+   "note": ""
+  },
+  {
+   "id": "E.PERTANA.pair.丢失−同向",
+   "item": "PERTANA.pair.丢失−同向 ≈ 18.760",
+   "pass": true,
+   "expect": 18.76,
+   "got": 18.76479433947452,
+   "note": ""
+  },
+  {
+   "id": "E.PERTANA.pair.丢失−同向.win",
+   "item": "PERTANA.pair.丢失−同向.win ≈ 1.000",
+   "pass": true,
+   "expect": 1.0,
+   "got": 1.0,
+   "note": ""
+  },
+  {
+   "id": "E.PERTANA.pair.净零−同向",
+   "item": "PERTANA.pair.净零−同向 ≈ 2.900",
+   "pass": true,
+   "expect": 2.9,
+   "got": 2.902530626859772,
+   "note": ""
+  },
+  {
+   "id": "E.PERTANA.pair.净零−同向.win",
+   "item": "PERTANA.pair.净零−同向.win ≈ 0.967",
+   "pass": true,
+   "expect": 0.967,
+   "got": 0.9666666666666667,
+   "note": ""
+  },
+  {
+   "id": "E.PERTANA.pair.预算不计−照计",
+   "item": "PERTANA.pair.预算不计−照计 ≈ -0.820",
+   "pass": true,
+   "expect": -0.82,
+   "got": -0.8231161632641945,
+   "note": ""
+  },
+  {
+   "id": "E.PERTANA.ρ(whole,fail)",
+   "item": "PERTANA.ρ(whole,fail) ≈ 0.042",
+   "pass": true,
+   "expect": 0.042,
+   "got": 0.0424916573971079,
+   "note": ""
+  },
+  {
+   "id": "E.ALG71.diffrob3.diff_unseen",
+   "item": "ALG71.diffrob3.diff_unseen ≈ -0.014",
+   "pass": true,
+   "expect": -0.014,
+   "got": -0.014300604290907515,
+   "note": ""
+  },
+  {
+   "id": "E.ALG71.diffrob6.diff_unseen",
+   "item": "ALG71.diffrob6.diff_unseen ≈ 0.177",
+   "pass": true,
+   "expect": 0.177,
+   "got": 0.17721315955027417,
+   "note": ""
+  },
+  {
+   "id": "E.ALG71.plainrob.diff_sel",
+   "item": "ALG71.plainrob.diff_sel ≈ 0.454",
+   "pass": true,
+   "expect": 0.454,
+   "got": 0.45369470350495783,
+   "note": ""
+  },
+  {
+   "id": "E.ALG71.diffrob3.nom",
+   "item": "ALG71.diffrob3.nom ≈ 0.308",
+   "pass": true,
+   "expect": 0.308,
+   "got": 0.3080043061241501,
+   "note": ""
+  },
+  {
+   "id": "E.ALG71F.plainrob.fail(sig.mu)",
+   "item": "ALG71F.plainrob.fail(sig.mu) ≈ 0.686",
+   "pass": true,
+   "expect": 0.686,
+   "got": 0.6859959996461129,
+   "note": ""
+  },
+  {
+   "id": "E.ALG71F.plainrob.fail1(sig.mu)",
+   "item": "ALG71F.plainrob.fail1(sig.mu) ≈ 0.667",
+   "pass": true,
+   "expect": 0.667,
+   "got": 0.6668731807433461,
+   "note": ""
+  },
+  {
+   "id": "E.STAT71.transfer.nom.rho",
+   "item": "STAT71.transfer.nom.rho ≈ 0.503",
+   "pass": true,
+   "expect": 0.503,
+   "got": 0.5028144674250891,
+   "note": ""
+  },
+  {
+   "id": "E.STAT71.transfer.diff.rho",
+   "item": "STAT71.transfer.diff.rho ≈ 0.743",
+   "pass": true,
+   "expect": 0.743,
+   "got": 0.7428642961388854,
+   "note": ""
+  },
+  {
+   "id": "E.STAT71.axis_corr.spearman",
+   "item": "STAT71.axis_corr.spearman ≈ 0.320",
+   "pass": true,
+   "expect": 0.32,
+   "got": 0.3195742576071226,
+   "note": ""
+  },
+  {
+   "id": "E.STAT71.parallel.alt_vs_blk",
+   "item": "STAT71.parallel.alt_vs_blk ≈ -0.276",
+   "pass": true,
+   "expect": -0.276,
+   "got": -0.27632515243266226,
+   "note": ""
+  },
+  {
+   "id": "E.DESIGN71.nomopt.sat16",
+   "item": "DESIGN71 nomopt 满足率 ε=16 ≈ 0.225",
+   "pass": true,
+   "expect": 0.225,
+   "got": 0.22523809523809524,
+   "note": ""
+  },
+  {
+   "id": "E.DESIGN71.rob6.sat16",
+   "item": "DESIGN71 rob6 满足率 ε=16 ≈ 0.275",
+   "pass": true,
+   "expect": 0.275,
+   "got": 0.27476190476190476,
+   "note": ""
+  },
+  {
+   "id": "E.DESIGN71.plainrob.sat16",
+   "item": "DESIGN71 plainrob 满足率 ε=16 ≈ 0.195",
+   "pass": true,
+   "expect": 0.195,
+   "got": 0.19476190476190475,
+   "note": ""
+  },
+  {
+   "id": "E.DESIGN71.fps.sat16",
+   "item": "DESIGN71 fps 满足率 ε=16 ≈ 0.137",
+   "pass": true,
+   "expect": 0.137,
+   "got": 0.13714285714285715,
+   "note": ""
+  },
+  {
+   "id": "F.fold0.subj",
+   "item": "f0 训练/测试受试者不交叠",
+   "pass": true,
+   "expect": 0,
+   "got": 0,
+   "note": ""
+  },
+  {
+   "id": "F.fold0.inner",
+   "item": "f0 内层留出 ⊆ 训练折，且 4 组受试者数之和 = |tr| 受试者",
+   "pass": true,
+   "expect": 81,
+   "got": 81,
+   "note": ""
+  },
+  {
+   "id": "F.fold1.subj",
+   "item": "f1 训练/测试受试者不交叠",
+   "pass": true,
+   "expect": 0,
+   "got": 0,
+   "note": ""
+  },
+  {
+   "id": "F.fold1.inner",
+   "item": "f1 内层留出 ⊆ 训练折，且 4 组受试者数之和 = |tr| 受试者",
+   "pass": true,
+   "expect": 81,
+   "got": 81,
+   "note": ""
+  },
+  {
+   "id": "F.fold2.subj",
+   "item": "f2 训练/测试受试者不交叠",
+   "pass": true,
+   "expect": 0,
+   "got": 0,
+   "note": ""
+  },
+  {
+   "id": "F.fold2.inner",
+   "item": "f2 内层留出 ⊆ 训练折，且 4 组受试者数之和 = |tr| 受试者",
+   "pass": true,
+   "expect": 82,
+   "got": 82,
+   "note": ""
+  },
+  {
+   "id": "F.fold3.subj",
+   "item": "f3 训练/测试受试者不交叠",
+   "pass": true,
+   "expect": 0,
+   "got": 0,
+   "note": ""
+  },
+  {
+   "id": "F.fold3.inner",
+   "item": "f3 内层留出 ⊆ 训练折，且 4 组受试者数之和 = |tr| 受试者",
+   "pass": true,
+   "expect": 82,
+   "got": 82,
+   "note": ""
+  },
+  {
+   "id": "F.fold4.subj",
+   "item": "f4 训练/测试受试者不交叠",
+   "pass": true,
+   "expect": 0,
+   "got": 0,
+   "note": ""
+  },
+  {
+   "id": "F.fold4.inner",
+   "item": "f4 内层留出 ⊆ 训练折，且 4 组受试者数之和 = |tr| 受试者",
+   "pass": true,
+   "expect": 82,
+   "got": 82,
+   "note": ""
+  },
+  {
+   "id": "F.te.frame",
+   "item": "测试帧与训练帧索引不交叠（全折）",
+   "pass": true,
+   "expect": null,
+   "got": null,
+   "note": ""
+  }
+ ],
+ "cost_recount": {
+  "FIN71": {
+   "conds_test": 2039,
+   "conds_design": 2039,
+   "fwd_test": 2017
+  },
+  "FAIL71": {
+   "conds_test": 510,
+   "conds_design": 510,
+   "fwd_test": 510
+  },
+  "PERT71": {
+   "conds_test": 640,
+   "conds_design": 640,
+   "fwd_test": 560
+  }
+ },
+ "note": "不重复 AUDIT_R66（P1/P2 泄漏）、AUDIT70（受试者/布局重叠）、STRICT70（选择稳定性）、PROV67（校准隔离）"
+}

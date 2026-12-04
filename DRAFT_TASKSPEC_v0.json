@@ -1,0 +1,238 @@
+{
+  "schema": "pdrw-taskspec-draft-v0",
+  "status": "DESIGN_ONLY / NOT_RUN / DATA_NOT_ACQUIRED",
+  "status_note": "Draft technical contract only. NOT a frozen TaskSpec, NOT a registration, NOT a download/DEV/SEALED/drawing/writing permission. Every field marked UNKNOWN must be read from the real released file before any run.",
+  "created_utc": "2026-11-23",
+  "rule_source": {
+    "declared_target": "PD-RW v1.14",
+    "v114_read_from": "https://raw.githubusercontent.com/phr-devil/Problem-Data-Research-Workflow/main/WORKFLOW.md (read-only, header confirmed 'PD-RW v1.14')",
+    "local_checkout": "D:/workbuddy-agent/Problem-Data-Research-Workflow @ 68e29c367583d5c96ef70180819f8b3322ea840d, WORKFLOW.md header 'PD-RW v1.13'",
+    "local_state": "RULE_SOURCE_STALE (local copy is v1.13; v1.14 was read from remote, not merged into the local checkout)"
+  },
+  "identity": {
+    "project_id": null,
+    "project_root": null,
+    "identity_status": "PROJECT_ROOT_UNVERIFIED",
+    "evidence": [
+      "Workspace D:/workbuddy-work/56 contained no files at session start.",
+      "D:/workbuddy-agent/PD-RW-Agent/project-map.local.json registers only: example-project, 37, 44, 48, 49, H6A-SLEEVE.",
+      "D:/workbuddy-work/51 is H6A-SLEEVE (Smart-Sleeve, xghgithub/Smart-Sleeve-Dataset) - a different research line, not reused.",
+      "D:/workbuddy-work/55 memory (2026-11-23) is the cross-mattress calibration line - a different research line, not reused."
+    ],
+    "excluded_foreign_assets": [
+      "C:/Users/user/Desktop/PDRW_H6A_D1_OFFICIAL_MANIFEST_20261116.json - official_dataset_doi 10.18419/DARUS-4318, polymer mastercurves/RH levels. Different line; must NOT be mixed into this project.",
+      "C:/Users/user/Desktop/PDRW_H6A_D1_verify_readonly.py - belongs to the DaRUS-4318 manifest above."
+    ]
+  },
+  "data_contract": {
+    "dataset_id": "D1",
+    "title": "Dataset of tactile signatures of the human hand in twenty one activities of daily living",
+    "doi": "10.5281/zenodo.4607289",
+    "concept_doi": "10.5281/zenodo.4607288",
+    "zenodo_record": "https://zenodo.org/records/4607289",
+    "published": "2021-03-16",
+    "license": "CC BY 4.0",
+    "access_right": "open",
+    "files_declared_by_official_metadata": [
+      {
+        "key": "Dataset description.pdf",
+        "size_bytes": 63608,
+        "md5": "548521ce0bdd3eb0cb247ae4651ce40c"
+      },
+      {
+        "key": "dataset.mat",
+        "size_bytes": 49542130,
+        "md5": "b1c5d467036bbc71cb9f900ad2588b89"
+      },
+      {
+        "key": "sensor.png",
+        "size_bytes": 84779,
+        "md5": "4e92e178e9c9ee9827e577161156db55"
+      }
+    ],
+    "file_count": 3,
+    "acquisition_status": "NOT_DOWNLOADED",
+    "data_acquired_verified": false,
+    "verified_from_official_metadata": {
+      "subjects": 22,
+      "sex_split": "12 women / 10 men",
+      "activities": 21,
+      "sensor": "Tekscan Grip System, sensor 4256E, resistive, sewn onto a cotton glove, right hand",
+      "activity_selection": "ICF hand-function chapters"
+    },
+    "verified_from_peer_reviewed_descriptor": {
+      "source": "Perez-Gonzalez & Cepria-Bernal, Sensors 2021, 21(7):2594, PMC8068022",
+      "sensels": 361,
+      "topology": "grouped in 'different sensing regions' covering volar grasp contact areas; NOT stated to be a full rectangular grid",
+      "sensel_pitch_mm": 4,
+      "sensel_area_mm2": 16,
+      "pressure_range": "0-75 psi (0-517 kPa)",
+      "sampling_hz": 50,
+      "mean_task_duration_s": 14,
+      "trials_per_subject_per_activity": 1,
+      "session_structure": "each subject performed each task once, in one session, in the fixed published order, brief rest between tasks",
+      "preprocessing_already_applied": "median filter, window 3",
+      "saturation_policy": "saturated sensels discarded; 2% of registered data across 215 distinct sensels",
+      "force_derivation": "sensel force = sensel pressure x 16 mm^2; grip force = sum over all sensels",
+      "cross_subject_sync": "zero-phase 3rd-order Butterworth 10 Hz + custom 3-segment time warping, used for population figures"
+    },
+    "unknowns_that_block_running": [
+      "UNKNOWN: structure of dataset.mat (variable names, dims, dtype, whether a temporal axis at 50 Hz is stored, whether trials are concatenated, whether NaN/inf encodes discarded saturated sensels).",
+      "UNKNOWN: whether the released .mat stores raw curves, median-filtered curves, or additionally time-warped/normalised curves.",
+      "UNKNOWN: the true sensel geometry (label -> (row, col, region) map). Whether 361 forms a 19x19 lattice or a union of regions is NOT established.",
+      "UNKNOWN: physical units stored (psi vs kPa vs raw ADC counts) and whether values are already calibrated/tared.",
+      "UNKNOWN: per-recording onset/offset, the exact 21 activity labels as stored, and subject-to-file mapping.",
+      "UNKNOWN: whether saturation removal is applied before or after the median filter, and whether removed samples are marked or silently dropped.",
+      "UNKNOWN: presence of a per-sensel reliability/calibration weight."
+    ],
+    "size_budget_check": {
+      "claim": "22 x 21 x 700 frames x 361 sensels = 116.7e6 values",
+      "bytes_if_uint16": 233396400,
+      "bytes_if_float32": 466792800,
+      "observed_bytes": 49542130,
+      "implied_compression": "4.7x for uint16, 9.4x for float32",
+      "judgment": "A full 50 Hz temporal tensor is plausible under uint16 + MAT compression, but NOT proven. The alternative (peak/summary maps per trial) is also consistent with this size. Must be settled by reading the file, not by inference."
+    }
+  },
+  "reference_validity_threat": {
+    "id": "T-CENSOR",
+    "severity": "CRITICAL_FIRST_ORDER",
+    "statement": "The dense 361-sensel array is the evaluation reference, and it is right-censored exactly at the top of the 0-517 kPa range: saturation removed 2% of values spread over 215 of 361 sensels (59.6% of sensels). High pressure is precisely where a sensel saturates.",
+    "consequence": "Any 'key contact region' or 'tail risk' metric computed on the released reference is contaminated by the reference's own missing-not-at-random censoring. A predictor that outputs small values where the reference is censored will score well while being physically wrong.",
+    "required_handling_before_any_layout_comparison": [
+      "Recover the missing/censored mask and quantify the fraction of frames whose top-decile-pressure sensels are censored.",
+      "Report all layout comparisons both on all frames and on a frame subset free of censoring; the layout effect must survive the second to be reported.",
+      "Never impute censored sensels into the reference and then evaluate against the imputation."
+    ]
+  },
+  "scientific_question": {
+    "h3": "A - recoverability boundary of sparse hand-contact information",
+    "h4": "A - 21 ADL evidence path",
+    "h5_h6": "A - empirical recoverability / robustness boundary (C11 primary, C08 auxiliary), R4/P3",
+    "competing_explanations": {
+      "H0": "Coverage, mean/peak pressure, thresholding and noise/saturation fully explain key-region loss.",
+      "H1": "At equal budget and similar aggregate error, reproducible region-level tail-loss differences remain, and are further predictable from legal condition variables."
+    },
+    "frame_correction": {
+      "observation": "361 sensels over 5 digits plus palm at k in {8,16,32,64} means that at the low end whole anatomical regions are unobserved. Mean per-sensel RMSE at small k is therefore dominated by 'which region has no sensor', not by interpolation quality.",
+      "implication": "The defensible object of study is region-level unobservability / functional contact sufficiency, not pixel-wise super-resolution. This is also what distinguishes the work from named prior art.",
+      "status": "AGENT_SCIENTIFIC_JUDGMENT - not an author decision, does not change the H6 scope"
+    },
+    "forbidden_claims": [
+      "No strict mathematical or information-theoretic limit on a physical contact force field.",
+      "The dense array is NOT independent external force ground truth; it is a self-reference of the same resistive sensor.",
+      "Masking sensels in software does not establish cost, hysteresis or durability of a physically reduced sensor.",
+      "No slip or grasp-instability prediction: the dataset has no such truth."
+    ]
+  },
+  "legal_input_contract": {
+    "prediction_time_input": "y_t = x_t[S_k] only, where S_k is a fixed sensel set chosen inside training folds, plus fixed geometry and parameters fitted on training folds only.",
+    "training_target_and_reference": "full x_t, used only as training target and evaluation reference, never available to the predictor",
+    "forbidden_at_inference": [
+      "any unselected sensel value at time t",
+      "future frames",
+      "zero-phase filtering or any non-causal filter fitted over the full trial",
+      "layout, scaling or threshold fitted on evaluation subjects"
+    ],
+    "single_frame_static_is_the_initial_scope": true,
+    "note_on_temporal_extension": "If a temporal model is added later, causal online availability must be declared per frame; the published zero-phase 10 Hz Butterworth is non-causal and must not be used as a predictor-side filter."
+  },
+  "splits": {
+    "independent_unit": "subject",
+    "scheme": "leave-one-subject-out over 22 subjects",
+    "why": "One recording per (subject, activity) means trial-level and frame-level random splits are pseudo-replication.",
+    "forbidden": [
+      "frame-level or window-level random split",
+      "splitting the 21 activities of one subject across folds",
+      "fabricating an official holdout or SEALED set that the publishers did not define"
+    ],
+    "power_note": "With n=22 paired subject differences, a layout effect must be pre-declared with a minimum meaningful size; the primary report is the subject-level paired difference with 95% CI, and a CI spanning zero is reported as 'effect not established at this n', not as a trend."
+  },
+  "budget": {
+    "k_values": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "rationale": "covers the region-allocation regime (k=8) through the interpolation regime (k=64); all methods compared at identical k"
+  },
+  "layouts": [
+    {
+      "id": "L_rand",
+      "desc": "uniform random sensel sets, >=20 pre-declared seeds, reported as a distribution not a best draw"
+    },
+    {
+      "id": "L_region_uniform",
+      "desc": "equal allocation per anatomical region using the real sensel map; UNKNOWN until the map is verified"
+    },
+    {
+      "id": "L_alloc",
+      "desc": "region-balanced allocation proportional to region sensel count; guarantees every region is observed"
+    },
+    {
+      "id": "L_conc",
+      "desc": "all k nodes placed in the highest-contact-frequency regions of the training subjects only"
+    },
+    {
+      "id": "L_freq",
+      "desc": "top-k sensels by training-set contact frequency"
+    },
+    {
+      "id": "L_greedy",
+      "desc": "greedy coverage / mutual-information selection on training subjects only"
+    }
+  ],
+  "reconstructors": [
+    {
+      "id": "R_nn",
+      "desc": "nearest-neighbour / inverse-distance spatial interpolation using the real sensel coordinates"
+    },
+    {
+      "id": "R_pca_ridge",
+      "desc": "PCA on training sensel vectors + ridge regression from y_t to the retained coefficients"
+    },
+    {
+      "id": "R_linear",
+      "desc": "plain multivariate linear map y_t -> x_t, as the honest floor"
+    }
+  ],
+  "excluded_for_now": "No GNN, Transformer or Mamba before the simple baselines are beaten at equal budget and equal tuning effort.",
+  "metrics": {
+    "primary": "normalised pressure reconstruction error on the dense reference (per-sensel, then aggregated)",
+    "region_level": "region-integral error, region peak error, and region contact-detection miss rate, using a training-set-defined pressure threshold",
+    "tail": "per-subject 90th percentile and CVaR of region-integral error",
+    "aggregation": "computed per subject-recording, then summarised across subjects with a paired difference and 95% CI",
+    "pre_registration": "thresholds, region definitions, weights and metric directions must be frozen before any evaluation subject is scored",
+    "no_slip_metrics": true
+  },
+  "negative_controls": [
+    "Shuffled-layout control: randomly reassign which sensel a selected node reports, preserving k and marginal distribution.",
+    "Coverage-matched control: compare layouts after matching on the number of regions observed and on covered contact mass.",
+    "Censoring control: repeat the primary comparison on frames without saturated sensels.",
+    "Label-permutation control for any activity-conditioned claim."
+  ],
+  "decision_rules": {
+    "if_layout_effect_disappears_after_coverage_and_mass_control": "Report a coverage-bound result. Do not construct a mechanism narrative.",
+    "if_effect_tracks_the_215_saturated_sensels": "Report a measurement-artifact result; the recoverability frame is not supported on this reference.",
+    "if_effect_survives_both_controls_with_CI_excluding_zero": "Proceed to the mechanism probe (C08) at equal budget and tuning.",
+    "no_data_or_auth_blocked": "NOT a scientific negative result; report the blocker only."
+  },
+  "preflight_gates_before_any_run": [
+    "G1 IDENTITY: a real project root is verified and registered by the host, with an explicit write permission for that root.",
+    "G2 AUTH: original author H3/H4/H6 messages are authenticated by the trusted host; declared choices alone are not authentication.",
+    "G3 DATA: dataset.mat and the two small side files acquired, md5-matched against the three official checksums above, file structure read, and all blocking UNKNOWNs resolved or explicitly bounded.",
+    "G4 LEGAL_DEV: an explicit local CPU DEV permission covering this task.",
+    "G5 PROTOCOL: this spec frozen (thresholds, regions, seeds) before any evaluation subject is scored."
+  ],
+  "provenance_to_record_per_run": [
+    "data file md5s actually read",
+    "code commit/version and exact seed list",
+    "the frozen layout sets S_k as explicit sensel-index lists",
+    "per-recording predictions or per-recording error tables (not only aggregates)",
+    "the censoring mask used",
+    "failed branches and negative results, retained verbatim"
+  ],
+  "superseded_by": "TASKSPEC_v1.md",
+  "superseded_reason": "v0 assumed x_t in R^361 and an undefined spatial baseline. The official description gives N x 725 kPa with 364 permanent -1 gaps and 361 active sensels, provides 18 regions (iColRegion) and region grip-force shares (CGF), and exposes presInterpSync as a cross-subject time-aligned representation that leaks information under subject-independent evaluation. Retained unchanged as an audit artifact."
+}

@@ -1,0 +1,106 @@
+# ============================================================
+# P56 — Task-Oriented Sparse Sensing
+# 交付白名单由 _release/MODEL_INDEX.json 与 ASSET_MANIFEST.json 驱动
+# ============================================================
+
+# --- 运行环境 / 缓存 / 编辑器 ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.workbuddy/
+_gpu/
+_vendor/
+.venv/
+venv/
+*.egg-info/
+
+# --- 数据：许可只覆盖非商业科研，本仓库不转发 ---
+#     获取与放置见 REPRODUCIBILITY.md §3 与 _data_staging/README.md
+_DATA_STAGING/*
+!_DATA_STAGING/README.md
+_data_staging/*
+!_data_staging/README.md
+
+# --- 训练仓库 / 消融产物：体量大，非交付面 ---
+_runs/
+_runs_R60/
+_evidence/r55_out/
+_evidence/r56_out/
+_evidence/r59_out/
+_evidence/r60_out/
+_evidence/r61_out/
+_evidence/r62_logs/
+_evidence/r70ver/
+_evidence/recovered/
+_evidence/_invalidated/
+_evidence/g2_waiver/
+_evidence/pdfread.*/
+
+# --- _evidence：只保留代码 + 轮次报告 + r62_out 的交付子集 ---
+_evidence/*
+!_evidence/*.py
+!_evidence/R*_RESULTS_*.md
+!_evidence/r62_out/
+_evidence/r62_out/*
+
+# r62_out：36 个交付产物
+!_evidence/r62_out/E69_f?.json
+!_evidence/r62_out/FIN71_f?.json
+!_evidence/r62_out/PERT71_f?.json
+!_evidence/r62_out/FAIL71_f?.json
+!_evidence/r62_out/ALG71.json
+!_evidence/r62_out/ALG71F.json
+!_evidence/r62_out/STAT71.json
+!_evidence/r62_out/PERTANA71.json
+!_evidence/r62_out/DESIGN71.json
+!_evidence/r62_out/RESTAT72.json
+!_evidence/r62_out/AUDIT72.json
+!_evidence/r62_out/XDEC72_mean.json
+!_evidence/r62_out/XDEC72_rich.json
+!_evidence/r62_out/XDEC72_mean_aug2.json
+!_evidence/r62_out/XDEC72_mean_aug2_mask.json
+!_evidence/r62_out/XDEC72_pool.json
+!_evidence/r62_out/XDECANA72.json
+!_evidence/r62_out/THEORY68.json
+!_evidence/r62_out/KSTAR66.json
+!_evidence/r62_out/FINAL67.json
+
+# r62_out：30 个冻结权重（逐文件放行，该目录另有 93 个消融权重不交付）
+!_evidence/r62_out/JAPI3_m_f0s0.pt
+!_evidence/r62_out/JAPI3_m_f1s0.pt
+!_evidence/r62_out/JAPI3_m_f2s0.pt
+!_evidence/r62_out/JAPI3_m_f3s0.pt
+!_evidence/r62_out/JAPI3_m_f4s0.pt
+!_evidence/r62_out/JAPI3_rep_m_f0.pt
+!_evidence/r62_out/JAPI3_rep_m_f1.pt
+!_evidence/r62_out/JAPI3_rep_m_f2.pt
+!_evidence/r62_out/JAPI3_rep_m_f3.pt
+!_evidence/r62_out/JAPI3_rep_m_f4.pt
+!_evidence/r62_out/JAPI3_sn_f0i0.pt
+!_evidence/r62_out/JAPI3_sn_f0i1.pt
+!_evidence/r62_out/JAPI3_sn_f0i2.pt
+!_evidence/r62_out/JAPI3_sn_f0i3.pt
+!_evidence/r62_out/JAPI3_sn_f1i0.pt
+!_evidence/r62_out/JAPI3_sn_f1i1.pt
+!_evidence/r62_out/JAPI3_sn_f1i2.pt
+!_evidence/r62_out/JAPI3_sn_f1i3.pt
+!_evidence/r62_out/JAPI3_sn_f2i0.pt
+!_evidence/r62_out/JAPI3_sn_f2i1.pt
+!_evidence/r62_out/JAPI3_sn_f2i2.pt
+!_evidence/r62_out/JAPI3_sn_f2i3.pt
+!_evidence/r62_out/JAPI3_sn_f3i0.pt
+!_evidence/r62_out/JAPI3_sn_f3i1.pt
+!_evidence/r62_out/JAPI3_sn_f3i2.pt
+!_evidence/r62_out/JAPI3_sn_f3i3.pt
+!_evidence/r62_out/JAPI3_sn_f4i0.pt
+!_evidence/r62_out/JAPI3_sn_f4i1.pt
+!_evidence/r62_out/JAPI3_sn_f4i2.pt
+!_evidence/r62_out/JAPI3_sn_f4i3.pt
+
+# --- 杂项 ---
+*.log
+Thumbs.db
+.DS_Store
+
+# 本地生成的校验输出
+_release/VERIFY_REPORT.json
