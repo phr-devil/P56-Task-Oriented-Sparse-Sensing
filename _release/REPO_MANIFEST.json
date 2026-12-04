@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T23:49:22",
+ "generated": "2026-12-04T23:49:54",
  "root": ".",
  "scope": "仓库面：实际进入 git 的每个文件（不含本文件自身）",
  "counts": {
@@ -14,7 +14,7 @@
   "history": 385,
   "support": 4
  },
- "total_bytes": 301979021,
+ "total_bytes": 301977204,
  "missing_on_disk": [],
  "note": "REPO_MANIFEST.json 不登记自己（内容自引用会让 sha256 永远对不上）；ASSET_MANIFEST.json 是交付面子集。",
  "code": [
@@ -3059,15 +3059,15 @@
    "path": "ASSET_MANIFEST.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 13348,
-   "sha256": "d2fd9a9b78765e7ab35abfa021f2e3a968c013890fddd4d039280df2b3b9bd04"
+   "size": 13942,
+   "sha256": "1ba9820d29f38f9ad62ffcb21eba7f7d35a4341e07963b14898e630c83112848"
   },
   {
    "path": "COAUTHOR_GUIDE.md",
    "class": "frozen",
    "role": "R72 交付面",
    "size": 6799,
-   "sha256": "57ee1eb3ffcad2816dd7bf70b0adbc7cd2f9d6bf4aa5930747ebac0d594375bc"
+   "sha256": "458938ad2afd8ccd5020fc3d88c6a4b749cc9af14541ddc901ede5860231b5af"
   },
   {
    "path": "CORRECTION_R18_INDEXING_2026-11-24.md",
@@ -3333,14 +3333,14 @@
    "class": "frozen",
    "role": "R72 交付面",
    "size": 12168,
-   "sha256": "217824d556c05ab2d6cd613ccaaa89d38b16dcdc2e74f0ae197be5a317dc307f"
+   "sha256": "7016e2b828c71d2669139758652c0f1676fb8da4bc05840e26f5e93063338122"
   },
   {
    "path": "REPRODUCIBILITY.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 13392,
-   "sha256": "77438bce554278ad26d4b38ed0c3c65870aedcc2dd5bce77f1ce57045f59d898"
+   "size": 13435,
+   "sha256": "4d5487a6b12d54de1b4b1978d04cfd2c803ee8964b931d9b8f4b511895d11f29"
   },
   {
    "path": "RESEARCH_RECORD.md",
@@ -3353,8 +3353,8 @@
    "path": "STATE.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 250517,
-   "sha256": "283009de64c847f0f0dea2fb25daff5cb61e7dd18c2e5d41b91ec2110b0c52b2"
+   "size": 248063,
+   "sha256": "91a1c487461150e0f0703388a26d2ef437cc81383d5f08c263447dd5a2337561"
   },
   {
    "path": "TASKSPEC_v1.md",
@@ -3389,7 +3389,7 @@
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
    "size": 30809,
-   "sha256": "f43f21463c50a56d3a356c2fe52d75d67cf83d4145c9f996d5aeb321e598c834"
+   "sha256": "921ca8bcf771fbb6e0cc2c36c15bed905a4bd27fcf9db5f8d37306ce0fcd5d09"
   },
   {
    "path": "_release/DATA_SPLITS.json",
@@ -3403,7 +3403,7 @@
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
    "size": 687,
-   "sha256": "14a7cd39f0d66ad247d4a1aad85540f3cf8231c36b4ecf24f7473707e33f8de2"
+   "sha256": "36adcfe43fdf80391af0342ed7ee229b61db6270ebf884a0bf9f78a98d5f9d8e"
   },
   {
    "path": "_release/FIGDATA72.json",
