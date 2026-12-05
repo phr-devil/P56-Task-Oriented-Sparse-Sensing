@@ -26,10 +26,11 @@
 | 地板 | 常数均值姿态 **27.15 px**（同口径 5 折） |
 | 上限 | k=72 读满 **9.58 px** |
 | 状态 | 冻结；零训练可复现；全 CPU；无 GPU 依赖 |
+| **关节名序** | 缓存 ch0–13 = **`R_Ankle, R_Knee, R_Hip, L_Hip, L_Knee, L_Ankle, R_Wrist, R_Elbow, R_Shoulder, L_Shoulder, L_Elbow, L_Wrist, Thorax, Head`**（官方 LSP）。旧文档的 `Head/Neck/…/?` 是**错的**，见 `R75_ERRATA.md` |
 | 理论副线 | **T05-C**（`theory/`，28 文件，字节未改）；**`theory/THEORY_HANDOFF.md` 是最新实证口径** |
 
-**当前版本**：R74（主线 R72 + 理论 T05-C 合并交付）。任何与本文件冲突的旧文档，
-以本文件 + `VERIFIED_DATA_MASTER.md`（实验数字）+ `theory/THEORY_HANDOFF.md`（理论口径）为准。
+**当前版本**：R74 合并交付 + **R75 标签勘误**（分支 `r75-errata`，未合并）。任何与本文件冲突的旧文档，
+以本文件 + `VERIFIED_DATA_MASTER.md`（实验数字）+ `R75_ERRATA.md`（关节名）+ `theory/THEORY_HANDOFF.md`（理论口径）为准。
 
 ---
 
@@ -62,6 +63,7 @@
 |---|---|---|
 | 知道项目在做什么 | `PROJECT_OVERVIEW.md` §0–§2 | `STATE.md`（太长） |
 | 知道某个数字可不可信 | `VERIFIED_DATA_MASTER.md` | 轮次报告 |
+| 知道某个通道是哪个关节 | **`R75_ERRATA.md` §2**（映射表） | 任何轮次报告里的关节名 |
 | 知道算法怎么实现的 | `ALGORITHM_MASTER.md` §2–§4 | `r63_japi3.py` 全文 |
 | 知道哪里不行 | `LIMITATIONS_AND_FAILURES.md` §1–§4 | — |
 | 复现 | `REPRODUCIBILITY.md` + `_release/RUNBOOK.sh` | — |
@@ -122,6 +124,11 @@
 | 理论命题与证明 | `theory/THEORY_MASTER.md` | 按 C1 / C2 / C3 分节 |
 | 理论合成证据 | `theory/56_sub_T0*/T0*_EVIDENCE.json` | 键名见 `THEORY_MASTER.md` §6 |
 | 理论包文件哈希 | `theory/SHA256SUMS.txt` | 27 条，`sha256sum -c` |
+| **通道 → 关节名** | `_evidence/r62_out/R75MAP.json` | `cache.channels[]`（`channel` / `official_name` / `legacy_name` / 均值行列 / 可视野率） |
+| **官方名序来源** | `R75MAP.json` | `official.joints_14` + `official.sha256`（官方代码文件哈希） |
+| **逐关节误差（官方名）** | `R75MAP.json` | `per_joint.by_k.<k>.official` |
+| **溯源与两种校验** | `R75MAP.json` | `cache.rebuild`（M-B）/ `verification.M_A_archive`（M-A） |
+| **修订前后一致性** | `_release/R75_FIXED.json` | `frame_err_sha256`（判据）/ `metrics.err_px` |
 
 ### 5.2 一致性检查（引用前的 30 秒自检）
 
@@ -199,6 +206,15 @@ PY
 13. **包里的 `file_id` 是 Library 定位符，不是路径**；仓库内一律用相对路径 + sha256。
 14. **`ARCHIVE_INDEX.md` 里标"已作废"的文件不要引用**（尤其 `G4_PROTOCOL_REVIEW_v1.3/v1.4`、
     `PROTOCOL_CONFIRMATION_REQUEST_v1.4/v1.5`）。
+15. **14 通道的旧名字全是错的，但数组是对的**。`r55_data.JOINT_NAMES` / `r61/r62/r63` 的 `JN`
+    把 ch0 叫 `Head`、ch13 叫 `?`；官方是 ch0 `R_Ankle`、ch13 `Head`。
+    **不要"顺手改代码里的名字"**——`ORDER`/`PARENT` 用它做索引，改名不重训只会制造第二处不一致；
+    也不要因为名字错就否定逐关节数值。正确动作：引用时查 `R75_ERRATA.md` §2 换名。
+16. **`ORDER`/`PARENT` 不是骨链**（13 条边只有 7 条解剖相邻）。看到"运动链先验提升远端"一类句子，
+    一律按"带逐关节链式传递"改写；`nochain` 差异 −1.46% 在种子 sd 内。
+17. **npz 哈希不同 ≠ 数据不同**（R74 实测 `21eb6963…` vs `f1d97088…`，数组逐元素一致）。
+    反过来，哈希相同也**不能**证明内容对。两种机制（原归档 M-A / 重建 M-B）见 `R75_ERRATA.md` §7；
+    **没有对照数组时就写"未验证"，不要降级成"通过"**。
 
 ---
 

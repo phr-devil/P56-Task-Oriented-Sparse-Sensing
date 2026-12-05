@@ -1,0 +1,2389 @@
+{
+ "grid": {
+  "rows": 192,
+  "cols": 84,
+  "n_regions": 72,
+  "regions_per_row": 6
+ },
+ "joint_names": [
+  "Head",
+  "Neck",
+  "Thorax",
+  "Waist",
+  "Hip",
+  "LThigh",
+  "LShin",
+  "LFoot",
+  "RThigh",
+  "RShin",
+  "RFoot",
+  "LHand",
+  "RHand",
+  "?"
+ ],
+ "caveat": "数据集 14 通道标签**不构成一致的运动链**（示例：Head 行 153 > Neck 123 > Thorax 96，但 Hip 122 > LThigh 152 > LShin 61 非单调）；故本表只把 'dominant' 当作**通道亲和**，不当解剖学结论。",
+ "regions": {
+  "0": {
+   "row": 0,
+   "col": 0,
+   "row_px": [
+    0,
+    16
+   ],
+   "col_px": [
+    0,
+    14
+   ],
+   "center": [
+    8.0,
+    7.0
+   ],
+   "dominant_channel": 13,
+   "dominant": "?",
+   "dominant_frac": 0.4065934065934066,
+   "top3": [
+    "?",
+    "LFoot",
+    "LShin"
+   ],
+   "top3_frac": [
+    0.4065934065934066,
+    0.3076923076923077,
+    0.23076923076923078
+   ],
+   "energy": 84.89985656738281,
+   "width": 16,
+   "height": 14
+  },
+  "1": {
+   "row": 0,
+   "col": 1,
+   "row_px": [
+    0,
+    16
+   ],
+   "col_px": [
+    14,
+    28
+   ],
+   "center": [
+    8.0,
+    21.0
+   ],
+   "dominant_channel": 13,
+   "dominant": "?",
+   "dominant_frac": 0.7726315789473684,
+   "top3": [
+    "?",
+    "LShin",
+    "LFoot"
+   ],
+   "top3_frac": [
+    0.7726315789473684,
+    0.11578947368421053,
+    0.07578947368421053
+   ],
+   "energy": 108.04662322998047,
+   "width": 16,
+   "height": 14
+  },
+  "2": {
+   "row": 0,
+   "col": 2,
+   "row_px": [
+    0,
+    16
+   ],
+   "col_px": [
+    28,
+    42
+   ],
+   "center": [
+    8.0,
+    35.0
+   ],
+   "dominant_channel": 13,
+   "dominant": "?",
+   "dominant_frac": 0.8635477582846004,
+   "top3": [
+    "?",
+    "LShin",
+    "LHand"
+   ],
+   "top3_frac": [
+    0.8635477582846004,
+    0.05555555555555555,
+    0.03313840155945419
+   ],
+   "energy": 250.18264770507812,
+   "width": 16,
+   "height": 14
+  },
+  "3": {
+   "row": 0,
+   "col": 3,
+   "row_px": [
+    0,
+    16
+   ],
+   "col_px": [
+    42,
+    56
+   ],
+   "center": [
+    8.0,
+    49.0
+   ],
+   "dominant_channel": 13,
+   "dominant": "?",
+   "dominant_frac": 0.8388278388278388,
+   "top3": [
+    "?",
+    "LHand",
+    "LShin"
+   ],
+   "top3_frac": [
+    0.8388278388278388,
+    0.06471306471306472,
+    0.045177045177045176
+   ],
+   "energy": 295.6146545410156,
+   "width": 16,
+   "height": 14
+  },
+  "4": {
+   "row": 0,
+   "col": 4,
+   "row_px": [
+    0,
+    16
+   ],
+   "col_px": [
+    56,
+    70
+   ],
+   "center": [
+    8.0,
+    63.0
+   ],
+   "dominant_channel": 13,
+   "dominant": "?",
+   "dominant_frac": 0.6506024096385542,
+   "top3": [
+    "?",
+    "RFoot",
+    "LHand"
+   ],
+   "top3_frac": [
+    0.6506024096385542,
+    0.12349397590361445,
+    0.10843373493975904
+   ],
+   "energy": 105.49615478515625,
+   "width": 16,
+   "height": 14
+  },
+  "5": {
+   "row": 0,
+   "col": 5,
+   "row_px": [
+    0,
+    16
+   ],
+   "col_px": [
+    70,
+    84
+   ],
+   "center": [
+    8.0,
+    77.0
+   ],
+   "dominant_channel": 13,
+   "dominant": "?",
+   "dominant_frac": 0.3918918918918919,
+   "top3": [
+    "?",
+    "LHand",
+    "RFoot"
+   ],
+   "top3_frac": [
+    0.3918918918918919,
+    0.3108108108108108,
+    0.24324324324324326
+   ],
+   "energy": 100.46383666992188,
+   "width": 16,
+   "height": 14
+  },
+  "6": {
+   "row": 1,
+   "col": 0,
+   "row_px": [
+    16,
+    32
+   ],
+   "col_px": [
+    0,
+    14
+   ],
+   "center": [
+    24.0,
+    7.0
+   ],
+   "dominant_channel": 7,
+   "dominant": "LFoot",
+   "dominant_frac": 0.3354531001589825,
+   "top3": [
+    "LFoot",
+    "?",
+    "LShin"
+   ],
+   "top3_frac": [
+    0.3354531001589825,
+    0.3163751987281399,
+    0.16534181240063592
+   ],
+   "energy": 79.67538452148438,
+   "width": 16,
+   "height": 14
+  },
+  "7": {
+   "row": 1,
+   "col": 1,
+   "row_px": [
+    16,
+    32
+   ],
+   "col_px": [
+    14,
+    28
+   ],
+   "center": [
+    24.0,
+    21.0
+   ],
+   "dominant_channel": 13,
+   "dominant": "?",
+   "dominant_frac": 0.29321266968325793,
+   "top3": [
+    "?",
+    "RHand",
+    "RThigh"
+   ],
+   "top3_frac": [
+    0.29321266968325793,
+    0.17375565610859728,
+    0.1493212669683258
+   ],
+   "energy": 275.8779296875,
+   "width": 16,
+   "height": 14
+  },
+  "8": {
+   "row": 1,
+   "col": 2,
+   "row_px": [
+    16,
+    32
+   ],
+   "col_px": [
+    28,
+    42
+   ],
+   "center": [
+    24.0,
+    35.0
+   ],
+   "dominant_channel": 12,
+   "dominant": "RHand",
+   "dominant_frac": 0.4267605633802817,
+   "top3": [
+    "RHand",
+    "?",
+    "RShin"
+   ],
+   "top3_frac": [
+    0.4267605633802817,
+    0.23051643192488264,
+    0.11830985915492957
+   ],
+   "energy": 656.2310791015625,
+   "width": 16,
+   "height": 14
+  },
+  "9": {
+   "row": 1,
+   "col": 3,
+   "row_px": [
+    16,
+    32
+   ],
+   "col_px": [
+    42,
+    56
+   ],
+   "center": [
+    24.0,
+    49.0
+   ],
+   "dominant_channel": 12,
+   "dominant": "RHand",
+   "dominant_frac": 0.3597491448118586,
+   "top3": [
+    "RHand",
+    "?",
+    "RShin"
+   ],
+   "top3_frac": [
+    0.3597491448118586,
+    0.22063854047890535,
+    0.1790193842645382
+   ],
+   "energy": 843.351318359375,
+   "width": 16,
+   "height": 14
+  },
+  "10": {
+   "row": 1,
+   "col": 4,
+   "row_px": [
+    16,
+    32
+   ],
+   "col_px": [
+    56,
+    70
+   ],
+   "center": [
+    24.0,
+    63.0
+   ],
+   "dominant_channel": 13,
+   "dominant": "?",
+   "dominant_frac": 0.377541142303969,
+   "top3": [
+    "?",
+    "LHand",
+    "RShin"
+   ],
+   "top3_frac": [
+    0.377541142303969,
+    0.1452081316553727,
+    0.1345595353339787
+   ],
+   "energy": 347.1321105957031,
+   "width": 16,
+   "height": 14
+  },
+  "11": {
+   "row": 1,
+   "col": 5,
+   "row_px": [
+    16,
+    32
+   ],
+   "col_px": [
+    70,
+    84
+   ],
+   "center": [
+    24.0,
+    77.0
+   ],
+   "dominant_channel": 10,
+   "dominant": "RFoot",
+   "dominant_frac": 0.44547563805104406,
+   "top3": [
+    "RFoot",
+    "?",
+    "LHand"
+   ],
+   "top3_frac": [
+    0.44547563805104406,
+    0.26218097447795824,
+    0.16937354988399073
+   ],
+   "energy": 68.53572845458984,
+   "width": 16,
+   "height": 14
+  },
+  "12": {
+   "row": 2,
+   "col": 0,
+   "row_px": [
+    32,
+    48
+   ],
+   "col_px": [
+    0,
+    14
+   ],
+   "center": [
+    40.0,
+    7.0
+   ],
+   "dominant_channel": 7,
+   "dominant": "LFoot",
+   "dominant_frac": 0.3523809523809524,
+   "top3": [
+    "LFoot",
+    "LShin",
+    "RFoot"
+   ],
+   "top3_frac": [
+    0.3523809523809524,
+    0.13333333333333333,
+    0.13333333333333333
+   ],
+   "energy": 127.1912841796875,
+   "width": 16,
+   "height": 14
+  },
+  "13": {
+   "row": 2,
+   "col": 1,
+   "row_px": [
+    32,
+    48
+   ],
+   "col_px": [
+    14,
+    28
+   ],
+   "center": [
+    40.0,
+    21.0
+   ],
+   "dominant_channel": 8,
+   "dominant": "RThigh",
+   "dominant_frac": 0.5428864920390344,
+   "top3": [
+    "RThigh",
+    "RShin",
+    "RHand"
+   ],
+   "top3_frac": [
+    0.5428864920390344,
+    0.1391884951206985,
+    0.096045197740113
+   ],
+   "energy": 266.6396484375,
+   "width": 16,
+   "height": 14
+  },
+  "14": {
+   "row": 2,
+   "col": 2,
+   "row_px": [
+    32,
+    48
+   ],
+   "col_px": [
+    28,
+    42
+   ],
+   "center": [
+    40.0,
+    35.0
+   ],
+   "dominant_channel": 12,
+   "dominant": "RHand",
+   "dominant_frac": 0.4878682842287695,
+   "top3": [
+    "RHand",
+    "RThigh",
+    "RShin"
+   ],
+   "top3_frac": [
+    0.4878682842287695,
+    0.26603119584055457,
+    0.16334488734835356
+   ],
+   "energy": 717.3048706054688,
+   "width": 16,
+   "height": 14
+  },
+  "15": {
+   "row": 2,
+   "col": 3,
+   "row_px": [
+    32,
+    48
+   ],
+   "col_px": [
+    42,
+    56
+   ],
+   "center": [
+    40.0,
+    49.0
+   ],
+   "dominant_channel": 12,
+   "dominant": "RHand",
+   "dominant_frac": 0.352176088044022,
+   "top3": [
+    "RHand",
+    "RShin",
+    "RThigh"
+   ],
+   "top3_frac": [
+    0.352176088044022,
+    0.3311655827913957,
+    0.20860430215107553
+   ],
+   "energy": 1172.517333984375,
+   "width": 16,
+   "height": 14
+  },
+  "16": {
+   "row": 2,
+   "col": 4,
+   "row_px": [
+    32,
+    48
+   ],
+   "col_px": [
+    56,
+    70
+   ],
+   "center": [
+    40.0,
+    63.0
+   ],
+   "dominant_channel": 9,
+   "dominant": "RShin",
+   "dominant_frac": 0.5163442294863242,
+   "top3": [
+    "RShin",
+    "RThigh",
+    "RFoot"
+   ],
+   "top3_frac": [
+    0.5163442294863242,
+    0.10340226817878585,
+    0.08872581721147432
+   ],
+   "energy": 408.8663024902344,
+   "width": 16,
+   "height": 14
+  },
+  "17": {
+   "row": 2,
+   "col": 5,
+   "row_px": [
+    32,
+    48
+   ],
+   "col_px": [
+    70,
+    84
+   ],
+   "center": [
+    40.0,
+    77.0
+   ],
+   "dominant_channel": 10,
+   "dominant": "RFoot",
+   "dominant_frac": 0.35714285714285715,
+   "top3": [
+    "RFoot",
+    "LHand",
+    "LShin"
+   ],
+   "top3_frac": [
+    0.35714285714285715,
+    0.16428571428571428,
+    0.14047619047619048
+   ],
+   "energy": 104.84015655517578,
+   "width": 16,
+   "height": 14
+  },
+  "18": {
+   "row": 3,
+   "col": 0,
+   "row_px": [
+    48,
+    64
+   ],
+   "col_px": [
+    0,
+    14
+   ],
+   "center": [
+    56.0,
+    7.0
+   ],
+   "dominant_channel": 7,
+   "dominant": "LFoot",
+   "dominant_frac": 0.5897435897435898,
+   "top3": [
+    "LFoot",
+    "RFoot",
+    "LShin"
+   ],
+   "top3_frac": [
+    0.5897435897435898,
+    0.18632478632478633,
+    0.08547008547008547
+   ],
+   "energy": 67.8941879272461,
+   "width": 16,
+   "height": 14
+  },
+  "19": {
+   "row": 3,
+   "col": 1,
+   "row_px": [
+    48,
+    64
+   ],
+   "col_px": [
+    14,
+    28
+   ],
+   "center": [
+    56.0,
+    21.0
+   ],
+   "dominant_channel": 7,
+   "dominant": "LFoot",
+   "dominant_frac": 0.3909836065573771,
+   "top3": [
+    "LFoot",
+    "RThigh",
+    "RFoot"
+   ],
+   "top3_frac": [
+    0.3909836065573771,
+    0.19754098360655736,
+    0.1819672131147541
+   ],
+   "energy": 255.00733947753906,
+   "width": 16,
+   "height": 14
+  },
+  "20": {
+   "row": 3,
+   "col": 2,
+   "row_px": [
+    48,
+    64
+   ],
+   "col_px": [
+    28,
+    42
+   ],
+   "center": [
+    56.0,
+    35.0
+   ],
+   "dominant_channel": 10,
+   "dominant": "RFoot",
+   "dominant_frac": 0.2630992196209587,
+   "top3": [
+    "RFoot",
+    "LFoot",
+    "LShin"
+   ],
+   "top3_frac": [
+    0.2630992196209587,
+    0.22073578595317725,
+    0.13377926421404682
+   ],
+   "energy": 1063.0355224609375,
+   "width": 16,
+   "height": 14
+  },
+  "21": {
+   "row": 3,
+   "col": 3,
+   "row_px": [
+    48,
+    64
+   ],
+   "col_px": [
+    42,
+    56
+   ],
+   "center": [
+    56.0,
+    49.0
+   ],
+   "dominant_channel": 10,
+   "dominant": "RFoot",
+   "dominant_frac": 0.2413452027695351,
+   "top3": [
+    "RFoot",
+    "LFoot",
+    "LHand"
+   ],
+   "top3_frac": [
+    0.2413452027695351,
+    0.19485657764589515,
+    0.18199802176063304
+   ],
+   "energy": 868.1354370117188,
+   "width": 16,
+   "height": 14
+  },
+  "22": {
+   "row": 3,
+   "col": 4,
+   "row_px": [
+    48,
+    64
+   ],
+   "col_px": [
+    56,
+    70
+   ],
+   "center": [
+    56.0,
+    63.0
+   ],
+   "dominant_channel": 10,
+   "dominant": "RFoot",
+   "dominant_frac": 0.4770408163265306,
+   "top3": [
+    "RFoot",
+    "LFoot",
+    "RShin"
+   ],
+   "top3_frac": [
+    0.4770408163265306,
+    0.16326530612244897,
+    0.15476190476190477
+   ],
+   "energy": 267.35394287109375,
+   "width": 16,
+   "height": 14
+  },
+  "23": {
+   "row": 3,
+   "col": 5,
+   "row_px": [
+    48,
+    64
+   ],
+   "col_px": [
+    70,
+    84
+   ],
+   "center": [
+    56.0,
+    77.0
+   ],
+   "dominant_channel": 10,
+   "dominant": "RFoot",
+   "dominant_frac": 0.6170212765957447,
+   "top3": [
+    "RFoot",
+    "LFoot",
+    "LShin"
+   ],
+   "top3_frac": [
+    0.6170212765957447,
+    0.19148936170212766,
+    0.09787234042553192
+   ],
+   "energy": 70.91815185546875,
+   "width": 16,
+   "height": 14
+  },
+  "24": {
+   "row": 4,
+   "col": 0,
+   "row_px": [
+    64,
+    80
+   ],
+   "col_px": [
+    0,
+    14
+   ],
+   "center": [
+    72.0,
+    7.0
+   ],
+   "dominant_channel": 7,
+   "dominant": "LFoot",
+   "dominant_frac": 0.6008492569002123,
+   "top3": [
+    "LFoot",
+    "LShin",
+    "RFoot"
+   ],
+   "top3_frac": [
+    0.6008492569002123,
+    0.20169851380042464,
+    0.06157112526539278
+   ],
+   "energy": 58.92694091796875,
+   "width": 16,
+   "height": 14
+  },
+  "25": {
+   "row": 4,
+   "col": 1,
+   "row_px": [
+    64,
+    80
+   ],
+   "col_px": [
+    14,
+    28
+   ],
+   "center": [
+    72.0,
+    21.0
+   ],
+   "dominant_channel": 7,
+   "dominant": "LFoot",
+   "dominant_frac": 0.5608308605341247,
+   "top3": [
+    "LFoot",
+    "RFoot",
+    "LShin"
+   ],
+   "top3_frac": [
+    0.5608308605341247,
+    0.16023738872403562,
+    0.15924826904055392
+   ],
+   "energy": 255.23020935058594,
+   "width": 16,
+   "height": 14
+  },
+  "26": {
+   "row": 4,
+   "col": 2,
+   "row_px": [
+    64,
+    80
+   ],
+   "col_px": [
+    28,
+    42
+   ],
+   "center": [
+    72.0,
+    35.0
+   ],
+   "dominant_channel": 10,
+   "dominant": "RFoot",
+   "dominant_frac": 0.28885630498533726,
+   "top3": [
+    "RFoot",
+    "LShin",
+    "LFoot"
+   ],
+   "top3_frac": [
+    0.28885630498533726,
+    0.27126099706744866,
+    0.23900293255131966
+   ],
+   "energy": 1032.3634033203125,
+   "width": 16,
+   "height": 14
+  },
+  "27": {
+   "row": 4,
+   "col": 3,
+   "row_px": [
+    64,
+    80
+   ],
+   "col_px": [
+    42,
+    56
+   ],
+   "center": [
+    72.0,
+    49.0
+   ],
+   "dominant_channel": 11,
+   "dominant": "LHand",
+   "dominant_frac": 0.3737244897959184,
+   "top3": [
+    "LHand",
+    "LFoot",
+    "RFoot"
+   ],
+   "top3_frac": [
+    0.3737244897959184,
+    0.22193877551020408,
+    0.1798469387755102
+   ],
+   "energy": 1034.8472900390625,
+   "width": 16,
+   "height": 14
+  },
+  "28": {
+   "row": 4,
+   "col": 4,
+   "row_px": [
+    64,
+    80
+   ],
+   "col_px": [
+    56,
+    70
+   ],
+   "center": [
+    72.0,
+    63.0
+   ],
+   "dominant_channel": 10,
+   "dominant": "RFoot",
+   "dominant_frac": 0.5877192982456141,
+   "top3": [
+    "RFoot",
+    "LFoot",
+    "LHand"
+   ],
+   "top3_frac": [
+    0.5877192982456141,
+    0.1539961013645224,
+    0.12962962962962962
+   ],
+   "energy": 286.45489501953125,
+   "width": 16,
+   "height": 14
+  },
+  "29": {
+   "row": 4,
+   "col": 5,
+   "row_px": [
+    64,
+    80
+   ],
+   "col_px": [
+    70,
+    84
+   ],
+   "center": [
+    72.0,
+    77.0
+   ],
+   "dominant_channel": 10,
+   "dominant": "RFoot",
+   "dominant_frac": 0.5352112676056338,
+   "top3": [
+    "RFoot",
+    "LHand",
+    "LFoot"
+   ],
+   "top3_frac": [
+    0.5352112676056338,
+    0.28772635814889336,
+    0.08249496981891348
+   ],
+   "energy": 50.168846130371094,
+   "width": 16,
+   "height": 14
+  },
+  "30": {
+   "row": 5,
+   "col": 0,
+   "row_px": [
+    80,
+    96
+   ],
+   "col_px": [
+    0,
+    14
+   ],
+   "center": [
+    88.0,
+    7.0
+   ],
+   "dominant_channel": 6,
+   "dominant": "LShin",
+   "dominant_frac": 0.5725971370143149,
+   "top3": [
+    "LShin",
+    "Hip",
+    "Neck"
+   ],
+   "top3_frac": [
+    0.5725971370143149,
+    0.1901840490797546,
+    0.12678936605316973
+   ],
+   "energy": 70.5939712524414,
+   "width": 16,
+   "height": 14
+  },
+  "31": {
+   "row": 5,
+   "col": 1,
+   "row_px": [
+    80,
+    96
+   ],
+   "col_px": [
+    14,
+    28
+   ],
+   "center": [
+    88.0,
+    21.0
+   ],
+   "dominant_channel": 2,
+   "dominant": "Thorax",
+   "dominant_frac": 0.425,
+   "top3": [
+    "Thorax",
+    "LShin",
+    "LHand"
+   ],
+   "top3_frac": [
+    0.425,
+    0.26477272727272727,
+    0.11931818181818182
+   ],
+   "energy": 330.5572204589844,
+   "width": 16,
+   "height": 14
+  },
+  "32": {
+   "row": 5,
+   "col": 2,
+   "row_px": [
+    80,
+    96
+   ],
+   "col_px": [
+    28,
+    42
+   ],
+   "center": [
+    88.0,
+    35.0
+   ],
+   "dominant_channel": 2,
+   "dominant": "Thorax",
+   "dominant_frac": 0.5983827493261455,
+   "top3": [
+    "Thorax",
+    "Waist",
+    "LShin"
+   ],
+   "top3_frac": [
+    0.5983827493261455,
+    0.22708894878706198,
+    0.08018867924528301
+   ],
+   "energy": 1359.331298828125,
+   "width": 16,
+   "height": 14
+  },
+  "33": {
+   "row": 5,
+   "col": 3,
+   "row_px": [
+    80,
+    96
+   ],
+   "col_px": [
+    42,
+    56
+   ],
+   "center": [
+    88.0,
+    49.0
+   ],
+   "dominant_channel": 3,
+   "dominant": "Waist",
+   "dominant_frac": 0.6402081977878985,
+   "top3": [
+    "Waist",
+    "Thorax",
+    "LHand"
+   ],
+   "top3_frac": [
+    0.6402081977878985,
+    0.1724137931034483,
+    0.09694209499024073
+   ],
+   "energy": 1479.9979248046875,
+   "width": 16,
+   "height": 14
+  },
+  "34": {
+   "row": 5,
+   "col": 4,
+   "row_px": [
+    80,
+    96
+   ],
+   "col_px": [
+    56,
+    70
+   ],
+   "center": [
+    88.0,
+    63.0
+   ],
+   "dominant_channel": 11,
+   "dominant": "LHand",
+   "dominant_frac": 0.3590733590733591,
+   "top3": [
+    "LHand",
+    "Waist",
+    "LShin"
+   ],
+   "top3_frac": [
+    0.3590733590733591,
+    0.34491634491634493,
+    0.10682110682110682
+   ],
+   "energy": 354.7069091796875,
+   "width": 16,
+   "height": 14
+  },
+  "35": {
+   "row": 5,
+   "col": 5,
+   "row_px": [
+    80,
+    96
+   ],
+   "col_px": [
+    70,
+    84
+   ],
+   "center": [
+    88.0,
+    77.0
+   ],
+   "dominant_channel": 11,
+   "dominant": "LHand",
+   "dominant_frac": 0.6117021276595744,
+   "top3": [
+    "LHand",
+    "Neck",
+    "Hip"
+   ],
+   "top3_frac": [
+    0.6117021276595744,
+    0.15425531914893617,
+    0.11436170212765957
+   ],
+   "energy": 79.28300476074219,
+   "width": 16,
+   "height": 14
+  },
+  "36": {
+   "row": 6,
+   "col": 0,
+   "row_px": [
+    96,
+    112
+   ],
+   "col_px": [
+    0,
+    14
+   ],
+   "center": [
+    104.0,
+    7.0
+   ],
+   "dominant_channel": 4,
+   "dominant": "Hip",
+   "dominant_frac": 0.4162303664921466,
+   "top3": [
+    "Hip",
+    "Neck",
+    "LShin"
+   ],
+   "top3_frac": [
+    0.4162303664921466,
+    0.3403141361256545,
+    0.18848167539267016
+   ],
+   "energy": 104.43122863769531,
+   "width": 16,
+   "height": 14
+  },
+  "37": {
+   "row": 6,
+   "col": 1,
+   "row_px": [
+    96,
+    112
+   ],
+   "col_px": [
+    14,
+    28
+   ],
+   "center": [
+    104.0,
+    21.0
+   ],
+   "dominant_channel": 2,
+   "dominant": "Thorax",
+   "dominant_frac": 0.5045766590389016,
+   "top3": [
+    "Thorax",
+    "Neck",
+    "Hip"
+   ],
+   "top3_frac": [
+    0.5045766590389016,
+    0.14759725400457666,
+    0.14187643020594964
+   ],
+   "energy": 425.09295654296875,
+   "width": 16,
+   "height": 14
+  },
+  "38": {
+   "row": 6,
+   "col": 2,
+   "row_px": [
+    96,
+    112
+   ],
+   "col_px": [
+    28,
+    42
+   ],
+   "center": [
+    104.0,
+    35.0
+   ],
+   "dominant_channel": 2,
+   "dominant": "Thorax",
+   "dominant_frac": 0.7329591018444266,
+   "top3": [
+    "Thorax",
+    "Waist",
+    "Neck"
+   ],
+   "top3_frac": [
+    0.7329591018444266,
+    0.11387329591018444,
+    0.03608660785886127
+   ],
+   "energy": 1439.952392578125,
+   "width": 16,
+   "height": 14
+  },
+  "39": {
+   "row": 6,
+   "col": 3,
+   "row_px": [
+    96,
+    112
+   ],
+   "col_px": [
+    42,
+    56
+   ],
+   "center": [
+    104.0,
+    49.0
+   ],
+   "dominant_channel": 3,
+   "dominant": "Waist",
+   "dominant_frac": 0.7056883759274526,
+   "top3": [
+    "Waist",
+    "Thorax",
+    "Hip"
+   ],
+   "top3_frac": [
+    0.7056883759274526,
+    0.13355317394888705,
+    0.043693322341302555
+   ],
+   "energy": 1378.7642822265625,
+   "width": 16,
+   "height": 14
+  },
+  "40": {
+   "row": 6,
+   "col": 4,
+   "row_px": [
+    96,
+    112
+   ],
+   "col_px": [
+    56,
+    70
+   ],
+   "center": [
+    104.0,
+    63.0
+   ],
+   "dominant_channel": 3,
+   "dominant": "Waist",
+   "dominant_frac": 0.4679399727148704,
+   "top3": [
+    "Waist",
+    "Hip",
+    "Neck"
+   ],
+   "top3_frac": [
+    0.4679399727148704,
+    0.15143246930422918,
+    0.1432469304229195
+   ],
+   "energy": 462.3658752441406,
+   "width": 16,
+   "height": 14
+  },
+  "41": {
+   "row": 6,
+   "col": 5,
+   "row_px": [
+    96,
+    112
+   ],
+   "col_px": [
+    70,
+    84
+   ],
+   "center": [
+    104.0,
+    77.0
+   ],
+   "dominant_channel": 1,
+   "dominant": "Neck",
+   "dominant_frac": 0.47896440129449835,
+   "top3": [
+    "Neck",
+    "Hip",
+    "LHand"
+   ],
+   "top3_frac": [
+    0.47896440129449835,
+    0.3656957928802589,
+    0.10679611650485436
+   ],
+   "energy": 117.99302673339844,
+   "width": 16,
+   "height": 14
+  },
+  "42": {
+   "row": 7,
+   "col": 0,
+   "row_px": [
+    112,
+    128
+   ],
+   "col_px": [
+    0,
+    14
+   ],
+   "center": [
+    120.0,
+    7.0
+   ],
+   "dominant_channel": 1,
+   "dominant": "Neck",
+   "dominant_frac": 0.5296296296296297,
+   "top3": [
+    "Neck",
+    "Hip",
+    "LThigh"
+   ],
+   "top3_frac": [
+    0.5296296296296297,
+    0.34074074074074073,
+    0.06666666666666667
+   ],
+   "energy": 64.84764099121094,
+   "width": 16,
+   "height": 14
+  },
+  "43": {
+   "row": 7,
+   "col": 1,
+   "row_px": [
+    112,
+    128
+   ],
+   "col_px": [
+    14,
+    28
+   ],
+   "center": [
+    120.0,
+    21.0
+   ],
+   "dominant_channel": 1,
+   "dominant": "Neck",
+   "dominant_frac": 0.4097938144329897,
+   "top3": [
+    "Neck",
+    "Hip",
+    "LThigh"
+   ],
+   "top3_frac": [
+    0.4097938144329897,
+    0.35309278350515466,
+    0.1134020618556701
+   ],
+   "energy": 425.0408020019531,
+   "width": 16,
+   "height": 14
+  },
+  "44": {
+   "row": 7,
+   "col": 2,
+   "row_px": [
+    112,
+    128
+   ],
+   "col_px": [
+    28,
+    42
+   ],
+   "center": [
+    120.0,
+    35.0
+   ],
+   "dominant_channel": 1,
+   "dominant": "Neck",
+   "dominant_frac": 0.3146198830409357,
+   "top3": [
+    "Neck",
+    "Hip",
+    "Head"
+   ],
+   "top3_frac": [
+    0.3146198830409357,
+    0.3017543859649123,
+    0.17309941520467836
+   ],
+   "energy": 814.1429443359375,
+   "width": 16,
+   "height": 14
+  },
+  "45": {
+   "row": 7,
+   "col": 3,
+   "row_px": [
+    112,
+    128
+   ],
+   "col_px": [
+    42,
+    56
+   ],
+   "center": [
+    120.0,
+    49.0
+   ],
+   "dominant_channel": 4,
+   "dominant": "Hip",
+   "dominant_frac": 0.3577430972388956,
+   "top3": [
+    "Hip",
+    "Neck",
+    "LThigh"
+   ],
+   "top3_frac": [
+    0.3577430972388956,
+    0.2617046818727491,
+    0.20168067226890757
+   ],
+   "energy": 800.3660888671875,
+   "width": 16,
+   "height": 14
+  },
+  "46": {
+   "row": 7,
+   "col": 4,
+   "row_px": [
+    112,
+    128
+   ],
+   "col_px": [
+    56,
+    70
+   ],
+   "center": [
+    120.0,
+    63.0
+   ],
+   "dominant_channel": 1,
+   "dominant": "Neck",
+   "dominant_frac": 0.4002659574468085,
+   "top3": [
+    "Neck",
+    "Hip",
+    "Head"
+   ],
+   "top3_frac": [
+    0.4002659574468085,
+    0.36569148936170215,
+    0.11303191489361702
+   ],
+   "energy": 411.60638427734375,
+   "width": 16,
+   "height": 14
+  },
+  "47": {
+   "row": 7,
+   "col": 5,
+   "row_px": [
+    112,
+    128
+   ],
+   "col_px": [
+    70,
+    84
+   ],
+   "center": [
+    120.0,
+    77.0
+   ],
+   "dominant_channel": 4,
+   "dominant": "Hip",
+   "dominant_frac": 0.5,
+   "top3": [
+    "Hip",
+    "Neck",
+    "LThigh"
+   ],
+   "top3_frac": [
+    0.5,
+    0.4140625,
+    0.057291666666666664
+   ],
+   "energy": 79.7710952758789,
+   "width": 16,
+   "height": 14
+  },
+  "48": {
+   "row": 8,
+   "col": 0,
+   "row_px": [
+    128,
+    144
+   ],
+   "col_px": [
+    0,
+    14
+   ],
+   "center": [
+    136.0,
+    7.0
+   ],
+   "dominant_channel": 1,
+   "dominant": "Neck",
+   "dominant_frac": 0.6864406779661016,
+   "top3": [
+    "Neck",
+    "Head",
+    "LThigh"
+   ],
+   "top3_frac": [
+    0.6864406779661016,
+    0.15254237288135594,
+    0.11864406779661017
+   ],
+   "energy": 53.26782989501953,
+   "width": 16,
+   "height": 14
+  },
+  "49": {
+   "row": 8,
+   "col": 1,
+   "row_px": [
+    128,
+    144
+   ],
+   "col_px": [
+    14,
+    28
+   ],
+   "center": [
+    136.0,
+    21.0
+   ],
+   "dominant_channel": 1,
+   "dominant": "Neck",
+   "dominant_frac": 0.4909090909090909,
+   "top3": [
+    "Neck",
+    "Head",
+    "LThigh"
+   ],
+   "top3_frac": [
+    0.4909090909090909,
+    0.2196969696969697,
+    0.14545454545454545
+   ],
+   "energy": 284.5663146972656,
+   "width": 16,
+   "height": 14
+  },
+  "50": {
+   "row": 8,
+   "col": 2,
+   "row_px": [
+    128,
+    144
+   ],
+   "col_px": [
+    28,
+    42
+   ],
+   "center": [
+    136.0,
+    35.0
+   ],
+   "dominant_channel": 1,
+   "dominant": "Neck",
+   "dominant_frac": 0.4710806697108067,
+   "top3": [
+    "Neck",
+    "Head",
+    "Hip"
+   ],
+   "top3_frac": [
+    0.4710806697108067,
+    0.20776255707762556,
+    0.1765601217656012
+   ],
+   "energy": 557.3431396484375,
+   "width": 16,
+   "height": 14
+  },
+  "51": {
+   "row": 8,
+   "col": 3,
+   "row_px": [
+    128,
+    144
+   ],
+   "col_px": [
+    42,
+    56
+   ],
+   "center": [
+    136.0,
+    49.0
+   ],
+   "dominant_channel": 4,
+   "dominant": "Hip",
+   "dominant_frac": 0.47883414295628035,
+   "top3": [
+    "Hip",
+    "Neck",
+    "LThigh"
+   ],
+   "top3_frac": [
+    0.47883414295628035,
+    0.20680083275503122,
+    0.18598195697432338
+   ],
+   "energy": 533.230712890625,
+   "width": 16,
+   "height": 14
+  },
+  "52": {
+   "row": 8,
+   "col": 4,
+   "row_px": [
+    128,
+    144
+   ],
+   "col_px": [
+    56,
+    70
+   ],
+   "center": [
+    136.0,
+    63.0
+   ],
+   "dominant_channel": 4,
+   "dominant": "Hip",
+   "dominant_frac": 0.5029154518950437,
+   "top3": [
+    "Hip",
+    "LThigh",
+    "Neck"
+   ],
+   "top3_frac": [
+    0.5029154518950437,
+    0.17055393586005832,
+    0.16472303206997085
+   ],
+   "energy": 304.98046875,
+   "width": 16,
+   "height": 14
+  },
+  "53": {
+   "row": 8,
+   "col": 5,
+   "row_px": [
+    128,
+    144
+   ],
+   "col_px": [
+    70,
+    84
+   ],
+   "center": [
+    136.0,
+    77.0
+   ],
+   "dominant_channel": 4,
+   "dominant": "Hip",
+   "dominant_frac": 0.5696969696969697,
+   "top3": [
+    "Hip",
+    "LThigh",
+    "Neck"
+   ],
+   "top3_frac": [
+    0.5696969696969697,
+    0.17575757575757575,
+    0.14545454545454545
+   ],
+   "energy": 46.32708740234375,
+   "width": 16,
+   "height": 14
+  },
+  "54": {
+   "row": 9,
+   "col": 0,
+   "row_px": [
+    144,
+    160
+   ],
+   "col_px": [
+    0,
+    14
+   ],
+   "center": [
+    152.0,
+    7.0
+   ],
+   "dominant_channel": 0,
+   "dominant": "Head",
+   "dominant_frac": 0.723404255319149,
+   "top3": [
+    "Head",
+    "LThigh",
+    "Neck"
+   ],
+   "top3_frac": [
+    0.723404255319149,
+    0.23404255319148937,
+    0.0425531914893617
+   ],
+   "energy": 25.760784149169922,
+   "width": 16,
+   "height": 14
+  },
+  "55": {
+   "row": 9,
+   "col": 1,
+   "row_px": [
+    144,
+    160
+   ],
+   "col_px": [
+    14,
+    28
+   ],
+   "center": [
+    152.0,
+    21.0
+   ],
+   "dominant_channel": 0,
+   "dominant": "Head",
+   "dominant_frac": 0.48125,
+   "top3": [
+    "Head",
+    "LThigh",
+    "Neck"
+   ],
+   "top3_frac": [
+    0.48125,
+    0.3625,
+    0.15
+   ],
+   "energy": 186.6603546142578,
+   "width": 16,
+   "height": 14
+  },
+  "56": {
+   "row": 9,
+   "col": 2,
+   "row_px": [
+    144,
+    160
+   ],
+   "col_px": [
+    28,
+    42
+   ],
+   "center": [
+    152.0,
+    35.0
+   ],
+   "dominant_channel": 0,
+   "dominant": "Head",
+   "dominant_frac": 0.43727598566308246,
+   "top3": [
+    "Head",
+    "LThigh",
+    "Neck"
+   ],
+   "top3_frac": [
+    0.43727598566308246,
+    0.4283154121863799,
+    0.12186379928315412
+   ],
+   "energy": 376.7577209472656,
+   "width": 16,
+   "height": 14
+  },
+  "57": {
+   "row": 9,
+   "col": 3,
+   "row_px": [
+    144,
+    160
+   ],
+   "col_px": [
+    42,
+    56
+   ],
+   "center": [
+    152.0,
+    49.0
+   ],
+   "dominant_channel": 5,
+   "dominant": "LThigh",
+   "dominant_frac": 0.46572934973637964,
+   "top3": [
+    "LThigh",
+    "Head",
+    "Hip"
+   ],
+   "top3_frac": [
+    0.46572934973637964,
+    0.37609841827768015,
+    0.13708260105448156
+   ],
+   "energy": 487.08416748046875,
+   "width": 16,
+   "height": 14
+  },
+  "58": {
+   "row": 9,
+   "col": 4,
+   "row_px": [
+    144,
+    160
+   ],
+   "col_px": [
+    56,
+    70
+   ],
+   "center": [
+    152.0,
+    63.0
+   ],
+   "dominant_channel": 0,
+   "dominant": "Head",
+   "dominant_frac": 0.43666666666666665,
+   "top3": [
+    "Head",
+    "LThigh",
+    "Hip"
+   ],
+   "top3_frac": [
+    0.43666666666666665,
+    0.41,
+    0.14333333333333334
+   ],
+   "energy": 237.72251892089844,
+   "width": 16,
+   "height": 14
+  },
+  "59": {
+   "row": 9,
+   "col": 5,
+   "row_px": [
+    144,
+    160
+   ],
+   "col_px": [
+    70,
+    84
+   ],
+   "center": [
+    152.0,
+    77.0
+   ],
+   "dominant_channel": 5,
+   "dominant": "LThigh",
+   "dominant_frac": 0.6833333333333333,
+   "top3": [
+    "LThigh",
+    "Head",
+    "Hip"
+   ],
+   "top3_frac": [
+    0.6833333333333333,
+    0.2833333333333333,
+    0.03333333333333333
+   ],
+   "energy": 41.16848373413086,
+   "width": 16,
+   "height": 14
+  },
+  "60": {
+   "row": 10,
+   "col": 0,
+   "row_px": [
+    160,
+    176
+   ],
+   "col_px": [
+    0,
+    14
+   ],
+   "center": [
+    168.0,
+    7.0
+   ],
+   "dominant_channel": 0,
+   "dominant": "Head",
+   "dominant_frac": 0.8571428571428571,
+   "top3": [
+    "Head",
+    "LThigh",
+    "Thorax"
+   ],
+   "top3_frac": [
+    0.8571428571428571,
+    0.14285714285714285,
+    0.0
+   ],
+   "energy": 20.290122985839844,
+   "width": 16,
+   "height": 14
+  },
+  "61": {
+   "row": 10,
+   "col": 1,
+   "row_px": [
+    160,
+    176
+   ],
+   "col_px": [
+    14,
+    28
+   ],
+   "center": [
+    168.0,
+    21.0
+   ],
+   "dominant_channel": 0,
+   "dominant": "Head",
+   "dominant_frac": 0.7558823529411764,
+   "top3": [
+    "Head",
+    "LThigh",
+    "Thorax"
+   ],
+   "top3_frac": [
+    0.7558823529411764,
+    0.24411764705882352,
+    0.0
+   ],
+   "energy": 106.52875518798828,
+   "width": 16,
+   "height": 14
+  },
+  "62": {
+   "row": 10,
+   "col": 2,
+   "row_px": [
+    160,
+    176
+   ],
+   "col_px": [
+    28,
+    42
+   ],
+   "center": [
+    168.0,
+    35.0
+   ],
+   "dominant_channel": 0,
+   "dominant": "Head",
+   "dominant_frac": 0.6961869618696187,
+   "top3": [
+    "Head",
+    "LThigh",
+    "Thorax"
+   ],
+   "top3_frac": [
+    0.6961869618696187,
+    0.3038130381303813,
+    0.0
+   ],
+   "energy": 216.47886657714844,
+   "width": 16,
+   "height": 14
+  },
+  "63": {
+   "row": 10,
+   "col": 3,
+   "row_px": [
+    160,
+    176
+   ],
+   "col_px": [
+    42,
+    56
+   ],
+   "center": [
+    168.0,
+    49.0
+   ],
+   "dominant_channel": 5,
+   "dominant": "LThigh",
+   "dominant_frac": 0.6421911421911422,
+   "top3": [
+    "LThigh",
+    "Head",
+    "Thorax"
+   ],
+   "top3_frac": [
+    0.6421911421911422,
+    0.3578088578088578,
+    0.0
+   ],
+   "energy": 219.73609924316406,
+   "width": 16,
+   "height": 14
+  },
+  "64": {
+   "row": 10,
+   "col": 4,
+   "row_px": [
+    160,
+    176
+   ],
+   "col_px": [
+    56,
+    70
+   ],
+   "center": [
+    168.0,
+    63.0
+   ],
+   "dominant_channel": 5,
+   "dominant": "LThigh",
+   "dominant_frac": 0.6833333333333333,
+   "top3": [
+    "LThigh",
+    "Head",
+    "Thorax"
+   ],
+   "top3_frac": [
+    0.6833333333333333,
+    0.31666666666666665,
+    0.0
+   ],
+   "energy": 113.07770538330078,
+   "width": 16,
+   "height": 14
+  },
+  "65": {
+   "row": 10,
+   "col": 5,
+   "row_px": [
+    160,
+    176
+   ],
+   "col_px": [
+    70,
+    84
+   ],
+   "center": [
+    168.0,
+    77.0
+   ],
+   "dominant_channel": 5,
+   "dominant": "LThigh",
+   "dominant_frac": 0.8556701030927835,
+   "top3": [
+    "LThigh",
+    "Head",
+    "Thorax"
+   ],
+   "top3_frac": [
+    0.8556701030927835,
+    0.14432989690721648,
+    0.0
+   ],
+   "energy": 40.43907165527344,
+   "width": 16,
+   "height": 14
+  },
+  "66": {
+   "row": 11,
+   "col": 0,
+   "row_px": [
+    176,
+    192
+   ],
+   "col_px": [
+    0,
+    14
+   ],
+   "center": [
+    184.0,
+    7.0
+   ],
+   "dominant_channel": 0,
+   "dominant": "Head",
+   "dominant_frac": 1.0,
+   "top3": [
+    "Head",
+    "Neck",
+    "Thorax"
+   ],
+   "top3_frac": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "energy": 35.51060104370117,
+   "width": 16,
+   "height": 14
+  },
+  "67": {
+   "row": 11,
+   "col": 1,
+   "row_px": [
+    176,
+    192
+   ],
+   "col_px": [
+    14,
+    28
+   ],
+   "center": [
+    184.0,
+    21.0
+   ],
+   "dominant_channel": 0,
+   "dominant": "Head",
+   "dominant_frac": 0.7878787878787878,
+   "top3": [
+    "Head",
+    "LThigh",
+    "Thorax"
+   ],
+   "top3_frac": [
+    0.7878787878787878,
+    0.21212121212121213,
+    0.0
+   ],
+   "energy": 73.2626724243164,
+   "width": 16,
+   "height": 14
+  },
+  "68": {
+   "row": 11,
+   "col": 2,
+   "row_px": [
+    176,
+    192
+   ],
+   "col_px": [
+    28,
+    42
+   ],
+   "center": [
+    184.0,
+    35.0
+   ],
+   "dominant_channel": 0,
+   "dominant": "Head",
+   "dominant_frac": 0.8664383561643836,
+   "top3": [
+    "Head",
+    "LThigh",
+    "Thorax"
+   ],
+   "top3_frac": [
+    0.8664383561643836,
+    0.13356164383561644,
+    0.0
+   ],
+   "energy": 183.70660400390625,
+   "width": 16,
+   "height": 14
+  },
+  "69": {
+   "row": 11,
+   "col": 3,
+   "row_px": [
+    176,
+    192
+   ],
+   "col_px": [
+    42,
+    56
+   ],
+   "center": [
+    184.0,
+    49.0
+   ],
+   "dominant_channel": 5,
+   "dominant": "LThigh",
+   "dominant_frac": 0.735202492211838,
+   "top3": [
+    "LThigh",
+    "Head",
+    "Thorax"
+   ],
+   "top3_frac": [
+    0.735202492211838,
+    0.26479750778816197,
+    0.0
+   ],
+   "energy": 217.1818389892578,
+   "width": 16,
+   "height": 14
+  },
+  "70": {
+   "row": 11,
+   "col": 4,
+   "row_px": [
+    176,
+    192
+   ],
+   "col_px": [
+    56,
+    70
+   ],
+   "center": [
+    184.0,
+    63.0
+   ],
+   "dominant_channel": 5,
+   "dominant": "LThigh",
+   "dominant_frac": 0.8939393939393939,
+   "top3": [
+    "LThigh",
+    "Head",
+    "Thorax"
+   ],
+   "top3_frac": [
+    0.8939393939393939,
+    0.10606060606060606,
+    0.0
+   ],
+   "energy": 102.64495086669922,
+   "width": 16,
+   "height": 14
+  },
+  "71": {
+   "row": 11,
+   "col": 5,
+   "row_px": [
+    176,
+    192
+   ],
+   "col_px": [
+    70,
+    84
+   ],
+   "center": [
+    184.0,
+    77.0
+   ],
+   "dominant_channel": 5,
+   "dominant": "LThigh",
+   "dominant_frac": 0.6,
+   "top3": [
+    "LThigh",
+    "Head",
+    "Thorax"
+   ],
+   "top3_frac": [
+    0.6,
+    0.4,
+    0.0
+   ],
+   "energy": 31.681554794311523,
+   "width": 16,
+   "height": 14
+  }
+ },
+ "chain_rows": [
+  [
+   "Head",
+   152.90487670898438
+  ],
+  [
+   "Neck",
+   122.5920181274414
+  ],
+  [
+   "Thorax",
+   96.0462417602539
+  ],
+  [
+   "Waist",
+   94.62731170654297
+  ],
+  [
+   "Hip",
+   122.31822967529297
+  ],
+  [
+   "LThigh",
+   152.0618438720703
+  ],
+  [
+   "LShin",
+   60.68147659301758
+  ],
+  [
+   "LFoot",
+   55.66737747192383
+  ],
+  [
+   "RThigh",
+   39.092315673828125
+  ],
+  [
+   "RShin",
+   37.88365936279297
+  ],
+  [
+   "RFoot",
+   55.981143951416016
+  ],
+  [
+   "LHand",
+   61.209571838378906
+  ],
+  [
+   "RHand",
+   33.68898391723633
+  ],
+  [
+   "?",
+   16.869861602783203
+  ]
+ ]
+}

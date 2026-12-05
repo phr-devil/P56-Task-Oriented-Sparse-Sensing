@@ -67,6 +67,12 @@ _evidence/r62_out/*
 !_evidence/r62_out/THEORY68.json
 !_evidence/r62_out/KSTAR66.json
 !_evidence/r62_out/FINAL67.json
+# R75 勘误：映射表 + 被引用的逐关节/逐区域产物（合计 185 KB）
+!_evidence/r62_out/R75MAP.json
+!_evidence/r62_out/JOINT67.json
+!_evidence/r62_out/VALUE65_f0.json
+!_evidence/r62_out/REGION67.json
+!_evidence/r62_out/THEORY_V3.json
 
 # r62_out：30 个冻结权重（逐文件放行，该目录另有 93 个消融权重不交付）
 !_evidence/r62_out/JAPI3_m_f0s0.pt

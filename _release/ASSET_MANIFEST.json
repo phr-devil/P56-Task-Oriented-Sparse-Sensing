@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-06T19:14:00+09:00",
+ "generated": "2026-12-05T10:37:41",
  "root": ".",
  "counts": {
-  "code": 39,
+  "code": 40,
   "tests": 5,
-  "artifacts": 65,
-  "docs": 19,
+  "artifacts": 70,
+  "docs": 17,
   "reports": 27
  },
  "code": [
@@ -180,8 +180,26 @@
   {
    "path": "_evidence/r72_pack.py",
    "role": "R72 新增",
-   "size": 19697,
-   "sha256": "33db8c97607af025aa98949687c4d09f90333209984c4d26ff77c46df239ba84"
+   "size": 20162,
+   "sha256": "74b78ae77be3d4b7ad617c9a532d356fa2c0674c5427de177d9aca193449f011"
+  },
+  {
+   "path": "_evidence/r75_errata.py",
+   "role": "R75 勘误校验",
+   "size": 18737,
+   "sha256": "efd304d00bc6aac65c95e218a1fb850a849bcf0d31cf70217ac9c28dd5b9fc33"
+  },
+  {
+   "path": "_evidence/r75_fixed.py",
+   "role": "R75 勘误校验",
+   "size": 4906,
+   "sha256": "917aeb8e0c3ad415e43ab262a25cf2e80427acc17858cce22b3b6124a7da0230"
+  },
+  {
+   "path": "_evidence/r69_lib.py",
+   "role": "依赖库（被上述脚本 import，R73 补齐）",
+   "size": 11019,
+   "sha256": "4e2a8803677e80dee1ee09267f89046484b7a7e9ac08e75c673799523633ea9d"
   },
   {
    "path": "_evidence/r56_lib.py",
@@ -208,12 +226,6 @@
    "sha256": "59c4d3254fc9faae93a90e31d1dfbb47a7aa5636ac08d9c7e61074ca4f02a75e"
   },
   {
-   "path": "_evidence/r69_lib.py",
-   "role": "依赖库（被上述脚本 import，R73 补齐）",
-   "size": 11019,
-   "sha256": "4e2a8803677e80dee1ee09267f89046484b7a7e9ac08e75c673799523633ea9d"
-  },
-  {
    "path": "_evidence/r65_layout.py",
    "role": "依赖库（被上述脚本 import，R73 补齐）",
    "size": 15011,
@@ -236,12 +248,6 @@
    "role": "SLP 预处理（R74 从项目55逐字节恢复，缺口 D1）",
    "size": 4606,
    "sha256": "18cb0a5ab0f0153ccff5ac9122bb394c8ba52d5a9b493e53ccebd090d32031bc"
-  },
-  {
-   "path": "tools/plot_paper.py",
-   "role": "R75 写作与图表交付入口",
-   "size": 8264,
-   "sha256": "6d4582b75d40d39694c99ec7f5b82874996648c5f7f2363b18e56df0880aebe2"
   }
  ],
  "tests": [
@@ -494,6 +500,36 @@
    "sha256": "687d3be2b10158fe80c08a79d02e323db4728cd526fe9df1749e1134add2b77e"
   },
   {
+   "path": "_evidence/r62_out/R75MAP.json",
+   "role": "R75 14 通道映射 + 溯源 + 两种校验机制",
+   "size": 19554,
+   "sha256": "96c26c4340a90b3059e8a94a3f8e83159d6c5474439d2af212d3d560db817666"
+  },
+  {
+   "path": "_evidence/r62_out/JOINT67.json",
+   "role": "R75 引用的逐关节误差（旧名序，映射见 R75MAP）",
+   "size": 8411,
+   "sha256": "f4cc975439b7264b0a667835740c2e7e3f86083ebf609f12a6a822ee2974afa3"
+  },
+  {
+   "path": "_evidence/r62_out/VALUE65_f0.json",
+   "role": "R75 引用的逐关节价值集中度",
+   "size": 71155,
+   "sha256": "ff9a13ba7258ab1728035b80149e7ff42c2e4f2e2f913c51dfea81a143d438a8"
+  },
+  {
+   "path": "_evidence/r62_out/REGION67.json",
+   "role": "R75 引用的区域→关节亲和（含旧 caveat 原文）",
+   "size": 36252,
+   "sha256": "8ca43e2768075170e9188d0f5450a9e206e94afe5d9a76cce286ed23ff2b099f"
+  },
+  {
+   "path": "_evidence/r62_out/THEORY_V3.json",
+   "role": "R75 引用的 T4 骨向分解（旧名序）",
+   "size": 50249,
+   "sha256": "05dc947b6c8254508a754196c0d7fdaa9119de297d0859bc8cfa18eac32f6878"
+  },
+  {
    "path": "theory/ASSET_MANIFEST.json",
    "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
    "size": 6870,
@@ -672,20 +708,20 @@
   {
    "path": "PROJECT_OVERVIEW.md",
    "role": "交付文档",
-   "size": 16749,
-   "sha256": "98eba2199a02be35f8f0dd09c7037c09635e09d969c615061332c67ae0e9d7a5"
+   "size": 18167,
+   "sha256": "d3730b3581c5faa5abce9a296b9c585d4f58004c17ebc7f312503db2b2d33798"
   },
   {
    "path": "ALGORITHM_MASTER.md",
    "role": "交付文档",
-   "size": 19404,
-   "sha256": "a94148ad6f81e217f72486c856b488901c5a7dcfee8defbb58d3bf0753fe90c6"
+   "size": 21082,
+   "sha256": "6d9b5f205e42eb743ae0dd619442a38af7e37c9040cf3d64d582ba85e098d981"
   },
   {
    "path": "VERIFIED_DATA_MASTER.md",
    "role": "交付文档",
-   "size": 19514,
-   "sha256": "da264ecae08800d1678178a1774ec1c2884a9c24324a78d249eb5ab567d73ea1"
+   "size": 20074,
+   "sha256": "5ee15d788db54f321b8ad12b32ccef981aef04a77a9493a0957caf96542767c1"
   },
   {
    "path": "REPRODUCIBILITY.md",
@@ -696,14 +732,14 @@
   {
    "path": "LIMITATIONS_AND_FAILURES.md",
    "role": "交付文档",
-   "size": 16869,
-   "sha256": "fc9572db252abbec0e7d203b6525bbd76a5768cfebb8efb3ef8e681b22c8cfa7"
+   "size": 17500,
+   "sha256": "c4750e5f0773ca4975d6043ea6265e7383a27fc2b986cf9ce9cb803d66b634a2"
   },
   {
    "path": "ASSET_MANIFEST.md",
    "role": "交付文档",
-   "size": 13942,
-   "sha256": "1ba9820d29f38f9ad62ffcb21eba7f7d35a4341e07963b14898e630c83112848"
+   "size": 15214,
+   "sha256": "cdb0f523a09284ff5ec27df3e03603fa367ed47a24531ba29e7e0f5ce20c5bfb"
   },
   {
    "path": "HANDOFF.md",
@@ -714,26 +750,32 @@
   {
    "path": "KNOWLEDGE.md",
    "role": "交付文档",
-   "size": 50498,
-   "sha256": "227a2f85888d0c5172c57c8eb07bd663ca99d6821f4cd8252cf0d6fe1e072175"
+   "size": 53011,
+   "sha256": "69236c4d237b1161d97c79919549d86aece3647c8a25f02a32a481d8417eb013"
   },
   {
    "path": "STATE.md",
    "role": "交付文档",
-   "size": 248063,
-   "sha256": "91a1c487461150e0f0703388a26d2ef437cc81383d5f08c263447dd5a2337561"
+   "size": 251085,
+   "sha256": "0927096548c6460c435376def610067d9bb16e1d69e176efef55ef207b29aaaf"
+  },
+  {
+   "path": "R75_ERRATA.md",
+   "role": "交付文档",
+   "size": 21145,
+   "sha256": "29e679502e94b056ef38c79b2bcdd4e6ccb9ad92c2e115b92e4f872a51ac2239"
   },
   {
    "path": "README.md",
    "role": "交付文档",
-   "size": 12959,
-   "sha256": "0b120e92ee54c2d4053e961293eb12b3f3ca949e075c1c380c3ac6b8109cad9e"
+   "size": 13101,
+   "sha256": "9012d08225ac24bc3f700762f401508013388b8add87360e9f13d81022768ad1"
   },
   {
    "path": "AGENTS.md",
    "role": "交付文档",
-   "size": 15612,
-   "sha256": "6af939de6dfa1e806a0c10ea0c95a9a9d297caf166a5d0c86b86c80136aec9d9"
+   "size": 16434,
+   "sha256": "e86f4461c015f5cce624e56c2a4b1e631df8d758742301a39011f16a4d274edd"
   },
   {
    "path": "ARCHIVE_INDEX.md",
@@ -744,8 +786,8 @@
   {
    "path": "COAUTHOR_GUIDE.md",
    "role": "交付文档",
-   "size": 7348,
-   "sha256": "56801557f39ddc87f6057a303926e3d2ccfc3583cdadea1674596865a39b4114"
+   "size": 7771,
+   "sha256": "b287d43a144f3336f00b013a7629621dcf9350abbf25f62d1f9415b51738448c"
   },
   {
    "path": "theory/README.md",
@@ -764,24 +806,6 @@
    "role": "交付文档",
    "size": 3461,
    "sha256": "379dc2f42ccf37fbef2dd46f76084fd8e5a9ce51b71c086b99aaf6f889c94ce1"
-  },
-  {
-   "path": "PAPER_GUIDE.md",
-   "role": "R75 写作与图表交付入口",
-   "size": 9593,
-   "sha256": "fdc9c13ea19bfed38fe882a9aeed3373556444b39e5be713f3147d96ee9f2280"
-  },
-  {
-   "path": "FIGURE_GUIDE.md",
-   "role": "R75 写作与图表交付入口",
-   "size": 5670,
-   "sha256": "7ce3e178fa944783f3b761d0dce0b27d0b15c8d6b422c9b47ebe9ef71e057548"
-  },
-  {
-   "path": "manifest.json",
-   "role": "R75 写作与图表交付入口",
-   "size": 3842,
-   "sha256": "baffeb1bd4a4bbebd83784876fcfc7d1e2f8b104b8b5599c7c067f9edccf9022"
   }
  ],
  "reports": [

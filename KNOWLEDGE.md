@@ -489,3 +489,33 @@
     `G4_PROTOCOL_REVIEW_v1.4.md`（R8 作废，现行 v1.5）、`PROTOCOL_CONFIRMATION_REQUEST_v1.4.md`（已作废）、
     `PROTOCOL_CONFIRMATION_REQUEST_v1.5.md`（**勿签**）、`G2_WAIVER_PROPOSAL`（`NOT_EFFECTIVE`）。
     这些文件头部自己写了作废原因，但**顺读 `G4_*` 会先读到作废版**。导航见 `ARCHIVE_INDEX.md`。
+
+122. **14 个通道的旧名字是错的，数组是对的（R75）**。缓存 `J` 的 ch0–13 严格等于官方 SLP
+    `joints_gt` 的原序：`R_Ankle, R_Knee, R_Hip, L_Hip, L_Knee, L_Ankle, R_Wrist, R_Elbow,
+    R_Shoulder, L_Shoulder, L_Elbow, L_Wrist, Thorax, Head`（`SLP_RD.joints_name[:14]`，
+    `joint_num_ori=14`）。`r55_data.JOINT_NAMES` 那张表（`Head/Neck/Thorax/Waist/…/?`）是自拟的，
+    把 ch0 叫成 Head、ch13 叫成 `?`——**正好把身体轴倒过来**。
+    证据：`_evidence/r62_out/R75MAP.json[official|cache.channels]`、`R75_ERRATA.md` §2。
+
+123. **"缓存没被置换"是可复核的，不是推测**。用原始 `joints_gt_RGB.mat` + `align_PTr_RGB.npy`
+    按 `r32_slp_cache.py::one()` 重算受试者 1/50/102：`J` 3,780/3,780、`V` 1,890/1,890、
+    `P` 6,531,840/6,531,840 逐元素一致，max|ΔJ|=0.0 ⇒ `channel c` ≡ 官方第 `c+1` 个关节。
+    证据：`R75MAP.json[cache.rebuild]`。
+
+124. **官方名序是唯一同时满足"链单调 + 左右对称"的解释**：四条链（踝→膝→髋→胸→头、腕→肘→肩→胸→头）
+    16 步 **0 违例**；旧名序 10 步里 **2 违例**（`Hip→LThigh` +29.7 px、`RShin→RFoot` +18.1 px）。
+    左右同名关节行差均值 **0.76 px**（官方）vs **40.90 px**（旧名）；旧名下的"左右大腿"差 **112.97 px**。
+    ⇒ R67 那句"数据集标签不构成一致运动链"是**误诊**，病在我们自己的表上。
+    证据：`R75MAP.json[geometry]`。
+
+125. **R63 的 `ORDER`/`PARENT` 不是骨链，`DISTAL`/`DIRJ` 也不是"踝/腕"**。按官方名序，
+    13 条父子边只有 7 条解剖相邻（`R_Wrist←L_Ankle`、`Head←L_Hip` 等是跨身体连线）；
+    `DISTAL=[7,10,11,12]` = `R_Elbow, L_Elbow, L_Wrist, Thorax`；
+    `DIRJ=[6,7,9,10,11,12]` = `R_Wrist, R_Elbow, L_Shoulder, L_Elbow, L_Wrist, Thorax`。
+    **权重与索引本轮不动**（改索引=改前向=必须重训）；只撤下"运动链先验获益"的叙事
+    （`nochain` 仅 −1.46%，在噪声内）。证据：`R75MAP.json[model]`、`ALGORITHM_MASTER` §1.5。
+
+126. **勘误不动任何预测**：同一 30 个权重 + 同一 2,000 帧固定样本，R74 基线 checkout 与 R75 分支
+    的逐帧误差 **sha256 逐位相同**（fold0/k4 `ce4d310e…`、fold4/k12 `e73503a0…`）。
+    与 `E69_f0.json` 的 `T_nom=15.6182534437443` 相对差 3.0e-9（归约精度，非口径变化）。
+    证据：`_release/R75_FIXED.json`、`R75_ERRATA.md` §8。
