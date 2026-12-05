@@ -1,10 +1,16 @@
 # P56 — Task-Oriented Sparse Sensing
 
-**用少量压力读出区估计 14 个手部关节的 2D 坐标，并回答"预算锁死时读出点该放在哪、被推动或脱落时会怎样坏"。**
+**用少量压力读出区估计 14 个卧位全身关节的 2D 坐标，并回答"预算锁死时读出点该放在哪、被推动或脱落时会怎样坏"。**
 
 冻结版本 **R72（2026-12-03）**，理论副线 **T05-C（2026-12-04）** 已合入 `theory/`。
 算法开发已停止；本仓库是**可复现的交付面**，不是活跃开发分支。
 全 CPU、零训练即可复现全部主表（复用冻结权重）；理论包按原结构合入、字节未改。
+
+> **⚠ 先读一条勘误（R75）**：14 个通道的**名字**在 R55–R74 一直用错了——官方 SLP 名序是
+> `R_Ankle, R_Knee, R_Hip, L_Hip, L_Knee, L_Ankle, R_Wrist, R_Elbow, R_Shoulder, L_Shoulder,
+> L_Elbow, L_Wrist, Thorax, Head`（ch0 = 右踝，ch13 = 头）。**数组、权重、聚合数字都没错**，
+> 错的是"哪个关节"的说法。凡引用逐关节结论，先看 [`R75_ERRATA.md`](R75_ERRATA.md)（映射表 §2、
+> 重标清单 §6.2、撤下清单 §6.3）。
 
 ---
 
@@ -85,6 +91,7 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 ```
 .
 ├── README.md                     ← 你在这里
+├── R75_ERRATA.md                 **14 通道映射 + 标签勘误（引用逐关节结论前必读）**
 ├── AGENTS.md                     ← 给 AI 协作者的规则与检索协议
 ├── PROJECT_OVERVIEW.md           ① 研究背景 / 问题 / 技术路线 / 成果
 ├── ALGORITHM_MASTER.md           ② 有效算法：原理、结构、实现、创新点
@@ -110,8 +117,8 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 │   └── build_manifest.py         生成仓库面清单（读 git ls-files）
 ├── p_b/                          SEALED 协议 + 120 项门禁测试（**不要改**）
 ├── _release/                     机器可读交付：ENV / MODEL_INDEX / DATA_SPLITS
-│                                 / ASSET_MANIFEST.json（交付面 151）
-│                                 / REPO_MANIFEST.json（仓库面 539）/ FIGDATA72 / RUNBOOK.sh
+│                                 / ASSET_MANIFEST.json（交付面 159）
+│                                 / REPO_MANIFEST.json（仓库面 548）/ FIGDATA72 / R75_FIXED / RUNBOOK.sh
 ├── _evidence/
 │   ├── r55_data.py … r72_pack.py 全部脚本（含已退役方法，按轮次命名）
 │   ├── R*_RESULTS_*.md           27 份轮次报告（含失败轮）
@@ -179,6 +186,7 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 | **U4** | 统计功效不足（nF=5，MDD≈0.2–0.5 px） | 小效应不可判定 |
 | **U5** | 次可加性只有 4 个点 | 不能拟合，只能陈述 |
 | ~~D1~~ | ~~数据缓存构建脚本不在本仓库~~ | **R74 已关闭**：`_data_staging/tools/r32_slp_cache.py` 已入仓，并实测重建后 7 个数组逐元素一致 |
+| ~~D6~~ | ~~14 通道关节标签错标（自拟名序 ≠ 官方 LSP 名序）~~ | **R75 已更正**：映射表与重标/撤下清单见 `R75_ERRATA.md`；数组、权重、聚合数字不变；遗留 4 项需新实验（§6.4） |
 | **T1** | C3.1 的 `J_loss` / `J_output` 占比未在真实 JAPI 上闭环 | 输出分解仍是代数恒等式，不能说"哪一项主导" |
 | **T2** | C3.3 的有限测量锐界未在真实数据上验证形状约束 | 不能把它当"未知扰动风险保证" |
 | **T3** | 参考文献只到摘要级，未做全文优先权核证 | 不能宣称数学首创 |
@@ -211,6 +219,6 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 
 ---
 
-**版本**：R72（主线）+ T05-C（理论）· R74 合并交付 · 2026-12-04
-**标签**：`v1.0-r72-frozen`（主线冻结）、`v1.1-r74-final`（主副线合并交付）
+**版本**：R72（主线）+ T05-C（理论）· R74 合并交付 · **R75 标签勘误（分支 `r75-errata`，未合并）**
+**标签**：`v1.0-r72-frozen`（主线冻结）、`v1.1-r74-final`（主副线合并交付；R75 以它为基线）
 **提交**：见 `git log -1`

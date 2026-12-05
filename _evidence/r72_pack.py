@@ -157,6 +157,7 @@ CODE_GROUPS = [
                         "r71_stat.py", "r71_pert_ana.py", "r71_design.py", "r71_ledger.py"]),
     ("R72 新增", ["r72_xdec.py", "r72_xdec_ana.py", "r72_audit.py", "r72_restat.py",
                 "r72_pack.py"]),
+    ("R75 勘误校验", ["r75_errata.py", "r75_fixed.py"]),
 ]
 ART = [
     ("E69_f%d.json", "候选池 + 两端标称/共模（R69，5 折）"),
@@ -179,6 +180,11 @@ ART = [
     ("THEORY68.json", "MDD/TOST/δ 恒等式"),
     ("KSTAR66.json", "k*(ε) 经验表"),
     ("FINAL67.json", "R67 唯一权威数字源"),
+    ("R75MAP.json", "R75 14 通道映射 + 溯源 + 两种校验机制"),
+    ("JOINT67.json", "R75 引用的逐关节误差（旧名序，映射见 R75MAP）"),
+    ("VALUE65_f0.json", "R75 引用的逐关节价值集中度"),
+    ("REGION67.json", "R75 引用的区域→关节亲和（含旧 caveat 原文）"),
+    ("THEORY_V3.json", "R75 引用的 T4 骨向分解（旧名序）"),
 ]
 
 
@@ -269,7 +275,7 @@ def manifest():
     docs = []
     for nm in ("PROJECT_OVERVIEW.md", "ALGORITHM_MASTER.md", "VERIFIED_DATA_MASTER.md",
                "REPRODUCIBILITY.md", "LIMITATIONS_AND_FAILURES.md", "ASSET_MANIFEST.md",
-               "HANDOFF.md", "KNOWLEDGE.md", "STATE.md",
+               "HANDOFF.md", "KNOWLEDGE.md", "STATE.md", "R75_ERRATA.md",
                "README.md", "AGENTS.md", "ARCHIVE_INDEX.md", "COAUTHOR_GUIDE.md",
                os.path.join("theory", "README.md"),
                os.path.join("_data_staging", "README.md"),

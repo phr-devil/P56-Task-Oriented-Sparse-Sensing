@@ -92,6 +92,15 @@ m ∈ {2,3,6,11} 的四点拟合（R² = −0.05 / −0.77 / −4.85 / −19.16�
 
 项目早期有 `UNAUTHENTICATED_AUTHOR_WAIVER`（作者受限豁免，G2 未完成宿主核验）。这不影响算法数字，但**影响流程可信度的自评**，必须在方法学部分披露。
 
+### L13｜14 通道的关节标签长期错标（R75）
+
+R55–R74 用的是一张**自拟**关节名表（`Head, Neck, Thorax, Waist, …`），官方 SLP 名序是
+`R_Ankle, R_Knee, R_Hip, L_Hip, L_Knee, L_Ankle, R_Wrist, R_Elbow, R_Shoulder, L_Shoulder,
+L_Elbow, L_Wrist, Thorax, Head`。**数组与权重没错、聚合数字没错**，错的是"哪个关节"。
+因此本文件 §3 的撤回清单要追加三条（见 `R75_ERRATA.md` §6.3）：
+R67 的"数据集标签不一致"（误诊）、"运动链先验获益"叙事、T4 的骨向解释。
+逐关节结论一律先按 `R75_ERRATA.md` §2 换名再引用。
+
 ---
 
 ## 3. 失败方法（F）—— 保留为阴性证据

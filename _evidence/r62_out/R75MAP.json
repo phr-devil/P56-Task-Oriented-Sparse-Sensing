@@ -1,0 +1,1039 @@
+{
+ "round": "R75",
+ "kind": "errata-map",
+ "official": {
+  "source_file": "D:/Research-Datasets/SLP/code-bf849fb/data/SLP_RD.py",
+  "sha256": "7daadca95305245decce8c434ded467effe6a005e4d489ff23b5b2702cb19258",
+  "joints_name_all": [
+   "R_Ankle",
+   "R_Knee",
+   "R_Hip",
+   "L_Hip",
+   "L_Knee",
+   "L_Ankle",
+   "R_Wrist",
+   "R_Elbow",
+   "R_Shoulder",
+   "L_Shoulder",
+   "L_Elbow",
+   "L_Wrist",
+   "Thorax",
+   "Head",
+   "Pelvis",
+   "Torso",
+   "Neck"
+  ],
+  "joint_num_ori": 14,
+  "joints_14": [
+   "R_Ankle",
+   "R_Knee",
+   "R_Hip",
+   "L_Hip",
+   "L_Knee",
+   "L_Ankle",
+   "R_Wrist",
+   "R_Elbow",
+   "R_Shoulder",
+   "L_Shoulder",
+   "L_Elbow",
+   "L_Wrist",
+   "Thorax",
+   "Head"
+  ],
+  "flip_pairs": [],
+  "skels": [
+   [
+    "Pelvis",
+    "Thorax"
+   ],
+   [
+    "Thorax",
+    "Head"
+   ],
+   [
+    "Thorax",
+    "R_Shoulder"
+   ],
+   [
+    "R_Shoulder",
+    "R_Elbow"
+   ],
+   [
+    "R_Elbow",
+    "R_Wrist"
+   ],
+   [
+    "Thorax",
+    "L_Shoulder"
+   ],
+   [
+    "L_Shoulder",
+    "L_Elbow"
+   ],
+   [
+    "L_Elbow",
+    "L_Wrist"
+   ],
+   [
+    "Pelvis",
+    "R_Hip"
+   ],
+   [
+    "R_Hip",
+    "R_Knee"
+   ],
+   [
+    "R_Knee",
+    "R_Ankle"
+   ],
+   [
+    "Pelvis",
+    "L_Hip"
+   ],
+   [
+    "L_Hip",
+    "L_Knee"
+   ],
+   [
+    "L_Knee",
+    "L_Ankle"
+   ]
+  ]
+ },
+ "official_status": "已验证（读自官方代码）",
+ "cache": {
+  "npz": "_data_staging/R55/slp_cache.npz",
+  "sha256": "f1d9708870eed1c32a0e671e033dd3386f9594467c8b7d13269397345947a144",
+  "size": 30194068,
+  "n": 13770,
+  "dtypes": {
+   "P": "uint8",
+   "J": "float16",
+   "V": "uint8",
+   "sid": "int16",
+   "cov": "uint8",
+   "frm": "uint8",
+   "site": "uint8"
+  },
+  "shapes": {
+   "P": [
+    13770,
+    192,
+    84
+   ],
+   "J": [
+    13770,
+    14,
+    2
+   ],
+   "V": [
+    13770,
+    14
+   ],
+   "sid": [
+    13770
+   ],
+   "cov": [
+    13770
+   ],
+   "frm": [
+    13770
+   ],
+   "site": [
+    13770
+   ]
+  },
+  "channels": [
+   {
+    "channel": 0,
+    "official_index_1based": 1,
+    "official_name": "R_Ankle",
+    "legacy_name": "Head",
+    "n_visible": 11634,
+    "vis_rate": 0.844880174291939,
+    "mean_row_px": 152.90488009283135,
+    "mean_col_px": 39.17715883771435
+   },
+   {
+    "channel": 1,
+    "official_index_1based": 2,
+    "official_name": "R_Knee",
+    "legacy_name": "Neck",
+    "n_visible": 11532,
+    "vis_rate": 0.8374727668845315,
+    "mean_row_px": 122.59201027575442,
+    "mean_col_px": 39.328013091628186
+   },
+   {
+    "channel": 2,
+    "official_index_1based": 3,
+    "official_name": "R_Hip",
+    "legacy_name": "Thorax",
+    "n_visible": 9573,
+    "vis_rate": 0.69520697167756,
+    "mean_row_px": 96.04624334064556,
+    "mean_col_px": 33.30962815340019
+   },
+   {
+    "channel": 3,
+    "official_index_1based": 4,
+    "official_name": "L_Hip",
+    "legacy_name": "Waist",
+    "n_visible": 9498,
+    "vis_rate": 0.689760348583878,
+    "mean_row_px": 94.62730969677827,
+    "mean_col_px": 49.55949936828806
+   },
+   {
+    "channel": 4,
+    "official_index_1based": 5,
+    "official_name": "L_Knee",
+    "legacy_name": "Hip",
+    "n_visible": 11553,
+    "vis_rate": 0.8389978213507625,
+    "mean_row_px": 122.31822903142042,
+    "mean_col_px": 45.12307356500341
+   },
+   {
+    "channel": 5,
+    "official_index_1based": 6,
+    "official_name": "L_Ankle",
+    "legacy_name": "LThigh",
+    "n_visible": 11388,
+    "vis_rate": 0.8270152505446623,
+    "mean_row_px": 152.06184141201265,
+    "mean_col_px": 46.03856476441073
+   },
+   {
+    "channel": 6,
+    "official_index_1based": 7,
+    "official_name": "R_Wrist",
+    "legacy_name": "LShin",
+    "n_visible": 10437,
+    "vis_rate": 0.7579520697167756,
+    "mean_row_px": 60.6814753764592,
+    "mean_col_px": 33.56944270077777
+   },
+   {
+    "channel": 7,
+    "official_index_1based": 8,
+    "official_name": "R_Elbow",
+    "legacy_name": "LFoot",
+    "n_visible": 12126,
+    "vis_rate": 0.8806100217864924,
+    "mean_row_px": 55.66737452549017,
+    "mean_col_px": 29.564764673081086
+   },
+   {
+    "channel": 8,
+    "official_index_1based": 9,
+    "official_name": "R_Shoulder",
+    "legacy_name": "RThigh",
+    "n_visible": 10251,
+    "vis_rate": 0.7444444444444445,
+    "mean_row_px": 39.09231416447176,
+    "mean_col_px": 33.5547532329163
+   },
+   {
+    "channel": 9,
+    "official_index_1based": 10,
+    "official_name": "L_Shoulder",
+    "legacy_name": "RShin",
+    "n_visible": 10221,
+    "vis_rate": 0.7422657952069717,
+    "mean_row_px": 37.8836586439683,
+    "mean_col_px": 46.67535559830863
+   },
+   {
+    "channel": 10,
+    "official_index_1based": 11,
+    "official_name": "L_Elbow",
+    "legacy_name": "RFoot",
+    "n_visible": 12351,
+    "vis_rate": 0.8969498910675381,
+    "mean_row_px": 55.9811423456666,
+    "mean_col_px": 53.37401682548162
+   },
+   {
+    "channel": 11,
+    "official_index_1based": 12,
+    "official_name": "L_Wrist",
+    "legacy_name": "LHand",
+    "n_visible": 10596,
+    "vis_rate": 0.7694989106753812,
+    "mean_row_px": 61.209568857471645,
+    "mean_col_px": 49.4584071331089
+   },
+   {
+    "channel": 12,
+    "official_index_1based": 13,
+    "official_name": "Thorax",
+    "legacy_name": "RHand",
+    "n_visible": 12801,
+    "vis_rate": 0.9296296296296296,
+    "mean_row_px": 33.6889830384345,
+    "mean_col_px": 40.27735839729318
+   },
+   {
+    "channel": 13,
+    "official_index_1based": 14,
+    "official_name": "Head",
+    "legacy_name": "?",
+    "n_visible": 13398,
+    "vis_rate": 0.9729847494553376,
+    "mean_row_px": 16.869861935907238,
+    "mean_col_px": 40.27765860858649
+   }
+  ],
+  "rebuild": {
+   "subjects": [
+    {
+     "sid": 1,
+     "n_rows": 135,
+     "J_exact": "1260/1260",
+     "V_exact": "630/630",
+     "P_exact": "2177280/2177280",
+     "max_abs_diff_J_px": 0.0,
+     "status": "一致"
+    },
+    {
+     "sid": 50,
+     "n_rows": 135,
+     "J_exact": "1260/1260",
+     "V_exact": "630/630",
+     "P_exact": "2177280/2177280",
+     "max_abs_diff_J_px": 0.0,
+     "status": "一致"
+    },
+    {
+     "sid": 102,
+     "n_rows": 135,
+     "J_exact": "1260/1260",
+     "V_exact": "630/630",
+     "P_exact": "2177280/2177280",
+     "max_abs_diff_J_px": 0.0,
+     "status": "一致"
+    }
+   ],
+   "j_exact": 3780,
+   "j_total": 3780,
+   "v_exact": 1890,
+   "v_total": 1890,
+   "p_exact": 6531840,
+   "p_total": 6531840,
+   "max_abs_diff_j": 0.0
+  }
+ },
+ "geometry": {
+  "mean_row_px": {
+   "0": 152.9,
+   "1": 122.59,
+   "2": 96.05,
+   "3": 94.63,
+   "4": 122.32,
+   "5": 152.06,
+   "6": 60.68,
+   "7": 55.67,
+   "8": 39.09,
+   "9": 37.88,
+   "10": 55.98,
+   "11": 61.21,
+   "12": 33.69,
+   "13": 16.87
+  },
+  "mean_col_px": {
+   "0": 39.18,
+   "1": 39.33,
+   "2": 33.31,
+   "3": 49.56,
+   "4": 45.12,
+   "5": 46.04,
+   "6": 33.57,
+   "7": 29.56,
+   "8": 33.55,
+   "9": 46.68,
+   "10": 53.37,
+   "11": 49.46,
+   "12": 40.28,
+   "13": 40.28
+  },
+  "official": {
+   "chains": [
+    [
+     0,
+     1,
+     2,
+     12,
+     13
+    ],
+    [
+     5,
+     4,
+     3,
+     12,
+     13
+    ],
+    [
+     6,
+     7,
+     8,
+     12,
+     13
+    ],
+    [
+     11,
+     10,
+     9,
+     12,
+     13
+    ]
+   ],
+   "n_steps": 16,
+   "violations": [],
+   "lr_pairs": [
+    {
+     "pair": [
+      0,
+      5
+     ],
+     "abs_d_row": 0.84,
+     "abs_d_col": 6.86
+    },
+    {
+     "pair": [
+      1,
+      4
+     ],
+     "abs_d_row": 0.27,
+     "abs_d_col": 5.8
+    },
+    {
+     "pair": [
+      2,
+      3
+     ],
+     "abs_d_row": 1.42,
+     "abs_d_col": 16.25
+    },
+    {
+     "pair": [
+      6,
+      11
+     ],
+     "abs_d_row": 0.53,
+     "abs_d_col": 15.89
+    },
+    {
+     "pair": [
+      7,
+      10
+     ],
+     "abs_d_row": 0.31,
+     "abs_d_col": 23.81
+    },
+    {
+     "pair": [
+      8,
+      9
+     ],
+     "abs_d_row": 1.21,
+     "abs_d_col": 13.12
+    }
+   ],
+   "lr_mean_abs_d_row": 0.76
+  },
+  "legacy": {
+   "chains": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     8,
+     9,
+     10
+    ],
+    [
+     11,
+     12,
+     13
+    ]
+   ],
+   "n_steps": 10,
+   "violations": [
+    {
+     "from": 4,
+     "to": 5,
+     "d_row": 29.74
+    },
+    {
+     "from": 9,
+     "to": 10,
+     "d_row": 18.1
+    }
+   ],
+   "lr_pairs": [
+    {
+     "pair": [
+      5,
+      8
+     ],
+     "abs_d_row": 112.97,
+     "abs_d_col": 12.48
+    },
+    {
+     "pair": [
+      6,
+      9
+     ],
+     "abs_d_row": 22.8,
+     "abs_d_col": 13.11
+    },
+    {
+     "pair": [
+      7,
+      10
+     ],
+     "abs_d_row": 0.31,
+     "abs_d_col": 23.81
+    },
+    {
+     "pair": [
+      11,
+      12
+     ],
+     "abs_d_row": 27.52,
+     "abs_d_col": 9.18
+    }
+   ],
+   "lr_mean_abs_d_row": 40.9
+  }
+ },
+ "model": {
+  "source": "_evidence/r63_japi3.py",
+  "sha256": "04c7740f42dc5a80c450562ecd2324ec0033eb1604f8ccbfd9fea0f2905a8944",
+  "ORDER": [
+   3,
+   2,
+   1,
+   0,
+   11,
+   12,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   13
+  ],
+  "PARENT": {
+   "3": -1,
+   "2": 3,
+   "1": 2,
+   "0": 1,
+   "11": 2,
+   "12": 2,
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 4,
+   "9": 8,
+   "10": 9,
+   "13": 3
+  },
+  "DISTAL": [
+   7,
+   10,
+   11,
+   12
+  ],
+  "DIRJ": [
+   6,
+   7,
+   9,
+   10,
+   11,
+   12
+  ],
+  "DISTAL_names": [
+   "R_Elbow",
+   "L_Elbow",
+   "L_Wrist",
+   "Thorax"
+  ],
+  "DIRJ_names": [
+   "R_Wrist",
+   "R_Elbow",
+   "L_Shoulder",
+   "L_Elbow",
+   "L_Wrist",
+   "Thorax"
+  ],
+  "edges": [
+   {
+    "child": 2,
+    "child_name": "R_Hip",
+    "parent": 3,
+    "parent_name": "L_Hip",
+    "anatomically_adjacent": true
+   },
+   {
+    "child": 1,
+    "child_name": "R_Knee",
+    "parent": 2,
+    "parent_name": "R_Hip",
+    "anatomically_adjacent": true
+   },
+   {
+    "child": 0,
+    "child_name": "R_Ankle",
+    "parent": 1,
+    "parent_name": "R_Knee",
+    "anatomically_adjacent": true
+   },
+   {
+    "child": 11,
+    "child_name": "L_Wrist",
+    "parent": 2,
+    "parent_name": "R_Hip",
+    "anatomically_adjacent": false
+   },
+   {
+    "child": 12,
+    "child_name": "Thorax",
+    "parent": 2,
+    "parent_name": "R_Hip",
+    "anatomically_adjacent": false
+   },
+   {
+    "child": 4,
+    "child_name": "L_Knee",
+    "parent": 3,
+    "parent_name": "L_Hip",
+    "anatomically_adjacent": true
+   },
+   {
+    "child": 5,
+    "child_name": "L_Ankle",
+    "parent": 4,
+    "parent_name": "L_Knee",
+    "anatomically_adjacent": true
+   },
+   {
+    "child": 6,
+    "child_name": "R_Wrist",
+    "parent": 5,
+    "parent_name": "L_Ankle",
+    "anatomically_adjacent": false
+   },
+   {
+    "child": 7,
+    "child_name": "R_Elbow",
+    "parent": 6,
+    "parent_name": "R_Wrist",
+    "anatomically_adjacent": true
+   },
+   {
+    "child": 8,
+    "child_name": "R_Shoulder",
+    "parent": 4,
+    "parent_name": "L_Knee",
+    "anatomically_adjacent": false
+   },
+   {
+    "child": 9,
+    "child_name": "L_Shoulder",
+    "parent": 8,
+    "parent_name": "R_Shoulder",
+    "anatomically_adjacent": false
+   },
+   {
+    "child": 10,
+    "child_name": "L_Elbow",
+    "parent": 9,
+    "parent_name": "L_Shoulder",
+    "anatomically_adjacent": true
+   },
+   {
+    "child": 13,
+    "child_name": "Head",
+    "parent": 3,
+    "parent_name": "L_Hip",
+    "anatomically_adjacent": false
+   }
+  ],
+  "n_edges": 13,
+  "n_anatomically_valid": 7,
+  "verdict": "链式先验的索引建立在**自拟标签**上；按官方名序，7/13 条边解剖相邻",
+  "weights_untouched": true,
+  "note": "ORDER/PARENT 在推理期直接参与（out[parent] 作为下一关节输入），因此它是**语义描述错误**，不是数值错误：冻结权重与全部读数不变。"
+ },
+ "per_joint": {
+  "source": "_evidence/r62_out/JOINT67.json",
+  "by_k": {
+   "k1": {
+    "legacy_order": [
+     21.325,
+     18.851,
+     8.492,
+     8.619,
+     19.192,
+     21.756,
+     31.241,
+     22.258,
+     12.317,
+     13.358,
+     21.759,
+     29.728,
+     10.266,
+     15.353
+    ],
+    "official": {
+     "R_Ankle": 21.325,
+     "R_Knee": 18.851,
+     "R_Hip": 8.492,
+     "L_Hip": 8.619,
+     "L_Knee": 19.192,
+     "L_Ankle": 21.756,
+     "R_Wrist": 31.241,
+     "R_Elbow": 22.258,
+     "R_Shoulder": 12.317,
+     "L_Shoulder": 13.358,
+     "L_Elbow": 21.759,
+     "L_Wrist": 29.728,
+     "Thorax": 10.266,
+     "Head": 15.353
+    },
+    "mean_px": 18.18,
+    "legacy_distal_share_pct": 33.01,
+    "legacy_distal_members_official": [
+     "R_Elbow",
+     "L_Elbow",
+     "L_Wrist",
+     "Thorax"
+    ],
+    "true_distal_members": [
+     "R_Ankle",
+     "L_Ankle",
+     "R_Wrist",
+     "L_Wrist"
+    ],
+    "true_distal_share_pct": 40.88,
+    "worst3": [
+     {
+      "name": "R_Wrist",
+      "px": 31.241
+     },
+     {
+      "name": "L_Wrist",
+      "px": 29.728
+     },
+     {
+      "name": "R_Elbow",
+      "px": 22.258
+     }
+    ],
+    "best3": [
+     {
+      "name": "R_Hip",
+      "px": 8.492
+     },
+     {
+      "name": "L_Hip",
+      "px": 8.619
+     },
+     {
+      "name": "Thorax",
+      "px": 10.266
+     }
+    ]
+   },
+   "k4": {
+    "legacy_order": [
+     18.707,
+     12.811,
+     5.476,
+     5.903,
+     12.824,
+     18.445,
+     29.582,
+     19.707,
+     10.102,
+     10.655,
+     18.75,
+     28.434,
+     8.683,
+     12.334
+    ],
+    "official": {
+     "R_Ankle": 18.707,
+     "R_Knee": 12.811,
+     "R_Hip": 5.476,
+     "L_Hip": 5.903,
+     "L_Knee": 12.824,
+     "L_Ankle": 18.445,
+     "R_Wrist": 29.582,
+     "R_Elbow": 19.707,
+     "R_Shoulder": 10.102,
+     "L_Shoulder": 10.655,
+     "L_Elbow": 18.75,
+     "L_Wrist": 28.434,
+     "Thorax": 8.683,
+     "Head": 12.334
+    },
+    "mean_px": 15.172,
+    "legacy_distal_share_pct": 35.58,
+    "legacy_distal_members_official": [
+     "R_Elbow",
+     "L_Elbow",
+     "L_Wrist",
+     "Thorax"
+    ],
+    "true_distal_members": [
+     "R_Ankle",
+     "L_Ankle",
+     "R_Wrist",
+     "L_Wrist"
+    ],
+    "true_distal_share_pct": 44.8,
+    "worst3": [
+     {
+      "name": "R_Wrist",
+      "px": 29.582
+     },
+     {
+      "name": "L_Wrist",
+      "px": 28.434
+     },
+     {
+      "name": "R_Elbow",
+      "px": 19.707
+     }
+    ],
+    "best3": [
+     {
+      "name": "R_Hip",
+      "px": 5.476
+     },
+     {
+      "name": "L_Hip",
+      "px": 5.903
+     },
+     {
+      "name": "Thorax",
+      "px": 8.683
+     }
+    ]
+   },
+   "k8": {
+    "legacy_order": [
+     18.309,
+     11.772,
+     5.236,
+     5.583,
+     12.102,
+     18.317,
+     27.823,
+     17.734,
+     8.369,
+     9.151,
+     15.453,
+     25.968,
+     6.601,
+     9.944
+    ],
+    "official": {
+     "R_Ankle": 18.309,
+     "R_Knee": 11.772,
+     "R_Hip": 5.236,
+     "L_Hip": 5.583,
+     "L_Knee": 12.102,
+     "L_Ankle": 18.317,
+     "R_Wrist": 27.823,
+     "R_Elbow": 17.734,
+     "R_Shoulder": 8.369,
+     "L_Shoulder": 9.151,
+     "L_Elbow": 15.453,
+     "L_Wrist": 25.968,
+     "Thorax": 6.601,
+     "Head": 9.944
+    },
+    "mean_px": 13.74,
+    "legacy_distal_share_pct": 34.18,
+    "legacy_distal_members_official": [
+     "R_Elbow",
+     "L_Elbow",
+     "L_Wrist",
+     "Thorax"
+    ],
+    "true_distal_members": [
+     "R_Ankle",
+     "L_Ankle",
+     "R_Wrist",
+     "L_Wrist"
+    ],
+    "true_distal_share_pct": 47.0,
+    "worst3": [
+     {
+      "name": "R_Wrist",
+      "px": 27.823
+     },
+     {
+      "name": "L_Wrist",
+      "px": 25.968
+     },
+     {
+      "name": "L_Ankle",
+      "px": 18.317
+     }
+    ],
+    "best3": [
+     {
+      "name": "R_Hip",
+      "px": 5.236
+     },
+     {
+      "name": "L_Hip",
+      "px": 5.583
+     },
+     {
+      "name": "Thorax",
+      "px": 6.601
+     }
+    ]
+   },
+   "k12": {
+    "legacy_order": [
+     17.054,
+     10.87,
+     4.995,
+     5.368,
+     11.117,
+     17.609,
+     27.46,
+     16.685,
+     7.424,
+     8.345,
+     13.884,
+     24.199,
+     5.827,
+     8.476
+    ],
+    "official": {
+     "R_Ankle": 17.054,
+     "R_Knee": 10.87,
+     "R_Hip": 4.995,
+     "L_Hip": 5.368,
+     "L_Knee": 11.117,
+     "L_Ankle": 17.609,
+     "R_Wrist": 27.46,
+     "R_Elbow": 16.685,
+     "R_Shoulder": 7.424,
+     "L_Shoulder": 8.345,
+     "L_Elbow": 13.884,
+     "L_Wrist": 24.199,
+     "Thorax": 5.827,
+     "Head": 8.476
+    },
+    "mean_px": 12.808,
+    "legacy_distal_share_pct": 33.79,
+    "legacy_distal_members_official": [
+     "R_Elbow",
+     "L_Elbow",
+     "L_Wrist",
+     "Thorax"
+    ],
+    "true_distal_members": [
+     "R_Ankle",
+     "L_Ankle",
+     "R_Wrist",
+     "L_Wrist"
+    ],
+    "true_distal_share_pct": 48.14,
+    "worst3": [
+     {
+      "name": "R_Wrist",
+      "px": 27.46
+     },
+     {
+      "name": "L_Wrist",
+      "px": 24.199
+     },
+     {
+      "name": "L_Ankle",
+      "px": 17.609
+     }
+    ],
+    "best3": [
+     {
+      "name": "R_Hip",
+      "px": 4.995
+     },
+     {
+      "name": "L_Hip",
+      "px": 5.368
+     },
+     {
+      "name": "Thorax",
+      "px": 5.827
+     }
+    ]
+   }
+  }
+ },
+ "figures": {
+  "figdata_keys": [
+   "F1_class_magnitude",
+   "F2_axis_scatter",
+   "F3_algorithm",
+   "F4_coupling",
+   "F5_design_satisfaction",
+   "F6_forest",
+   "F6_forest_fail",
+   "F7_cross_decoder",
+   "F8_subadditive",
+   "F9_kstar"
+  ],
+  "joint_named_panels": 0,
+  "note": "F1–F9 全部是聚合量或布局/方法维，不含关节维 ⇒ 图数据本身不受标签影响；受影响的是文字图注里的关节名。"
+ },
+ "r67_caveat_original": "数据集 14 通道标签不构成一致的运动链（示例：Head 行 153 > Neck 123 > Thorax 96，但 Hip 122 > LThigh 152 > LShin 61 非单调）",
+ "verification": {
+  "M_A_archive": {
+   "mechanism": "M-A 原归档核对（字节级）",
+   "target": "slp_cache.npz",
+   "expected_sha256": "f1d9708870eed1c32a0e671e033dd3386f9594467c8b7d13269397345947a144",
+   "actual_sha256": "f1d9708870eed1c32a0e671e033dd3386f9594467c8b7d13269397345947a144",
+   "expected_size": 30194068,
+   "actual_size": 30194068,
+   "verdict": "一致",
+   "note": "只回答'这个文件是不是当年那一个'，不验证内容正确性。"
+  },
+  "M_B_rebuild": {
+   "mechanism": "M-B 重建核对（数组级）",
+   "scope": "3/102 受试者（1,50,102）",
+   "J_exact": "3780/3780",
+   "V_exact": "1890/1890",
+   "P_exact": "6531840/6531840",
+   "verdict": "部分一致（本机抽样）",
+   "full_102_subjects": "未验证（本轮未重跑全量；R74 记录为逐数组一致，但本轮无独立对照数组，不据此放行）",
+   "why_two": "M-A 的哈希会被 NumPy/zlib 版本改变（R74 实测 21eb6963… vs f1d97088…），所以'哈希不同'不能判错；M-B 的数组比对才判内容。两条互不替代。"
+  },
+  "M_C_weights": {
+   "mechanism": "原归档核对（MODEL_INDEX 哈希）",
+   "rebuild": "不可重建（权重是本项目训练产物）",
+   "verdict": "未验证（只能核哈希；不得写成'已复现训练'）"
+  }
+ }
+}

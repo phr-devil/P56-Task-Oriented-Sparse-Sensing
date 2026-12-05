@@ -1,6 +1,6 @@
 # ASSET MANIFEST
 
-**版本**：R74（2026-12-04）· 主副线合并交付（主线 R72 + 理论 T05-C）
+**版本**：R74（2026-12-04）· 主副线合并交付（主线 R72 + 理论 T05-C）+ **R75 标签勘误**（2026-12-05，分支 `r75-errata`）
 **机器可读版**：`_release/ASSET_MANIFEST.json`（逐文件 sha256）。**本文是人读版，冲突时以 JSON 为准。**
 **校验命令**：见 §7；三段校验（清单完整性 / 划分可重建 / 结论可重算）全部可离线跑。
 
@@ -10,24 +10,24 @@
 
 | 类别 | 数量 | 体积 | 位置 |
 |---|---|---|---|
-| 代码 | **38** 个 `.py`（30 主线 + 6 依赖 + 1 校验工具 + 1 数据预处理） | 0.40 MB | `_evidence/r*.py`、`tools/`、`_data_staging/tools/` |
+| 代码 | **40** 个 `.py`（30 主线 + 2 勘误校验 + 6 依赖 + 1 校验工具 + 1 数据预处理） | 0.41 MB | `_evidence/r*.py`、`tools/`、`_data_staging/tools/` |
 | 门禁测试 | **5** 个 `.py`（120 项） | 0.05 MB | `p_b/tests/` |
 | 冻结协议 | 1 个（SEALED） | 21.9 KB | `p_b/protocol.py` |
-| 数据产物 | **36** 个 `.json` | **182.5 MB** | `_evidence/r62_out/` |
+| 数据产物 | **41** 个 `.json` | **182.7 MB** | `_evidence/r62_out/` |
 | 理论包（T05-C） | **29** 个（27 包内 + 1 包清单 + 1 仓库入口） | 0.53 MB | `theory/` |
 | 模型权重 | **30** 个 `.pt` | **113.6 MB** | `_evidence/r62_out/` |
-| 交付文档 | **6** 份 | 0.31 MB | `<ROOT>/*.md` |
+| 交付文档 | **7** 份 | 0.32 MB | `<ROOT>/*.md` |
 | 仓库入口文档 | **4** 份 + 3 个目录说明 | 0.09 MB | `README.md`、`AGENTS.md`、`ARCHIVE_INDEX.md`、`COAUTHOR_GUIDE.md`、`theory/README.md`、`_data_staging/{README,tools/README}.md` |
 | 台账 | 3 份 | 0.12 MB | `HANDOFF.md`/`KNOWLEDGE.md`/`STATE.md` |
 | 轮次报告 | **27** 份（R21–R72） | 0.61 MB | `_evidence/R*_RESULTS_*.md` |
-| 机器可读交付 | **7** 个 | 0.13 MB | `_release/` |
-| **合计（清单内）** | **151** 个 | **184.6 MB**（+30 权重 113.6 ⇒ 交付全量 **298.2 MB**） | 38 + 5 + 65 + 16 + 27 |
+| 机器可读交付 | **8** 个 | 0.24 MB | `_release/` |
+| **合计（清单内）** | **159** 个 | **184.9 MB**（+30 权重 113.6 ⇒ 交付全量 **298.5 MB**） | 40 + 5 + 70 + 17 + 27 |
 
 > **不复制大文件**：只登记路径 + sha256。任何拿到本仓库的人可以验证"我手里的文件就是当初产生这些数字的文件"。
 
 ---
 
-## 1. `_release/` 六个文件
+## 1. `_release/` 八个文件
 
 | 文件 | 大小 | sha256（前 24 位） | 内容 |
 |---|---|---|---|
@@ -37,9 +37,11 @@
 | `FIGDATA72.json` | 61.3 KB | 稳定 `196c002fe27cddda…` | **F1–F9 十张图**的数据（可直接画） |
 | `ASSET_MANIFEST.json` | 21.1 KB | 每次变\* | 逐文件 sha256 总清单（**权威**） |
 | `RUNBOOK.sh` | 1.5 KB | 稳定 `20790f8153c4c59d…` | 最短复现路径（bash） |
+| `R75_FIXED.json` | 7.4 KB | 稳定 `e732b5d7f006cff5…` | **R75 修订前后一致性**：30 权重哈希 + 固定样本逐帧误差哈希 |
+| `REPO_MANIFEST.json` | 115.8 KB | 每次变\* | 仓库面逐文件清单（`tools/build_manifest.py` 生成） |
 
 \* `ENV.json` 与 `ASSET_MANIFEST.json` 内含 `generated` 时间戳，**每跑一次 `r72_pack.py` 就变**。
-校验它们请用**文件内的 `generated` 时间戳**，不要去比对上一版的哈希。其余四个文件是确定性的。
+校验它们请用**文件内的 `generated` 时间戳**，不要去比对上一版的哈希。其余五个文件是确定性的（`R75_FIXED.json` 与 `REPO_MANIFEST.json` 亦为确定性或仅含时间戳）。
 
 ---
 
@@ -159,7 +161,7 @@ print('checked', n, 'bad', bad)
 PY
 ```
 
-期望：`checked 151 bad 0`（**38** + 5 + **65** + **16** + **27**），另外 `theory 27/27`。
+期望：`checked 159 bad 0`（**40** + 5 + **70** + **17** + **27**），另外 `theory 27/27`。
 
 ### 段 2｜划分可重建
 
@@ -202,15 +204,15 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 
 ## 9. 仓库面（R73 · GitHub 交付）
 
-前面 §0–§8 描述的是**交付面**（人工核定的有效资产，R74 为 **151** 个，其中含理论包 29 个）。
+前面 §0–§8 描述的是**交付面**（人工核定的有效资产，**R75 为 159 个**，其中含理论包 29 个）。
 本节描述**仓库面**——`git ls-files` 实际收录的每一个文件，由 `tools/build_manifest.py` 机器生成，
 逐项 sha256 写在 `_release/REPO_MANIFEST.json`。
 
 | 项 | 值 |
 |---|---|
-| 受版本控制文件 | **540** 个（清单 539 + 清单自身） |
-| 总体积 | **302.0 MB** |
-| 分层 | **frozen 150**（交付面 + 理论包 + 新增入口）/ **history 385**（历史证据）/ **support 4**（LICENSE、requirements、.gitignore、.gitattributes） |
+| 受版本控制文件 | **549** 个（清单 548 + 清单自身） |
+| 总体积 | **302.2 MB** |
+| 分层 | **frozen 158**（交付面 + 理论包 + 新增入口）/ **history 386**（历史证据）/ **support 4**（LICENSE、requirements、.gitignore、.gitattributes） |
 | 最大单文件 | 31.8 MB（`XDEC72_{mean,rich,pool,mean_aug2,mean_aug2_mask}.json`） |
 | 单文件上限 | 远低于 GitHub 100 MB 硬限，**不需要 Git LFS** |
 
@@ -218,7 +220,7 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 
 | 组成 | 文件数 | 说明 |
 |---|---|---|
-| 交付面（§0 的 151 个） | 151 | 与 `ASSET_MANIFEST.json` 完全一致 |
+| 交付面（§0 的 159 个） | 159 | 与 `ASSET_MANIFEST.json` 完全一致 |
 | `_evidence/*.py` 的其余部分 | 315 | R6–R62 的探索/失败/退役脚本，**保留作阴性证据**，不进 manifest 但可读 |
 | 根目录历史文档 | 45 | `A0_*` / `H8_REVIEW_*` / `G4_*` 等 R20 前的立项与门禁记录（导航见 `ARCHIVE_INDEX.md`） |
 | 仓库支撑 | 4 | `LICENSE`（MIT）、`requirements.txt`、`.gitignore`、`.gitattributes` |
@@ -251,6 +253,21 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 | `_data_staging/README.md` §3.1 | dtype 写 int32 | `sid` int16，`cov`/`frm`/`site`/`V` uint8（实测） | 与重建产物一致 |
 
 除上述各项，**没有改动任何数字、协议、权重、产物或理论包字节**。
+
+### 9.4 与 R74 清单的差异（R75 勘误）
+
+| 项 | R74 | R75 | 原因 |
+|---|---|---|---|
+| `code` | 38 | **40** | 新增 `r75_errata.py`（溯源/映射）与 `r75_fixed.py`（修订前后一致性） |
+| `artifacts` | 65 | **70** | 新增 `R75MAP.json` + 被它引用的 4 个逐关节/逐区域产物（`JOINT67` / `VALUE65_f0` / `REGION67` / `THEORY_V3`），合计 185 KB |
+| `docs` | 16 | **17** | 新增 `R75_ERRATA.md` |
+| 清单总数 | 151 | **159** | — |
+| 仓库面 | 539 | **548** | 同上 9 个新文件 |
+| `_release/` | 7 | **8** | 新增 `R75_FIXED.json` |
+
+**R75 只增不改数**：新增的 4 个产物是**既有**本地 JSON 的原样入仓（未重算），
+`R75MAP.json` / `R75_FIXED.json` 是本轮新跑的两个只读脚本的输出。
+**没有改动任何权重、协议、冻结产物、理论包字节或缓存。**
 
 ---
 
