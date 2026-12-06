@@ -1,5 +1,7 @@
 # COAUTHOR_GUIDE — 合作作者访问与接续研发说明
 
+**R75 写作入口**：先读 [PAPER_GUIDE.md](PAPER_GUIDE.md)、[FIGURE_GUIDE.md](FIGURE_GUIDE.md)、[manifest.json](manifest.json)。仅凭本仓库即可准备图表和论文草稿；默认使用冻结汇总结果，不需另收 MD 或原始 SLP。引用边界及数字冲突处理以 PAPER_GUIDE/FIGURE_GUIDE 为准。可运行 `python tools/plot_paper.py --out paper_figures`。校验计数以当前两份机器清单为准，下面的 R74 数量是历史快照。
+
 > 面向**人**。给 AI 的协议在 `AGENTS.md`。
 > 读完这份你应当能：拿到仓库、在 15 分钟内判断"这个项目可信到什么程度"、
 > 在 90 分钟内读完主线、知道从哪里接着做、以及哪些事别做。
@@ -105,10 +107,10 @@ bash _release/RUNBOOK.sh
 | 1 | **第二数据集**（D2） | `LIMITATIONS_AND_FAILURES.md` §9 U1 | 唯一能救"外部效度"的动作；主线与理论都受益 |
 | 2 | **强交叉解码器**（D3） | `_evidence/r72_xdec.py`（岭的五个特征口径） | 现有岭只比零信息好 6%，X1/X2 的最终裁决差这一步 |
 | 3 | **C3.1 输出分解闭环**（T1） | `theory/THEORY_MASTER.md` §4.1 + 现有冻结权重 | 理论侧唯一"差一步能落地"的缺口 |
-| 4 | **方法学短文** | `VERIFIED_DATA_MASTER.md` §11 E9 + `theory/` C1/C2 | E9 的 −0.30 px 假效应 + X1/X2 的 15/15 反向，与任务无关，最可能被引用 |
+| 4 | **方法学短文** | `VERIFIED_DATA_MASTER.md` §11 E9 + `theory/` C1/C2 | E9 的修订前后差值（不可唯一归因） + X1/X2 的 15/15 反向，与任务无关，最可能被引用 |
 
 **开新分支的约定**：`git switch -c <topic>`，改完跑一遍 §2 的三条校验再提 PR。
-若改动了任何 `.md`，必须重跑 `cd _evidence && python -u r72_pack.py && cd .. && python tools/build_manifest.py`，
+若改动了交付 `.md`，更新当前 ASSET_MANIFEST 对应条目，先 git add，再运行 `python tools/build_manifest.py`，最后重新 git add 清单，
 否则哈希校验会红。
 
 ---
@@ -128,7 +130,7 @@ bash _release/RUNBOOK.sh
 
 | 能写 | 怎么写 | 不能写 |
 |---|---|---|
-| 12 条有效结论 | "X 导致 Y（+a ~ +b px，5 折，受试者隔离）" | 去掉折数/受试者隔离，说成"普适" |
+| 12 条有效结论 | "在所测协议下观察到差值（+a ~ +b px，5 折，受试者隔离）" | 去掉折数/受试者隔离，说成"普适" |
 | 6 条探索性 | "**在 JAPI 上**，X 比 Y 严重 4.6 倍" | "数据表明 X 比 Y 严重" |
 | 1 条撤回 | 不要引用；要提就写"R71 报过 +0.232，R72 按 m=12 撤回" | 直接引用 +0.232 |
 | 理论 C1–C3 | "在……条件下，名义风险不能唯一确定扰动风险（T+N）" | "我们证明了鲁棒性不可预测" |

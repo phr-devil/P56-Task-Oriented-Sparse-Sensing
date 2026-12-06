@@ -1,0 +1,39 @@
+# P56｜图表资产与绘制指南（R75）
+
+直接从冻结 JSON 画图；不需要原始 SLP/模型权重。所有输出是基于现有数据的重绘，非新实验。建议安装 matplotlib（已有 requirements.txt / ENV.json 记录历史环境），在仓库根目录运行：
+
+```bash
+python tools/plot_paper.py --out paper_figures
+```
+
+输出 SVG、PNG（300 dpi）与图源 CSV。默认输出目录不应覆盖冻结材料；建议保存到未跟踪目录或仓库外。允许按目标期刊调整视觉样式、合并面板，但不改变单位/样本/统计口径。G0/G1 是新增绘制入口，不是新科研数据。F1–F9 是冻结数据资产 ID。
+
+## 1. 实际数据与面板对应
+| ID | 数据路径/键 | 内容、单位与绘法 |
+|---|---|---|
+| G0a/b | _evidence/r62_out/FINAL67.json: ks, table[k].plain.err_px, delta_px, ci | 名义误差 vs k（仅已测 k）；配对差 energy−ours，正为 ours 更好，CI 原始 cluster bootstrap；不把两个误差统计口径混为一体。 |
+| G1 | _evidence/r62_out/XDECANA72.json:q4_external | 15 个岭特征×k 组合，各六个基线相对池内 nomopt 的名义误差差值 px；正表示基线更差；热图/表。 |
+| F1 | _release/FIGDATA72.json:F1_class_magnitude；PERTANA71.json:summary | JAPI k12，whole 12 区、partial/zeromean/fail 6 区，实际聚合 n=30 个布局-折记录；相对名义 %，棒为 SD 不是 SE/CI。 |
+| F2 | FIGDATA72:F2_axis_scatter；PERTANA71.json:rows/order_corr | 同布局 whole vs fail % 散点，30 条；原 layout 字段为 null，勿虚构区域 ID；按 PERTANA71.rows 中 F/bi 查原记录。 |
+| F3 | FIGDATA72:F3_algorithm；ALG71.json | 与 nomopt 的误差差值 px，负为更好；列 common/diff_sel/diff_unseen/zeromean/nom；保留代价与改进并列。 |
+| F4 | FIGDATA72:F4_coupling；ALG71.json/STAT71.json | 选择相关规则与未见规则比较；成对柱，不能将差直接当作因果耦合量。早期 −0.303 在 R70 报告，仅作撤回历史；终验 −0.014，不把二者当严格控制实验。 |
+| F5 | FIGDATA72:F5_design_satisfaction；DESIGN71.json | ε=14/16 px 的已测候选满足率 ×100；无其他 ε 的逐候选库，不插值。 |
+| F6 | FIGDATA72:F6_forest；RESTAT72.json:ALG71 | 点与已有 cluster CI；不以 MDD 判断显著；多重比较族40，退化自比较不作独立效应。 |
+| F6b | FIGDATA72:F6_forest_fail；RESTAT72.json:ALG71F | 点估计与 MDD 阈值（族12），无 CI；以 x 标记阈值，不画区间。failrob3|fail1 +0.232 不过正确阈值。 |
+| F7a/b/c | FIGDATA72:F7_cross_decoder.magnitude/transfer；XDECANA72.q1_magnitude/q2_transfer/q3_selection | 五特征×3 k 的 fail/partial 比值及 zm−partial 配对差 pp；JAPI F1 只作参考，非同布局配对强对照；k4 的 170 布局-折 Spearman 热图，不能将 n=170 当独立主体；selection 另有各轴 px。 |
+| F8 | FIGDATA72:F8_subadditive；_evidence/R71_RESULTS_2026-12-02.md §3.3 | 仅 D 侧 m=2/3/6/11 已测组合 vs 一阶求和；沿原记录损伤百分比口径，D 与 T 不混。R² 在 m2 为 +0.053，非全部负。 |
+| F9 | FIGDATA72:F9_kstar；KSTAR66.json:summary/folds | 各折 g/energy 的经验阈值—最小已测预算；null=未达，不填 0/72/∞；画各折点，注明未达数量，不画理论下界。 |
+
+## 2. 必须处理的已知转录/解释差异
+- FINAL67 的 k4 plain.delta_px = 0.324108，k12 = 0.570268；VDM §2 配对差分别 +0.13/+0.43 与此不符。G0 使用机器键，同时报告该键的 CI，不混用表内其他统计量。FINAL67.ks 不含 72；全读出点另查 KSTAR66 等，不拼接。
+- F1/F2 真实汇总长度 30，R71 标题“5 折×16 布局”描述原覆盖而非实际绘图样本数；旧 VDM §5 “5折×34”不能作为 F1 样本数。F7 岭不同格子的有效记录数见 magnitude 各 n，不能直接把两组写成相同配对集合。
+- F7 transfer 的 pool 原始 q2_transfer：nom=0.333651, whole=-0.000673, partial=-0.404974, fail=0.024583；VDM 中 pool 旧转录值不同。用实际机器值，不能写所有 fail 都负或全体排名绝对不迁移。XDECANA72 含 NaN，Python json 可读取；非有限项作为缺失，禁止补0。
+- F8 m2 的 +0.053 与 VDM 的 −0.05 不同；R71 §3.3 D 行和 FIGDATA 一致。其余 D 行负，只支持已测组合的一阶预测局限。
+- F9 9.5 px 的 g/energy 五折结果为 [null,null,72,null,72]。f0 未达与普遍不可达不同；空值不要插值。
+- F6b 不含 CI，原 verdict 含“显著变差”仅指报告 MDD 判定，不可升级为推断显著。R71/R72 的显著条目计数文字不一致，不在图中统计星号。
+- 原始 MECH66、MEAS67、ADD69、REG69、REP69、CTXANA70 未见于 R74 仓库清单；引用相关 R69/R71 历史机制须标报告级，无法从独立原始数组重绘时明确缺口。不要用假数据补图。
+
+## 3. 理论图与论文编排（可由合作作者重组）
+建议 5 个主图组：研究系统/严格嵌套协议（根据 ALGORITHM_MASTER §1–3 与代码绘制示意）、任务预算与选点 G0/G1/F9、两级不可辨识 C1/C2 的数学示意（MASTER §2–3 与 T02/T03 JSON）、解码器反证 F1/F2/F7、选择方法与限制 F3/F4/F5/F6/F8。理论图必须标注 mathematical construction / synthetic，而非实验。流程图不编造硬件照片或实验设备；可在 caption 中给出处。图组只是建议，不固定期刊格式。
+
+所有数据的证据索引见 PAPER_GUIDE.md；原始工件优先于不一致的人工摘要，冻结文件不修改。

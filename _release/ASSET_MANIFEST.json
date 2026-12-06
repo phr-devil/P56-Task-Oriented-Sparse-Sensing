@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-04T23:49:53",
+ "generated": "2026-12-06T19:00:00+09:00",
  "root": ".",
  "counts": {
-  "code": 38,
+  "code": 39,
   "tests": 5,
   "artifacts": 65,
-  "docs": 16,
+  "docs": 19,
   "reports": 27
  },
  "code": [
@@ -236,6 +236,12 @@
    "role": "SLP 预处理（R74 从项目55逐字节恢复，缺口 D1）",
    "size": 4606,
    "sha256": "18cb0a5ab0f0153ccff5ac9122bb394c8ba52d5a9b493e53ccebd090d32031bc"
+  },
+  {
+   "path": "tools/plot_paper.py",
+   "role": "R75 写作与图表交付入口",
+   "size": 8256,
+   "sha256": "53279c036cbe18af14108b0e9673b1e0f6feaef993cd22fcdbf488c6c36a9ca6"
   }
  ],
  "tests": [
@@ -720,14 +726,14 @@
   {
    "path": "README.md",
    "role": "交付文档",
-   "size": 12168,
-   "sha256": "7016e2b828c71d2669139758652c0f1676fb8da4bc05840e26f5e93063338122"
+   "size": 12959,
+   "sha256": "0b120e92ee54c2d4053e961293eb12b3f3ca949e075c1c380c3ac6b8109cad9e"
   },
   {
    "path": "AGENTS.md",
    "role": "交付文档",
-   "size": 14434,
-   "sha256": "31a7bed39a1c049d55209f2fc263c2d2048808a622ef99877555d11aa67dcbdd"
+   "size": 15612,
+   "sha256": "6af939de6dfa1e806a0c10ea0c95a9a9d297caf166a5d0c86b86c80136aec9d9"
   },
   {
    "path": "ARCHIVE_INDEX.md",
@@ -738,8 +744,8 @@
   {
    "path": "COAUTHOR_GUIDE.md",
    "role": "交付文档",
-   "size": 6799,
-   "sha256": "458938ad2afd8ccd5020fc3d88c6a4b749cc9af14541ddc901ede5860231b5af"
+   "size": 7348,
+   "sha256": "56801557f39ddc87f6057a303926e3d2ccfc3583cdadea1674596865a39b4114"
   },
   {
    "path": "theory/README.md",
@@ -758,6 +764,24 @@
    "role": "交付文档",
    "size": 3461,
    "sha256": "379dc2f42ccf37fbef2dd46f76084fd8e5a9ce51b71c086b99aaf6f889c94ce1"
+  },
+  {
+   "path": "PAPER_GUIDE.md",
+   "role": "R75 写作与图表交付入口",
+   "size": 9593,
+   "sha256": "fdc9c13ea19bfed38fe882a9aeed3373556444b39e5be713f3147d96ee9f2280"
+  },
+  {
+   "path": "FIGURE_GUIDE.md",
+   "role": "R75 写作与图表交付入口",
+   "size": 5569,
+   "sha256": "d43c1d4d7fa208f05ee5a46d7aa3d3c27b7bd165e1bdfd238f297c3c8a8d1f1d"
+  },
+  {
+   "path": "manifest.json",
+   "role": "R75 写作与图表交付入口",
+   "size": 3842,
+   "sha256": "baffeb1bd4a4bbebd83784876fcfc7d1e2f8b104b8b5599c7c067f9edccf9022"
   }
  ],
  "reports": [
