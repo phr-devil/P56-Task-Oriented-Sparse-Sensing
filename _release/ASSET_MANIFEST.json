@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T19:37:06",
+ "generated": "2026-12-06T19:38:54",
  "root": ".",
  "counts": {
   "code": 40,
@@ -798,8 +798,8 @@
   {
    "path": "ASSET_MANIFEST.md",
    "role": "交付文档",
-   "size": 17636,
-   "sha256": "ef0f2cdb64401246ad1407e2c8b6ca6ea51316163682976ec278b47dad5e2d16"
+   "size": 17336,
+   "sha256": "1f91c5df3b19b5ec6607b29255819c56ef4e9b81fa3a57cdbb518903d530f547"
   },
   {
    "path": "HANDOFF.md",
@@ -828,8 +828,8 @@
   {
    "path": "README.md",
    "role": "交付文档",
-   "size": 15180,
-   "sha256": "5b59dcf1ce91e75b6662dc90dfd57089e897155ab893ba491914a31e8effe00b"
+   "size": 14949,
+   "sha256": "bd3c8e145151a6cb85f5a2a5ad4b9615fefd50b923f2014efbc77ffefca8252e"
   },
   {
    "path": "AGENTS.md",
@@ -846,8 +846,8 @@
   {
    "path": "COAUTHOR_GUIDE.md",
    "role": "交付文档",
-   "size": 8478,
-   "sha256": "4686aa9ba24cd3fcf54b6d813cb46a90273f6a989460e5c207c117c4f5294076"
+   "size": 8320,
+   "sha256": "2487d437055976e91a0524d279217ff56ba6eccebbe87565f0c2eab7d7e2221d"
   },
   {
    "path": "theory/README.md",

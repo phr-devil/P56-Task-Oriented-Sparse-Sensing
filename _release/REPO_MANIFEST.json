@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T19:37:07",
+ "generated": "2026-12-06T19:38:55",
  "root": ".",
  "scope": "仓库面：实际进入 git 的每个文件（不含本文件自身）",
  "counts": {
@@ -14,7 +14,7 @@
   "history": 390,
   "support": 4
  },
- "total_bytes": 302565003,
+ "total_bytes": 302564314,
  "missing_on_disk": [],
  "note": "REPO_MANIFEST.json 不登记自己（内容自引用会让 sha256 永远对不上）；ASSET_MANIFEST.json 是交付面子集。",
  "code": [
@@ -3185,15 +3185,15 @@
    "path": "ASSET_MANIFEST.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 17636,
-   "sha256": "ef0f2cdb64401246ad1407e2c8b6ca6ea51316163682976ec278b47dad5e2d16"
+   "size": 17336,
+   "sha256": "1f91c5df3b19b5ec6607b29255819c56ef4e9b81fa3a57cdbb518903d530f547"
   },
   {
    "path": "COAUTHOR_GUIDE.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 8478,
-   "sha256": "4686aa9ba24cd3fcf54b6d813cb46a90273f6a989460e5c207c117c4f5294076"
+   "size": 8320,
+   "sha256": "2487d437055976e91a0524d279217ff56ba6eccebbe87565f0c2eab7d7e2221d"
   },
   {
    "path": "CORRECTION_R18_INDEXING_2026-11-24.md",
@@ -3479,8 +3479,8 @@
    "path": "README.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 15180,
-   "sha256": "5b59dcf1ce91e75b6662dc90dfd57089e897155ab893ba491914a31e8effe00b"
+   "size": 14949,
+   "sha256": "bd3c8e145151a6cb85f5a2a5ad4b9615fefd50b923f2014efbc77ffefca8252e"
   },
   {
    "path": "REPRODUCIBILITY.md",
@@ -3536,7 +3536,7 @@
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
    "size": 34684,
-   "sha256": "be3a0487c853901ced6bb5c9ddceddc8417be0f4bc083c060386aa48946e71c9"
+   "sha256": "3b2904cf8c1ef29abb1107e592b1b9a36de8af651f63eddc2b8ffab115e1e644"
   },
   {
    "path": "_release/DATA_SPLITS.json",
@@ -3550,7 +3550,7 @@
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
    "size": 687,
-   "sha256": "b1acc27c43ca2c21efcf91c14b7e3e6279491b852e834ad58918cfa84fbfa531"
+   "sha256": "43de002cfec389a3567b5bd0a5ed4e84b1d8d55237088e25d222d2a708f01aaf"
   },
   {
    "path": "_release/FIGDATA72.json",
