@@ -221,9 +221,9 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 
 | 项 | 值 |
 |---|---|
-| 受版本控制文件 | **563** 个（清单 562 + 清单自身） |
-| 总体积 | **302.6 MB** |
-| 分层 | **frozen 168**（交付面 + 理论包 + 新增入口）/ **history 390**（历史证据）/ **support 4**（LICENSE、requirements、.gitignore、.gitattributes） |
+| 受版本控制文件 | **597** 个（清单 596 + 清单自身） |
+| 总体积 | **303.5 MB** |
+| 分层 | **frozen 168**（交付面 + 理论包 + 新增入口）/ **history 424**（历史证据）/ **support 4**（LICENSE、requirements、.gitignore、.gitattributes） |
 | 最大单文件 | 31.8 MB（`XDEC72_{mean,rich,pool,mean_aug2,mean_aug2_mask}.json`） |
 | 单文件上限 | 远低于 GitHub 100 MB 硬限，**不需要 Git LFS** |
 
@@ -287,13 +287,23 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 | `artifacts` | 70 | **80** | 恢复 10 个**既有**本地原始证据（`MECH66` / `MEAS67` / `ADD69` / `REG69_f0..f4` / `REP69` / `CTXANA70`，共 282 KB）。它们一直被 `.gitignore` 的 `_evidence/r62_out/*` 挡住，因此 R74/R75 的 `known_gaps` 把它们误登记为"缺失"；本轮只加白名单 + 登记，**未重算任何数值** |
 | `docs` / `code` | 17 / 40 | 17 / 40 | 未变；`r72_pack.py` 只新增了 `ART` 条目 |
 | 清单总数 | 159 | **169** | — |
-| 仓库面 | 548 | **562** | 上述 10 个证据 + R75 勘误合并文件 + 本轮文档修订 |
+| 仓库面 | 548 | **596** | 上述 10 个交付面证据 + 34 个 history 层证据 + R75 勘误合并文件 + 本轮文档修订 |
 | 图表面板 | 15 面板 / 45 文件 | **17 面板 / 51 文件** | 新增 `TC1_equal_nominal`、`TC2_context_reversal` 两个**合成构造**示意图（C1/C2 反例），数据取自已在仓的 `theory/56_sub_T02/T02_EVIDENCE.json` 与 `theory/56_sub_T03_increment/T03_INCREMENT_EVIDENCE.json` |
 
 **R76 仍然只增不改数**：新增的 10 个 JSON 是既有本地原件（R66–R70 生成，未重算未编辑）；
 `F8` 的 `measured_D`（2.22/3.14/5.07/6.41）与 `CTXANA70.json[curve]`（2.217/3.143/5.067/6.409）逐值一致，
 可据此把 F8 从"报告级转述"上溯到机器源。
 **没有改动任何权重、协议、冻结产物、理论包字节或缓存；`p_b/protocol.py` sha256 未变。**
+
+**另有 34 个 R65–R70 历史证据**（`ALG3` / `ALG70` / `ANA68` / `AUDIT69` / `AUDIT70` / `CALIB_f0` /
+`CMP69` / `CTRL66` / `DENSANA70` / `DESIGN67..69` / `FUSE65` / `IDENT67` / `LAYBOOT66` / `LAYOUT3` /
+`MECH69` / `MODEL70` / `OFFICIAL67` / `OOFORD_f{0,2}` / `PROJ_f0` / `PROV67` / `RES67` / `SEL69` /
+`SELDIAG67` / `SIG70` / `SNRA70` / `SPACE69` / `STABM67` / `STRICT70` / `THEORY67` / `UNSEEN69` /
+`VALID68`，合计约 920 KB）同样在 R76 入仓，用来满足 `KNOWLEDGE.md` / `HANDOFF.md` /
+`VERIFIED_DATA_MASTER.md` 里按名引用却取不到文件的条目。它们属于**仓库 history 层**
+（`_release/REPO_MANIFEST.json` 的 `history` 层），**不列入交付面**（本文 §0–§8 与 `ASSET_MANIFEST.json`
+仍为 169）；引用时按原报告的探索性/历史口径，不当成交付资产。
+注意 `OOFORD` 只有 f0/f2 两份，f1/f3/f4 本地不存在——需要时按 `r67_oof2.py` 重跑。
 
 ---
 

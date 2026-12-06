@@ -123,7 +123,7 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 ├── p_b/                          SEALED 协议 + 120 项门禁测试（**不要改**）
 ├── _release/                     机器可读交付：ENV / MODEL_INDEX / DATA_SPLITS
 │                                 / ASSET_MANIFEST.json（交付面 159）
-│                                 / REPO_MANIFEST.json（仓库面 562）/ FIGDATA72 / R75_FIXED / RUNBOOK.sh
+│                                 / REPO_MANIFEST.json（仓库面 596）/ FIGDATA72 / R75_FIXED / RUNBOOK.sh
 ├── _evidence/
 │   ├── r55_data.py … r72_pack.py 全部脚本（含已退役方法，按轮次命名）
 │   ├── R*_RESULTS_*.md           27 份轮次报告（含失败轮）
@@ -176,6 +176,7 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 | 图怎么画 | `_release/FIGDATA72.json` | `F1_* … F9_*` |
 | 次可加性/上下文的机器源 | `r62_out/CTXANA70.json` | `curve`（F8 的 `measured_D` 来源）、`single_stats`、`resid_*` |
 | 机制/测量/可加性（R66–R70） | `r62_out/MECH66.json`、`MEAS67.json`、`ADD69.json`、`REP69.json`、`REG69_f*.json` | 见 `ASSET_MANIFEST.md` §4 末表 |
+| 历史证据（R65–R70，34 个） | `r62_out/` 下 `ALG3`、`ALG70`、`MECH69`、`SPACE69`、`SEL69`、`CMP69`、`AUDIT69/70` 等 | `KNOWLEDGE.md` / `HANDOFF.md` 按名引用处；属仓库 history 层，不属交付面 |
 | 理论命题的成立条件 | `theory/THEORY_MASTER.md` | 按 C1/C2/C3 分节，条件写在命题旁 |
 | 理论包完整性 | `theory/SHA256SUMS.txt` | `cd theory && sha256sum -c SHA256SUMS.txt` |
 

@@ -1,0 +1,602 @@
+{
+ "protocol": {
+  "dataset": {
+   "n_subj": 102,
+   "n_frames": 13770
+  },
+  "folds": "5-fold by subject",
+  "eval_model": "JAPI3_rep_m_f{F}",
+  "rule": "official 只允许 P2-clean 估计器；leak 类降级为 diagnostic"
+ },
+ "provenance": {
+  "f0": {
+   "n_tr_subj": 81,
+   "n_te_subj": 21,
+   "eval_model_overlap_with_te": 0,
+   "strict_models": [
+    {
+     "inner": 0,
+     "n_tr_subj": 60,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 21
+    },
+    {
+     "inner": 1,
+     "n_tr_subj": 61,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 20
+    },
+    {
+     "inner": 2,
+     "n_tr_subj": 61,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 20
+    },
+    {
+     "inner": 3,
+     "n_tr_subj": 61,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 20
+    }
+   ],
+   "strict_max_overlap": 0,
+   "leak_models": [
+    {
+     "model_f": 1,
+     "n_tr_subj": 81,
+     "overlap_te_F": 21,
+     "frac_of_train": 0.2593
+    },
+    {
+     "model_f": 2,
+     "n_tr_subj": 82,
+     "overlap_te_F": 21,
+     "frac_of_train": 0.2561
+    },
+    {
+     "model_f": 3,
+     "n_tr_subj": 82,
+     "overlap_te_F": 21,
+     "frac_of_train": 0.2561
+    },
+    {
+     "model_f": 4,
+     "n_tr_subj": 82,
+     "overlap_te_F": 21,
+     "frac_of_train": 0.2561
+    }
+   ]
+  },
+  "f1": {
+   "n_tr_subj": 81,
+   "n_te_subj": 21,
+   "eval_model_overlap_with_te": 0,
+   "strict_models": [
+    {
+     "inner": 0,
+     "n_tr_subj": 60,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 21
+    },
+    {
+     "inner": 1,
+     "n_tr_subj": 61,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 20
+    },
+    {
+     "inner": 2,
+     "n_tr_subj": 61,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 20
+    },
+    {
+     "inner": 3,
+     "n_tr_subj": 61,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 20
+    }
+   ],
+   "strict_max_overlap": 0,
+   "leak_models": [
+    {
+     "model_f": 0,
+     "n_tr_subj": 81,
+     "overlap_te_F": 21,
+     "frac_of_train": 0.2593
+    },
+    {
+     "model_f": 2,
+     "n_tr_subj": 82,
+     "overlap_te_F": 21,
+     "frac_of_train": 0.2561
+    },
+    {
+     "model_f": 3,
+     "n_tr_subj": 82,
+     "overlap_te_F": 21,
+     "frac_of_train": 0.2561
+    },
+    {
+     "model_f": 4,
+     "n_tr_subj": 82,
+     "overlap_te_F": 21,
+     "frac_of_train": 0.2561
+    }
+   ]
+  },
+  "f2": {
+   "n_tr_subj": 82,
+   "n_te_subj": 20,
+   "eval_model_overlap_with_te": 0,
+   "strict_models": [
+    {
+     "inner": 0,
+     "n_tr_subj": 61,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 21
+    },
+    {
+     "inner": 1,
+     "n_tr_subj": 61,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 21
+    },
+    {
+     "inner": 2,
+     "n_tr_subj": 62,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 20
+    },
+    {
+     "inner": 3,
+     "n_tr_subj": 62,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 20
+    }
+   ],
+   "strict_max_overlap": 0,
+   "leak_models": [
+    {
+     "model_f": 0,
+     "n_tr_subj": 81,
+     "overlap_te_F": 20,
+     "frac_of_train": 0.2469
+    },
+    {
+     "model_f": 1,
+     "n_tr_subj": 81,
+     "overlap_te_F": 20,
+     "frac_of_train": 0.2469
+    },
+    {
+     "model_f": 3,
+     "n_tr_subj": 82,
+     "overlap_te_F": 20,
+     "frac_of_train": 0.2439
+    },
+    {
+     "model_f": 4,
+     "n_tr_subj": 82,
+     "overlap_te_F": 20,
+     "frac_of_train": 0.2439
+    }
+   ]
+  },
+  "f3": {
+   "n_tr_subj": 82,
+   "n_te_subj": 20,
+   "eval_model_overlap_with_te": 0,
+   "strict_models": [
+    {
+     "inner": 0,
+     "n_tr_subj": 61,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 21
+    },
+    {
+     "inner": 1,
+     "n_tr_subj": 61,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 21
+    },
+    {
+     "inner": 2,
+     "n_tr_subj": 62,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 20
+    },
+    {
+     "inner": 3,
+     "n_tr_subj": 62,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 20
+    }
+   ],
+   "strict_max_overlap": 0,
+   "leak_models": [
+    {
+     "model_f": 0,
+     "n_tr_subj": 81,
+     "overlap_te_F": 20,
+     "frac_of_train": 0.2469
+    },
+    {
+     "model_f": 1,
+     "n_tr_subj": 81,
+     "overlap_te_F": 20,
+     "frac_of_train": 0.2469
+    },
+    {
+     "model_f": 2,
+     "n_tr_subj": 82,
+     "overlap_te_F": 20,
+     "frac_of_train": 0.2439
+    },
+    {
+     "model_f": 4,
+     "n_tr_subj": 82,
+     "overlap_te_F": 20,
+     "frac_of_train": 0.2439
+    }
+   ]
+  },
+  "f4": {
+   "n_tr_subj": 82,
+   "n_te_subj": 20,
+   "eval_model_overlap_with_te": 0,
+   "strict_models": [
+    {
+     "inner": 0,
+     "n_tr_subj": 61,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 21
+    },
+    {
+     "inner": 1,
+     "n_tr_subj": 61,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 21
+    },
+    {
+     "inner": 2,
+     "n_tr_subj": 62,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 20
+    },
+    {
+     "inner": 3,
+     "n_tr_subj": 62,
+     "overlap_te_F": 0,
+     "n_holdout_subj": 20
+    }
+   ],
+   "strict_max_overlap": 0,
+   "leak_models": [
+    {
+     "model_f": 0,
+     "n_tr_subj": 81,
+     "overlap_te_F": 20,
+     "frac_of_train": 0.2469
+    },
+    {
+     "model_f": 1,
+     "n_tr_subj": 81,
+     "overlap_te_F": 20,
+     "frac_of_train": 0.2469
+    },
+    {
+     "model_f": 2,
+     "n_tr_subj": 82,
+     "overlap_te_F": 20,
+     "frac_of_train": 0.2439
+    },
+    {
+     "model_f": 3,
+     "n_tr_subj": 82,
+     "overlap_te_F": 20,
+     "frac_of_train": 0.2439
+    }
+   ]
+  }
+ },
+ "manifest": [
+  {
+   "pattern": "JAPI3_rep_m_f*",
+   "estimator": "outer",
+   "status": "official",
+   "n_files": 5,
+   "files": [
+    "JAPI3_rep_m_f0.json",
+    "JAPI3_rep_m_f1.json",
+    "JAPI3_rep_m_f2.json",
+    "JAPI3_rep_m_f3.json",
+    "JAPI3_rep_m_f4.json"
+   ],
+   "note": "外层折模型（训练 tr_F，评估 te_F）"
+  },
+  {
+   "pattern": "JAPI3_sn_f*i*",
+   "estimator": "strict",
+   "status": "official",
+   "n_files": 20,
+   "files": [
+    "JAPI3_sn_f0i0.json",
+    "JAPI3_sn_f0i1.json",
+    "JAPI3_sn_f0i2.json",
+    "JAPI3_sn_f0i3.json",
+    "JAPI3_sn_f1i0.json",
+    "JAPI3_sn_f1i1.json",
+    "JAPI3_sn_f1i2.json",
+    "JAPI3_sn_f1i3.json",
+    "JAPI3_sn_f2i0.json",
+    "JAPI3_sn_f2i1.json",
+    "JAPI3_sn_f2i2.json",
+    "JAPI3_sn_f2i3.json"
+   ],
+   "note": "严格嵌套模型（训练 tr_F\\grp_j）"
+  },
+  {
+   "pattern": "JAPI3_ep6_f*",
+   "estimator": "train-ep6",
+   "status": "diagnostic",
+   "n_files": 3,
+   "files": [
+    "JAPI3_ep6_f0.json",
+    "JAPI3_ep6_f1.json",
+    "JAPI3_ep6_f2.json"
+   ],
+   "note": "6 轮欠拟合变体（训练侧）"
+  },
+  {
+   "pattern": "JAPI3_ep90_f*",
+   "estimator": "train-ep90",
+   "status": "diagnostic",
+   "n_files": 0,
+   "files": [],
+   "note": "90 轮变体（训练侧）"
+  },
+  {
+   "pattern": "VAL66_strict_f*",
+   "estimator": "strict",
+   "status": "official",
+   "n_files": 5,
+   "files": [
+    "VAL66_strict_f0.json",
+    "VAL66_strict_f1.json",
+    "VAL66_strict_f2.json",
+    "VAL66_strict_f3.json",
+    "VAL66_strict_f4.json"
+   ],
+   "note": "单区域价值（无泄漏）"
+  },
+  {
+   "pattern": "VAL66_leak_f*",
+   "estimator": "leak",
+   "status": "diagnostic",
+   "n_files": 3,
+   "files": [
+    "VAL66_leak_f0.json",
+    "VAL66_leak_f1.json",
+    "VAL66_leak_f2.json"
+   ],
+   "note": "单区域价值（P2 泄漏）"
+  },
+  {
+   "pattern": "VAL66_train_f*",
+   "estimator": "train",
+   "status": "diagnostic",
+   "n_files": 5,
+   "files": [
+    "VAL66_train_f0.json",
+    "VAL66_train_f1.json",
+    "VAL66_train_f2.json",
+    "VAL66_train_f3.json",
+    "VAL66_train_f4.json"
+   ],
+   "note": "单区域价值（训练侧）"
+  },
+  {
+   "pattern": "OOF66_strict_f*",
+   "estimator": "strict",
+   "status": "official",
+   "n_files": 9,
+   "files": [
+    "OOF66_strict_f0.json",
+    "OOF66_strict_f0_p16.json",
+    "OOF66_strict_f0_s360.json",
+    "OOF66_strict_f1.json",
+    "OOF66_strict_f1_p16.json",
+    "OOF66_strict_f2.json",
+    "OOF66_strict_f2_p16.json",
+    "OOF66_strict_f3.json",
+    "OOF66_strict_f4.json"
+   ],
+   "note": "贪心序列（无泄漏）"
+  },
+  {
+   "pattern": "OOF66_leak_f*",
+   "estimator": "leak",
+   "status": "diagnostic",
+   "n_files": 3,
+   "files": [
+    "OOF66_leak_f0.json",
+    "OOF66_leak_f1.json",
+    "OOF66_leak_f2.json"
+   ],
+   "note": "贪心序列（P2 泄漏）"
+  },
+  {
+   "pattern": "OOF66_train_f*",
+   "estimator": "train",
+   "status": "diagnostic",
+   "n_files": 5,
+   "files": [
+    "OOF66_train_f0.json",
+    "OOF66_train_f1.json",
+    "OOF66_train_f2.json",
+    "OOF66_train_f3.json",
+    "OOF66_train_f4.json"
+   ],
+   "note": "训练侧贪心序列"
+  },
+  {
+   "pattern": "SAT66_strict_f*",
+   "estimator": "strict",
+   "status": "official",
+   "n_files": 1,
+   "files": [
+    "SAT66_strict_f0.json"
+   ],
+   "note": "上下文边际（无泄漏）"
+  },
+  {
+   "pattern": "SAT66_train_f*",
+   "estimator": "train",
+   "status": "diagnostic",
+   "n_files": 1,
+   "files": [
+    "SAT66_train_f0.json"
+   ],
+   "note": "上下文边际（训练侧）"
+  },
+  {
+   "pattern": "PAIR66_strict_f*",
+   "estimator": "strict",
+   "status": "official",
+   "n_files": 1,
+   "files": [
+    "PAIR66_strict_f0.json"
+   ],
+   "note": "两两交互（无泄漏）"
+  },
+  {
+   "pattern": "PAIR66_train_f*",
+   "estimator": "train",
+   "status": "diagnostic",
+   "n_files": 1,
+   "files": [
+    "PAIR66_train_f0.json"
+   ],
+   "note": "两两交互（训练侧）"
+  },
+  {
+   "pattern": "LEAK66_f*",
+   "estimator": "leak",
+   "status": "diagnostic",
+   "n_files": 3,
+   "files": [
+    "LEAK66_f0.json",
+    "LEAK66_f1.json",
+    "LEAK66_f2.json"
+   ],
+   "note": "leak vs strict 配对比较"
+  },
+  {
+   "pattern": "CTRL66",
+   "estimator": "strict",
+   "status": "official",
+   "n_files": 1,
+   "files": [
+    "CTRL66.json"
+   ],
+   "note": "序列判据零分布对照"
+  },
+  {
+   "pattern": "XEVAL66_f*",
+   "estimator": "eval",
+   "status": "official",
+   "n_files": 5,
+   "files": [
+    "XEVAL66_f0.json",
+    "XEVAL66_f1.json",
+    "XEVAL66_f2.json",
+    "XEVAL66_f3.json",
+    "XEVAL66_f4.json"
+   ],
+   "note": "五折交叉评估（评估模型=M_F，干净）"
+  },
+  {
+   "pattern": "XEVAL66L_f*",
+   "estimator": "eval",
+   "status": "official",
+   "n_files": 5,
+   "files": [
+    "XEVAL66L_f0.json",
+    "XEVAL66L_f1.json",
+    "XEVAL66L_f2.json",
+    "XEVAL66L_f3.json",
+    "XEVAL66L_f4.json"
+   ],
+   "note": "延伸评估到 k=72"
+  },
+  {
+   "pattern": "LAYBOOT66",
+   "estimator": "eval",
+   "status": "official",
+   "n_files": 1,
+   "files": [
+    "LAYBOOT66.json"
+   ],
+   "note": "受试者级配对自助"
+  },
+  {
+   "pattern": "KSTAR66",
+   "estimator": "eval",
+   "status": "official",
+   "n_files": 1,
+   "files": [
+    "KSTAR66.json"
+   ],
+   "note": "最小读出（仅 energy 全长序列）"
+  },
+  {
+   "pattern": "MIN66_f*",
+   "estimator": "eval",
+   "status": "official",
+   "n_files": 5,
+   "files": [
+    "MIN66_f0.json",
+    "MIN66_f1.json",
+    "MIN66_f2.json",
+    "MIN66_f3.json",
+    "MIN66_f4.json"
+   ],
+   "note": "静态序列与关节级价值（源=VAL66_strict）"
+  },
+  {
+   "pattern": "ORD66_f*",
+   "estimator": "mix",
+   "status": "official",
+   "n_files": 5,
+   "files": [
+    "ORD66_f0.json",
+    "ORD66_f1.json",
+    "ORD66_f2.json",
+    "ORD66_f3.json",
+    "ORD66_f4.json"
+   ],
+   "note": "评估用序列包（含 diagnostic 字段，逐字段标注）"
+  },
+  {
+   "pattern": "AUDIT_R66",
+   "estimator": "audit",
+   "status": "official",
+   "n_files": 1,
+   "files": [
+    "AUDIT_R66.json"
+   ],
+   "note": "P1/P2 集合审计"
+  },
+  {
+   "pattern": "MECH66",
+   "estimator": "mix",
+   "status": "official",
+   "n_files": 1,
+   "files": [
+    "MECH66.json"
+   ],
+   "note": "机制分解（含 diagnostic 通道）"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "pair": [
+  "il_m",
+  "il_dg"
+ ],
+ "budget": {
+  "k1": {
+   "n_cells": 112,
+   "lam_mean": 0.6360733110387324,
+   "wE_mean": 0.39107142857142857,
+   "lam_minus_wE_mean": 0.24500188246730398,
+   "corr_lam_minus_wE_vs_qualitygap": 0.3017151531964186,
+   "err_best_single": 17.539769985784172,
+   "net_gain_lam_pct": 0.2970949665148215,
+   "net_gain_wE_pct": -0.7185716190679092,
+   "frac_cells_lam_helps": 0.6071428571428571,
+   "frac_cells_wE_helps": 0.7678571428571429,
+   "note": "留出受试者：权重在一半受试者上估、在另一半上评，逐关节"
+  },
+  "k2": {
+   "n_cells": 112,
+   "lam_mean": 0.6234782542485269,
+   "wE_mean": 0.3866071428571428,
+   "lam_minus_wE_mean": 0.23687111139138403,
+   "corr_lam_minus_wE_vs_qualitygap": 0.32836954110595973,
+   "err_best_single": 15.84285352148604,
+   "net_gain_lam_pct": -0.4204089964506941,
+   "net_gain_wE_pct": -1.4205312849286056,
+   "frac_cells_lam_helps": 0.6964285714285714,
+   "frac_cells_wE_helps": 0.9464285714285714,
+   "note": "留出受试者：权重在一半受试者上估、在另一半上评，逐关节"
+  },
+  "k4": {
+   "n_cells": 112,
+   "lam_mean": 0.6462766003268496,
+   "wE_mean": 0.34142857142857136,
+   "lam_minus_wE_mean": 0.3048480288982782,
+   "corr_lam_minus_wE_vs_qualitygap": -0.12970088721278003,
+   "err_best_single": 14.586997462284021,
+   "net_gain_lam_pct": -0.04367157330812388,
+   "net_gain_wE_pct": -1.356847312060483,
+   "frac_cells_lam_helps": 0.5714285714285714,
+   "frac_cells_wE_helps": 0.8928571428571429,
+   "note": "留出受试者：权重在一半受试者上估、在另一半上评，逐关节"
+  },
+  "k10": {
+   "n_cells": 112,
+   "lam_mean": 0.6015478724239439,
+   "wE_mean": 0.43,
+   "lam_minus_wE_mean": 0.17154787242394387,
+   "corr_lam_minus_wE_vs_qualitygap": 0.231326818464516,
+   "err_best_single": 12.80899416699765,
+   "net_gain_lam_pct": -1.6007084388081627,
+   "net_gain_wE_pct": -2.261371512147148,
+   "frac_cells_lam_helps": 0.8214285714285714,
+   "frac_cells_wE_helps": 0.9464285714285714,
+   "note": "留出受试者：权重在一半受试者上估、在另一半上评，逐关节"
+  },
+  "k20": {
+   "n_cells": 112,
+   "lam_mean": 0.560501594002626,
+   "wE_mean": 0.47374999999999995,
+   "lam_minus_wE_mean": 0.08675159400262601,
+   "corr_lam_minus_wE_vs_qualitygap": 0.14411958432771252,
+   "err_best_single": 11.46967683348953,
+   "net_gain_lam_pct": -2.320056429991846,
+   "net_gain_wE_pct": -2.8405801604332037,
+   "frac_cells_lam_helps": 0.9107142857142857,
+   "frac_cells_wE_helps": 0.9642857142857143,
+   "note": "留出受试者：权重在一半受试者上估、在另一半上评，逐关节"
+  },
+  "k36": {
+   "n_cells": 112,
+   "lam_mean": 0.5205624446550984,
+   "wE_mean": 0.5133928571428571,
+   "lam_minus_wE_mean": 0.007169587512241179,
+   "corr_lam_minus_wE_vs_qualitygap": -0.33422936269850034,
+   "err_best_single": 10.22192147144401,
+   "net_gain_lam_pct": -2.4705386419006437,
+   "net_gain_wE_pct": -3.140213997758512,
+   "frac_cells_lam_helps": 0.8571428571428571,
+   "frac_cells_wE_helps": 0.9642857142857143,
+   "note": "留出受试者：权重在一半受试者上估、在另一半上评，逐关节"
+  },
+  "k72": {
+   "n_cells": 112,
+   "lam_mean": 0.49138357545204997,
+   "wE_mean": 0.5417857142857143,
+   "lam_minus_wE_mean": -0.05040213883366431,
+   "corr_lam_minus_wE_vs_qualitygap": -0.4545156806660456,
+   "err_best_single": 9.561405326137848,
+   "net_gain_lam_pct": -2.1683141079407164,
+   "net_gain_wE_pct": -3.151366572593939,
+   "frac_cells_lam_helps": 0.8214285714285714,
+   "frac_cells_wE_helps": 0.9285714285714286,
+   "note": "留出受试者：权重在一半受试者上估、在另一半上评，逐关节"
+  }
+ }
+}

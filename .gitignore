@@ -87,6 +87,43 @@ _evidence/r62_out/*
 !_evidence/r62_out/REP69.json
 !_evidence/r62_out/CTXANA70.json
 
+# R76：R65–R70 被 KNOWLEDGE / HANDOFF / VERIFIED_DATA_MASTER 按名引用的历史证据
+# （34 个，合计约 920 KB；作为仓库 history 层入仓，不列入交付面 ASSET_MANIFEST）
+!_evidence/r62_out/ALG3.json
+!_evidence/r62_out/ALG70.json
+!_evidence/r62_out/ANA68.json
+!_evidence/r62_out/AUDIT69.json
+!_evidence/r62_out/AUDIT70.json
+!_evidence/r62_out/CALIB_f0.json
+!_evidence/r62_out/CMP69.json
+!_evidence/r62_out/CTRL66.json
+!_evidence/r62_out/DENSANA70.json
+!_evidence/r62_out/DESIGN67.json
+!_evidence/r62_out/DESIGN68.json
+!_evidence/r62_out/DESIGN69.json
+!_evidence/r62_out/FUSE65.json
+!_evidence/r62_out/IDENT67.json
+!_evidence/r62_out/LAYBOOT66.json
+!_evidence/r62_out/LAYOUT3.json
+!_evidence/r62_out/MECH69.json
+!_evidence/r62_out/MODEL70.json
+!_evidence/r62_out/OFFICIAL67.json
+!_evidence/r62_out/OOFORD_f0.json
+!_evidence/r62_out/OOFORD_f2.json
+!_evidence/r62_out/PROJ_f0.json
+!_evidence/r62_out/PROV67.json
+!_evidence/r62_out/RES67.json
+!_evidence/r62_out/SEL69.json
+!_evidence/r62_out/SELDIAG67.json
+!_evidence/r62_out/SIG70.json
+!_evidence/r62_out/SNRA70.json
+!_evidence/r62_out/SPACE69.json
+!_evidence/r62_out/STABM67.json
+!_evidence/r62_out/STRICT70.json
+!_evidence/r62_out/THEORY67.json
+!_evidence/r62_out/UNSEEN69.json
+!_evidence/r62_out/VALID68.json
+
 # r62_out：30 个冻结权重（逐文件放行，该目录另有 93 个消融权重不交付）
 !_evidence/r62_out/JAPI3_m_f0s0.pt
 !_evidence/r62_out/JAPI3_m_f1s0.pt

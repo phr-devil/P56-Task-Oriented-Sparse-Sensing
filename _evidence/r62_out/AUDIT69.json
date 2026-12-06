@@ -1,0 +1,219 @@
+{
+ "channels": {
+  "C1_fold_structure": {
+   "F0": {
+    "n_te_F": 21,
+    "in_tr_G": {
+     "G1": 21,
+     "G2": 21,
+     "G3": 21,
+     "G4": 21
+    }
+   },
+   "F1": {
+    "n_te_F": 21,
+    "in_tr_G": {
+     "G0": 21,
+     "G2": 21,
+     "G3": 21,
+     "G4": 21
+    }
+   },
+   "F2": {
+    "n_te_F": 20,
+    "in_tr_G": {
+     "G0": 20,
+     "G1": 20,
+     "G3": 20,
+     "G4": 20
+    }
+   },
+   "F3": {
+    "n_te_F": 20,
+    "in_tr_G": {
+     "G0": 20,
+     "G1": 20,
+     "G2": 20,
+     "G4": 20
+    }
+   },
+   "F4": {
+    "n_te_F": 20,
+    "in_tr_G": {
+     "G0": 20,
+     "G1": 20,
+     "G2": 20,
+     "G3": 20
+    }
+   }
+  }
+ },
+ "pool_stats": {
+  "k6": {
+   "f0": {
+    "n_pool": 460,
+    "n_class_raw": 19,
+    "n_class": 19,
+    "best_nom": 14.048,
+    "truncated_by_nominal": false
+   },
+   "f1": {
+    "n_pool": 201,
+    "n_class_raw": 17,
+    "n_class": 17,
+    "best_nom": 13.733,
+    "truncated_by_nominal": false
+   },
+   "f2": {
+    "n_pool": 436,
+    "n_class_raw": 17,
+    "n_class": 17,
+    "best_nom": 13.984,
+    "truncated_by_nominal": false
+   },
+   "f3": {
+    "n_pool": 317,
+    "n_class_raw": 31,
+    "n_class": 31,
+    "best_nom": 14.203,
+    "truncated_by_nominal": false
+   },
+   "f4": {
+    "n_pool": 338,
+    "n_class_raw": 18,
+    "n_class": 18,
+    "best_nom": 13.41,
+    "truncated_by_nominal": false
+   }
+  },
+  "k12": {
+   "f0": {
+    "n_pool": 660,
+    "n_class_raw": 102,
+    "n_class": 48,
+    "best_nom": 12.424,
+    "truncated_by_nominal": true
+   },
+   "f1": {
+    "n_pool": 737,
+    "n_class_raw": 122,
+    "n_class": 48,
+    "best_nom": 12.04,
+    "truncated_by_nominal": true
+   },
+   "f2": {
+    "n_pool": 671,
+    "n_class_raw": 47,
+    "n_class": 47,
+    "best_nom": 12.379,
+    "truncated_by_nominal": false
+   },
+   "f3": {
+    "n_pool": 463,
+    "n_class_raw": 84,
+    "n_class": 48,
+    "best_nom": 12.522,
+    "truncated_by_nominal": true
+   },
+   "f4": {
+    "n_pool": 490,
+    "n_class_raw": 22,
+    "n_class": 22,
+    "best_nom": 11.845,
+    "truncated_by_nominal": false
+   }
+  }
+ },
+ "contamination": {
+  "k6": {
+   "n_union": 81,
+   "n_common_evaluated": 26,
+   "pick_top26_matches_common": 26,
+   "n_class_test_side": {
+    "f0": 19,
+    "f1": 17,
+    "f2": 17,
+    "f3": 31,
+    "f4": 18
+   },
+   "frac_common_in_own_class": {
+    "f0": 0.115,
+    "f1": 0.5,
+    "f2": 0.077,
+    "f3": 0.038,
+    "f4": 0.654
+   },
+   "n_candidates_from_own_class_only": {
+    "f0": 0,
+    "f1": 8,
+    "f2": 0,
+    "f3": 0,
+    "f4": 11
+   },
+   "nom_percentile_in_own_class": {
+    "f0": {
+     "n": 3,
+     "max_delta_px": 0.235
+    },
+    "f1": {
+     "n": 13,
+     "max_delta_px": 0.245
+    },
+    "f2": {
+     "n": 2,
+     "max_delta_px": 0.233
+    },
+    "f3": {
+     "n": 1,
+     "max_delta_px": 0.181
+    },
+    "f4": {
+     "n": 17,
+     "max_delta_px": 0.239
+    }
+   }
+  },
+  "k12": {
+   "n_union": 213,
+   "n_common_evaluated": 27,
+   "pick_top26_matches_common": 26,
+   "n_class_test_side": {
+    "f0": 48,
+    "f1": 48,
+    "f2": 47,
+    "f3": 48,
+    "f4": 22
+   },
+   "frac_common_in_own_class": {
+    "f0": 0.0,
+    "f1": 0.148,
+    "f2": 0.0,
+    "f3": 0.0,
+    "f4": 0.815
+   },
+   "n_candidates_from_own_class_only": {
+    "f0": 0,
+    "f1": 4,
+    "f2": 0,
+    "f3": 0,
+    "f4": 22
+   },
+   "nom_percentile_in_own_class": {
+    "f1": {
+     "n": 4,
+     "max_delta_px": 0.053
+    },
+    "f4": {
+     "n": 22,
+     "max_delta_px": 0.246
+    }
+   }
+  }
+ },
+ "verdict": {
+  "C1": "结构上成立：te_F 的全部受试者都在 tr_G（G≠F）中，间接通道存在",
+  "C2": "成立：X68 候选列表由 pick() 按五折**测试侧**平均名义误差排序产生，因此 fold F 的候选集成员资格用到了 te_F 的标签（k6 证据见 pick_top26_matches_common）",
+  "C3": "成立：k12 有 3/5 折的类被按测试侧名义截断到 48",
+  "impact": "R68 §5 的 ECR-w 增益（−0.166 px @k6）建立在被测试侧筛选过的候选集上，必须用训练侧候选集 + 严格嵌套设计侧打分重做；本结论不否定机制发现（§2 用 POOL68 全池，仅用该类做扰动评估，未跨折取交集）"
+ }
+}
