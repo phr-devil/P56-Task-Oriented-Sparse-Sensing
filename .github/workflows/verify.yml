@@ -46,8 +46,8 @@ jobs:
           p = Path(os.environ["RUNNER_TEMP"]) / "p56_figures"
           for ext in ("svg", "png", "csv"):
               files = list(p.glob("*." + ext))
-              assert len(files) == 15 and all(x.stat().st_size > 0 for x in files), (ext, len(files))
-          print("15 figure panels, 45 nonempty outputs")
+              assert len(files) == 17 and all(x.stat().st_size > 0 for x in files), (ext, len(files))
+          print("17 figure panels, 51 nonempty outputs")
           PY
 
       - name: SEALED 协议未改动
@@ -76,7 +76,15 @@ jobs:
               "_evidence/r62_out/XDECANA72.json",
               "_release/DATA_SPLITS.json",
               "_release/FIGDATA72.json",
+              "_evidence/r62_out/MECH66.json",
+              "_evidence/r62_out/MEAS67.json",
+              "_evidence/r62_out/ADD69.json",
+              "_evidence/r62_out/REP69.json",
+              "_evidence/r62_out/CTXANA70.json",
+              "theory/56_sub_T02/T02_EVIDENCE.json",
+              "theory/56_sub_T03_increment/T03_INCREMENT_EVIDENCE.json",
           ]
+          need += ["_evidence/r62_out/REG69_f%d.json" % i for i in range(5)]
           miss = [p for p in need if not os.path.exists(p)]
           print("缺失:", miss or "无")
           sys.exit(1 if miss else 0)

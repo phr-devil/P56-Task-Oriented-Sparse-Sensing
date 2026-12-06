@@ -4,6 +4,8 @@
 
 **用少量压力读出区估计 14 个卧位全身关节的 2D 坐标，并回答"预算锁死时读出点该放在哪、被推动或脱落时会怎样坏"。**
 
+> **接收说明（自包含）**：收到本项目 URL 后，首先阅读 `README.md`、`manifest.json` 和 `AGENTS.md`，固定实际 Git 版本（`git log -1`），再按索引读取核心理论、算法、原始结果、论文及图表材料。完整理解研究问题、理论与边界、算法、真实成果、失败经验、复现条件及后续任务，注明证据来源和不可读内容。**无需额外 Prompt、Skill 或 MD 文件**。默认只读；用户要求绘图、写作或继续研发时，按仓库内 `FIGURE_GUIDE.md`、`PAPER_GUIDE.md`、`HANDOFF.md` 的对应说明开展工作。
+
 冻结版本 **R72（2026-12-03）**，理论副线 **T05-C（2026-12-04）** 已合入 `theory/`。
 算法开发已停止；本仓库是**可复现的交付面**，不是活跃开发分支。
 全 CPU、零训练即可复现全部主表（复用冻结权重）；理论包按原结构合入、字节未改。
@@ -116,15 +118,16 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 ├── .github/workflows/verify.yml  CI：哈希 + 120 项协议测试 + SEALED 校验
 ├── tools/
 │   ├── verify_release.py         交付校验入口（纯标准库，不需要数据）
-│   └── build_manifest.py         生成仓库面清单（读 git ls-files）
+│   ├── build_manifest.py         生成仓库面清单（读 git ls-files）
+│   └── plot_paper.py             17 面板 / 51 文件重绘入口（需 matplotlib；不需要数据/权重）
 ├── p_b/                          SEALED 协议 + 120 项门禁测试（**不要改**）
 ├── _release/                     机器可读交付：ENV / MODEL_INDEX / DATA_SPLITS
 │                                 / ASSET_MANIFEST.json（交付面 159）
-│                                 / REPO_MANIFEST.json（仓库面 548）/ FIGDATA72 / R75_FIXED / RUNBOOK.sh
+│                                 / REPO_MANIFEST.json（仓库面 562）/ FIGDATA72 / R75_FIXED / RUNBOOK.sh
 ├── _evidence/
 │   ├── r55_data.py … r72_pack.py 全部脚本（含已退役方法，按轮次命名）
 │   ├── R*_RESULTS_*.md           27 份轮次报告（含失败轮）
-│   └── r62_out/                  36 个交付产物 + 30 个冻结权重
+│   └── r62_out/                  51 个交付产物 + 30 个冻结权重
 └── _data_staging/
     ├── README.md                 数据放置点（**目录内无数据**）
     └── tools/r32_slp_cache.py    **SLP 预处理脚本**（从原始数据重建缓存，D1 已关闭）
@@ -171,6 +174,8 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 | 某条结论显不显著 | `r62_out/RESTAT72.json` | `ALG71[...]["verdict"/"mdd_re"]` |
 | 审计过没过 | `r62_out/AUDIT72.json` | `checks[]`（126 条） |
 | 图怎么画 | `_release/FIGDATA72.json` | `F1_* … F9_*` |
+| 次可加性/上下文的机器源 | `r62_out/CTXANA70.json` | `curve`（F8 的 `measured_D` 来源）、`single_stats`、`resid_*` |
+| 机制/测量/可加性（R66–R70） | `r62_out/MECH66.json`、`MEAS67.json`、`ADD69.json`、`REP69.json`、`REG69_f*.json` | 见 `ASSET_MANIFEST.md` §4 末表 |
 | 理论命题的成立条件 | `theory/THEORY_MASTER.md` | 按 C1/C2/C3 分节，条件写在命题旁 |
 | 理论包完整性 | `theory/SHA256SUMS.txt` | `cd theory && sha256sum -c SHA256SUMS.txt` |
 
@@ -221,6 +226,6 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 
 ---
 
-**版本**：R72（主线）+ T05-C（理论）· R74 合并交付 · **R75 标签勘误（分支 `r75-errata`，未合并）**
-**标签**：`v1.0-r72-frozen`（主线冻结）、`v1.1-r74-final`（主副线合并交付；R75 以它为基线）
+**版本**：R72（主线）+ T05-C（理论）· R76 交付整合（含 R75 写作/图表资产与 R75 标签勘误）
+**标签**：`v1.0-r72-frozen`（主线冻结）、`v1.1-r74-final`（主副线合并交付；R76 以它为科学基线）、`v1.2-r76-delivery`（本轮交付）
 **提交**：见 `git log -1`

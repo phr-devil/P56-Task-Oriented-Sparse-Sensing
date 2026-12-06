@@ -7,7 +7,7 @@ python -m pip install numpy matplotlib
 python tools/plot_paper.py --out paper_figures
 ```
 
-输出 15 个面板，每个 SVG、PNG（300 dpi）与图源 CSV，共 45 个文件；无需安装 torch。默认输出目录不应覆盖冻结材料；建议保存到未跟踪目录或仓库外。允许按目标期刊调整视觉样式、合并面板，但不改变单位/样本/统计口径。G0/G1 是新增绘制入口，不是新科研数据。F1–F9 是冻结数据资产 ID。
+输出 **17 个面板**，每个 SVG、PNG（300 dpi）与图源 CSV，共 **51 个文件**；无需安装 torch。默认输出目录不应覆盖冻结材料；建议保存到未跟踪目录或仓库外。允许按目标期刊调整视觉样式、合并面板，但不改变单位/样本/统计口径。G0/G1 是新增绘制入口，不是新科研数据；TC1/TC2 是**合成构造示意**（不是床垫实测）。F1–F9 是冻结数据资产 ID。
 
 ## 1. 实际数据与面板对应
 | ID | 数据路径/键 | 内容、单位与绘法 |
@@ -24,6 +24,8 @@ python tools/plot_paper.py --out paper_figures
 | F7a/b/c | FIGDATA72:F7_cross_decoder.magnitude/transfer；XDECANA72.q1_magnitude/q2_transfer/q3_selection | 五特征×3 k 的 fail/partial 比值及 zm−partial 配对差 pp；JAPI F1 只作参考，非同布局配对强对照；k4 的 170 布局-折 Spearman 热图，不能将 n=170 当独立主体；selection 另有各轴 px。 |
 | F8 | FIGDATA72:F8_subadditive；_evidence/R71_RESULTS_2026-12-02.md §3.3 | 仅 D 侧 m=2/3/6/11 已测组合 vs 一阶求和；沿原记录损伤百分比口径，D 与 T 不混。R² 在 m2 为 +0.053，非全部负。 |
 | F9 | FIGDATA72:F9_kstar；KSTAR66.json:summary/folds | 各折 g/energy 的经验阈值—最小已测预算；null=未达，不填 0/72/∞；画各折点，注明未达数量，不画理论下界。 |
+| TC1 | theory/56_sub_T02/T02_EVIDENCE.json:equal_pairs[fragile/stable].risk_by_noise | **合成构造**（非实测）：三组 ε 下 fragile 与 stable 的同名义风险（噪声方差 0 处同为 ≈0.2）、不同噪声敏感度；横轴 symlog、纵轴 log 的 Bayes risk。用于 C1 反例示意，不能读成实测风险曲线。 |
+| TC2 | theory/56_sub_T03_increment/T03_INCREMENT_EVIDENCE.json:context_reversal | **合成构造**（非实测）：同一单区扰动在 isolated 与 in_layout 两种上下文下第 2 分量符号翻转（+1.0 → −1.0）；用于 C2 反例示意，不当作实测方向相消证据。 |
 
 ## 2. 必须处理的已知转录/解释差异
 - FINAL67 的 k4 plain.delta_px = 0.324108，k12 = 0.570268；VDM §2 配对差分别 +0.13/+0.43 与此不符。G0 使用机器键，同时报告该键的 CI，不混用表内其他统计量。FINAL67.ks 不含 72；全读出点另查 KSTAR66 等，不拼接。
@@ -32,7 +34,7 @@ python tools/plot_paper.py --out paper_figures
 - F8 m2 的 +0.053 与 VDM 的 −0.05 不同；R71 §3.3 D 行和 FIGDATA 一致。其余 D 行负，只支持已测组合的一阶预测局限。
 - F9 9.5 px 的 g/energy 五折结果为 [null,null,72,null,72]。f0 未达与普遍不可达不同；空值不要插值。
 - F6b 不含 CI，原 verdict 含“显著变差”仅指报告 MDD 判定，不可升级为推断显著。R71/R72 的显著条目计数文字不一致，不在图中统计星号。
-- 原始 MECH66、MEAS67、ADD69、REG69、REP69、CTXANA70 未见于 R74 仓库清单；引用相关 R69/R71 历史机制须标报告级，无法从独立原始数组重绘时明确缺口。不要用假数据补图。
+- 原始 MECH66、MEAS67、ADD69、REG69_f*、REP69、CTXANA70 已在 **R76 入仓**（此前本地存在但被 `.gitignore` 挡住，R74/R75 误登记为缺失）。F8 的 `measured_D` 与 `CTXANA70.json[curve]` 逐值一致（2.217/3.143/5.067/6.409），因此 F8 可追溯到机器源；MECH66/MEAS67/ADD69/REG69/REP69 可按 `_evidence/r66_mech.py`…`r70_ctx.py` 重跑。**但**这些是 R66–R70 的单库、单模型结果，仍按 `VERIFIED_DATA_MASTER` 的档位引用（探索性/报告级），不因文件入仓而升级为已验证规律。
 
 ## 3. 理论图与论文编排（可由合作作者重组）
 建议 5 个主图组：研究系统/严格嵌套协议（根据 ALGORITHM_MASTER §1–3 与代码绘制示意）、任务预算与选点 G0/G1/F9、两级不可辨识 C1/C2 的数学示意（MASTER §2–3 与 T02/T03 JSON）、解码器反证 F1/F2/F7、选择方法与限制 F3/F4/F5/F6/F8。理论图必须标注 mathematical construction / synthetic，而非实验。流程图不编造硬件照片或实验设备；可在 caption 中给出处。图组只是建议，不固定期刊格式。

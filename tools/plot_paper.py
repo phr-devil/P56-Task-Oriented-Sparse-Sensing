@@ -31,6 +31,9 @@ def main():
     f = load("_release/FIGDATA72.json")
     final = load("_evidence/r62_out/FINAL67.json")
     xd = load("_evidence/r62_out/XDECANA72.json")
+    # 理论反例是可复核的合成构造（不是床垫实测）；图源是 T02/T03 的证据 JSON。
+    t02 = load("theory/56_sub_T02/T02_EVIDENCE.json")
+    t03 = load("theory/56_sub_T03_increment/T03_INCREMENT_EVIDENCE.json")
     def save(name, fig, header, rows):
         fig.tight_layout()
         fig.savefig(out / (name + ".svg"), bbox_inches="tight")
@@ -67,9 +70,13 @@ def main():
     save("G0b_paired_delta",fig,["k","delta_px","ci_lo","ci_hi"],((k,r["delta_px"],*r["ci"]) for k,r in good))
     q=xd["q4_external"]; cols=["energy","grid","fps","rand","qr","kmeans"]
     heat("G1_external",list(q),cols,[[q[k].get(c,float("nan")) for c in cols] for k in q],"Baseline minus nomopt (px)")
-    d=f["F1_class_magnitude"]; labels=["Whole","Partial","Balanced","Missing"]
+    d=f["F1_class_magnitude"]
+    # 类别名沿用图源 x 的前缀（whole/partial/zeromean/failure），不要另起同义词：
+    # 旧版写成 Balanced/Missing，与 FIGURE_GUIDE §1 及 F7 的 fail 轴不一致。
+    labels=[str(s).split("(")[0].strip() for s in d["x"]]
     fig,ax=plt.subplots();ax.bar(labels,d["y"],yerr=d["sd"],capsize=3)
-    ax.set_ylabel("Relative error change (%) — SD")
+    ax.set_ylabel("Relative error change vs nominal (%)")
+    ax.set_title("JAPI k=12; error bars = SD; n=%d layout-fold records"%d["n"])
     save("F1_magnitude",fig,["class","mean_pct","sd_pct","n_layout_fold"],zip(labels,d["y"],d["sd"],[d["n"]]*len(labels)))
     d=f["F2_axis_scatter"];fig,ax=plt.subplots();ax.scatter(d["whole"],d["fail"])
     ax.set(xlabel="Whole shift error change (%)",ylabel="Missing readouts error change (%)")
@@ -117,6 +124,27 @@ def main():
     ax.invert_xaxis();ax.set(xlabel="Target error (px)",ylabel="Smallest tested k (g/energy)")
     ax.legend(ncol=2);ax.set_title("Missing points = threshold not reached")
     save("F9_kstar",fig,["fold","epsilon_px","k","status"],records)
+    # --- TC1 / TC2：理论反例示意图（synthetic，非实测；数据来自 theory/*/EVIDENCE.json）---
+    ep=t02["equal_pairs"]; colors=["C0","C1","C2"]; recs=[]
+    fig,ax=plt.subplots()
+    for i,p in enumerate(ep):
+        for cls in ("fragile","stable"):
+            pts=p[cls]["risk_by_noise"]
+            ax.plot([q["variance"] for q in pts],[q["frozen"] for q in pts],"o-" if cls=="fragile" else "s--",
+                    ms=3,color=colors[i%3],label="%s eps=%g"%(cls,p["epsilon"]))
+            recs+=[(p["epsilon"],cls,q["variance"],q["frozen"],q["recalibrated"]) for q in pts]
+    ax.set_xscale("symlog",linthresh=1e-6);ax.set_yscale("log")
+    ax.set(xlabel="Readout noise variance",ylabel="Bayes risk (log scale)")
+    ax.set_title("Synthetic C1: equal nominal risk, unequal noise sensitivity")
+    ax.legend(fontsize=7,ncol=2)
+    save("TC1_equal_nominal",fig,["epsilon","class","noise_variance","risk_frozen","risk_recalibrated"],recs)
+    cr=t03["context_reversal"]; comp=["component 1","component 2","component 3"]; idx=np.arange(len(comp))
+    fig,ax=plt.subplots();ax.bar(idx-.19,cr["isolated"],.38,label="isolated")
+    ax.bar(idx+.19,cr["in_layout"],.38,label="in layout");ax.axhline(0,color="0.4")
+    ax.set_xticks(idx,comp);ax.set_ylabel("Signed damage contribution")
+    ax.set_title("Synthetic C2: single-region ordering reverses inside a layout");ax.legend()
+    save("TC2_context_reversal",fig,["component","isolated","in_layout"],
+         [(c,a,b) for c,a,b in zip(comp,cr["isolated"],cr["in_layout"])])
     print("Wrote SVG, PNG and source CSV files to", out)
 
 if __name__ == "__main__":

@@ -74,6 +74,19 @@ _evidence/r62_out/*
 !_evidence/r62_out/REGION67.json
 !_evidence/r62_out/THEORY_V3.json
 
+# R76 恢复：R66–R70 机制/测量/区域/重复性/上下文原始证据（本地已存在，此前被忽略）
+# 这 10 个文件是 C2 一阶预测局限、F8 次可加性与 MECH66/MEAS67 机制主张的机器源。
+!_evidence/r62_out/MECH66.json
+!_evidence/r62_out/MEAS67.json
+!_evidence/r62_out/ADD69.json
+!_evidence/r62_out/REG69_f0.json
+!_evidence/r62_out/REG69_f1.json
+!_evidence/r62_out/REG69_f2.json
+!_evidence/r62_out/REG69_f3.json
+!_evidence/r62_out/REG69_f4.json
+!_evidence/r62_out/REP69.json
+!_evidence/r62_out/CTXANA70.json
+
 # r62_out：30 个冻结权重（逐文件放行，该目录另有 93 个消融权重不交付）
 !_evidence/r62_out/JAPI3_m_f0s0.pt
 !_evidence/r62_out/JAPI3_m_f1s0.pt

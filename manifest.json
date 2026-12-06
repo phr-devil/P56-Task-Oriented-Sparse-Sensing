@@ -1,7 +1,7 @@
 {
   "project": "56 / P56-Task-Oriented-Sparse-Sensing",
   "manuscript_id": "NOT_ASSIGNED",
-  "delivery": "R75 writing and figures navigation",
+  "delivery": "R76 self-contained research delivery (handoff + errata + recovered R66-R70 evidence)",
   "scientific_baseline": {
     "algorithm": "R72",
     "theory": "T05-C",
@@ -56,6 +56,21 @@
       "_evidence/R71_RESULTS_2026-12-02.md",
       "_evidence/R72_RESULTS_2026-12-03.md"
     ],
+    "recovered_evidence": {
+      "note": "R76: R66-R70 raw artifacts that already existed locally but were blocked by .gitignore, hence registered as missing in R74/R75. Single-dataset, single-model readings: cite at exploratory/report level, not as verified general laws.",
+      "items": [
+        {"path": "_evidence/r62_out/MECH66.json", "role": "mechanism diagnosis", "script": "_evidence/r66_mech.py"},
+        {"path": "_evidence/r62_out/MEAS67.json", "role": "measurement reliability (noise/shift/failure)", "script": "_evidence/r67_meas.py"},
+        {"path": "_evidence/r62_out/ADD69.json", "role": "additivity A/B/C decomposition", "script": "_evidence/r69_add.py"},
+        {"path": "_evidence/r62_out/REG69_f0.json", "role": "per-fold region->joint affinity", "script": "_evidence/r69_regions.py"},
+        {"path": "_evidence/r62_out/REG69_f1.json", "role": "per-fold region->joint affinity", "script": "_evidence/r69_regions.py"},
+        {"path": "_evidence/r62_out/REG69_f2.json", "role": "per-fold region->joint affinity", "script": "_evidence/r69_regions.py"},
+        {"path": "_evidence/r62_out/REG69_f3.json", "role": "per-fold region->joint affinity", "script": "_evidence/r69_regions.py"},
+        {"path": "_evidence/r62_out/REG69_f4.json", "role": "per-fold region->joint affinity", "script": "_evidence/r69_regions.py"},
+        {"path": "_evidence/r62_out/REP69.json", "role": "reproducibility / noise floor", "script": "_evidence/r69_rep.py"},
+        {"path": "_evidence/r62_out/CTXANA70.json", "role": "context analysis; machine source of F8", "script": "_evidence/r70_ctx.py"}
+      ]
+    },
     "interpretation": "PAPER_GUIDE.md §4 and FIGURE_GUIDE.md §2 resolve identified conflicts without rewriting frozen evidence"
   },
   "figures": {
@@ -68,11 +83,14 @@
     "plot": "tools/plot_paper.py",
     "command": "python tools/plot_paper.py --out paper_figures",
     "requires_original_data": false,
+    "panels": 17,
+    "theory_panels": ["TC1_equal_nominal", "TC2_context_reversal"],
     "outputs": [
       "SVG",
       "PNG",
       "CSV"
-    ]
+    ],
+    "output_files": 51
   },
   "reproduction": {
     "guide": "REPRODUCIBILITY.md",
@@ -105,7 +123,8 @@
     "Weak ridge cross-decoder controls",
     "Output decomposition and shape assumptions unvalidated on real JAPI",
     "Prior literature not full-text priority-verified",
-    "MECH66.json, MEAS67.json, ADD69.json, REG69_f*.json, REP69.json and CTXANA70.json absent from R74 tracked manifest; related historical claims report-level only"
+    "The 14-channel labels in R55-R74 used a wrong anatomical order; R75_ERRATA.md maps them (arrays, weights and aggregate numbers unchanged)",
+    "Ablation weights (93 files) are not registered, so ablation tables cannot be reproduced from the repo alone"
   ],
   "policy": "Read-only by default; use actual Git SHA, cite exact evidence path/key, distinguish proof/synthetic/real-data digital perturbation/reported audit/independent reproduction. No extra prompt or Skill required."
 }

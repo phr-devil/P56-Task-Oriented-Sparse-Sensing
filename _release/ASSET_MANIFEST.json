@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-05T10:37:41",
+ "generated": "2026-12-06T19:37:06",
  "root": ".",
  "counts": {
   "code": 40,
   "tests": 5,
-  "artifacts": 70,
+  "artifacts": 80,
   "docs": 17,
   "reports": 27
  },
@@ -180,8 +180,8 @@
   {
    "path": "_evidence/r72_pack.py",
    "role": "R72 新增",
-   "size": 20162,
-   "sha256": "74b78ae77be3d4b7ad617c9a532d356fa2c0674c5427de177d9aca193449f011"
+   "size": 20640,
+   "sha256": "bebb9fe631d913ec463795167dc192a425b9ee5f991e1a4aecf01931246f31fb"
   },
   {
    "path": "_evidence/r75_errata.py",
@@ -530,6 +530,66 @@
    "sha256": "05dc947b6c8254508a754196c0d7fdaa9119de297d0859bc8cfa18eac32f6878"
   },
   {
+   "path": "_evidence/r62_out/MECH66.json",
+   "role": "R66 机制诊断：方差/epoch/饱和/交互/跨估计器相关",
+   "size": 6600,
+   "sha256": "9ecdf75ee8ce8ef97b3aad4c118a5205911e5d605743f8da4a6b43a283f639fc"
+  },
+  {
+   "path": "_evidence/r62_out/MEAS67.json",
+   "role": "R67 测量噪声强度扫描（σ/位移/逐折）",
+   "size": 78671,
+   "sha256": "627a2a64bad8c341a03d287f9d518aba029b6139315461791ce72a7c569a8c48"
+  },
+  {
+   "path": "_evidence/r62_out/ADD69.json",
+   "role": "R69 可加性分解：A/B/C 分量与 up/dn 方向",
+   "size": 3166,
+   "sha256": "366d129a9c1c3f00ed0da0ad16bc54459047465979e48dd0b17a44a1cc807220"
+  },
+  {
+   "path": "_evidence/r62_out/REG69_f0.json",
+   "role": "R69 逐折区域→关节亲和与参考集",
+   "size": 34220,
+   "sha256": "d820746a8a51fb514783353036283c7d37dcf2021527012d3c742ec9d69b7e53"
+  },
+  {
+   "path": "_evidence/r62_out/REG69_f1.json",
+   "role": "R69 逐折区域→关节亲和与参考集",
+   "size": 34014,
+   "sha256": "c67c16a91c15793d3d24179b784fcbd930c306f4f373353cdbe70167c54a9cca"
+  },
+  {
+   "path": "_evidence/r62_out/REG69_f2.json",
+   "role": "R69 逐折区域→关节亲和与参考集",
+   "size": 34301,
+   "sha256": "a4b81087f1b5631544caca5eea0ee4463ffe34f29ec625ed432a98b523c622f9"
+  },
+  {
+   "path": "_evidence/r62_out/REG69_f3.json",
+   "role": "R69 逐折区域→关节亲和与参考集",
+   "size": 30390,
+   "sha256": "3f15827b1ce9ae7b4791c27199c8d8bcb0f63c6d1305e3e4906d34970fdba348"
+  },
+  {
+   "path": "_evidence/r62_out/REG69_f4.json",
+   "role": "R69 逐折区域→关节亲和与参考集",
+   "size": 30287,
+   "sha256": "0628eab45d6e56416636d4c81b5fc3578161a0df6696d3779874787f098bd298"
+  },
+  {
+   "path": "_evidence/r62_out/REP69.json",
+   "role": "R69 重复性：τ/λ/k 与噪声地板",
+   "size": 35455,
+   "sha256": "2417b0c3ece59b92a419718a71869a8c43776550f6ebeca016f49840b6d20390"
+  },
+  {
+   "path": "_evidence/r62_out/CTXANA70.json",
+   "role": "R70 上下文分析：次可加曲线、单区统计、残差（F8 机器源）",
+   "size": 2028,
+   "sha256": "59bb712e5b7631bdf66196137e13245263e2d66a064a33069be5aed5484a09f2"
+  },
+  {
    "path": "theory/ASSET_MANIFEST.json",
    "role": "理论包 T05-C（原始包，SHA256SUMS 内）",
    "size": 6870,
@@ -738,8 +798,8 @@
   {
    "path": "ASSET_MANIFEST.md",
    "role": "交付文档",
-   "size": 15214,
-   "sha256": "cdb0f523a09284ff5ec27df3e03603fa367ed47a24531ba29e7e0f5ce20c5bfb"
+   "size": 17636,
+   "sha256": "ef0f2cdb64401246ad1407e2c8b6ca6ea51316163682976ec278b47dad5e2d16"
   },
   {
    "path": "HANDOFF.md",
@@ -768,14 +828,14 @@
   {
    "path": "README.md",
    "role": "交付文档",
-   "size": 13101,
-   "sha256": "9012d08225ac24bc3f700762f401508013388b8add87360e9f13d81022768ad1"
+   "size": 15180,
+   "sha256": "5b59dcf1ce91e75b6662dc90dfd57089e897155ab893ba491914a31e8effe00b"
   },
   {
    "path": "AGENTS.md",
    "role": "交付文档",
-   "size": 16434,
-   "sha256": "e86f4461c015f5cce624e56c2a4b1e631df8d758742301a39011f16a4d274edd"
+   "size": 17612,
+   "sha256": "9125279243d08694539cf9d97831a0f97398a4a1554ee777d1b1724b337b5f67"
   },
   {
    "path": "ARCHIVE_INDEX.md",
@@ -786,8 +846,8 @@
   {
    "path": "COAUTHOR_GUIDE.md",
    "role": "交付文档",
-   "size": 7771,
-   "sha256": "b287d43a144f3336f00b013a7629621dcf9350abbf25f62d1f9415b51738448c"
+   "size": 8478,
+   "sha256": "4686aa9ba24cd3fcf54b6d813cb46a90273f6a989460e5c207c117c4f5294076"
   },
   {
    "path": "theory/README.md",

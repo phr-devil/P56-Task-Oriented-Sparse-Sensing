@@ -17,7 +17,7 @@
 | 1 | 把你的 GitHub 账号发给维护者，被加入 **Collaborators（Read 权限即可）** |
 | 2 | `git clone https://github.com/phr-devil/P56-Task-Oriented-Sparse-Sensing.git` |
 | 3 | `cd P56-Task-Oriented-Sparse-Sensing && git log -1 --format='%H %ci'` —— **把 SHA 记进你的复现日志** |
-| 4 | `python tools/verify_release.py` —— 期望 `159/159` + `548/548` + `theory 27/27` |
+| 4 | `python tools/verify_release.py` —— 期望 `169/169` + `562/562` + `theory 27/27` |
 
 **两个标签**：
 

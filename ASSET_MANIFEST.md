@@ -1,6 +1,6 @@
 # ASSET MANIFEST
 
-**版本**：R74（2026-12-04）· 主副线合并交付（主线 R72 + 理论 T05-C）+ **R75 标签勘误**（2026-12-05，分支 `r75-errata`）
+**版本**：R76（2026-12-06）· 主副线合并交付（主线 R72 + 理论 T05-C）+ R75 标签勘误 + R76 入口/证据补齐
 **机器可读版**：`_release/ASSET_MANIFEST.json`（逐文件 sha256）。**本文是人读版，冲突时以 JSON 为准。**
 **校验命令**：见 §7；三段校验（清单完整性 / 划分可重建 / 结论可重算）全部可离线跑。
 
@@ -13,7 +13,7 @@
 | 代码 | **40** 个 `.py`（30 主线 + 2 勘误校验 + 6 依赖 + 1 校验工具 + 1 数据预处理） | 0.41 MB | `_evidence/r*.py`、`tools/`、`_data_staging/tools/` |
 | 门禁测试 | **5** 个 `.py`（120 项） | 0.05 MB | `p_b/tests/` |
 | 冻结协议 | 1 个（SEALED） | 21.9 KB | `p_b/protocol.py` |
-| 数据产物 | **41** 个 `.json` | **182.7 MB** | `_evidence/r62_out/` |
+| 数据产物 | **51** 个 `.json` | **183.0 MB** | `_evidence/r62_out/` |
 | 理论包（T05-C） | **29** 个（27 包内 + 1 包清单 + 1 仓库入口） | 0.53 MB | `theory/` |
 | 模型权重 | **30** 个 `.pt` | **113.6 MB** | `_evidence/r62_out/` |
 | 交付文档 | **7** 份 | 0.32 MB | `<ROOT>/*.md` |
@@ -21,7 +21,7 @@
 | 台账 | 3 份 | 0.12 MB | `HANDOFF.md`/`KNOWLEDGE.md`/`STATE.md` |
 | 轮次报告 | **27** 份（R21–R72） | 0.61 MB | `_evidence/R*_RESULTS_*.md` |
 | 机器可读交付 | **8** 个 | 0.24 MB | `_release/` |
-| **合计（清单内）** | **159** 个 | **184.9 MB**（+30 权重 113.6 ⇒ 交付全量 **298.5 MB**） | 40 + 5 + 70 + 17 + 27 |
+| **合计（清单内）** | **169** 个 | **185.2 MB**（+30 权重 113.6 ⇒ 交付全量 **298.8 MB**） | 40 + 5 + 80 + 17 + 27 |
 
 > **不复制大文件**：只登记路径 + sha256。任何拿到本仓库的人可以验证"我手里的文件就是当初产生这些数字的文件"。
 
@@ -77,7 +77,7 @@ R72 定稿时只登记 30 个脚本，缺这 6 个就无法 `import`。现由 `r
 
 ---
 
-## 4. 数据产物（36 个）
+## 4. 数据产物（51 个）
 
 | 文件 | 内容 | 生成脚本 |
 |---|---|---|
@@ -101,6 +101,17 @@ R72 定稿时只登记 30 个脚本，缺这 6 个就无法 `import`。现由 `r
 | `THEORY68.json` | MDD/TOST/δ 恒等式 | `r68_*.py` |
 | `KSTAR66.json` | k\*(ε) 经验表 | `r66_*` |
 | `FINAL67.json` | R67 唯一权威数字源 | `r67_final.py` |
+
+**R76 恢复的 10 个原始证据**（此前本地存在但被 `.gitignore` 挡住，R74/R75 的清单因此把它们登记为"缺失"）：
+
+| 文件 | 内容 | 生成脚本 |
+|---|---|---|
+| `MECH66.json` | 机制诊断：方差 / epoch / 饱和 / 交互 / 跨估计器相关 | `r66_mech.py` |
+| `MEAS67.json` | 测量噪声强度扫描（σ / 位移 / 逐折） | `r67_meas.py` |
+| `ADD69.json` | 可加性 A/B/C 分解与 up/dn 方向 | `r69_add.py` |
+| `REG69_f{0..4}.json` ×5 | 逐折区域→关节亲和与参考集 | `r69_regions.py` |
+| `REP69.json` | 重复性：τ / λ / k 与噪声地板 | `r69_rep.py` |
+| `CTXANA70.json` | 上下文分析：次可加曲线、单区统计、残差（**F8 的机器源**） | `r70_ctx.py` |
 
 **最大三个**：`XDEC72_pool.json` / `XDEC72_rich.json` / `XDEC72_mean_aug2_mask.json`，各 **31.8 MB**。
 若要减体积，删掉三个 `XDEC72_*` 大文件不影响任何**已发布数字**（它们只被 `r72_xdec_ana.py` 读）。
@@ -161,7 +172,7 @@ print('checked', n, 'bad', bad)
 PY
 ```
 
-期望：`checked 159 bad 0`（**40** + 5 + **70** + **17** + **27**），另外 `theory 27/27`。
+期望：`checked 169 bad 0`（**40** + 5 + **80** + **17** + **27**），另外 `theory 27/27`。
 
 ### 段 2｜划分可重建
 
@@ -210,9 +221,9 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 
 | 项 | 值 |
 |---|---|
-| 受版本控制文件 | **549** 个（清单 548 + 清单自身） |
-| 总体积 | **302.2 MB** |
-| 分层 | **frozen 158**（交付面 + 理论包 + 新增入口）/ **history 386**（历史证据）/ **support 4**（LICENSE、requirements、.gitignore、.gitattributes） |
+| 受版本控制文件 | **563** 个（清单 562 + 清单自身） |
+| 总体积 | **302.6 MB** |
+| 分层 | **frozen 168**（交付面 + 理论包 + 新增入口）/ **history 390**（历史证据）/ **support 4**（LICENSE、requirements、.gitignore、.gitattributes） |
 | 最大单文件 | 31.8 MB（`XDEC72_{mean,rich,pool,mean_aug2,mean_aug2_mask}.json`） |
 | 单文件上限 | 远低于 GitHub 100 MB 硬限，**不需要 Git LFS** |
 
@@ -269,6 +280,21 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 `R75MAP.json` / `R75_FIXED.json` 是本轮新跑的两个只读脚本的输出。
 **没有改动任何权重、协议、冻结产物、理论包字节或缓存。**
 
+### 9.5 与 R75 清单的差异（R76 交付整合）
+
+| 项 | R75 | R76 | 原因 |
+|---|---|---|---|
+| `artifacts` | 70 | **80** | 恢复 10 个**既有**本地原始证据（`MECH66` / `MEAS67` / `ADD69` / `REG69_f0..f4` / `REP69` / `CTXANA70`，共 282 KB）。它们一直被 `.gitignore` 的 `_evidence/r62_out/*` 挡住，因此 R74/R75 的 `known_gaps` 把它们误登记为"缺失"；本轮只加白名单 + 登记，**未重算任何数值** |
+| `docs` / `code` | 17 / 40 | 17 / 40 | 未变；`r72_pack.py` 只新增了 `ART` 条目 |
+| 清单总数 | 159 | **169** | — |
+| 仓库面 | 548 | **562** | 上述 10 个证据 + R75 勘误合并文件 + 本轮文档修订 |
+| 图表面板 | 15 面板 / 45 文件 | **17 面板 / 51 文件** | 新增 `TC1_equal_nominal`、`TC2_context_reversal` 两个**合成构造**示意图（C1/C2 反例），数据取自已在仓的 `theory/56_sub_T02/T02_EVIDENCE.json` 与 `theory/56_sub_T03_increment/T03_INCREMENT_EVIDENCE.json` |
+
+**R76 仍然只增不改数**：新增的 10 个 JSON 是既有本地原件（R66–R70 生成，未重算未编辑）；
+`F8` 的 `measured_D`（2.22/3.14/5.07/6.41）与 `CTXANA70.json[curve]`（2.217/3.143/5.067/6.409）逐值一致，
+可据此把 F8 从"报告级转述"上溯到机器源。
+**没有改动任何权重、协议、冻结产物、理论包字节或缓存；`p_b/protocol.py` sha256 未变。**
+
 ---
 
-**本文件最后更新**：2026-12-04（R73 GitHub 交付）· 数字以 `_release/ASSET_MANIFEST.json` 与 `_release/REPO_MANIFEST.json` 为准
+**本文件最后更新**：2026-12-06（R76 交付整合）· 数字以 `_release/ASSET_MANIFEST.json` 与 `_release/REPO_MANIFEST.json` 为准

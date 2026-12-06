@@ -1,7 +1,7 @@
-# P56｜论文写作接力与主张证据索引（R75）
+# P56｜论文写作接力与主张证据索引（R76）
 
 ## 1. 使用方法与科研定位
-科学基线：R74 `c99489969a642ae1b9078c3e34f59d7424628ad4`（主线 R72 + 理论 T05-C）。R75 只增加写作导航，不是新实验、独立复现或已投稿论文。Manuscript ID: NOT_ASSIGNED。先记录实际 Git SHA，再读 README、manifest.json、AGENTS。本文件限定**写作口径**；冻结文档、代码和原始结果保持原样。若数据源之间冲突，保留原件并说明核对结果，未核实的数字不写入正文。所有引用须附实际路径/键/公式/Run ID。
+科学基线：R74 `c99489969a642ae1b9078c3e34f59d7424628ad4`（主线 R72 + 理论 T05-C）。R75 增加写作/图表导航与 14 通道勘误，R76 补齐入口与缺失原始证据——均不是新实验、独立复现或已投稿论文。Manuscript ID: NOT_ASSIGNED。先记录实际 Git SHA，再读 README、manifest.json、AGENTS。本文件限定**写作口径**；冻结文档、代码和原始结果保持原样。若数据源之间冲突，保留原件并说明核对结果，未核实的数字不写入正文。所有引用须附实际路径/键/公式/Run ID。
 
 **建议题目（可改）**：Task-Oriented Sparse Pressure Sensing: Conditional Information Value and Decoder-Dependent Reliability Limits
 研究对象是 SLP 床垫压力场上的人体卧床姿态估计（14 个二维人体关节），不是手部姿态。72 个读取区域是人为划分的 12×6 网格，每区 16×14 压力像素，不等于单个真实 taxel/ADC。科学问题：有限读取预算下的任务精度、名义选点与扰动可靠性是否可由简化指标确定；不同解码器、扰动算子、上下文如何影响结论。目标不是声称已发明普适鲁棒选点算法。以任务相关读出设计、两级不可辨识反例、解码器条件下的实证为主线。最近邻及原创差额见 theory/REFERENCES_INDEX.md 与 theory/THEORY_HANDOFF.md §7；文献仅既有定向检索，书目及全文优先权待确认，不宣称首创/SOTA。
@@ -23,8 +23,8 @@
 |---|---|---|---|
 | 预算与名义误差 | theory/THEORY_MASTER §1,A04；_evidence/r63_japi3.py JAPI/Trunk, make_batch, gauss_nll | FINAL67.json[table][str(k)][plain]：k=1..12 中已测预算；KSTAR66.json[folds/summary] 另为经验预算曲线。不同协议不可拼成一条曲线。不是 Bayes 极限或硬件物理下界。 | G0, F9 |
 | 任务导向选点 | _evidence/r66_oof2.py inner_groups; r67_sel.py score/greed/greed2/load_net；ALGORITHM_MASTER §2 | FINAL67 配对主体 bootstrap；XDECANA72.q4_external（15 个岭口径×预算格子，每格六个基线），正差为基线误差较高；JAPI k4 energy 同解不是胜出。不是全局最优、独立 15 次实验或跨数据库证明。 | G0, G1 |
-| C1 名义风险不足以确定可靠性 | theory/THEORY_MASTER §2 C1.1/1.2；theory/56_sub_T02/t02_reliability.py | 同目录 T02_EVIDENCE.json[equal_pairs,random_checks] 合成；真实 X1/X2/X3 只是动机，不证明同 Bayes 风险或近奇异性。 | 理论示意/合成 |
-| C2 局部标量损伤不足以确定整体风险 | theory/THEORY_MASTER §3；theory/56_sub_T03_increment/t03_interactions.py | T03_INCREMENT_EVIDENCE.json[example,context_reversal,nonlinear]；R69 报告 ADD69，R71 §3.3 / F8 支持所测协议一阶预测局限，未验证真实方向相消为主因。 | 理论示意, F8 |
+| C1 名义风险不足以确定可靠性 | theory/THEORY_MASTER §2 C1.1/1.2；theory/56_sub_T02/t02_reliability.py | 同目录 T02_EVIDENCE.json[equal_pairs,random_checks] 合成（TC1 为其示意图）；真实 X1/X2/X3 只是动机，不证明同 Bayes 风险或近奇异性。 | 理论示意 TC1/合成 |
+| C2 局部标量损伤不足以确定整体风险 | theory/THEORY_MASTER §3；theory/56_sub_T03_increment/t03_interactions.py | T03_INCREMENT_EVIDENCE.json[example,context_reversal,nonlinear]（TC2 为其示意图）；ADD69.json 给出 R69 的可加性 A/B/C 分解，R71 §3.3 / F8 支持所测协议一阶预测局限，未验证真实方向相消为主因。 | 理论示意 TC2, F8 |
 | C3 条件分解与有限测量界 | theory/THEORY_MASTER §4/A08；theory/56_sub_T04/t04_subset_risk.py | T04_EVIDENCE.json[checks]；C3.1–2 为代数恒等式，C3.3 要求单调次模或平均曲线离散凹且非降、精确端点；未在真实 JAPI 验证条件或风险覆盖。 | 理论示意, F8 |
 | 解码器与扰动依赖 | _evidence/r71_lib.py resolve71, subset_rule, zero_mean_pairs；r71_pert.py；r72_xdec.py Ridge, fit_model, run_fold；r72_xdec_ana.py | PERTANA71.summary / rows, XDECANA72.q1_magnitude/q2_transfer/flags；岭五个口径三预算方向反向，弱对照不等价于强解码器，不隔离特征、模型容量、掩码处理或 softmax。 | F1/F2/F7 |
 | 重排与评价条件 | _evidence/r71_alg.py/r71_alg4.py, r70_sig.py re_stats/mdd_of/boot_cluster/contrast, r72_restat.py | ALG71, ALG71F, RESTAT72；比较族 m=40/12；DiffRob3 未见规则 −0.014 px；早期 −0.303 撤回；同时发生多项修订，不能将差额全部唯一归因于选择耦合。 | F3/F4/F6/F6b |
@@ -38,7 +38,7 @@
 - nomopt 是已测候选中默认选择器；有些鲁棒方法改善共模但付出名义/其他轴代价，不能无权重宣称净亏或全局支配。岭上的名义代价换共模改善也需保留。ECR/DiffRob 等退役不代表所有鲁棒设计不可能。
 - 9.5 px 阈值在 f0 未达，但 KSTAR66.summary 有 f2、f4 在 k=72 达标；不能写“72 区内普遍不可达”。零信息常数基线不是严格 Bayes 地板；容量/训练试验不能证明数据固有下界。
 - 理论原包 THEORY_HANDOFF（T05-C）覆盖 T05-A/B 当时未读取 R72 的实证状态。C1–C3/A01–A09 的原证明未修改，数学首创未核验。输出交互、注意力、几何破坏机制均不得当作已实证唯一原因。
-- 旧 VDM 是冻结报告索引，不是覆盖可核验原始 JSON 的命令；具体冲突见 FIGURE_GUIDE。不能用报告中的手工转录数值覆盖同口径机器源。原始 MECH66/MEAS67/ADD69/REG69/REP69/CTXANA70 等不在现有仓库清单，涉及这些数据的结果只能以报告级、探索性或未核证标注，不补造。
+- 旧 VDM 是冻结报告索引，不是覆盖可核验原始 JSON 的命令；具体冲突见 FIGURE_GUIDE。不能用报告中的手工转录数值覆盖同口径机器源。MECH66/MEAS67/ADD69/REG69_f*/REP69/CTXANA70 已在 **R76 入仓**（`_evidence/r62_out/`，生成脚本 `r66_mech.py`…`r70_ctx.py`）；它们是 R66–R70 的单库单模型读数，引用时仍标探索性/报告级，不因入仓升级为已验证规律。无机器源可重绘的条目仍须明确缺口，不补造。
 
 ## 5. 写作与复现工作流
 1. 先用 manifest 索引确认理论与代码，按 FIGURE_GUIDE 取已有数据；运行 tools/plot_paper.py 或按同一数据重画，给每个图记录来源键、样本单位、误差棒含义和版本。图号 F/G 是资产 ID，非论文固定图号。
