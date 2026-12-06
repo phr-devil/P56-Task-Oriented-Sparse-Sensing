@@ -10,11 +10,11 @@
 算法开发已停止；本仓库是**可复现的交付面**，不是活跃开发分支。
 全 CPU、零训练即可复现全部主表（复用冻结权重）；理论包按原结构合入、字节未改。
 
-> **⚠ 先读一条勘误（R75）**：14 个通道的**名字**在 R55–R74 一直用错了——官方 SLP 名序是
+> **⚠ 先读一条勘误（R75，R76 已合入）**：14 个通道的**名字**在 R55–R74 一直用错了——官方 SLP 名序是
 > `R_Ankle, R_Knee, R_Hip, L_Hip, L_Knee, L_Ankle, R_Wrist, R_Elbow, R_Shoulder, L_Shoulder,
 > L_Elbow, L_Wrist, Thorax, Head`（ch0 = 右踝，ch13 = 头）。**数组、权重、聚合数字都没错**，
-> 错的是"哪个关节"的说法。凡引用逐关节结论，先看 [`R75_ERRATA.md`](R75_ERRATA.md)（映射表 §2、
-> 重标清单 §6.2、撤下清单 §6.3）。
+> 错的是"哪个关节"的说法。原模型的 `ORDER/PARENT` 是**固定索引连接表，不是解剖拓扑/骨链**。
+> 凡引用逐关节结论，先看 [`R75_ERRATA.md`](R75_ERRATA.md)（映射表 §2、重标清单 §6.2、撤下清单 §6.3）。
 
 ---
 
@@ -95,8 +95,11 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 ```
 .
 ├── README.md                     ← 你在这里
+├── manifest.json                 机器可读入口（AI 先读这个）
 ├── R75_ERRATA.md                 **14 通道映射 + 标签勘误（引用逐关节结论前必读）**
 ├── AGENTS.md                     ← 给 AI 协作者的规则与检索协议
+├── PAPER_GUIDE.md                论文写作口径 + 主张—理论—证据索引
+├── FIGURE_GUIDE.md               17 面板的数据源、单位与统计边界
 ├── PROJECT_OVERVIEW.md           ① 研究背景 / 问题 / 技术路线 / 成果
 ├── ALGORITHM_MASTER.md           ② 有效算法：原理、结构、实现、创新点
 ├── VERIFIED_DATA_MASTER.md       ③ 可信数字：每个数都能反查到 JSON
@@ -104,7 +107,7 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 ├── LIMITATIONS_AND_FAILURES.md   ⑤ 局限、失败方法、撤回结论、交付缺口
 ├── ASSET_MANIFEST.md             ⑥ 资产清单（人读版）
 ├── HANDOFF.md                    交接手册（规则、坑、下一步）
-├── KNOWLEDGE.md                  116 条硬事实（带证据路径）
+├── KNOWLEDGE.md                  126 条硬事实（带证据路径）
 ├── STATE.md                      逐轮状态账本
 ├── theory/                       理论副线（T05-C 冻结包，28 文件，字节未改）
 │   ├── README.md                 合入说明 + 外部源映射 + 阅读顺序（**先读这个**）
@@ -115,14 +118,14 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 │   ├── REFERENCES_INDEX.md       文献索引（未做全文优先权核证）
 │   └── history/                  早期交接（只追溯，不是现行指令）
 ├── ARCHIVE_INDEX.md              根目录历史档案导航（R12–R20 早期路线）
-├── .github/workflows/verify.yml  CI：哈希 + 120 项协议测试 + SEALED 校验
+├── .github/workflows/verify.yml  CI：哈希 + 120 项协议测试 + 17 面板重绘 + SEALED 校验
 ├── tools/
 │   ├── verify_release.py         交付校验入口（纯标准库，不需要数据）
 │   ├── build_manifest.py         生成仓库面清单（读 git ls-files）
 │   └── plot_paper.py             17 面板 / 51 文件重绘入口（需 matplotlib；不需要数据/权重）
 ├── p_b/                          SEALED 协议 + 120 项门禁测试（**不要改**）
 ├── _release/                     机器可读交付：ENV / MODEL_INDEX / DATA_SPLITS
-│                                 / ASSET_MANIFEST.json（交付面 159）
+│                                 / ASSET_MANIFEST.json（交付面 171 条 / 170 唯一）
 │                                 / REPO_MANIFEST.json（仓库面 596）/ FIGDATA72 / R75_FIXED / RUNBOOK.sh
 ├── _evidence/
 │   ├── r55_data.py … r72_pack.py 全部脚本（含已退役方法，按轮次命名）

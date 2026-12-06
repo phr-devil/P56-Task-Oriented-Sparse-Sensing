@@ -16,12 +16,12 @@
 | 数据产物 | **51** 个 `.json` | **183.0 MB** | `_evidence/r62_out/` |
 | 理论包（T05-C） | **29** 个（27 包内 + 1 包清单 + 1 仓库入口） | 0.53 MB | `theory/` |
 | 模型权重 | **30** 个 `.pt` | **113.6 MB** | `_evidence/r62_out/` |
-| 交付文档 | **7** 份 | 0.32 MB | `<ROOT>/*.md` |
+| 交付文档 | **9** 份（含 `PAPER_GUIDE` / `FIGURE_GUIDE`） | 0.34 MB | `<ROOT>/*.md` |
 | 仓库入口文档 | **4** 份 + 3 个目录说明 | 0.09 MB | `README.md`、`AGENTS.md`、`ARCHIVE_INDEX.md`、`COAUTHOR_GUIDE.md`、`theory/README.md`、`_data_staging/{README,tools/README}.md` |
 | 台账 | 3 份 | 0.12 MB | `HANDOFF.md`/`KNOWLEDGE.md`/`STATE.md` |
 | 轮次报告 | **27** 份（R21–R72） | 0.61 MB | `_evidence/R*_RESULTS_*.md` |
 | 机器可读交付 | **8** 个 | 0.24 MB | `_release/` |
-| **合计（清单内）** | **169** 个 | **185.2 MB**（+30 权重 113.6 ⇒ 交付全量 **298.8 MB**） | 40 + 5 + 80 + 17 + 27 |
+| **合计（清单内）** | **171** 条（170 个唯一文件） | **185.2 MB**（+30 权重 113.6 ⇒ 交付全量 **298.8 MB**） | 40 + 5 + 80 + 19 + 27 |
 
 > **不复制大文件**：只登记路径 + sha256。任何拿到本仓库的人可以验证"我手里的文件就是当初产生这些数字的文件"。
 
@@ -172,7 +172,7 @@ print('checked', n, 'bad', bad)
 PY
 ```
 
-期望：`checked 169 bad 0`（**40** + 5 + **80** + **17** + **27**），另外 `theory 27/27`。
+期望：`checked 171 bad 0`（**40** + 5 + **80** + **19** + **27**），另外 `theory 27/27`。
 
 ### 段 2｜划分可重建
 
@@ -215,7 +215,7 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 
 ## 9. 仓库面（R73 · GitHub 交付）
 
-前面 §0–§8 描述的是**交付面**（人工核定的有效资产，**R75 为 159 个**，其中含理论包 29 个）。
+前面 §0–§8 描述的是**交付面**（人工核定的有效资产，**R76 为 171 条 / 170 个唯一文件**，其中含理论包 29 个）。
 本节描述**仓库面**——`git ls-files` 实际收录的每一个文件，由 `tools/build_manifest.py` 机器生成，
 逐项 sha256 写在 `_release/REPO_MANIFEST.json`。
 
@@ -223,7 +223,7 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 |---|---|
 | 受版本控制文件 | **597** 个（清单 596 + 清单自身） |
 | 总体积 | **303.5 MB** |
-| 分层 | **frozen 168**（交付面 + 理论包 + 新增入口）/ **history 424**（历史证据）/ **support 4**（LICENSE、requirements、.gitignore、.gitattributes） |
+| 分层 | **frozen 170**（交付面唯一文件）/ **history 422**（历史证据）/ **support 4**（LICENSE、requirements、.gitignore、.gitattributes） |
 | 最大单文件 | 31.8 MB（`XDEC72_{mean,rich,pool,mean_aug2,mean_aug2_mask}.json`） |
 | 单文件上限 | 远低于 GitHub 100 MB 硬限，**不需要 Git LFS** |
 
@@ -231,11 +231,10 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 
 | 组成 | 文件数 | 说明 |
 |---|---|---|
-| 交付面（§0 的 159 个） | 159 | 与 `ASSET_MANIFEST.json` 完全一致 |
-| `_evidence/*.py` 的其余部分 | 315 | R6–R62 的探索/失败/退役脚本，**保留作阴性证据**，不进 manifest 但可读 |
-| 根目录历史文档 | 45 | `A0_*` / `H8_REVIEW_*` / `G4_*` 等 R20 前的立项与门禁记录（导航见 `ARCHIVE_INDEX.md`） |
-| 仓库支撑 | 4 | `LICENSE`（MIT）、`requirements.txt`、`.gitignore`、`.gitattributes` |
-| CI 与工具 | 2 | `.github/workflows/verify.yml`、`tools/build_manifest.py` |
+| 交付面（§0 的 171 条） | 170 唯一 | 与 `ASSET_MANIFEST.json` 完全一致（`theory/README.md` 在 docs/artifacts 各登记一次） |
+| 历史证据（history 层） | **422** | 其余 `_evidence/*.py`、R65–R70 命名证据、根目录早期文档；**保留作阴性证据**，不升级为交付面 |
+| 仓库支撑（support 层） | **4** | `LICENSE`（MIT）、`requirements.txt`、`.gitignore`、`.gitattributes` |
+| **合计** | **596** | 与 `git ls-files` 和 `REPO_MANIFEST.json` 一致 |
 
 **为什么把 336 个脚本全传**：退役方法与失败轮次是**可引用的证据**（`LIMITATIONS_AND_FAILURES.md` §4）。
 删掉它们，读者无法核验"这条真的试过并且失败了"。代价只有 3.5 MB。
@@ -286,7 +285,7 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 |---|---|---|---|
 | `artifacts` | 70 | **80** | 恢复 10 个**既有**本地原始证据（`MECH66` / `MEAS67` / `ADD69` / `REG69_f0..f4` / `REP69` / `CTXANA70`，共 282 KB）。它们一直被 `.gitignore` 的 `_evidence/r62_out/*` 挡住，因此 R74/R75 的 `known_gaps` 把它们误登记为"缺失"；本轮只加白名单 + 登记，**未重算任何数值** |
 | `docs` / `code` | 17 / 40 | 17 / 40 | 未变；`r72_pack.py` 只新增了 `ART` 条目 |
-| 清单总数 | 159 | **169** | — |
+| 清单总数 | 159 | **171** | R76 补入 10 个既有证据（169），再登记 `PAPER_GUIDE` / `FIGURE_GUIDE`（171 条 / 170 唯一） |
 | 仓库面 | 548 | **596** | 上述 10 个交付面证据 + 34 个 history 层证据 + R75 勘误合并文件 + 本轮文档修订 |
 | 图表面板 | 15 面板 / 45 文件 | **17 面板 / 51 文件** | 新增 `TC1_equal_nominal`、`TC2_context_reversal` 两个**合成构造**示意图（C1/C2 反例），数据取自已在仓的 `theory/56_sub_T02/T02_EVIDENCE.json` 与 `theory/56_sub_T03_increment/T03_INCREMENT_EVIDENCE.json` |
 
@@ -302,7 +301,7 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 `VALID68`，合计约 920 KB）同样在 R76 入仓，用来满足 `KNOWLEDGE.md` / `HANDOFF.md` /
 `VERIFIED_DATA_MASTER.md` 里按名引用却取不到文件的条目。它们属于**仓库 history 层**
 （`_release/REPO_MANIFEST.json` 的 `history` 层），**不列入交付面**（本文 §0–§8 与 `ASSET_MANIFEST.json`
-仍为 169）；引用时按原报告的探索性/历史口径，不当成交付资产。
+仍为 171）；引用时按原报告的探索性/历史口径，不当成交付资产。
 注意 `OOFORD` 只有 f0/f2 两份，f1/f3/f4 本地不存在——需要时按 `r67_oof2.py` 重跑。
 
 ---

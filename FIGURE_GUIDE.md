@@ -1,4 +1,4 @@
-# P56｜图表资产与绘制指南（R75）
+# P56｜图表资产与绘制指南（R76）
 
 直接从冻结 JSON 画图；不需要原始 SLP/模型权重。所有输出是基于现有数据的重绘，非新实验。建议安装 matplotlib（已有 requirements.txt / ENV.json 记录历史环境），在仓库根目录运行：
 
@@ -35,6 +35,7 @@ python tools/plot_paper.py --out paper_figures
 - F9 9.5 px 的 g/energy 五折结果为 [null,null,72,null,72]。f0 未达与普遍不可达不同；空值不要插值。
 - F6b 不含 CI，原 verdict 含“显著变差”仅指报告 MDD 判定，不可升级为推断显著。R71/R72 的显著条目计数文字不一致，不在图中统计星号。
 - 原始 MECH66、MEAS67、ADD69、REG69_f*、REP69、CTXANA70 已在 **R76 入仓**（此前本地存在但被 `.gitignore` 挡住，R74/R75 误登记为缺失）。F8 的 `measured_D` 与 `CTXANA70.json[curve]` 逐值一致（2.217/3.143/5.067/6.409），因此 F8 可追溯到机器源；MECH66/MEAS67/ADD69/REG69/REP69 可按 `_evidence/r66_mech.py`…`r70_ctx.py` 重跑。**但**这些是 R66–R70 的单库、单模型结果，仍按 `VERIFIED_DATA_MASTER` 的档位引用（探索性/报告级），不因文件入仓而升级为已验证规律。
+- **关节命名（R75 勘误 / R76 统一）**：F1–F9 全部没有关节维；TC1/TC2 是数学合成构造，不含 SLP 关节标签。若新增逐关节面板或图注，必须使用官方名序（`R75_ERRATA.md` §2），数据源写 `JOINT67.json[per_k]`；该序列的 14 关节均值为 15.17/12.81 px（k=4/12，`energy` 布局），**不可与主表 14.92/12.24 混用**。图注不得再出现 `LShin/LHand/LFoot/Waist` 等旧名。
 
 ## 3. 理论图与论文编排（可由合作作者重组）
 建议 5 个主图组：研究系统/严格嵌套协议（根据 ALGORITHM_MASTER §1–3 与代码绘制示意）、任务预算与选点 G0/G1/F9、两级不可辨识 C1/C2 的数学示意（MASTER §2–3 与 T02/T03 JSON）、解码器反证 F1/F2/F7、选择方法与限制 F3/F4/F5/F6/F8。理论图必须标注 mathematical construction / synthetic，而非实验。流程图不编造硬件照片或实验设备；可在 caption 中给出处。图组只是建议，不固定期刊格式。

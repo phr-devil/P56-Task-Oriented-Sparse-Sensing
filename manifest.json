@@ -14,9 +14,18 @@
     "AGENTS.md",
     "PAPER_GUIDE.md",
     "FIGURE_GUIDE.md",
+    "R75_ERRATA.md",
     "COAUTHOR_GUIDE.md",
     "HANDOFF.md"
   ],
+  "errata": {
+    "file": "R75_ERRATA.md",
+    "scope": "14-channel joint labels only; arrays, weights and aggregate numbers unchanged",
+    "official_order": ["R_Ankle", "R_Knee", "R_Hip", "L_Hip", "L_Knee", "L_Ankle", "R_Wrist", "R_Elbow", "R_Shoulder", "L_Shoulder", "L_Elbow", "L_Wrist", "Thorax", "Head"],
+    "mapping": "_evidence/r62_out/R75MAP.json[cache.channels]",
+    "retracted_claims": ["R67 dataset-label inconsistency (misdiagnosis)", "motion-chain prior benefit narrative", "T4 bone-direction explanation"],
+    "unverified": ["N1 correct-bone-chain retraining", "N2 true-distal retraining", "N3 R60 hard-ceiling recomputation", "N4 left/right chirality check"]
+  },
   "theory": {
     "latest_boundary": "theory/THEORY_HANDOFF.md",
     "claims": "theory/THEORY_CLAIMS.md",
@@ -124,6 +133,8 @@
     "Output decomposition and shape assumptions unvalidated on real JAPI",
     "Prior literature not full-text priority-verified",
     "The 14-channel labels in R55-R74 used a wrong anatomical order; R75_ERRATA.md maps them (arrays, weights and aggregate numbers unchanged)",
+    "The JAPI ORDER/PARENT connectivity is a fixed-index table written on array positions, not an anatomical topology; 7 of 13 edges are anatomically adjacent",
+    "Per-joint errors come from the energy-order layout (14-joint mean 15.17/12.81 px at k=4/12), not the main table plain values (14.92/12.24 px)",
     "Ablation weights (93 files) are not registered, so ablation tables cannot be reproduced from the repo alone"
   ],
   "policy": "Read-only by default; use actual Git SHA, cite exact evidence path/key, distinguish proof/synthetic/real-data digital perturbation/reported audit/independent reproduction. No extra prompt or Skill required."

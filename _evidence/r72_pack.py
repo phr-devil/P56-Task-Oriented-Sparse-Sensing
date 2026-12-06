@@ -282,6 +282,7 @@ def manifest():
     for nm in ("PROJECT_OVERVIEW.md", "ALGORITHM_MASTER.md", "VERIFIED_DATA_MASTER.md",
                "REPRODUCIBILITY.md", "LIMITATIONS_AND_FAILURES.md", "ASSET_MANIFEST.md",
                "HANDOFF.md", "KNOWLEDGE.md", "STATE.md", "R75_ERRATA.md",
+               "PAPER_GUIDE.md", "FIGURE_GUIDE.md",
                "README.md", "AGENTS.md", "ARCHIVE_INDEX.md", "COAUTHOR_GUIDE.md",
                os.path.join("theory", "README.md"),
                os.path.join("_data_staging", "README.md"),

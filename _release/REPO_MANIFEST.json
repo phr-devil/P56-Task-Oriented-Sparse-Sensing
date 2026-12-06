@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T19:41:43",
+ "generated": "2026-12-06T22:37:25",
  "root": ".",
  "scope": "仓库面：实际进入 git 的每个文件（不含本文件自身）",
  "counts": {
@@ -10,11 +10,11 @@
   "reports": 27
  },
  "by_class": {
-  "frozen": 168,
-  "history": 424,
+  "frozen": 170,
+  "history": 422,
   "support": 4
  },
- "total_bytes": 303509528,
+ "total_bytes": 303521875,
  "missing_on_disk": [],
  "note": "REPO_MANIFEST.json 不登记自己（内容自引用会让 sha256 永远对不上）；ASSET_MANIFEST.json 是交付面子集。",
  "code": [
@@ -2311,8 +2311,8 @@
    "path": "_evidence/r72_pack.py",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 20640,
-   "sha256": "bebb9fe631d913ec463795167dc192a425b9ee5f991e1a4aecf01931246f31fb"
+   "size": 20692,
+   "sha256": "b2ac6cd10134b08c9db5229245334dd2c8677064fe4f7184c1cfb2b1ab9dd5de"
   },
   {
    "path": "_evidence/r72_restat.py",
@@ -3402,15 +3402,15 @@
    "path": "AGENTS.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 17612,
-   "sha256": "9125279243d08694539cf9d97831a0f97398a4a1554ee777d1b1724b337b5f67"
+   "size": 18088,
+   "sha256": "83c26bfce507cd6f613a2061713c7d8d55939dd65e03baa3de6af90e3170dbc0"
   },
   {
    "path": "ALGORITHM_MASTER.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 21082,
-   "sha256": "6d9b5f205e42eb743ae0dd619442a38af7e37c9040cf3d64d582ba85e098d981"
+   "size": 21541,
+   "sha256": "7b097958dde3d9c07635563813977d4e3fdfafcbc9791518f1123935498a4a26"
   },
   {
    "path": "ARCHIVE_INDEX.md",
@@ -3423,15 +3423,15 @@
    "path": "ASSET_MANIFEST.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 18304,
-   "sha256": "514fc7c080bfe6c8bb7b326be522e472bf561b629752a6afccfe0dd5551ecee2"
+   "size": 18459,
+   "sha256": "e8575a796b61ae379602984bb775cfb416b1cf8cba316ad136907703d3d4b852"
   },
   {
    "path": "COAUTHOR_GUIDE.md",
    "class": "frozen",
    "role": "R72 交付面",
    "size": 8320,
-   "sha256": "349a6ff8e2025ce9ff06c0e5983e883df1087ffdf36b7b416f233aed1ae7bbb1"
+   "sha256": "6910e9c098233412cb0e789e9ba1881d912222c88a92232907ad71cd70f624bd"
   },
   {
    "path": "CORRECTION_R18_INDEXING_2026-11-24.md",
@@ -3477,10 +3477,10 @@
   },
   {
    "path": "FIGURE_GUIDE.md",
-   "class": "history",
-   "role": "历史证据（探索/退役/失败）",
-   "size": 6710,
-   "sha256": "28452c2c1bae2250024faa47114b88e3862d42f5ce031ca4a122fd148dc75b7a"
+   "class": "frozen",
+   "role": "R72 交付面",
+   "size": 7156,
+   "sha256": "ebaf18ee8a261bc55e085112c4fdff4b9bb0a5f51398758da356e8f521203068"
   },
   {
    "path": "G2_ADMISSION_CHECK_2026-11-23.md",
@@ -3612,15 +3612,15 @@
    "path": "HANDOFF.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 72394,
-   "sha256": "3636c3d74cdda161d6441f7322e32038822cbd305bdffaf7dbabf7a011592cb8"
+   "size": 74865,
+   "sha256": "42328f71608c2c2f5030c45f5d011a6f9b2bec10a7967fb93908e3bd5d124e13"
   },
   {
    "path": "KNOWLEDGE.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 53011,
-   "sha256": "69236c4d237b1161d97c79919549d86aece3647c8a25f02a32a481d8417eb013"
+   "size": 53391,
+   "sha256": "1280e5a39c318bfaffeec5cdc40b63cfb5730169429d35b1016fb77c3f70ae83"
   },
   {
    "path": "LICENSE",
@@ -3633,22 +3633,22 @@
    "path": "LIMITATIONS_AND_FAILURES.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 17500,
-   "sha256": "c4750e5f0773ca4975d6043ea6265e7383a27fc2b986cf9ce9cb803d66b634a2"
+   "size": 18428,
+   "sha256": "a86a3fd61d3ddeb2fc72bdcc4093141a05b5344d64ec70b83cd94c98cb70ae0c"
   },
   {
    "path": "PAPER_BLUEPRINT.md",
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
-   "size": 9140,
-   "sha256": "74ae0cf57b82161d0fe83602ee4db654568be587af6eedbb1eb737e0820d0c2e"
+   "size": 9517,
+   "sha256": "d02147099188485fa0cead3aeeba4adef133a85757412fd07e62b5465bb22101"
   },
   {
    "path": "PAPER_GUIDE.md",
-   "class": "history",
-   "role": "历史证据（探索/退役/失败）",
-   "size": 9907,
-   "sha256": "eb3c6ca308687dee1df2b6afd96b099db4ae91f0e215b0850f50f6f4524108c8"
+   "class": "frozen",
+   "role": "R72 交付面",
+   "size": 10563,
+   "sha256": "a8788d9bc0b9c15d7e02979ba675aa325b56550b316feb82bad34462966f1318"
   },
   {
    "path": "PB_S0_EXECUTION_PLAN_2026-11-23.md",
@@ -3710,15 +3710,15 @@
    "path": "R75_ERRATA.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 21145,
-   "sha256": "29e679502e94b056ef38c79b2bcdd4e6ccb9ad92c2e115b92e4f872a51ac2239"
+   "size": 21982,
+   "sha256": "cbb334a0c0c642e12c0287653fa8f302267d03ed57d45cbfc6a20b9501b785b0"
   },
   {
    "path": "README.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 15205,
-   "sha256": "d797da7ab65fa4ed5533f11ce86c5dff6df6b48e2d7b2622ff3157c573f5e009"
+   "size": 15601,
+   "sha256": "a1dc10a0ad8f4fa4ce90474ec2766f8099da151c07d2a949e2b2a82b97e94e5c"
   },
   {
    "path": "REPRODUCIBILITY.md",
@@ -3738,8 +3738,8 @@
    "path": "STATE.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 251085,
-   "sha256": "0927096548c6460c435376def610067d9bb16e1d69e176efef55ef207b29aaaf"
+   "size": 252912,
+   "sha256": "2eda6237b13dd98eca1aef25e9399eef95ef3a4d7f409a9cdd6310320e22e1be"
   },
   {
    "path": "TASKSPEC_v1.md",
@@ -3752,8 +3752,8 @@
    "path": "VERIFIED_DATA_MASTER.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 20074,
-   "sha256": "5ee15d788db54f321b8ad12b32ccef981aef04a77a9493a0957caf96542767c1"
+   "size": 21609,
+   "sha256": "2a5eb621dd0bcbb99cc4e7faf808bfd75ed1e0a533fd8d1571c98e3571739296"
   },
   {
    "path": "_data_staging/README.md",
@@ -3773,8 +3773,8 @@
    "path": "_release/ASSET_MANIFEST.json",
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
-   "size": 34684,
-   "sha256": "3253eeb1509e8bd82c1b34b71c7a239b34b634a4ffbdb9264fa59a37074d4ead"
+   "size": 35022,
+   "sha256": "c1a7957f1846660d5fd43dc56a3a910b069b0df277bc1fdcce9467e97c26d50a"
   },
   {
    "path": "_release/DATA_SPLITS.json",
@@ -3822,8 +3822,8 @@
    "path": "manifest.json",
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
-   "size": 5720,
-   "sha256": "6e2e8a4f26502c96c7fb61279c9e8fbe98702494ee6cd4c598fc236377d7005f"
+   "size": 6734,
+   "sha256": "716a5ae91c9cc44396392a8498bb2dde035b7f422dd6bc75de64213e44974cb6"
   },
   {
    "path": "p_b/CODE_VERSION.json",

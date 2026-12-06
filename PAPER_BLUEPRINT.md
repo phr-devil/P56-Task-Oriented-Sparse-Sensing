@@ -1,5 +1,9 @@
 # PAPER_BLUEPRINT — Sparse Tactile Glove Recoverability（H6-A）
 
+> **⚠ 已被取代（R76）**：本文件是 H6-A「稀疏触觉手套」路线的历史规划，**不是当前论文规划**，
+> 与 SLP 卧位压力研究（P56 主线）无关。现行论文写作口径见 `PAPER_GUIDE.md`，图表见 `FIGURE_GUIDE.md`，
+> 项目入口见 `README.md` / `manifest.json`。本文件仅作历史档案保留，不据此写作或绘图。
+
 > 状态：`PLANNING_ONLY`。本文件是论文内容规划，**不是写作授权**（`WRITING_LOCKED`），也不是绘图授权。
 > 首次建立：2026-11-23。SEC_ID 供后续章节引用。
 

@@ -27,10 +27,12 @@
 | 上限 | k=72 读满 **9.58 px** |
 | 状态 | 冻结；零训练可复现；全 CPU；无 GPU 依赖 |
 | **关节名序** | 缓存 ch0–13 = **`R_Ankle, R_Knee, R_Hip, L_Hip, L_Knee, L_Ankle, R_Wrist, R_Elbow, R_Shoulder, L_Shoulder, L_Elbow, L_Wrist, Thorax, Head`**（官方 LSP）。旧文档的 `Head/Neck/…/?` 是**错的**，见 `R75_ERRATA.md` |
+| **连接结构** | **固定索引（fixed-index）**：`ORDER/PARENT` 按数组下标写死，**不是**人体解剖拓扑/骨链；13 条边只有 7 条解剖相邻（证据：`ALGORITHM_MASTER.md` §1.5、`R75_ERRATA.md` §5） |
 | 理论副线 | **T05-C**（`theory/`，28 文件，字节未改）；**`theory/THEORY_HANDOFF.md` 是最新实证口径** |
 
-**当前版本**：R74 合并交付 + **R75 标签勘误**（分支 `r75-errata`，未合并）。任何与本文件冲突的旧文档，
-以本文件 + `VERIFIED_DATA_MASTER.md`（实验数字）+ `R75_ERRATA.md`（关节名）+ `theory/THEORY_HANDOFF.md`（理论口径）为准。
+**当前版本**：**R76 交付整合**（科学基线 R72 + 理论 T05-C；R75 通道勘误已合入 `main`）。
+任何与本文件冲突的旧文档，以本文件 + `VERIFIED_DATA_MASTER.md`（实验数字）+ `R75_ERRATA.md`（关节名）
++ `theory/THEORY_HANDOFF.md`（理论口径）为准。
 
 ---
 
@@ -67,7 +69,7 @@
 | 知道算法怎么实现的 | `ALGORITHM_MASTER.md` §2–§4 | `r63_japi3.py` 全文 |
 | 知道哪里不行 | `LIMITATIONS_AND_FAILURES.md` §1–§4 | — |
 | 复现 | `REPRODUCIBILITY.md` + `_release/RUNBOOK.sh` | — |
-| 查某条硬事实 | `KNOWLEDGE.md`（116 条，带证据路径） | — |
+| 查某条硬事实 | `KNOWLEDGE.md`（126 条，带证据路径） | — |
 | 接手开发 | `HANDOFF.md` §11（规则 31–33、未解决、三条路） | — |
 | 查历史轮次 | `_evidence/R*_RESULTS_*.md`（27 份） | 根目录 `H8_REVIEW_*` |
 | 知道理论主张能不能引用 | `theory/THEORY_HANDOFF.md` §3（成立条件 + 缺口列） | `theory/history/*` |
@@ -230,6 +232,7 @@ PY
 | **T1** | C3.1 的 `J_loss`/`J_output` 未在真实 JAPI 闭环 | 输出分解只是代数恒等式，不能说"哪项主导" |
 | **T2** | C3.3 锐界未在真实数据验证形状约束 | 不能当"未知扰动风险保证" |
 | **T3** | 参考文献只到摘要级 | 不能宣称数学首创 |
+| **N1–N4** | R75 挂起的四项未做：正确骨链重训、真远端专项重训、R60 硬上限按官方分组重算、左右手性核证 | 逐关节机制与"远端瓶颈"仍属未验证；见 `R75_ERRATA.md` §6.4 |
 
 ---
 
