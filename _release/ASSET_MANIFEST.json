@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T19:12:00+09:00",
+ "generated": "2026-12-06T19:14:00+09:00",
  "root": ".",
  "counts": {
   "code": 39,
@@ -240,8 +240,8 @@
   {
    "path": "tools/plot_paper.py",
    "role": "R75 写作与图表交付入口",
-   "size": 8256,
-   "sha256": "53279c036cbe18af14108b0e9673b1e0f6feaef993cd22fcdbf488c6c36a9ca6"
+   "size": 8264,
+   "sha256": "6d4582b75d40d39694c99ec7f5b82874996648c5f7f2363b18e56df0880aebe2"
   }
  ],
  "tests": [

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T19:12:00+09:00",
+ "generated": "2026-12-06T19:14:00+09:00",
  "root": ".",
  "scope": "仓库面：实际进入 git 的每个文件（不含本文件自身）",
  "counts": {
@@ -14,7 +14,7 @@
   "history": 385,
   "support": 4
  },
- "total_bytes": 302007609,
+ "total_bytes": 302007617,
  "missing_on_disk": [],
  "note": "REPO_MANIFEST.json 不登记自己（内容自引用会让 sha256 永远对不上）；ASSET_MANIFEST.json 是交付面子集。",
  "code": [
@@ -2485,8 +2485,8 @@
   {
    "path": "tools/plot_paper.py",
    "role": "R75 写作与图表交付入口",
-   "size": 8256,
-   "sha256": "53279c036cbe18af14108b0e9673b1e0f6feaef993cd22fcdbf488c6c36a9ca6",
+   "size": 8264,
+   "sha256": "6d4582b75d40d39694c99ec7f5b82874996648c5f7f2363b18e56df0880aebe2",
    "class": "frozen"
   },
   {
@@ -3410,7 +3410,7 @@
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
    "size": 30617,
-   "sha256": "963f8e19a2a70e7a2377541a704540ab0d5a3553c43a67a1303c4ed21891df37"
+   "sha256": "3d58d86820a038c97b0993f29276f8eed2b058ba46b873fe9128ae7a82c9d937"
   },
   {
    "path": "_release/DATA_SPLITS.json",

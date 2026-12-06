@@ -110,7 +110,7 @@ def main():
     for j in range(5):
         xx=[];yy=[]
         for e in eps:
-            val=summary[str(e)][j]
+            val=summary[format(e, 'g')][j]
             records.append((j,e,val,"not reached" if val is None else "reached"))
             if val is not None:xx.append(e);yy.append(val)
         ax.scatter(xx,yy,label="fold "+str(j),s=20)
