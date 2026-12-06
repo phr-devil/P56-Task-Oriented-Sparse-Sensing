@@ -3,10 +3,11 @@
 直接从冻结 JSON 画图；不需要原始 SLP/模型权重。所有输出是基于现有数据的重绘，非新实验。建议安装 matplotlib（已有 requirements.txt / ENV.json 记录历史环境），在仓库根目录运行：
 
 ```bash
+python -m pip install numpy matplotlib
 python tools/plot_paper.py --out paper_figures
 ```
 
-输出 SVG、PNG（300 dpi）与图源 CSV。默认输出目录不应覆盖冻结材料；建议保存到未跟踪目录或仓库外。允许按目标期刊调整视觉样式、合并面板，但不改变单位/样本/统计口径。G0/G1 是新增绘制入口，不是新科研数据。F1–F9 是冻结数据资产 ID。
+输出 15 个面板，每个 SVG、PNG（300 dpi）与图源 CSV，共 45 个文件；无需安装 torch。默认输出目录不应覆盖冻结材料；建议保存到未跟踪目录或仓库外。允许按目标期刊调整视觉样式、合并面板，但不改变单位/样本/统计口径。G0/G1 是新增绘制入口，不是新科研数据。F1–F9 是冻结数据资产 ID。
 
 ## 1. 实际数据与面板对应
 | ID | 数据路径/键 | 内容、单位与绘法 |

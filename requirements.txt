@@ -1,18 +1,19 @@
 # P56 — R72 冻结版本的最小依赖
 #
 # 实测环境：python 3.13.14 / Windows 11（Git Bash），全 CPU，无 CUDA。
-# 只需 numpy + torch(cpu) + pytest 就能跑通全部主表；其余仅用于分析与作图。
+# numpy + torch(cpu) 用于主线，pytest + h5py 用于协议测试；绘图只需 numpy + matplotlib。
 
 numpy==2.5.4
 torch==2.15.0          # 安装 CPU 轮子：pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
 pytest==9.2.0
+h5py                   # p_b/tests/test_aggregate.py imports run_pb; no raw data needed
 
 # --- 可选：只用于画图/统计分析，不参与任何被引用的数字 ---
 # scipy==1.18.1
 # pandas==3.1.0
 # scikit-learn==1.9.1
 # matplotlib==3.11.2
-# h5py            # 仅读取早期触觉路线的 dataset.mat（p_b/）
+# 绘图专用轻量安装：python -m pip install numpy matplotlib
 
 # 注意：
 #  1. 不要升级 numpy 的 major 版本（np.argsort(kind="stable") / np.array_split 跨 major 未验证）。

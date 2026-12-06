@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T19:00:00+09:00",
+ "generated": "2026-12-06T19:12:00+09:00",
  "root": ".",
  "scope": "仓库面：实际进入 git 的每个文件（不含本文件自身）",
  "counts": {
@@ -14,7 +14,7 @@
   "history": 385,
   "support": 4
  },
- "total_bytes": 302006790,
+ "total_bytes": 302007609,
  "missing_on_disk": [],
  "note": "REPO_MANIFEST.json 不登记自己（内容自引用会让 sha256 永远对不上）；ASSET_MANIFEST.json 是交付面子集。",
  "code": [
@@ -3010,8 +3010,8 @@
    "path": ".github/workflows/verify.yml",
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
-   "size": 2091,
-   "sha256": "b464aa28a868d21905473094fa37c57b5d68dca3e2da2df9b19e4802895683d3"
+   "size": 2718,
+   "sha256": "4b76f523e959af3ff83af8cafdb50da8fde6e9fecc7fa194b78299531f286513"
   },
   {
    "path": ".gitignore",
@@ -3121,8 +3121,8 @@
   {
    "path": "FIGURE_GUIDE.md",
    "role": "R75 写作与图表交付入口",
-   "size": 5569,
-   "sha256": "d43c1d4d7fa208f05ee5a46d7aa3d3c27b7bd165e1bdfd238f297c3c8a8d1f1d",
+   "size": 5670,
+   "sha256": "7ce3e178fa944783f3b761d0dce0b27d0b15c8d6b422c9b47ebe9ef71e057548",
    "class": "frozen"
   },
   {
@@ -3410,7 +3410,7 @@
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
    "size": 30617,
-   "sha256": "12de0755074f6b592ede8f2c705e4b1b9edc7e73109c23144c986e6b389b0ef4"
+   "sha256": "963f8e19a2a70e7a2377541a704540ab0d5a3553c43a67a1303c4ed21891df37"
   },
   {
    "path": "_release/DATA_SPLITS.json",
@@ -3472,8 +3472,8 @@
    "path": "requirements.txt",
    "class": "support",
    "role": "仓库支撑文件",
-   "size": 926,
-   "sha256": "cb6e271c0ab51120bc440b9320e426893e8553017ed75a594c783fa8f6edb145"
+   "size": 1017,
+   "sha256": "e31622131e370584e050bd79a38d6b371ca56343902cca04a0288f81db10b390"
   },
   {
    "path": "theory/56C_R21/R21_RISK_MECHANISM.json",

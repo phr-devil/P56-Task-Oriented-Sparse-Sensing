@@ -1,12 +1,13 @@
 name: verify
 
 # 交付面 + 理论面 + SEALED 协议的门禁。任何 push / PR 都会跑，失败即红。
-# 只用 numpy + pytest（p_b/ 不依赖 torch），单次约 40 秒。
+# 只安装轻量校验/绘图依赖，不安装 torch，不下载数据或运行科学实验。
 
 on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -25,7 +26,7 @@ jobs:
       - name: 安装最小依赖
         run: |
           python -m pip install --upgrade pip
-          pip install "numpy==2.5.4" "pytest==9.2.0"
+          pip install "numpy==2.5.4" "pytest==9.2.0" h5py "matplotlib==3.11.2"
 
       - name: 交付面 + 理论面哈希
         run: python tools/verify_release.py
@@ -35,6 +36,19 @@ jobs:
 
       - name: 语法门禁
         run: python -m py_compile _evidence/r7*.py tools/*.py
+
+      - name: 冻结图源重绘（不读数据，不训练）
+        run: |
+          python tools/plot_paper.py --out "$RUNNER_TEMP/p56_figures"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"]) / "p56_figures"
+          for ext in ("svg", "png", "csv"):
+              files = list(p.glob("*." + ext))
+              assert len(files) == 15 and all(x.stat().st_size > 0 for x in files), (ext, len(files))
+          print("15 figure panels, 45 nonempty outputs")
+          PY
 
       - name: SEALED 协议未改动
         run: |

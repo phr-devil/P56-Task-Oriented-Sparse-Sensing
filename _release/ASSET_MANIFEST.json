@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T19:00:00+09:00",
+ "generated": "2026-12-06T19:12:00+09:00",
  "root": ".",
  "counts": {
   "code": 39,
@@ -774,8 +774,8 @@
   {
    "path": "FIGURE_GUIDE.md",
    "role": "R75 写作与图表交付入口",
-   "size": 5569,
-   "sha256": "d43c1d4d7fa208f05ee5a46d7aa3d3c27b7bd165e1bdfd238f297c3c8a8d1f1d"
+   "size": 5670,
+   "sha256": "7ce3e178fa944783f3b761d0dce0b27d0b15c8d6b422c9b47ebe9ef71e057548"
   },
   {
    "path": "manifest.json",
