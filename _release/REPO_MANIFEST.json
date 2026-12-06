@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T19:40:39",
+ "generated": "2026-12-06T19:41:43",
  "root": ".",
  "scope": "仓库面：实际进入 git 的每个文件（不含本文件自身）",
  "counts": {
@@ -14,7 +14,7 @@
   "history": 424,
   "support": 4
  },
- "total_bytes": 303509499,
+ "total_bytes": 303509528,
  "missing_on_disk": [],
  "note": "REPO_MANIFEST.json 不登记自己（内容自引用会让 sha256 永远对不上）；ASSET_MANIFEST.json 是交付面子集。",
  "code": [
@@ -3717,8 +3717,8 @@
    "path": "README.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 15176,
-   "sha256": "b583088c592501898207e6469ed62eb1df876fc8cf0c33099c651221ef7cc79d"
+   "size": 15205,
+   "sha256": "d797da7ab65fa4ed5533f11ce86c5dff6df6b48e2d7b2622ff3157c573f5e009"
   },
   {
    "path": "REPRODUCIBILITY.md",
@@ -3774,7 +3774,7 @@
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
    "size": 34684,
-   "sha256": "8fa8fd1687e627f5c312cb4a5aa59a8008f62231d463876f43679140b058aea4"
+   "sha256": "3253eeb1509e8bd82c1b34b71c7a239b34b634a4ffbdb9264fa59a37074d4ead"
   },
   {
    "path": "_release/DATA_SPLITS.json",
@@ -3788,7 +3788,7 @@
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
    "size": 687,
-   "sha256": "9091ede4870d1122b5212c4caec190fca3594a021c8b12dbe4038079e92b56b2"
+   "sha256": "d059d40f5cce23a98739a5c2e671a4257c49c3bcd29a5c5b249a59349a42dd01"
   },
   {
    "path": "_release/FIGDATA72.json",

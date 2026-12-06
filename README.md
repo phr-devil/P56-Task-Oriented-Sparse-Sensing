@@ -127,7 +127,7 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 ├── _evidence/
 │   ├── r55_data.py … r72_pack.py 全部脚本（含已退役方法，按轮次命名）
 │   ├── R*_RESULTS_*.md           27 份轮次报告（含失败轮）
-│   └── r62_out/                  51 个交付产物 + 30 个冻结权重
+│   └── r62_out/                  85 个产物（51 交付面 + 34 历史证据）+ 30 个冻结权重
 └── _data_staging/
     ├── README.md                 数据放置点（**目录内无数据**）
     └── tools/r32_slp_cache.py    **SLP 预处理脚本**（从原始数据重建缓存，D1 已关闭）

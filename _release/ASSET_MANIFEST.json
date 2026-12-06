@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T19:40:38",
+ "generated": "2026-12-06T19:41:42",
  "root": ".",
  "counts": {
   "code": 40,
@@ -828,8 +828,8 @@
   {
    "path": "README.md",
    "role": "交付文档",
-   "size": 15176,
-   "sha256": "b583088c592501898207e6469ed62eb1df876fc8cf0c33099c651221ef7cc79d"
+   "size": 15205,
+   "sha256": "d797da7ab65fa4ed5533f11ce86c5dff6df6b48e2d7b2622ff3157c573f5e009"
   },
   {
    "path": "AGENTS.md",
