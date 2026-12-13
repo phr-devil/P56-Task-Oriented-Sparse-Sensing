@@ -1,36 +1,44 @@
 # -*- coding: utf-8 -*-
-"""R77 · 测量与扰动的信息契约（把"模型能知道什么"写成显式字段）。
+"""R77 · 测量与扰动的信息契约（v2：修复 R77-A 的四处契约缺陷）。
 
-历史问题
+R77-A 版本的四个实际缺陷（本轮修复，均为**语义**缺陷，不是注释问题）
+------------------------------------------------------------------
+C1  `shift_unknown` 仍然 `read(actual)` 后再 `read(actual, 1.0)`——
+    读数落在**实际位置**、掩码也在实际位置，等于把实际位置直接告诉了模型。
+    而且它与 `shift_known` 的数值场不同，两者不是"只差元数据"。
+C2  越界/丢区后 `actual_layout` 被**压缩**，而 `failure_state` 仍按旧长度，
+    两个数组下标错位；`effective_budget` 用 `availability[_RM[r]].any()` 反推，
+    与 `failure_state` 可能互相矛盾。
+C3  卡死/饱和读数被当成"正常有效信息"（`availability` 只看是否读到），
+    无法区分 可用 / 受损 / 失效 / 有效信息量。
+C4  `information_isolation` 两次 `make()` 共用同一个 `rng` 实例，
+    第二次的噪声实现与第一次不同，"输入应当不变"的反事实比较被随机数状态污染。
+
+v2 的做法
 --------
-R68/R71 的 `resolve()` 只返回 (charged, actual, sigma)，其余语义靠调用方约定：
-- `shift` 越界会让区域静默消失（charged=k, actual<k），代码不报；
-- 多个区平移后可能落到同一区域（重复读取），不检测；
-- `drop unknown` 用填充值替换读数，但 `exposed_mask` 仍为 1 —— 模型能通过
-  "这一区压力恰好等于填充值"间接推断失效，**这不是"不可检测"**；
-- `hidden` 模式不等于"失效对模型不可知"；
-- 没有地方记录"名义预算 vs 有效预算"，于是"丢失 vs 移动"比较混了口径。
+**逐槽（per-slot）记录**。槽 = 名义布局的第 i 项，永远不压缩、不重排：
 
-本模块把每次测量写成 `Observation`，字段互不替代：
+    slot_nominal[i]  名义区域 id
+    slot_actual[i]   实际区域 id（越界为 -1）
+    slot_status[i]   "ok" / "oob" / "lost" / "stuck" / "saturated"
+    readings[i]      在第 i 槽上真正读到的 (RH,CW) 数值块（越界/失效为 None）
+    slot_info[i]     该槽贡献的信息单位（失效=0，受损=1 但标记 damaged）
 
-    nominal_layout   配置的读出区（用于计费与日志）
-    actual_layout    物理上真正读的区域（可越界/重复）
-    observed_values  模型**实际拿到**的数值场（含填充/噪声/漂移/卡死）
-    availability     物理读数是否有效（真值侧）
-    exposed_mask     允许**告知模型**的有效性（信息侧）
-    nominal_budget   配置预算 = len(nominal_layout)
-    effective_budget 有效读出 = unique(actual 且 available) 的数量
-    failure_state    每槽位故障类型
-    fill_leak        填充值是否本身携带"失效"线索（默认 True，必须记录）
+由此派生四本账（互不替代）：
 
-9 种实验条件（`CONDITIONS`）与"已知/未知"的二分，全部显式。
-**未知失效不得通过 mask/预算/辅助特征直接告知模型故障位置。**
+    nominal_budget    名义槽数 k
+    exposed_budget    模型被告知的槽数（已知失效会减，未知失效不减）
+    true_budget       实际可用且唯一的区域数（**只用于分析，不进模型输入**）
+    info_units        有效信息单位 = 未失效且未受损的槽数
 
-用法
-----
->>> obs = make(xn, layout=[38,40,9,21], cond="shift_unknown", dr=1, dc=0, x0=-0.5)
->>> obs.nominal_budget, obs.effective_budget, obs.n_collisions, obs.n_out_of_bounds
->>> inp = obs.build_input(x0=-0.5)      # (2,192,84) 值通道 + 掩码通道
+**已知 vs 未知只差元数据**：`shift_known` 与 `shift_unknown` 的 `readings`
+逐位相同；区别只在于读数被摆在**实际**还是**名义**槽位、以及是否给出
+`exposed_positions`。
+
+**未知失效 ≠ 统计不可检测**：`loss_unknown` 用填充值替换读数且掩码保持 1，
+填充值本身是线索（`fill_leak=True`，必须记录），但不得声称"模型不可能知道"。
+
+所有解码器统一消费 `legal_observation(obs)` 返回的同一对象。
 """
 import json
 
@@ -43,255 +51,413 @@ RH, CW = R // NR, C // NC
 
 CONDITIONS = (
     "normal",         # 1 正常测量
-    "shift_known",    # 2 已知位置偏移（实际位置作为输入）
-    "shift_unknown",  # 3 未知位置偏移（不暴露实际位置）
-    "loss_known",     # 4 已知读数缺失（mask=0）
-    "loss_unknown",   # 5 未知失效/读数损坏（mask 仍为 1）
-    "noise",          # 6 随机噪声
-    "drift",          # 7 增益/偏置漂移
-    "stuck",          # 8 固定输出或饱和
-    "multi_fail",     # 9 多区独立/相关失效
+    "shift_known",    # 2 已知位置偏移：读数在实际位置，且告知实际位置
+    "shift_unknown",  # 3 未知位置偏移：读数按**名义槽位**编码，不告知实际位置
+    "loss_known",     # 4 已知读数缺失：exposed_mask=0
+    "loss_unknown",   # 5 未知失效：exposed_mask=1，读数是填充值（fill_leak）
+    "noise",          # 6 随机噪声（全槽受损，仍可用）
+    "drift",          # 7 增益/偏置漂移（全槽受损，仍可用）
+    "stuck",          # 8 卡死/饱和（部分槽信息量为 0）
+    "multi_fail",     # 9 多区独立或空间相关失效
 )
 
-CANON = {
-    "shift_known": "已知位置偏移：暴露 actual_layout，读数来自 actual",
-    "shift_unknown": "未知位置偏移：**不**暴露 actual，模型按 nominal 解读",
-    "loss_known": "已知失效：exposed_mask=0（模型知道这一槽没读数）",
-    "loss_unknown": "未知失效：exposed_mask=1，读数被填充；填充值本身是线索（fill_leak=True）",
-    "stuck": "卡死/饱和：读数被钳到常数，模型不知道是故障",
-    "drift": "增益/偏置漂移：v' = g·v + b，幅值为数字模拟，无硬件标定",
+# 每个条件的"损伤类型"，供统计侧分组；与 status 不是一回事
+DAMAGE_KIND = {
+    "normal": "none", "shift_known": "position", "shift_unknown": "position",
+    "loss_known": "missing", "loss_unknown": "missing", "noise": "additive",
+    "drift": "affine", "stuck": "dead", "multi_fail": "missing",
 }
 
+CANON = {
+    "normal": "无扰动",
+    "shift_known": "读数取自 actual 区，摆在 actual 像素；**告知** exposed_positions",
+    "shift_unknown": "读数取自 actual 区，摆在 **nominal** 像素；**不告知**任何位置",
+    "loss_known": "该槽 exposed_mask=0（模型知道这一槽没有读数）",
+    "loss_unknown": "该槽 exposed_mask=1、读数为填充值；fill_leak=True（填充是线索）",
+    "noise": "读数加高斯噪声；损伤类型 additive；仍可读",
+    "drift": "读数 v' = g·v + b；数字模拟，无硬件标定",
+    "stuck": "该槽读数被钳为常数或饱和；信息量 0，但掩码仍为 1",
+    "multi_fail": "多槽失效；expose 控制是否告知（默认不告知）",
+}
 
-def _region_mask(r):
+SLOT_OK, SLOT_OOB, SLOT_LOST = "ok", "oob", "lost"
+SLOT_STUCK, SLOT_SAT = "stuck", "saturated"
+
+
+def region_mask(r):
     m = np.zeros((R, C), bool)
     i, j = divmod(int(r), NC)
     m[i * RH:(i + 1) * RH, j * CW:(j + 1) * CW] = True
     return m
 
 
-_RM = [_region_mask(r) for r in range(NRG)]
+_RM = [region_mask(r) for r in range(NRG)]
 
 
 def shifted(regs, dr, dc):
-    """物理平移：越界区**丢弃**（返回存活列表）。"""
+    """物理平移：越界区返回 (-1)，**不**静默丢弃（位置由调用方保留）。"""
     out = []
     for r in regs:
         i, j = divmod(int(r), NC)
         i2, j2 = i + int(dr), j + int(dc)
-        if 0 <= i2 < NR and 0 <= j2 < NC:
-            out.append(i2 * NC + j2)
+        out.append(i2 * NC + j2 if (0 <= i2 < NR and 0 <= j2 < NC) else -1)
     return out
 
 
 class Observation:
-    def __init__(self, cond, nominal_layout, actual_layout, values, availability,
-                 exposed_mask, failure_state, fill_leak, fill_value, meta):
-        self.cond = cond
-        self.nominal_layout = [int(x) for x in nominal_layout]
-        self.actual_layout = [int(x) for x in actual_layout]
-        self.values = np.asarray(values, np.float32)          # (192,84)
-        self.availability = np.asarray(availability, bool)     # (192,84)
-        self.exposed_mask = np.asarray(exposed_mask, np.float32)  # (192,84)
-        self.failure_state = list(failure_state)
-        self.fill_leak = bool(fill_leak)
-        self.fill_value = float(fill_value)
-        self.meta = dict(meta)
-        uniq = sorted(set(self.actual_layout))
-        avail = set()
-        for r, st in zip(self.actual_layout, self.failure_state):
-            if st in ("ok",):
-                avail.add(r)
-        self.nominal_budget = len(self.nominal_layout)
-        # 有效读数 = "实际布局中仍有可用读数"的**唯一区域**数（不是像素数）
-        self.effective_budget = int(sum(
-            1 for r in uniq if self.availability[_RM[r]].any()))
-        self.n_unique_actual = len(uniq)
-        self.n_collisions = len(self.actual_layout) - self.n_unique_actual
-        self.n_out_of_bounds = sum(1 for s in self.failure_state if s == "out_of_bounds")
-        self.n_lost = sum(1 for s in self.failure_state if str(s).startswith("lost"))
-        self.n_stuck = sum(1 for s in self.failure_state if s == "stuck")
+    """一次测量的完整状态。所有数组按**槽**对齐，长度恒为 k。"""
 
-    def build_input(self, x0, with_mask=True):
-        """2 通道输入：(读数, 暴露掩码)。未覆盖/不可读位置填 x0。"""
-        v = self.values.copy()
-        covered = np.zeros((R, C), bool)
-        for r in self.actual_layout:
-            covered |= _RM[int(r)]
-        v = np.where(covered, v, float(x0))
-        return np.stack([v, self.exposed_mask if with_mask else np.ones_like(v)], 0)
+    def __init__(self, cond, slot_nominal, slot_actual, slot_status, readings,
+                 values, mask, availability, exposed_positions, exposed_budget,
+                 fill_value, fill_leak, meta, slot_placement=None):
+        self.cond = str(cond)
+        k = len(slot_nominal)
+        self.slot_nominal = [int(x) for x in slot_nominal]
+        self.slot_actual = [int(x) for x in slot_actual]
+        self.slot_status = list(slot_status)
+        assert len(self.slot_actual) == k and len(self.slot_status) == k
+        # 逐槽"读数被摆在哪" —— 测量必须按这里取数，不能猜
+        self.slot_placement = ([int(x) for x in slot_placement]
+                               if slot_placement is not None else list(self.slot_nominal))
+        self.readings = list(readings)              # list[(RH,CW)|None]
+        self.values = np.asarray(values, np.float32)      # (R,C) 模型可见数值场
+        self.mask = np.asarray(mask, np.float32)          # (R,C) 模型可见掩码
+        self.availability = np.asarray(availability, bool)  # (R,C) 物理真值
+        self.exposed_positions = exposed_positions        # list[int] | None
+        self.exposed_budget = int(exposed_budget)
+        self.fill_value = float(fill_value)
+        self.fill_leak = bool(fill_leak)
+        self.meta = dict(meta)
+        self.damage = DAMAGE_KIND.get(self.cond, "unknown")
+
+    # ---------------------------------------------------------------- 四本账
+    @property
+    def nominal_budget(self):
+        return len(self.slot_nominal)
+
+    @property
+    def n_out_of_bounds(self):
+        return sum(1 for s in self.slot_status if s == SLOT_OOB)
+
+    @property
+    def n_lost(self):
+        return sum(1 for s in self.slot_status if s == SLOT_LOST)
+
+    @property
+    def n_stuck(self):
+        return sum(1 for s in self.slot_status if s in (SLOT_STUCK, SLOT_SAT))
+
+    @property
+    def n_damaged(self):
+        """有读数但被系统性破坏（噪声/漂移/卡死/饱和）。"""
+        return sum(1 for i, s in enumerate(self.slot_status)
+                   if s in (SLOT_STUCK, SLOT_SAT)) + int(self.meta.get("n_global_damaged", 0))
+
+    @property
+    def n_live(self):
+        """读到了且未被判定为死槽的槽数。"""
+        return sum(1 for i, s in enumerate(self.slot_status)
+                   if s not in (SLOT_OOB, SLOT_LOST))
+
+    @property
+    def n_unique_actual(self):
+        return len({a for a, s in zip(self.slot_actual, self.slot_status)
+                    if a >= 0 and s not in (SLOT_OOB, SLOT_LOST)})
+
+    @property
+    def n_collisions(self):
+        """两个槽读到同一实际区域（只有逐区不同位移才会发生）。"""
+        seen = [a for a, s in zip(self.slot_actual, self.slot_status)
+                if a >= 0 and s not in (SLOT_OOB, SLOT_LOST)]
+        return len(seen) - len(set(seen))
+
+    @property
+    def true_budget(self):
+        """真值侧有效读出（唯一区域且非死槽）。**只用于分析**。"""
+        return self.n_unique_actual
+
+    @property
+    def info_units(self):
+        """有效信息单位：状态为 ok 且**实际区域唯一**的槽数（重复读取不增信息）。"""
+        seen = {a for a, s in zip(self.slot_actual, self.slot_status)
+                if s == SLOT_OK and a >= 0}
+        return len(seen)
 
     def summary(self):
-        return {"cond": self.cond, "nominal_budget": self.nominal_budget,
-                "effective_budget": self.effective_budget,
-                "n_unique_actual": self.n_unique_actual,
-                "n_collisions": self.n_collisions,
-                "n_out_of_bounds": self.n_out_of_bounds,
-                "fill_leak": self.fill_leak, "meta": self.meta}
+        return {
+            "cond": self.cond, "damage": self.damage,
+            "nominal_budget": self.nominal_budget,
+            "exposed_budget": self.exposed_budget,
+            "true_budget": self.true_budget,
+            "info_units": self.info_units,
+            "n_live": self.n_live, "n_damaged": self.n_damaged,
+            "n_oob": self.n_out_of_bounds, "n_lost": self.n_lost,
+            "n_stuck": self.n_stuck, "n_collisions": self.n_collisions,
+            "exposes_position": self.exposed_positions is not None,
+            "slot_placement": self.slot_placement,
+            "fill_leak": self.fill_leak, "meta": self.meta,
+        }
+
+    def legal(self):
+        """解码器**唯一**合法输入。所有解码器都必须消费它。"""
+        return {"field": np.stack([self.values, self.mask], 0).astype(np.float32),
+                "mask": self.mask.copy(),
+                "positions": (None if self.exposed_positions is None
+                              else list(self.exposed_positions)),
+                "budget": int(self.exposed_budget),
+                "cond": self.cond, "damage": self.damage}
 
 
 def make(xn, layout, cond="normal", x0=0.0, rng=None, **kw):
-    """按条件构造一次观测。`xn` 是 (192,84) 的标准化读数场。"""
+    """按条件构造一次观测。`xn` 是 (R,C) 的标准化读数场（归一化单位）。
+
+    关键不变量：`shift_known` 与 `shift_unknown` 的 `readings` **逐位相同**。
+    """
     if cond not in CONDITIONS:
         raise ValueError("unknown cond %r; expected one of %r" % (cond, CONDITIONS))
     rng = rng if rng is not None else np.random.RandomState(0)
+    xn = np.asarray(xn, np.float32)
     lay = [int(r) for r in layout]
     if len(set(lay)) != len(lay):
-        raise ValueError("layout has duplicate regions")
-    xn = np.asarray(xn, np.float32)
-    values = x0 + np.zeros((R, C), np.float32)
-    avail = np.zeros((R, C), bool)
-    exposed = np.zeros((R, C), np.float32)
-    actual, state, meta = list(lay), ["ok"] * len(lay), {}
+        raise ValueError("layout has duplicate regions: %r" % (lay,))
+    k = len(lay)
 
-    def read(lst, mask_flat=1.0):
-        nonlocal values, avail, exposed
-        for r in lst:
-            values[_RM[r]] = xn[_RM[r]]
-            avail[_RM[r]] = True
-            exposed[_RM[r]] = mask_flat
+    slot_nominal = list(lay)
+    slot_actual = list(lay)
+    slot_status = [SLOT_OK] * k
+    readings = [None] * k
+    values = np.full((R, C), float(x0), np.float32)
+    mask = np.zeros((R, C), np.float32)
+    avail = np.zeros((R, C), bool)
+    exposed_positions = list(lay)      # normal 下位置本来就知道
+    exposed_budget = k
+    fill_leak = False
+    placement = list(lay)
+    meta = {}
+
+    def grab(r):
+        return np.array(xn[_RM[r]], np.float32)     # (RH,CW) 拷贝
+
+    def put_nominal(i, blk):
+        values[_RM[slot_nominal[i]]] = blk
+        avail[_RM[slot_nominal[i]]] = True
+        mask[_RM[slot_nominal[i]]] = 1.0
+
+    def put_actual(i, blk):
+        values[_RM[slot_actual[i]]] = blk
+        avail[_RM[slot_actual[i]]] = True
+        mask[_RM[slot_actual[i]]] = 1.0
 
     if cond == "normal":
-        read(actual)
-        fill_leak = False
+        for i in range(k):
+            readings[i] = grab(lay[i])
+            put_nominal(i, readings[i])
+
     elif cond in ("shift_known", "shift_unknown"):
-        dr, dc = int(kw.get("dr", 0)), int(kw.get("dc", 0))
-        pairs, oob = [], []
-        for r in lay:
-            i, j = divmod(int(r), NC)
-            i2, j2 = i + dr, j + dc
-            if 0 <= i2 < NR and 0 <= j2 < NC:
-                pairs.append((r, i2 * NC + j2))
-            else:
-                oob.append(r)
-        actual = [a for _r, a in pairs]
-        ok = {r for r, _a in pairs}
-        state = ["out_of_bounds" if r in oob else "ok" for r in lay]
-        read(actual)
-        meta = {"dr": dr, "dc": dc, "n_out_of_bounds": len(oob),
-                "exposes_actual_position": cond == "shift_known"}
-        if cond == "shift_unknown":
-            # 未知位置：数值来自 actual，但**不**告知模型位置。
-            exposed[:] = 0.0
-            read(actual, 1.0)
-        fill_leak = False
+        dr, dc = int(kw.get("dr", 1)), int(kw.get("dc", 0))
+        jit = kw.get("jitter")          # [(dr_i, dc_i), ...] 逐槽位移 ⇒ 可产生碰撞
+        if jit is not None:
+            slot_actual = shifted(lay, dr, dc)
+            for i, (di, dj) in enumerate(jit):
+                if i < k:
+                    ii, jj = divmod(int(lay[i]), NC)
+                    a, b = ii + int(di), jj + int(dj)
+                    slot_actual[i] = a * NC + b if (0 <= a < NR and 0 <= b < NC) else -1
+        else:
+            slot_actual = shifted(lay, dr, dc)
+        for i in range(k):
+            a = slot_actual[i]
+            if a < 0:
+                slot_status[i] = SLOT_OOB
+                continue
+            readings[i] = grab(a)               # ← 两种条件读的是同一批值
+        placement = list(slot_nominal)
+        if cond == "shift_known":
+            for i in range(k):
+                if slot_status[i] == SLOT_OK:
+                    put_actual(i, readings[i])
+                    placement[i] = slot_actual[i]
+            exposed_positions = [a for a, s in zip(slot_actual, slot_status)
+                                 if s == SLOT_OK]
+        else:
+            # 关键修复：读数摆在**名义**槽位，实际位置完全不出现
+            for i in range(k):
+                if slot_status[i] == SLOT_OK:
+                    put_nominal(i, readings[i])
+            exposed_positions = None
+        exposed_budget = sum(1 for s in slot_status if s == SLOT_OK)
+        meta = {"dr": dr, "dc": dc, "n_oob": sum(1 for s in slot_status if s == SLOT_OOB)}
+
     elif cond in ("loss_known", "loss_unknown"):
-        drop = [int(x) for x in (kw.get("drop") or [lay[0]])]
-        actual = [r for r in lay if r not in drop]
-        state = [("lost_known" if cond == "loss_known" else "lost_unknown")
-                 if r in drop else "ok" for r in lay]
-        read(actual, 1.0)
-        for r in drop:
-            # 读数被填充值替换；known 时掩码=0，unknown 时掩码=1
-            values[_RM[r]] = x0
-            avail[_RM[r]] = False
-            exposed[_RM[r]] = 0.0 if cond == "loss_known" else 1.0
-        fill_leak = cond == "loss_unknown"
-        meta = {"drop": drop, "fill_value": x0,
-                "note": ("填充值本身可提示失效，属数字模拟的已知局限"
+        drop = sorted(int(x) for x in (kw.get("drop") or [lay[0]]))
+        for i in range(k):
+            if slot_nominal[i] in drop:
+                slot_status[i] = SLOT_LOST
+            else:
+                readings[i] = grab(slot_nominal[i])
+                put_nominal(i, readings[i])
+        for i in range(k):
+            if slot_status[i] == SLOT_LOST:
+                r = slot_nominal[i]
+                values[_RM[r]] = float(x0)
+                avail[_RM[r]] = False
+                mask[_RM[r]] = 0.0 if cond == "loss_known" else 1.0
+        exposed_positions = None                 # 未知失效下位置信息不作特权给予
+        exposed_budget = (k - len(drop)) if cond == "loss_known" else k
+        fill_leak = (cond == "loss_unknown")
+        meta = {"drop": drop, "fill_value": float(x0),
+                "note": ("填充值本身是失效线索，属数字模拟的已知局限"
                          if fill_leak else "掩码显式告知失效")}
+
     elif cond == "noise":
         sig = float(kw.get("sigma", 0.2))
-        read(actual)
-        for r in actual:
-            values[_RM[r]] = xn[_RM[r]] + rng.randn(int(_RM[r].sum())) * sig
-        fill_leak = False
-        meta = {"sigma": sig, "unit": "标准化读数场", "stage": "测量后、编码前"}
+        for i in range(k):
+            readings[i] = grab(lay[i])
+            put_nominal(i, readings[i])
+        for i in range(k):
+            values[_RM[slot_nominal[i]]] = (
+                readings[i] + rng.randn(*readings[i].shape).astype(np.float32) * sig)
+        meta = {"sigma": sig, "unit": "标准化读数场", "stage": "测量后、编码前",
+                "n_global_damaged": k}
+
     elif cond == "drift":
         g, b = float(kw.get("gain", 1.15)), float(kw.get("bias", 0.05))
-        read(actual)
-        for r in actual:
-            values[_RM[r]] = g * xn[_RM[r]] + b
-        fill_leak = False
-        meta = {"gain": g, "bias": b,
+        for i in range(k):
+            readings[i] = grab(lay[i])
+            put_nominal(i, readings[i])
+        for i in range(k):
+            values[_RM[slot_nominal[i]]] = g * readings[i] + b
+        meta = {"gain": g, "bias": b, "n_global_damaged": k,
                 "note": "数字模拟工况，无真实硬件标定依据"}
+
     elif cond == "stuck":
         val = float(kw.get("stuck_value", 1.0))
         sat = bool(kw.get("saturate", False))
-        read(actual)
-        victim = kw.get("stuck_regions")
-        victims = [int(v) for v in victim] if victim is not None else [actual[len(actual) // 2]]
-        for r in victims:
+        for i in range(k):
+            readings[i] = grab(lay[i])
+            put_nominal(i, readings[i])
+        victim_regions = kw.get("stuck_regions")
+        victims = ([int(v) for v in victim_regions] if victim_regions is not None
+                   else [lay[len(lay) // 2]])
+        for i in range(k):
+            if slot_nominal[i] not in victims:
+                continue
             if sat:
-                values[_RM[r]] = np.minimum(xn[_RM[r]], val)
-                meta = {"mode": "saturate_at", "value": val}
+                values[_RM[slot_nominal[i]]] = np.minimum(readings[i], val)
+                slot_status[i] = SLOT_SAT
             else:
-                values[_RM[r]] = val
-                meta = {"mode": "constant", "value": val}
-        fill_leak = False
-        meta["stuck_regions"] = victims
-        meta["note"] = "模型不知道这些槽位已卡死"
-        state = ["stuck" if r in victims else "ok" for r in lay]
+                values[_RM[slot_nominal[i]]] = val
+                slot_status[i] = SLOT_STUCK
+        meta = {"mode": "saturate_at" if sat else "constant", "value": val,
+                "stuck_regions": victims, "note": "模型不知道这些槽已卡死"}
+
     else:  # multi_fail
-        n_fail = int(kw.get("n_fail", max(1, len(lay) // 3)))
-        mode = kw.get("mode", "independent")   # independent | correlated
+        n_fail = int(kw.get("n_fail", max(1, k // 3)))
+        mode = kw.get("mode", "independent")
+        expose = float(kw.get("expose", 0.0))
+        for i in range(k):
+            readings[i] = grab(lay[i])
+            put_nominal(i, readings[i])
         if mode == "correlated":
-            # 相关失效：按行相邻整段失效
-            order = sorted(actual, key=lambda r: (r // NC, r % NC))
-            victims = order[:n_fail]
+            order = sorted(range(k), key=lambda i: (slot_nominal[i] // NC, slot_nominal[i] % NC))
+            vic = set(order[:n_fail])
         else:
-            victims = sorted(rng.choice(actual, size=min(n_fail, len(actual)), replace=False).tolist())
-        read(actual, 1.0)
-        for r in victims:
-            values[_RM[r]] = x0
+            vic = set(rng.choice(k, size=min(n_fail, k), replace=False).tolist())
+        for i in sorted(vic):
+            slot_status[i] = SLOT_LOST
+            r = slot_nominal[i]
+            values[_RM[r]] = float(x0)
             avail[_RM[r]] = False
-            exposed[_RM[r]] = float(kw.get("expose", 0.0))
-        state = ["lost" if r in victims else "ok" for r in lay]
-        fill_leak = float(kw.get("expose", 0.0)) == 1.0
-        meta = {"mode": mode, "victims": victims, "expose": float(kw.get("expose", 0.0))}
+            mask[_RM[r]] = expose
+        exposed_positions = None if expose == 0.0 else list(lay)
+        exposed_budget = (k - len(vic)) if expose == 0.0 else k
+        fill_leak = expose == 1.0
+        meta = {"mode": mode, "victims": sorted(int(slot_nominal[i]) for i in vic),
+                "expose": expose}
 
-    return Observation(cond, lay, actual, values, avail, exposed, state, fill_leak, x0, meta)
+    return Observation(cond, slot_nominal, slot_actual, slot_status, readings,
+                       values, mask, avail, exposed_positions, exposed_budget,
+                       x0, fill_leak, meta, slot_placement=placement)
 
 
-# ------------------------------------------------------------ 隔离与一致性检验
-def information_isolation(model_fn, xn, layout, cond, hidden, x0=0.0, **kw):
-    """改变"模型不可访问"区域的原始压力，输入与预测必须不变。
+# ------------------------------------------------------------ 不变量与检验
+def shift_readings_identical(xn, layout, x0=0.0, dr=1, dc=0):
+    """`shift_known` 与 `shift_unknown` 的读数必须逐位相同。"""
+    a = make(xn, layout, "shift_known", x0=x0, dr=dr, dc=dc)
+    b = make(xn, layout, "shift_unknown", x0=x0, dr=dr, dc=dc)
+    same = all((ra is None and rb is None) or
+               (ra is not None and rb is not None and np.array_equal(ra, rb))
+               for ra, rb in zip(a.readings, b.readings))
+    only_meta = (a.exposed_positions != b.exposed_positions)
+    return {"readings_identical": bool(same),
+            "metadata_differs": bool(only_meta),
+            "known_positions": a.exposed_positions,
+            "unknown_positions": b.exposed_positions,
+            "same_counts": (a.nominal_budget == b.nominal_budget and
+                            a.exposed_budget == b.exposed_budget and
+                            a.info_units == b.info_units),
+            "ok": bool(same and only_meta)}
 
-    model_fn: (2,192,84) -> ndarray（确定性预测）。`hidden` = 允许改写的区域 id。
+
+def information_isolation(model_fn, xn, layout, cond, hidden, x0=0.0, seed=17, **kw):
+    """改变模型不可访问区域的原始压力，输入与预测必须**逐位**不变。
+
+    修复 R77-A 的随机数污染：两次构造都用**同一个种子**新建 rng，
+    使噪声/漂移/卡死的实现完全一致，差异只来自被改写的隐藏区。
     """
-    rng = np.random.RandomState(7)
-    obs = make(xn, layout, cond, x0=x0, rng=rng, **kw)
-    inp1 = obs.build_input(x0)
-    y1 = np.asarray(model_fn(inp1))
+    obs1 = make(xn, layout, cond, x0=x0, rng=np.random.RandomState(seed), **kw)
+    i1 = obs1.legal()["field"]
+    y1 = np.asarray(model_fn(obs1.legal()))
     xn2 = xn.copy()
+    prng = np.random.RandomState(seed + 991)      # 隐藏区伪压力，只用于构造反事实
     for r in hidden:
-        # 不可访问区：整区改成随机伪压力（不影响任何被读取区域）
-        xn2[_RM[int(r)]] = rng.uniform(-1, 1, int(_RM[int(r)].sum()))
-    obs2 = make(xn2, layout, cond, x0=x0, rng=rng, **kw)
-    inp2 = obs2.build_input(x0)
-    y2 = np.asarray(model_fn(inp2))
+        m = _RM[int(r)]
+        xn2[m] = prng.uniform(-1, 1, int(m.sum())).astype(np.float32)
+    obs2 = make(xn2, layout, cond, x0=x0, rng=np.random.RandomState(seed), **kw)
+    i2 = obs2.legal()["field"]
+    y2 = np.asarray(model_fn(obs2.legal()))
     return {"cond": cond, "hidden": [int(x) for x in hidden],
-            "input_max_abs_diff": float(np.abs(inp1 - inp2).max()),
+            "input_max_abs_diff": float(np.abs(i1 - i2).max()),
             "pred_max_abs_diff": float(np.abs(y1 - y2).max()),
-            "ok": bool(np.array_equal(inp1, inp2) and np.array_equal(y1, y2))}
+            "ok": bool(np.array_equal(i1, i2) and np.array_equal(y1, y2))}
 
 
-def decoder_parity(decoders, xn, layout, cond, x0=0.0, **kw):
-    """不同解码器拿到的**合法信息**必须一致（同一个 Observation）。"""
-    rng = np.random.RandomState(11)
-    obs = make(xn, layout, cond, x0=x0, rng=rng, **kw)
+def decoder_parity(decoders, obs):
+    """所有解码器必须拿到**同一个**合法观测对象（逐字段比较）。"""
     rows = {}
     for name, fn in decoders.items():
-        seen = fn(obs)
-        rows[name] = seen
+        o = fn(obs.legal())
+        rows[name] = {"budget": int(o["budget"]),
+                      "positions": (None if o["positions"] is None else list(o["positions"])),
+                      "field_sha": _sha(o["field"]), "cond": o["cond"]}
     keys = list(rows)
     same = all(rows[k] == rows[keys[0]] for k in keys[1:]) if keys else True
-    return {"cond": cond, "decoders": rows, "identical": bool(same),
-            "note": "比较的是 Observation 描述的信息面，不是模型内部张量"}
+    return {"decoders": rows, "identical": bool(same)}
+
+
+def _sha(a):
+    import hashlib
+    return hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest()[:16]
 
 
 def canonical_contract():
-    return {"conditions": list(CONDITIONS), "notes": dict(CANON),
-            "fields": ["nominal_layout", "actual_layout", "observed_values",
-                       "availability", "exposed_mask", "nominal_budget",
-                       "effective_budget", "failure_state", "fill_leak"],
-            "rules": [
-                "unknown 条件不得通过 mask/预算/辅助特征告知故障位置",
-                "shift_unknown 不得默认把 actual_layout 作为模型输入",
-                "nominal_budget 与 effective_budget 必须分别报告",
-                "越界丢区、碰撞重复读取必须计数（n_out_of_bounds / n_collisions）",
-                "标量读数数≠传感器数≠硬件通道≠能耗",
-            ]}
+    return {
+        "version": "r77-contract-v2",
+        "conditions": list(CONDITIONS),
+        "damage_kind": dict(DAMAGE_KIND),
+        "notes": dict(CANON),
+        "slot_fields": ["slot_nominal", "slot_actual", "slot_status", "readings", "info_units"],
+        "budget_fields": ["nominal_budget", "exposed_budget", "true_budget", "info_units"],
+        "rules": [
+            "shift_unknown 的读数按名义槽位编码，exposed_positions 必须为 None",
+            "shift_known/unknown 的 readings 逐位相同，只允许元数据不同",
+            "未知失效（loss_unknown）exposed_budget 不得等于 true_budget 之外的特权信息",
+            "槽数组永不压缩：越界/失效只改 slot_status，不改长度",
+            "卡死/饱和计入 n_damaged，info_units 不计入",
+            "所有解码器消费 legal_observation(obs) 的同一对象",
+            "标量读数数 != 传感器数 != 硬件通道 != 能耗",
+        ],
+    }
 
 
 if __name__ == "__main__":
@@ -303,15 +469,22 @@ if __name__ == "__main__":
     ds = L.Data()
     xn = ds.xn[0]
     lay = [38, 40, 9, 21]
+    x0 = float((0 - ds.mu) / ds.sd)
     rows = []
     for c in CONDITIONS:
-        obs = make(xn, lay, c, x0=float((0 - ds.mu) / ds.sd), rng=np.random.RandomState(3))
-        rows.append(obs.summary())
-        print("%-14s nom=%d eff=%d uniq=%d coll=%d oob=%d fill_leak=%s"
-              % (c, obs.nominal_budget, obs.effective_budget, obs.n_unique_actual,
-                 obs.n_collisions, obs.n_out_of_bounds, obs.fill_leak))
+        obs = make(xn, lay, c, x0=x0, rng=np.random.RandomState(3),
+                   dr=1, dc=0, drop=[lay[0]], n_fail=1)
+        s = obs.summary()
+        rows.append(s)
+        print("%-14s nom=%d exp=%d true=%d info=%d oob=%d lost=%d stuck=%d coll=%d pos=%s"
+              % (c, s["nominal_budget"], s["exposed_budget"], s["true_budget"],
+                 s["info_units"], s["n_oob"], s["n_lost"], s["n_stuck"],
+                 s["n_collisions"], s["exposes_position"]))
+    inv = shift_readings_identical(xn, lay, x0=x0, dr=1, dc=0)
+    print("shift invariant:", inv["ok"], "| readings identical:", inv["readings_identical"])
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "r62_out", "R77CONTRACT.json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"canon": canonical_contract(), "examples": rows},
-                  f, ensure_ascii=False, indent=1)
+        json.dump({"canon": canonical_contract(), "examples": rows,
+                   "shift_invariant": inv}, f, ensure_ascii=False, indent=1)
     print("wrote", out)

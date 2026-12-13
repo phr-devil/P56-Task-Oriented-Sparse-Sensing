@@ -46,3 +46,25 @@ python tools/plot_paper.py --out paper_figures
 建议 5 个主图组：研究系统/严格嵌套协议（根据 ALGORITHM_MASTER §1–3 与代码绘制示意）、任务预算与选点 G0/G1/F9、两级不可辨识 C1/C2 的数学示意（MASTER §2–3 与 T02/T03 JSON）、解码器反证 F1/F2/F7、选择方法与限制 F3/F4/F5/F6/F8。理论图必须标注 mathematical construction / synthetic，而非实验。流程图不编造硬件照片或实验设备；可在 caption 中给出处。图组只是建议，不固定期刊格式。
 
 所有数据的证据索引见 PAPER_GUIDE.md；原始工件优先于不一致的人工摘要，冻结文件不修改。
+
+---
+
+## R77-B 增补（2026-12-13，commit 见交付记录）
+
+本节由 R77-B 追加，不覆盖以上任何冻结内容。**唯一权威结果文档：`R77B_RESULTS.md`**。
+
+- 统一基础：`_evidence/r77_contract.py`（观测契约 v2）、`r77_measure.py`（五算子公平成本）、
+  `r77_train.py`（正式训练 + 严格内层 α）、`r77_c3.py`（欧氏/平方双口径）、`r77_fig.py`（FIGDATA77 入口）。
+- 拓扑受控（5 折 × 2 种子 / I1 为 seed 0）：`A1−L1 = +0.029 px (Holm p=0.176，NS)`、
+  `A1−I1 = +0.249 px (Holm p=2.2e-16，有链更差)`、`L1−L0 = +0.129 px (全局归一化泄漏仅值 0.13 px)`。
+- 多粒度：同 k 下 `sub2x2` 最优、`point` 最差；同 12 标量预算下
+  `region_mean(12区)=15.99 < sub2x2(3区)=16.54 < region_stats(4区)=17.12 ≪ point(12点)=18.21`，
+  `full` 在 B=12 不可行。
+- 解码器：MLP 在 18/19 个格子优于同信息岭回归；`full+ridge` 是伪强对照（比零信息基线还差 0.17–0.78 px）。
+- 扰动：损伤排序**不是数据属性**——k=8 下同一批读数，1 区位移对 JAPI 是 +0.31 px、
+  对 MLP 是 +18.09 px；R72 的"缺测 vs 位移"排序在 k / 位置知识 / 解码器上都会翻转。
+- C3：欧氏恒等式残差 ≤7e-16、上界 35/35 成立但松 2.4–11 倍；上下文项恒为负且随 k 增大（k=12 达 −0.45）；
+  C3.3 的单调/次模/凹性在真实模型上大面积不成立，**尖锐区间界不可用**。
+- 证据文件：`_evidence/r62_out/R77B_TOPO.json` / `R77B_DECODERS.json` / `R77B_PERT.json` /
+  `R77B_C3.json` / `R77B_GRAN_TRANSFER.json` / `R77B_STATS.json`；图数据 `_release/FIGDATA77.json`
+  （`FIGDATA72.json` 逐位未动）。

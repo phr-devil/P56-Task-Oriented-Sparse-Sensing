@@ -153,7 +153,8 @@ class JAPIDecoder(BaseDecoder):
         self.prior = prior
         self.net = None
         self.pretrained = bool(ckpt)
-        self.trainable = False          # 本轮不训练（R77-B 才训练）
+        self.trainable = False          # 本包装器不训练；训练走 r77_train.train_japi
+        self.fitted = False             # 只有加载了真实权重才算可预测
         self.name = "japi_" + self.topo
 
     def _build(self):
@@ -171,13 +172,22 @@ class JAPIDecoder(BaseDecoder):
 
     def fit(self, X, Y, V):        # noqa: N803
         self._build()
+        self.fitted = bool(self.pretrained)
         return self
 
-    def predict(self, X, rr=None):
-        """X: (n,2,192,84) 场；rr: (n,72) 读出指示（缺省从通道 1 推）。"""
+    def predict(self, X, rr=None, allow_untrained=False):
+        """X: (n,2,192,84) 场；rr: (n,72) 读出指示（缺省从通道 1 推）。
+
+        **铁律**：`ckpt=None` 且未训练时，网络是随机初始化的，
+        其输出不得作为算法结果。默认直接拒绝（`allow_untrained=True` 仅供结构测试）。
+        """
         import torch
         if self.net is None:
             self._build()
+        if not self.fitted and not allow_untrained:
+            raise RuntimeError(
+                "%s 没有加载任何权重也没有训练：`ckpt=None` 的随机初始化模型"
+                "不得用于报性能。要训练请用 r77_train.train_japi。" % self.name)
         X = np.asarray(X, np.float32)
         if rr is None:
             # 通道 1 是掩码：按区域取均值即得 0/1 指示
@@ -210,15 +220,17 @@ def make_decoder(kind, **kw):
 
 
 def field_input(X, meta, x0=0.0, keep_mask=True):
-    """把测量读数转成 JAPI 需要的 2 通道场（值 + 掩码）。
+    """把测量读数**无损**转成场模型输入 (n, c+1, R, C)。
 
-    使用 r77_measure.to_field：区域内常数 ⇒ 高分辨率信息不可回收。
+    末通道是覆盖掩码；前 c 个通道是 `r77_measure.to_field` 的无损重编码
+    （region_stats 为 mean/max/std 三通道，sub2x2 为四象限四通道）。
+    区域内常数 ⇒ 高分辨率信息不可回收。
     """
     import r77_measure as M
-    F, cover = M.to_field(X, meta, fill=x0)
-    v = np.where(cover[None], F, x0)
-    m = np.broadcast_to(cover[None], v.shape).astype(np.float32)
-    return np.stack([v, m if keep_mask else np.ones_like(v)], 1).astype(np.float32)
+    F, mask = M.to_field(X, meta, fill=x0)
+    v = np.where(mask > 0, F, x0)
+    m = mask if keep_mask else np.ones_like(mask)
+    return np.concatenate([v, m], 1).astype(np.float32)
 
 
 def smoke_matrix():

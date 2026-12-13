@@ -62,13 +62,15 @@ def fold_prior(J, V, idx):
 
 
 def region_energy(P, idx):
-    """72 区平均（对数）能量，只用 idx 行；与 r55_sparse.region_energy 同口径。"""
-    rid = _region_id()
+    """72 区平均（对数）能量，只用 idx 行；与 r55_sparse.region_energy 同口径。
+
+    用 reshape 求均值（分区是 12×6 的整齐块），避免对 72 个区各扫一遍全场。
+    """
     x = _log(np.asarray(P)[idx])
-    e = np.zeros(NRG, np.float32)
-    for r in range(NRG):
-        e[r] = float(x[:, rid == r].mean())
-    return e
+    return x.reshape(len(x), 12, RH_, 6, CW_).mean((0, 2, 4)).reshape(-1).astype(np.float32)
+
+
+RH_, CW_ = 16, 14
 
 
 _RID = None

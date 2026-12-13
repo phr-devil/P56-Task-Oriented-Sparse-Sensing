@@ -45,6 +45,8 @@ def test_cost_accounting_is_explicit():
     c = MS.cost("region_mean", 4)
     assert c["n_regions"] == 4 and c["n_scalars"] == 4
     assert c["coverage_px"] == 4 * MS.AREA
+    # 四本账各自独立
+    assert c["nominal_cover_px"] == c["actual_support_px"] == 4 * MS.AREA
     assert "传感器" in c["note"]        # 明确不把标量数当硬件数
     assert MS.cost("sub2x2", 4)["n_scalars"] == 16
     assert MS.cost("full", 4)["n_scalars"] == 4 * MS.AREA
@@ -55,19 +57,58 @@ def test_plan_three_objectives_differ():
     cs = MS.plan("C-S", 12)
     ca = MS.plan("C-A", 4 * MS.AREA)
     assert all(cr[k]["k"] == 4 for k in cr)
+    # C-S：真预算约束（floor），不做 ceil 超预算
     assert cs["sub2x2"]["k"] == 3 and cs["region_stats"]["k"] == 4
+    assert cs["sub2x2"]["n_readouts"] == 12 <= 12
+    # full 每区需 224 个读数 ⇒ B=12 不可行，不得强行纳入等预算比较
+    assert cs["full"]["k"] == 0 and cs["full"]["feasible"] is False
+    # C-A：等面积分区下与 C-R 重合（region_mean），point 因 1 px/区而不可行
     assert ca["region_mean"]["k"] == 4
-    assert "caveat" in ca["point"]
+    assert ca["point"]["feasible"] is False and "caveat" in ca["point"]
+    assert "equivalent_to" in ca["region_mean"]
 
 
 def test_to_field_does_not_invent_detail(P):
     lay = [38, 40]
     X, meta = MS.measure(P[:1], lay, "region_mean")
-    F, cover = MS.to_field(X, meta, fill=0.0)
+    F, mask = MS.to_field(X, meta, fill=0.0)
+    assert F.shape == (1, 1, 192, 84) and mask.shape == F.shape
     ys, xs = MS.RSLICES[lay[0]]
-    blk = F[0, ys, xs]
+    blk = F[0, 0, ys, xs]
     assert np.allclose(blk, blk.flat[0])          # 区域内常数
     assert blk.flat[0] == pytest.approx(X[0, 0], abs=1e-5)
+
+
+def test_region_stats_field_is_lossless_multichannel(P):
+    """M1：region_stats 的场必须是 mean/max/std 三通道，不能只留均值。"""
+    lay = [38, 40]
+    X, meta = MS.measure(P, lay, "region_stats")
+    F, _m = MS.to_field(X, meta, fill=0.0)
+    assert F.shape[1] == 3
+    for i, r in enumerate(lay):
+        ys, xs = MS.RSLICES[r]
+        for ch in range(3):
+            assert F[:, ch, ys, xs].mean((1, 2)) == pytest.approx(X[:, 3 * i + ch], abs=1e-5)
+
+
+def test_point_support_is_one_pixel_not_whole_region():
+    """M2：单点的实际支持是 1 px/区，measure 与 cost 必须一致。"""
+    c = MS.cost("point", 4)
+    assert c["actual_support_px"] == 4
+    assert c["nominal_cover_px"] == 4 * MS.AREA      # 名义足迹仍是 4 个区
+    P = np.random.RandomState(0).rand(2, 192, 84).astype(np.float32)
+    X, meta = MS.measure(P, [38, 40, 9, 21], "point")
+    assert meta["actual_support_px"] == 4
+    assert meta["n_samples_total"] == 4
+    assert meta["n_readouts"] == 4
+
+
+def test_region_stats_readouts_are_derived_not_samples():
+    """M3：3 个输出特征来自 224 个底层采样，不能当成 3 次采样。"""
+    c = MS.cost("region_stats", 4)
+    assert c["n_readouts"] == 12 and c["n_derived_per_region"] == 3
+    assert c["n_samples_per_region"] == MS.AREA
+    assert c["n_samples_total"] == 4 * MS.AREA
 
 
 # ------------------------------------------------------------------ 契约
@@ -84,58 +125,81 @@ def test_known_vs_unknown_mask_semantics():
     kn = KC.make(xn, lay, "loss_known", x0=0.0, drop=[38])
     un = KC.make(xn, lay, "loss_unknown", x0=0.0, drop=[38])
     m = KC._RM[38]
-    assert kn.exposed_mask[m].max() == 0.0
-    assert un.exposed_mask[m].min() == 1.0
+    assert kn.mask[m].max() == 0.0            # 已知失效：掩码告诉模型
+    assert un.mask[m].min() == 1.0            # 未知失效：掩码不说
     assert kn.n_lost == 1 and un.n_lost == 1
-    assert kn.effective_budget == 3 and un.effective_budget == 3
+    # 未知失效 le 不得把真实有效预算透给模型
+    assert kn.exposed_budget == 3 and kn.true_budget == 3
+    assert un.exposed_budget == 4 and un.true_budget == 3
     assert not kn.fill_leak and un.fill_leak
+    assert un.exposed_positions is None
 
 
 def test_shift_counts_out_of_bounds():
     xn = np.zeros((192, 84), np.float32)
     obs = KC.make(xn, [0, 1, 2, 3], "shift_known", x0=0.0, dr=-1, dc=0)
     assert obs.n_out_of_bounds == 4
-    assert obs.effective_budget == 0
-    assert all(s == "out_of_bounds" for s in obs.failure_state)
+    assert obs.true_budget == 0 and obs.exposed_budget == 0
+    # 槽数组不压缩：仍是 4 个槽，只改状态
+    assert len(obs.slot_status) == 4
+    assert all(s == KC.SLOT_OOB for s in obs.slot_status)
+    assert obs.slot_actual == [-1, -1, -1, -1]
 
 
-def test_shift_collision_is_impossible_under_rigid_translation():
-    """刚体平移不会产生碰撞（所有区同步移动）——这是 R68 的隐含前提。
-
-    碰撞只在"逐区不同位移"时出现，故本测试显式记录该结论，
-    并单独验证 Observation 的计数逻辑。
-    """
+def test_rigid_shift_has_no_collision_but_per_region_shift_can():
+    """刚体平移不产生碰撞；逐区不同位移才会（R68 的隐含前提显式化）。"""
     xn = np.zeros((192, 84), np.float32)
     obs = KC.make(xn, [0, 6, 12, 18], "shift_known", x0=0.0, dr=1, dc=0)
     assert obs.n_collisions == 0
-    assert obs.n_unique_actual == len(obs.actual_layout)
-    # 直接构造重复实际区域，验证计数
-    o2 = KC.Observation("test", [0, 6], [6, 6], np.zeros((192, 84), np.float32),
-                        np.ones((192, 84), bool), np.zeros((192, 84), np.float32),
-                        ["ok", "ok"], False, 0.0, {})
-    assert o2.n_collisions == 1 and o2.n_unique_actual == 1
+    assert obs.n_unique_actual == 4
+    # 逐槽位移：把第 2 槽(区域 40)移到区域 38，与第 1 槽重合
+    o2 = KC.make(xn, [38, 40, 9, 21], "shift_known", x0=0.0,
+                 jitter=[(0, 0), (0, -2), (0, 0), (0, 0)])
+    assert o2.slot_actual[:2] == [38, 38]
+    assert o2.n_collisions == 1 and o2.n_unique_actual == 3
+    # 重复读取不增加有效信息量
+    assert o2.info_units == 3
 
 
-def test_build_input_shape_and_fill():
+def test_legal_observation_shape_and_fill():
     xn = np.ones((192, 84), np.float32)
     obs = KC.make(xn, [38], "normal", x0=-0.5)
-    inp = obs.build_input(x0=-0.5)
-    assert inp.shape == (2, 192, 84)
+    o = obs.legal()
+    assert o["field"].shape == (2, 192, 84)
     outside = ~KC._RM[38]
-    assert np.allclose(inp[0][outside], -0.5)
-    assert np.allclose(inp[1][KC._RM[38]], 1.0)
+    assert np.allclose(o["field"][0][outside], -0.5)
+    assert np.allclose(o["field"][1][KC._RM[38]], 1.0)
+    assert o["budget"] == 1 and o["positions"] == [38]
+
+
+def test_shift_known_and_unknown_share_readings():
+    """C1：已知/未知偏移必须用**同一批读数**，只差位置元数据。"""
+    rng = np.random.RandomState(0)
+    xn = rng.rand(192, 84).astype(np.float32)
+    lay = [38, 40, 9, 21]
+    r = KC.shift_readings_identical(xn, lay, x0=0.0, dr=1, dc=0)
+    assert r["ok"], r
+    assert r["readings_identical"] and r["metadata_differs"]
+    kn = KC.make(xn, lay, "shift_known", x0=0.0, dr=1, dc=0)
+    un = KC.make(xn, lay, "shift_unknown", x0=0.0, dr=1, dc=0)
+    assert kn.exposed_positions is not None
+    assert un.exposed_positions is None
+    # 关键：未知偏移的读数落在**名义**槽位，实际位置字段不进模型
+    assert un.slot_placement == un.slot_nominal
+    assert kn.slot_placement == kn.slot_actual
 
 
 def test_information_isolation_holds_for_hidden_regions():
+    """C4：反事实比较必须用同一随机数状态（噪声/漂移实现逐位相同）。"""
     xn = np.random.RandomState(0).rand(192, 84).astype(np.float32)
     lay = [38, 40, 9, 21]
     hidden = [r for r in range(72) if r not in lay]
-    obs = KC.make(xn, lay, "normal", x0=0.0)
-    base = obs.build_input(0.0)
-    r = KC.information_isolation(lambda x: x, xn, lay, "normal", hidden, x0=0.0)
-    assert r["ok"], r
-    assert r["input_max_abs_diff"] == 0.0
-    assert base.shape == (2, 192, 84)
+    f = lambda o: np.array([float(o["field"].sum()), float(o["budget"])])  # noqa: E731
+    for cond, kw in (("normal", {}), ("noise", {"sigma": 0.3}),
+                     ("drift", {}), ("stuck", {})):
+        r = KC.information_isolation(f, xn, lay, cond, hidden, x0=0.0, **kw)
+        assert r["ok"], (cond, r)
+        assert r["input_max_abs_diff"] == 0.0
 
 
 # ------------------------------------------------------------------ 统计

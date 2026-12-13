@@ -1,5 +1,6 @@
 {
  "canon": {
+  "version": "r77-contract-v2",
   "conditions": [
    "normal",
    "shift_known",
@@ -11,81 +12,149 @@
    "stuck",
    "multi_fail"
   ],
-  "notes": {
-   "shift_known": "已知位置偏移：暴露 actual_layout，读数来自 actual",
-   "shift_unknown": "未知位置偏移：**不**暴露 actual，模型按 nominal 解读",
-   "loss_known": "已知失效：exposed_mask=0（模型知道这一槽没读数）",
-   "loss_unknown": "未知失效：exposed_mask=1，读数被填充；填充值本身是线索（fill_leak=True）",
-   "stuck": "卡死/饱和：读数被钳到常数，模型不知道是故障",
-   "drift": "增益/偏置漂移：v' = g·v + b，幅值为数字模拟，无硬件标定"
+  "damage_kind": {
+   "normal": "none",
+   "shift_known": "position",
+   "shift_unknown": "position",
+   "loss_known": "missing",
+   "loss_unknown": "missing",
+   "noise": "additive",
+   "drift": "affine",
+   "stuck": "dead",
+   "multi_fail": "missing"
   },
-  "fields": [
-   "nominal_layout",
-   "actual_layout",
-   "observed_values",
-   "availability",
-   "exposed_mask",
+  "notes": {
+   "normal": "无扰动",
+   "shift_known": "读数取自 actual 区，摆在 actual 像素；**告知** exposed_positions",
+   "shift_unknown": "读数取自 actual 区，摆在 **nominal** 像素；**不告知**任何位置",
+   "loss_known": "该槽 exposed_mask=0（模型知道这一槽没有读数）",
+   "loss_unknown": "该槽 exposed_mask=1、读数为填充值；fill_leak=True（填充是线索）",
+   "noise": "读数加高斯噪声；损伤类型 additive；仍可读",
+   "drift": "读数 v' = g·v + b；数字模拟，无硬件标定",
+   "stuck": "该槽读数被钳为常数或饱和；信息量 0，但掩码仍为 1",
+   "multi_fail": "多槽失效；expose 控制是否告知（默认不告知）"
+  },
+  "slot_fields": [
+   "slot_nominal",
+   "slot_actual",
+   "slot_status",
+   "readings",
+   "info_units"
+  ],
+  "budget_fields": [
    "nominal_budget",
-   "effective_budget",
-   "failure_state",
-   "fill_leak"
+   "exposed_budget",
+   "true_budget",
+   "info_units"
   ],
   "rules": [
-   "unknown 条件不得通过 mask/预算/辅助特征告知故障位置",
-   "shift_unknown 不得默认把 actual_layout 作为模型输入",
-   "nominal_budget 与 effective_budget 必须分别报告",
-   "越界丢区、碰撞重复读取必须计数（n_out_of_bounds / n_collisions）",
-   "标量读数数≠传感器数≠硬件通道≠能耗"
+   "shift_unknown 的读数按名义槽位编码，exposed_positions 必须为 None",
+   "shift_known/unknown 的 readings 逐位相同，只允许元数据不同",
+   "未知失效（loss_unknown）exposed_budget 不得等于 true_budget 之外的特权信息",
+   "槽数组永不压缩：越界/失效只改 slot_status，不改长度",
+   "卡死/饱和计入 n_damaged，info_units 不计入",
+   "所有解码器消费 legal_observation(obs) 的同一对象",
+   "标量读数数 != 传感器数 != 硬件通道 != 能耗"
   ]
  },
  "examples": [
   {
    "cond": "normal",
+   "damage": "none",
    "nominal_budget": 4,
-   "effective_budget": 4,
-   "n_unique_actual": 4,
+   "exposed_budget": 4,
+   "true_budget": 4,
+   "info_units": 4,
+   "n_live": 4,
+   "n_damaged": 0,
+   "n_oob": 0,
+   "n_lost": 0,
+   "n_stuck": 0,
    "n_collisions": 0,
-   "n_out_of_bounds": 0,
+   "exposes_position": true,
+   "slot_placement": [
+    38,
+    40,
+    9,
+    21
+   ],
    "fill_leak": false,
    "meta": {}
   },
   {
    "cond": "shift_known",
+   "damage": "position",
    "nominal_budget": 4,
-   "effective_budget": 4,
-   "n_unique_actual": 4,
+   "exposed_budget": 4,
+   "true_budget": 4,
+   "info_units": 4,
+   "n_live": 4,
+   "n_damaged": 0,
+   "n_oob": 0,
+   "n_lost": 0,
+   "n_stuck": 0,
    "n_collisions": 0,
-   "n_out_of_bounds": 0,
+   "exposes_position": true,
+   "slot_placement": [
+    44,
+    46,
+    15,
+    27
+   ],
    "fill_leak": false,
    "meta": {
-    "dr": 0,
+    "dr": 1,
     "dc": 0,
-    "n_out_of_bounds": 0,
-    "exposes_actual_position": true
+    "n_oob": 0
    }
   },
   {
    "cond": "shift_unknown",
+   "damage": "position",
    "nominal_budget": 4,
-   "effective_budget": 4,
-   "n_unique_actual": 4,
+   "exposed_budget": 4,
+   "true_budget": 4,
+   "info_units": 4,
+   "n_live": 4,
+   "n_damaged": 0,
+   "n_oob": 0,
+   "n_lost": 0,
+   "n_stuck": 0,
    "n_collisions": 0,
-   "n_out_of_bounds": 0,
+   "exposes_position": false,
+   "slot_placement": [
+    38,
+    40,
+    9,
+    21
+   ],
    "fill_leak": false,
    "meta": {
-    "dr": 0,
+    "dr": 1,
     "dc": 0,
-    "n_out_of_bounds": 0,
-    "exposes_actual_position": false
+    "n_oob": 0
    }
   },
   {
    "cond": "loss_known",
+   "damage": "missing",
    "nominal_budget": 4,
-   "effective_budget": 3,
-   "n_unique_actual": 3,
+   "exposed_budget": 3,
+   "true_budget": 3,
+   "info_units": 3,
+   "n_live": 3,
+   "n_damaged": 0,
+   "n_oob": 0,
+   "n_lost": 1,
+   "n_stuck": 0,
    "n_collisions": 0,
-   "n_out_of_bounds": 0,
+   "exposes_position": false,
+   "slot_placement": [
+    38,
+    40,
+    9,
+    21
+   ],
    "fill_leak": false,
    "meta": {
     "drop": [
@@ -97,55 +166,109 @@
   },
   {
    "cond": "loss_unknown",
+   "damage": "missing",
    "nominal_budget": 4,
-   "effective_budget": 3,
-   "n_unique_actual": 3,
+   "exposed_budget": 4,
+   "true_budget": 3,
+   "info_units": 3,
+   "n_live": 3,
+   "n_damaged": 0,
+   "n_oob": 0,
+   "n_lost": 1,
+   "n_stuck": 0,
    "n_collisions": 0,
-   "n_out_of_bounds": 0,
+   "exposes_position": false,
+   "slot_placement": [
+    38,
+    40,
+    9,
+    21
+   ],
    "fill_leak": true,
    "meta": {
     "drop": [
      38
     ],
     "fill_value": -0.34108164597458684,
-    "note": "填充值本身可提示失效，属数字模拟的已知局限"
+    "note": "填充值本身是失效线索，属数字模拟的已知局限"
    }
   },
   {
    "cond": "noise",
+   "damage": "additive",
    "nominal_budget": 4,
-   "effective_budget": 4,
-   "n_unique_actual": 4,
+   "exposed_budget": 4,
+   "true_budget": 4,
+   "info_units": 4,
+   "n_live": 4,
+   "n_damaged": 4,
+   "n_oob": 0,
+   "n_lost": 0,
+   "n_stuck": 0,
    "n_collisions": 0,
-   "n_out_of_bounds": 0,
+   "exposes_position": true,
+   "slot_placement": [
+    38,
+    40,
+    9,
+    21
+   ],
    "fill_leak": false,
    "meta": {
     "sigma": 0.2,
     "unit": "标准化读数场",
-    "stage": "测量后、编码前"
+    "stage": "测量后、编码前",
+    "n_global_damaged": 4
    }
   },
   {
    "cond": "drift",
+   "damage": "affine",
    "nominal_budget": 4,
-   "effective_budget": 4,
-   "n_unique_actual": 4,
+   "exposed_budget": 4,
+   "true_budget": 4,
+   "info_units": 4,
+   "n_live": 4,
+   "n_damaged": 4,
+   "n_oob": 0,
+   "n_lost": 0,
+   "n_stuck": 0,
    "n_collisions": 0,
-   "n_out_of_bounds": 0,
+   "exposes_position": true,
+   "slot_placement": [
+    38,
+    40,
+    9,
+    21
+   ],
    "fill_leak": false,
    "meta": {
     "gain": 1.15,
     "bias": 0.05,
+    "n_global_damaged": 4,
     "note": "数字模拟工况，无真实硬件标定依据"
    }
   },
   {
    "cond": "stuck",
+   "damage": "dead",
    "nominal_budget": 4,
-   "effective_budget": 4,
-   "n_unique_actual": 4,
+   "exposed_budget": 4,
+   "true_budget": 4,
+   "info_units": 3,
+   "n_live": 4,
+   "n_damaged": 1,
+   "n_oob": 0,
+   "n_lost": 0,
+   "n_stuck": 1,
    "n_collisions": 0,
-   "n_out_of_bounds": 0,
+   "exposes_position": true,
+   "slot_placement": [
+    38,
+    40,
+    9,
+    21
+   ],
    "fill_leak": false,
    "meta": {
     "mode": "constant",
@@ -153,16 +276,29 @@
     "stuck_regions": [
      9
     ],
-    "note": "模型不知道这些槽位已卡死"
+    "note": "模型不知道这些槽已卡死"
    }
   },
   {
    "cond": "multi_fail",
+   "damage": "missing",
    "nominal_budget": 4,
-   "effective_budget": 3,
-   "n_unique_actual": 4,
+   "exposed_budget": 3,
+   "true_budget": 3,
+   "info_units": 3,
+   "n_live": 3,
+   "n_damaged": 0,
+   "n_oob": 0,
+   "n_lost": 1,
+   "n_stuck": 0,
    "n_collisions": 0,
-   "n_out_of_bounds": 0,
+   "exposes_position": false,
+   "slot_placement": [
+    38,
+    40,
+    9,
+    21
+   ],
    "fill_leak": false,
    "meta": {
     "mode": "independent",
@@ -172,5 +308,18 @@
     "expose": 0.0
    }
   }
- ]
+ ],
+ "shift_invariant": {
+  "readings_identical": true,
+  "metadata_differs": true,
+  "known_positions": [
+   44,
+   46,
+   15,
+   27
+  ],
+  "unknown_positions": null,
+  "same_counts": true,
+  "ok": true
+ }
 }

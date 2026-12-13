@@ -267,5 +267,34 @@
   "R77: R72 ridge alpha was selected by CV on the full outer-train set; in nested layout selection this can include the inner held-out group (hyperparameter-level); strict selection is implemented but not run",
   "R77: unknown-failure conditions replace readings with the fill value, so the fill value itself leaks failure (fill_leak=True); cannot be called statistically undetectable"
  ],
- "policy": "Read-only by default; use actual Git SHA, cite exact evidence path/key, distinguish proof/synthetic/real-data digital perturbation/reported audit/independent reproduction. No extra prompt or Skill required."
+ "policy": "Read-only by default; use actual Git SHA, cite exact evidence path/key, distinguish proof/synthetic/real-data digital perturbation/reported audit/independent reproduction. No extra prompt or Skill required.",
+ "r77b": {
+  "results_doc": "R77B_RESULTS.md",
+  "figdata": "_release/FIGDATA77.json",
+  "figdir": "_release/fig77/",
+  "evidence": [
+   "_evidence/r62_out/R77B_TOPO.json",
+   "_evidence/r62_out/R77B_DECODERS.json",
+   "_evidence/r62_out/R77B_PERT.json",
+   "_evidence/r62_out/R77B_C3.json",
+   "_evidence/r62_out/R77B_GRAN_TRANSFER.json",
+   "_evidence/r62_out/R77B_STATS.json"
+  ],
+  "code": [
+   "_evidence/r77_contract.py",
+   "_evidence/r77_measure.py",
+   "_evidence/r77_train.py",
+   "_evidence/r77_c3.py",
+   "_evidence/r77_fig.py",
+   "_evidence/r77b_train.py",
+   "_evidence/r77b_eval.py",
+   "_evidence/r77b_dec.py",
+   "_evidence/r77b_pert.py",
+   "_evidence/r77b_theory.py",
+   "_evidence/r77b_gran_transfer.py",
+   "_evidence/r77b_stats.py"
+  ],
+  "generated": "2026-12-13T23:08:50",
+  "note": "FIGDATA72 逐位未改；R77-B 数字只在 FIGDATA77 与 R77B_*.json 里"
+ }
 }

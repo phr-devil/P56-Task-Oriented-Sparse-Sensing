@@ -1,5 +1,5 @@
 {
- "version": "r77-bench-smoke",
+ "version": "r77-bench-smoke-v2",
  "fold": 0,
  "layout": [
   38,
@@ -8,7 +8,193 @@
   21
  ],
  "n_test": 200,
+ "n_train_cap": 800,
+ "preproc": {
+  "version": "r77-prep-v1",
+  "fold": 0,
+  "scope": "outer_train",
+  "mu": 0.0670253336429596,
+  "sd": 0.19519343972206116,
+  "x0": -0.3433790282009373,
+  "prior_px": [
+   [
+    39.05807113647461,
+    153.43545532226562
+   ],
+   [
+    39.18464279174805,
+    122.821044921875
+   ],
+   [
+    33.15921401977539,
+    95.95762634277344
+   ],
+   [
+    49.24095153808594,
+    94.49490356445312
+   ],
+   [
+    44.96875762939453,
+    122.39763641357422
+   ],
+   [
+    45.68874740600586,
+    152.73936462402344
+   ],
+   [
+    33.17890930175781,
+    60.92385482788086
+   ],
+   [
+    29.31680679321289,
+    55.56045150756836
+   ],
+   [
+    33.40239715576172,
+    38.75185012817383
+   ],
+   [
+    46.5655632019043,
+    37.57717514038086
+   ],
+   [
+    53.522789001464844,
+    56.022613525390625
+   ],
+   [
+    49.567726135253906,
+    61.41545486450195
+   ],
+   [
+    40.15226745605469,
+    33.32558059692383
+   ],
+   [
+    40.31093215942383,
+    16.5248966217041
+   ]
+  ],
+  "mean_energy": [
+   [
+    0.020445093512535095,
+    0.018259549513459206,
+    0.04062894731760025,
+    0.053702808916568756,
+    0.020087266340851784,
+    0.02092561312019825
+   ],
+   [
+    0.016290370374917984,
+    0.043312057852745056,
+    0.10733705759048462,
+    0.11826997995376587,
+    0.04951578751206398,
+    0.014666680246591568
+   ],
+   [
+    0.027927279472351074,
+    0.05234760046005249,
+    0.14353905618190765,
+    0.20028461515903473,
+    0.06605350226163864,
+    0.023892946541309357
+   ],
+   [
+    0.015480773523449898,
+    0.05586778372526169,
+    0.22727899253368378,
+    0.17844398319721222,
+    0.053160764276981354,
+    0.016300151124596596
+   ],
+   [
+    0.013350061140954494,
+    0.05574590340256691,
+    0.22900642454624176,
+    0.2125963419675827,
+    0.05151238664984703,
+    0.011024917475879192
+   ],
+   [
+    0.01592424139380455,
+    0.06223786249756813,
+    0.25643375515937805,
+    0.2538256049156189,
+    0.05967076122760773,
+    0.01789342612028122
+   ],
+   [
+    0.023169375956058502,
+    0.08159132301807404,
+    0.2527993321418762,
+    0.2456156611442566,
+    0.08169250190258026,
+    0.023735597729682922
+   ],
+   [
+    0.013109920546412468,
+    0.0787130743265152,
+    0.1507420539855957,
+    0.14845186471939087,
+    0.07671155035495758,
+    0.015003097243607044
+   ],
+   [
+    0.011685563251376152,
+    0.050707560032606125,
+    0.09971544146537781,
+    0.09768921136856079,
+    0.052990347146987915,
+    0.008316096849739552
+   ],
+   [
+    0.005419713910669088,
+    0.034915223717689514,
+    0.07092352956533432,
+    0.08867888897657394,
+    0.041796691715717316,
+    0.008871677331626415
+   ],
+   [
+    0.004022663459181786,
+    0.02039162814617157,
+    0.04060820862650871,
+    0.04284249618649483,
+    0.021267713978886604,
+    0.007374657783657312
+   ],
+   [
+    0.00849863886833191,
+    0.01167980581521988,
+    0.027343634516000748,
+    0.03242472931742668,
+    0.01560730766505003,
+    0.007622318807989359
+   ]
+  ],
+  "n_subjects": 81,
+  "subjects_sha256": "db01ecb455c1661f433feef83f871e9fac7dc0f4b99a1113e4fcfcd8276cb964"
+ },
+ "zero_info_px": 20.225,
  "rows": [
+  {
+   "kind": "point",
+   "decoder": "ridge",
+   "layout": [
+    38,
+    40,
+    9,
+    21
+   ],
+   "n_train": 800,
+   "n_test": 200,
+   "err_px": 19.853,
+   "n_readouts": 4,
+   "actual_support_px": 4,
+   "seconds": 0.2,
+   "zero_info_px": 20.225,
+   "gain_vs_zero_info_px": 0.372
+  },
   {
    "kind": "region_mean",
    "decoder": "ridge",
@@ -18,37 +204,14 @@
     9,
     21
    ],
-   "n_train": 400,
+   "n_train": 800,
    "n_test": 200,
-   "nominal_err_px_foldmean": 25.412891106226056,
-   "n_subjects": 21,
-   "info": {
-    "name": "ridge",
-    "needs_field": false,
-    "topology": null,
-    "pretrained": true,
-    "trainable": true
-   },
-   "cost": {
-    "kind": "region_mean",
-    "layout": [
-     38,
-     40,
-     9,
-     21
-    ],
-    "n_regions": 4,
-    "nominal_budget_regions": 4,
-    "n_scalars": 4,
-    "scalars_per_region": 1,
-    "coverage_px": 896,
-    "coverage_frac": 0.05555555555555555,
-    "feature_dim": 4,
-    "needs_position_input": false,
-    "spatial_granularity_px": 224,
-    "fill_value": 0.0
-   },
-   "seconds": 0.0
+   "err_px": 18.81,
+   "n_readouts": 4,
+   "actual_support_px": 896,
+   "seconds": 0.2,
+   "zero_info_px": 20.225,
+   "gain_vs_zero_info_px": 1.415
   },
   {
    "kind": "region_mean",
@@ -59,162 +222,69 @@
     9,
     21
    ],
-   "n_train": 400,
+   "n_train": 800,
    "n_test": 200,
-   "nominal_err_px_foldmean": 18.63043391557151,
-   "n_subjects": 21,
-   "info": {
-    "name": "mlp",
-    "needs_field": false,
-    "topology": null,
-    "pretrained": true,
-    "trainable": true
-   },
-   "cost": {
-    "kind": "region_mean",
-    "layout": [
-     38,
-     40,
-     9,
-     21
-    ],
-    "n_regions": 4,
-    "nominal_budget_regions": 4,
-    "n_scalars": 4,
-    "scalars_per_region": 1,
-    "coverage_px": 896,
-    "coverage_frac": 0.05555555555555555,
-    "feature_dim": 4,
-    "needs_position_input": false,
-    "spatial_granularity_px": 224,
-    "fill_value": 0.0
-   },
-   "seconds": 1.2
+   "err_px": 18.267,
+   "n_readouts": 4,
+   "actual_support_px": 896,
+   "seconds": 1.6,
+   "zero_info_px": 20.225,
+   "gain_vs_zero_info_px": 1.958
   },
   {
-   "kind": "region_mean",
-   "decoder": "japi_legacy",
+   "kind": "region_stats",
+   "decoder": "mlp",
    "layout": [
     38,
     40,
     9,
     21
    ],
-   "n_train": 400,
+   "n_train": 800,
    "n_test": 200,
-   "nominal_err_px_foldmean": 19.773888329329413,
-   "n_subjects": 21,
-   "info": {
-    "name": "japi_legacy",
-    "needs_field": true,
-    "topology": null,
-    "pretrained": true,
-    "trainable": false
-   },
-   "cost": {
-    "kind": "region_mean",
-    "layout": [
-     38,
-     40,
-     9,
-     21
-    ],
-    "n_regions": 4,
-    "nominal_budget_regions": 4,
-    "n_scalars": 4,
-    "scalars_per_region": 1,
-    "coverage_px": 896,
-    "coverage_frac": 0.05555555555555555,
-    "feature_dim": 4,
-    "needs_position_input": false,
-    "spatial_granularity_px": 224,
-    "fill_value": 0.0
-   },
-   "seconds": 0.2
+   "err_px": 17.618,
+   "n_readouts": 12,
+   "actual_support_px": 896,
+   "seconds": 0.6,
+   "zero_info_px": 20.225,
+   "gain_vs_zero_info_px": 2.607
+  },
+  {
+   "kind": "region_mean",
+   "decoder": "cnn",
+   "layout": [
+    38,
+    40,
+    9,
+    21
+   ],
+   "n_train": 800,
+   "n_test": 200,
+   "err_px": 17.815,
+   "n_readouts": 4,
+   "actual_support_px": 896,
+   "seconds": 8.8,
+   "zero_info_px": 20.225,
+   "gain_vs_zero_info_px": 2.41
   },
   {
    "kind": "full",
-   "decoder": "japi_legacy",
+   "decoder": "ridge",
    "layout": [
     38,
     40,
     9,
     21
    ],
-   "n_train": 400,
+   "n_train": 800,
    "n_test": 200,
-   "nominal_err_px_foldmean": 15.620675778365145,
-   "n_subjects": 21,
-   "info": {
-    "name": "japi_legacy",
-    "needs_field": true,
-    "topology": null,
-    "pretrained": true,
-    "trainable": false
-   },
-   "cost": {
-    "kind": "full",
-    "layout": [
-     38,
-     40,
-     9,
-     21
-    ],
-    "n_regions": 4,
-    "nominal_budget_regions": 4,
-    "n_scalars": 896,
-    "scalars_per_region": 224,
-    "coverage_px": 896,
-    "coverage_frac": 0.05555555555555555,
-    "feature_dim": 896,
-    "needs_position_input": false,
-    "spatial_granularity_px": 224,
-    "fill_value": 0.0
-   },
-   "seconds": 0.2
+   "err_px": 38.193,
+   "n_readouts": 896,
+   "actual_support_px": 896,
+   "seconds": 0.3,
+   "zero_info_px": 20.225,
+   "gain_vs_zero_info_px": -17.968
   }
  ],
- "warning": "冒烟：单折、400 训练帧、小样本；**不得**作为性能结论。full+ridge 是故意的不公平组合（896 维线性），用于展示口径差。",
- "matrix": [
-  {
-   "decoder": "ridge",
-   "measurement": "region_mean",
-   "purpose": "线性基线（k 标量）"
-  },
-  {
-   "decoder": "ridge",
-   "measurement": "region_stats",
-   "purpose": "线性基线（3k 标量）"
-  },
-  {
-   "decoder": "mlp",
-   "measurement": "region_mean",
-   "purpose": "独立非线性（同 k 标量）"
-  },
-  {
-   "decoder": "mlp",
-   "measurement": "region_stats",
-   "purpose": "独立非线性（同 3k 标量）"
-  },
-  {
-   "decoder": "japi_legacy",
-   "measurement": "full",
-   "purpose": "R72 主模型（原口径）"
-  },
-  {
-   "decoder": "japi_legacy",
-   "measurement": "region_mean",
-   "purpose": "同信息对照（区域常数场）"
-  },
-  {
-   "decoder": "japi_anatomical",
-   "measurement": "full",
-   "purpose": "正确拓扑（待 R77-B 训练）"
-  },
-  {
-   "decoder": "japi_independent",
-   "measurement": "full",
-   "purpose": "无链对照（待 R77-B 训练）"
-  }
- ]
+ "warning": "冒烟：单折、抽样训练帧；**不得**作为性能结论。但 zero_info_px 是有效参照：解码器若不明显优于它，就不是强对照。"
 }

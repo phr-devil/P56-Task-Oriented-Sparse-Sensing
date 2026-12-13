@@ -1,0 +1,205 @@
+{
+ "version": "r77b-dec-v1",
+ "source": "xn",
+ "kinds": [
+  "sub2x2"
+ ],
+ "ks": [
+  3
+ ],
+ "decoders": [
+  "ridge",
+  "mlp"
+ ],
+ "curves_cr": {
+  "sub2x2|ridge": {
+   "3": {
+    "mean": 18.444635002891484,
+    "sd": 0.7012867900653507,
+    "n_folds": 5,
+    "mean_gain_vs_zero": 1.753894685340974,
+    "n_readouts": 12,
+    "support_px": 672
+   }
+  },
+  "sub2x2|mlp": {
+   "3": {
+    "mean": 16.544381512209593,
+    "sd": 0.6628843458363843,
+    "n_folds": 5,
+    "mean_gain_vs_zero": 3.6541481760228627,
+    "n_readouts": 12,
+    "support_px": 672
+   }
+  }
+ },
+ "curves_cs": {
+  "sub2x2|ridge": {
+   "12": {
+    "err_px": 18.444635002891484,
+    "k": 3,
+    "support_px": 672
+   }
+  },
+  "sub2x2|mlp": {
+   "12": {
+    "err_px": 16.544381512209593,
+    "k": 3,
+    "support_px": 672
+   }
+  }
+ },
+ "rows": [
+  {
+   "decoder": "ridge",
+   "kind": "sub2x2",
+   "k": 3,
+   "n_readouts": 12,
+   "support_px": 672,
+   "err_px": 18.444635002891484,
+   "sd_across_folds": 0.7012867900653507,
+   "mean_gain_vs_zero": 1.753894685340974,
+   "zero_info_px": 20.19852968823246
+  },
+  {
+   "decoder": "mlp",
+   "kind": "sub2x2",
+   "k": 3,
+   "n_readouts": 12,
+   "support_px": 672,
+   "err_px": 16.544381512209593,
+   "sd_across_folds": 0.6628843458363843,
+   "mean_gain_vs_zero": 3.6541481760228627,
+   "zero_info_px": 20.19852968823246
+  }
+ ],
+ "paired": {
+  "sub2x2_k3": {
+   "ridge_minus_mlp": {
+    "mean_px": 1.8968737235709254,
+    "n": 102,
+    "ci": {
+     "lo": 1.6896211156067646,
+     "hi": 2.109502660743306,
+     "n": 102,
+     "n_boot": 10000,
+     "stat": "mean",
+     "seed": 0,
+     "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+    },
+    "p_t": 3.072712576204589e-32
+   }
+  }
+ },
+ "kind_paired": {},
+ "cs_notes": {
+  "point": {
+   "kind": "point",
+   "n_regions": 12,
+   "nominal_budget_regions": 12,
+   "n_readouts": 12,
+   "n_samples_per_region": 1,
+   "n_samples_total": 12,
+   "n_derived_per_region": 0,
+   "nominal_cover_px": 2688,
+   "actual_support_px": 12,
+   "coverage_frac": 0.000744047619047619,
+   "scalars_per_region": 1,
+   "note": "标量读数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+   "n_scalars": 12,
+   "coverage_px": 12,
+   "k": 12,
+   "budget_scalars": 12,
+   "feasible": true,
+   "reason": "ok",
+   "caveat": "point 每区只测 1 px，达到同覆盖需要 k=覆盖像素数，标量预算与其它算子不可比"
+  },
+  "region_mean": {
+   "kind": "region_mean",
+   "n_regions": 12,
+   "nominal_budget_regions": 12,
+   "n_readouts": 12,
+   "n_samples_per_region": 224,
+   "n_samples_total": 2688,
+   "n_derived_per_region": 0,
+   "nominal_cover_px": 2688,
+   "actual_support_px": 2688,
+   "coverage_frac": 0.16666666666666666,
+   "scalars_per_region": 1,
+   "note": "标量读数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+   "n_scalars": 12,
+   "coverage_px": 2688,
+   "k": 12,
+   "budget_scalars": 12,
+   "feasible": true,
+   "reason": "ok"
+  },
+  "sub2x2": {
+   "kind": "sub2x2",
+   "n_regions": 3,
+   "nominal_budget_regions": 3,
+   "n_readouts": 12,
+   "n_samples_per_region": 224,
+   "n_samples_total": 672,
+   "n_derived_per_region": 0,
+   "nominal_cover_px": 672,
+   "actual_support_px": 672,
+   "coverage_frac": 0.041666666666666664,
+   "scalars_per_region": 4,
+   "note": "标量读数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+   "n_scalars": 12,
+   "coverage_px": 672,
+   "k": 3,
+   "budget_scalars": 12,
+   "feasible": true,
+   "reason": "ok"
+  },
+  "region_stats": {
+   "kind": "region_stats",
+   "n_regions": 4,
+   "nominal_budget_regions": 4,
+   "n_readouts": 12,
+   "n_samples_per_region": 224,
+   "n_samples_total": 896,
+   "n_derived_per_region": 3,
+   "nominal_cover_px": 896,
+   "actual_support_px": 896,
+   "coverage_frac": 0.05555555555555555,
+   "scalars_per_region": 3,
+   "note": "标量读数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+   "n_scalars": 12,
+   "coverage_px": 896,
+   "k": 4,
+   "budget_scalars": 12,
+   "feasible": true,
+   "reason": "ok"
+  },
+  "full": {
+   "kind": "full",
+   "n_regions": 0,
+   "nominal_budget_regions": 0,
+   "n_readouts": 0,
+   "n_samples_per_region": 224,
+   "n_samples_total": 0,
+   "n_derived_per_region": 0,
+   "nominal_cover_px": 0,
+   "actual_support_px": 0,
+   "coverage_frac": 0.0,
+   "scalars_per_region": 224,
+   "note": "标量读数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+   "n_scalars": 0,
+   "coverage_px": 0,
+   "k": 0,
+   "budget_scalars": 12,
+   "feasible": false,
+   "reason": "该算子每区需 224 个读数 > 预算 12"
+  }
+ },
+ "definitions": {
+  "curves_cr": "C-R 同区域数（布局 = 训练折能量 top-k，各算子共用同一布局）",
+  "curves_cs": "C-S 同标量预算（每算子取 floor(B/per) 个区；full 在 B=12 不可行）",
+  "zero_info": "只用训练折均值姿态的误差，衡量解码器是否真的从测量学到东西",
+  "source": "测量作用于 log1p 标准化场 xn；region_mean 是标准化对数压力的均值",
+  "ca_note": "等面积固定分区下 C-A 与 C-R 重合，不重复做"
+ }
+}

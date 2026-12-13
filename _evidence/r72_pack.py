@@ -158,6 +158,11 @@ CODE_GROUPS = [
     ("R72 新增", ["r72_xdec.py", "r72_xdec_ana.py", "r72_audit.py", "r72_restat.py",
                 "r72_pack.py"]),
     ("R75 勘误校验", ["r75_errata.py", "r75_fixed.py"]),
+    ("R77 修正与 R77-B", ["r77_sem.py", "r77_prep.py", "r77_measure.py", "r77_contract.py",
+                        "r77_stats.py", "r77_c3.py", "r77_models.py", "r77_bench.py",
+                        "r77_train.py", "r77_fig.py",
+                        "r77b_train.py", "r77b_eval.py", "r77b_dec.py", "r77b_pert.py",
+                        "r77b_theory.py", "r77b_gran_transfer.py", "r77b_stats.py"]),
 ]
 ART = [
     ("E69_f%d.json", "候选池 + 两端标称/共模（R69，5 折）"),
@@ -190,6 +195,14 @@ ART = [
     ("R77RECHECK.json", "R77-A 已有数据复算：R60 硬上限、逐关节份额、A1–A9"),
     ("R77C3.json", "R77-A C3 代数分解 + 形状条件诊断"),
     ("R77BENCH.json", "R77-A 多粒度 × 多解码器小规模真实前向"),
+    ("R77B_TOPO.json", "R77-B 拓扑 × 归一化受控训练矩阵（L0/L1/A1/I1）"),
+    ("R77B_TOPO_SMOKE.json", "R77-B 拓扑评估单折冒烟（口径自检用，不用于结论）"),
+    ("R77B_DECODERS.json", "R77-B 多粒度 × 多解码器（C-R/C-S 双口径 + 主体配对）"),
+    ("R77B_GRAN_TRANSFER.json", "R77-B 布局迁移：单区价值排序跨粒度一致性"),
+    ("R77B_PERT.json", "R77-B 12 扰动条件（契约合法观测 + 两解码器同读数）"),
+    ("R77B_C3.json", "R77-B C3 欧氏/平方双口径 + 形状诊断（真实模型）"),
+    ("R77B_STATS.json", "R77-B 统一统计：预定义族 + Holm + 预设容差判等效"),
+    ("R77B_CHECKS.json", "R77-B 口径自检汇总（见 §1 各表）"),
     ("JOINT67.json", "R75 引用的逐关节误差（旧名序，映射见 R75MAP）"),
     ("VALUE65_f0.json", "R75 引用的逐关节价值集中度"),
     ("REGION67.json", "R75 引用的区域→关节亲和（含旧 caveat 原文）"),
@@ -385,12 +398,10 @@ def figdata():
                              for k, v in R["ALG71F"].items() if not v.get("degenerate")]
 
     # F7 交叉解码器（若已跑）
-    # R77-A：优先用修正 pp 分母后的 XDECANA77，回退到冻结的 XDECANA72
-    xp = os.path.join(DEST, "XDECANA77.json")
-    xsrc = "XDECANA77.json"
-    if not os.path.exists(xp):
-        xp = os.path.join(DEST, "XDECANA72.json")
-        xsrc = "XDECANA72.json"
+    # R77-B：FIGDATA72 必须与 R76 冻结内容逐位一致 ⇒ 只读冻结的 XDECANA72。
+    # 新的 pp 口径写到独立的 _release/FIGDATA77.json（见 _evidence/r77_fig.py）。
+    xp = os.path.join(DEST, "XDECANA72.json")
+    xsrc = "XDECANA72.json"
     if os.path.exists(xp):
         XA = jl(xp)
         out["F7_cross_decoder"] = {

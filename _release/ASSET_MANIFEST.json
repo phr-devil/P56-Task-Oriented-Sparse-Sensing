@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-13T20:01:38",
+ "generated": "2026-12-13T23:09:32",
  "root": ".",
  "counts": {
-  "code": 41,
+  "code": 57,
   "tests": 7,
-  "artifacts": 89,
+  "artifacts": 96,
   "docs": 20,
   "reports": 27
  },
@@ -180,8 +180,8 @@
   {
    "path": "_evidence/r72_pack.py",
    "role": "R72 新增",
-   "size": 22139,
-   "sha256": "094a7c3ebea4a3c1e763bfbcc723138781b227d0e6a24930b2dc130148dc319f"
+   "size": 23290,
+   "sha256": "8253906de8ca0d80b73bb9be4541a6b1b0c6c301db5eb3a975a910079ccc80d0"
   },
   {
    "path": "_evidence/r75_errata.py",
@@ -196,10 +196,100 @@
    "sha256": "917aeb8e0c3ad415e43ab262a25cf2e80427acc17858cce22b3b6124a7da0230"
   },
   {
-   "path": "_evidence/r69_lib.py",
-   "role": "依赖库（被上述脚本 import，R73 补齐）",
-   "size": 11019,
-   "sha256": "4e2a8803677e80dee1ee09267f89046484b7a7e9ac08e75c673799523633ea9d"
+   "path": "_evidence/r77_prep.py",
+   "role": "R77 修正与 R77-B",
+   "size": 12359,
+   "sha256": "b0661b4541d27af5c8aecad46178680f94dcc48baceaa599f81e2ad76caadf45"
+  },
+  {
+   "path": "_evidence/r77_measure.py",
+   "role": "R77 修正与 R77-B",
+   "size": 18773,
+   "sha256": "bddd1dc79d336df6c5f1ffbca1b849285d22f093a83d383a6a8a86dd599b0b25"
+  },
+  {
+   "path": "_evidence/r77_contract.py",
+   "role": "R77 修正与 R77-B",
+   "size": 22535,
+   "sha256": "ac06787877afd73267816212450e3b451e2767159e983db81159094df4c41eb4"
+  },
+  {
+   "path": "_evidence/r77_stats.py",
+   "role": "R77 修正与 R77-B",
+   "size": 11722,
+   "sha256": "bbdf80714caa7476a398a9be4b8fd5dd99367a7232e3018257318d7a8ea4a1f1"
+  },
+  {
+   "path": "_evidence/r77_c3.py",
+   "role": "R77 修正与 R77-B",
+   "size": 18941,
+   "sha256": "9f3cf9bd6341d8dad4600dad96344f45fcb9796d96c9f0b9805110fbe1cb307c"
+  },
+  {
+   "path": "_evidence/r77_models.py",
+   "role": "R77 修正与 R77-B",
+   "size": 10253,
+   "sha256": "cf31325d02d815c1f1f4586a81eeb1582dcb71b970e71623581449d639d2fccc"
+  },
+  {
+   "path": "_evidence/r77_bench.py",
+   "role": "R77 修正与 R77-B",
+   "size": 5761,
+   "sha256": "4e37a9ea11c12936b0cbe4bf5e1c6afdfc027b5d09e3b0335bf3cd4b33d6a857"
+  },
+  {
+   "path": "_evidence/r77_train.py",
+   "role": "R77 修正与 R77-B",
+   "size": 20572,
+   "sha256": "ebdc4b3f5c2a57c897737fb2014497f465746e6caf829397604edbd935192446"
+  },
+  {
+   "path": "_evidence/r77_fig.py",
+   "role": "R77 修正与 R77-B",
+   "size": 7181,
+   "sha256": "f7977d524739356fb6065502cbc3eb97cb53b5639962337d87e1e90600049e0e"
+  },
+  {
+   "path": "_evidence/r77b_train.py",
+   "role": "R77 修正与 R77-B",
+   "size": 6329,
+   "sha256": "dbdf27a42de699dccf66aab12627545b0631c0bc2f06b8eca2dbac9fc67af08c"
+  },
+  {
+   "path": "_evidence/r77b_eval.py",
+   "role": "R77 修正与 R77-B",
+   "size": 13096,
+   "sha256": "7d6ef1d32ac979296d87323779ae261e1a32354869136980ee5db9aa8576dff7"
+  },
+  {
+   "path": "_evidence/r77b_dec.py",
+   "role": "R77 修正与 R77-B",
+   "size": 16049,
+   "sha256": "b1f3d80742bfb90c2ec4a96c16dbe3ac39dcb75b42106a67a2e469ad2cd77c45"
+  },
+  {
+   "path": "_evidence/r77b_pert.py",
+   "role": "R77 修正与 R77-B",
+   "size": 13323,
+   "sha256": "be175e3d6c7662260dbd915ca45e1874e5f27beed162cff5e12512f30a3a374b"
+  },
+  {
+   "path": "_evidence/r77b_theory.py",
+   "role": "R77 修正与 R77-B",
+   "size": 14595,
+   "sha256": "afd7e908dd2b0017eeb8cd8c74b1baed5f6077282fd98d9f9887ee593ee4709d"
+  },
+  {
+   "path": "_evidence/r77b_gran_transfer.py",
+   "role": "R77 修正与 R77-B",
+   "size": 8399,
+   "sha256": "2c4a78011b23b8a1b13fb9efdab544d48755983cb125138f9122b46679ab6aac"
+  },
+  {
+   "path": "_evidence/r77b_stats.py",
+   "role": "R77 修正与 R77-B",
+   "size": 7119,
+   "sha256": "2ebbfde96c6b646733e63458efce7bdee89893798b1965a52af1a21912d7537c"
   },
   {
    "path": "_evidence/r56_lib.py",
@@ -226,16 +316,22 @@
    "sha256": "59c4d3254fc9faae93a90e31d1dfbb47a7aa5636ac08d9c7e61074ca4f02a75e"
   },
   {
-   "path": "_evidence/r65_layout.py",
-   "role": "依赖库（被上述脚本 import，R73 补齐）",
-   "size": 15011,
-   "sha256": "829a0d4696de1e68ceda34e95678d3312278a3788c5238b5fe9d8b5063d0de7c"
-  },
-  {
    "path": "_evidence/r77_semantics.py",
    "role": "依赖库（被上述脚本 import，R73 补齐）",
    "size": 12275,
    "sha256": "824ad2cf21bd087998807ac775c53453c53d51065d43ada22353c261f264710a"
+  },
+  {
+   "path": "_evidence/r69_lib.py",
+   "role": "依赖库（被上述脚本 import，R73 补齐）",
+   "size": 11019,
+   "sha256": "4e2a8803677e80dee1ee09267f89046484b7a7e9ac08e75c673799523633ea9d"
+  },
+  {
+   "path": "_evidence/r65_layout.py",
+   "role": "依赖库（被上述脚本 import，R73 补齐）",
+   "size": 15011,
+   "sha256": "829a0d4696de1e68ceda34e95678d3312278a3788c5238b5fe9d8b5063d0de7c"
   },
   {
    "path": "p_b/protocol.py",
@@ -290,8 +386,8 @@
   {
    "path": "p_b/tests/test_r77_methods.py",
    "role": "门禁测试",
-   "size": 9087,
-   "sha256": "1e22bc6268328932ec610908c350a314827333246d9d5928d410e1ad78fa6bfb"
+   "size": 12699,
+   "sha256": "d1f91450730276a3f26bec32b33512075ed02b994b8d6df151c06c275ab84770"
   },
   {
    "path": "p_b/tests/test_r77_semantics.py",
@@ -550,14 +646,14 @@
   {
    "path": "_evidence/r62_out/R77MEAS.json",
    "role": "R77-A 五测量算子 + 三比较口径成本表",
-   "size": 7747,
-   "sha256": "85ba17ba17bce5caed9a8f1b5708d00c118ee0fc956e31e69fc842642a74b8b5"
+   "size": 14509,
+   "sha256": "256c586c762c9dc4055ece66a292b9a7dc30cae6d0672b617bda695b20e6bb2a"
   },
   {
    "path": "_evidence/r62_out/R77CONTRACT.json",
    "role": "R77-A 九扰动条件 + 状态分离 + 信息隔离",
-   "size": 3920,
-   "sha256": "86dc084f79600508dfc454ef1de299d13e20b63a1d0f3e5e2bfbf7270b706a4e"
+   "size": 6384,
+   "sha256": "c25be0c591abda11ab2c55aed6b7ad3b8351d2067f874c636448c06bc1f50d0f"
   },
   {
    "path": "_evidence/r62_out/R77RECHECK.json",
@@ -574,8 +670,50 @@
   {
    "path": "_evidence/r62_out/R77BENCH.json",
    "role": "R77-A 多粒度 × 多解码器小规模真实前向",
-   "size": 4252,
-   "sha256": "7461a171a13047488eb5223ecce7f70cdf0232796c60512e0592b3669b22756c"
+   "size": 5142,
+   "sha256": "267dffd506c95dba0c881aa7bca0f0c2c2ae19e9a02e9bb54d691dc84db1bfd8"
+  },
+  {
+   "path": "_evidence/r62_out/R77B_TOPO.json",
+   "role": "R77-B 拓扑 × 归一化受控训练矩阵（L0/L1/A1/I1）",
+   "size": 509034,
+   "sha256": "4f8597627a79edb4e4923dc47f8a9856219ed2cdb7f6d93c72c8fff8b6602ebc"
+  },
+  {
+   "path": "_evidence/r62_out/R77B_TOPO_SMOKE.json",
+   "role": "R77-B 拓扑评估单折冒烟（口径自检用，不用于结论）",
+   "size": 57612,
+   "sha256": "91372760311732718970e1e38f75aebb6160db7b3cc667abe21642fadfa507a7"
+  },
+  {
+   "path": "_evidence/r62_out/R77B_DECODERS.json",
+   "role": "R77-B 多粒度 × 多解码器（C-R/C-S 双口径 + 主体配对）",
+   "size": 60888,
+   "sha256": "0ca640abf8902e88ba719fae839d321422ee33ccb4d848e18794199a6640cf1f"
+  },
+  {
+   "path": "_evidence/r62_out/R77B_GRAN_TRANSFER.json",
+   "role": "R77-B 布局迁移：单区价值排序跨粒度一致性",
+   "size": 88669,
+   "sha256": "445834eeb54c81d200ce06dbf4034acb156ad6963a4b697ecd693100d66e0335"
+  },
+  {
+   "path": "_evidence/r62_out/R77B_PERT.json",
+   "role": "R77-B 12 扰动条件（契约合法观测 + 两解码器同读数）",
+   "size": 288999,
+   "sha256": "66891634149663ba99fe0ad47a2b553fe92ac719b24408fd014b7a766f8f7635"
+  },
+  {
+   "path": "_evidence/r62_out/R77B_C3.json",
+   "role": "R77-B C3 欧氏/平方双口径 + 形状诊断（真实模型）",
+   "size": 278979,
+   "sha256": "d4017d7a43ae03018e461ca59e8eb12f994dcc2ac9743d53d11bb3f8d7779c95"
+  },
+  {
+   "path": "_evidence/r62_out/R77B_STATS.json",
+   "role": "R77-B 统一统计：预定义族 + Holm + 预设容差判等效",
+   "size": 69899,
+   "sha256": "d6dd89b290abc24a53b71870f058313d2f4510ff3c10de19d18c6d1cf8b91a74"
   },
   {
    "path": "_evidence/r62_out/JOINT67.json",
@@ -846,14 +984,14 @@
   {
    "path": "ALGORITHM_MASTER.md",
    "role": "交付文档",
-   "size": 34389,
-   "sha256": "bd74fd4d4d85e05f7be9b93e5925aa6ad3f2148204b4261dfc103b3191ea7641"
+   "size": 36100,
+   "sha256": "d31663cc6faa314a2b73c19a3df4ab82224c57916b6abb63cd4ddf4ac76e9e5d"
   },
   {
    "path": "VERIFIED_DATA_MASTER.md",
    "role": "交付文档",
-   "size": 24148,
-   "sha256": "9d33c4b2f31c70deb95f74f14daf491b7d53b75ea70b360e8bf271b93c562b7b"
+   "size": 25859,
+   "sha256": "6ad609184d14e34f675dd3f098fdc20889881ff1f813d042a341a441abdb2ae1"
   },
   {
    "path": "REPRODUCIBILITY.md",
@@ -864,8 +1002,8 @@
   {
    "path": "LIMITATIONS_AND_FAILURES.md",
    "role": "交付文档",
-   "size": 21355,
-   "sha256": "dcdda36bf03cf20a4dd20e658f4e9282a61d0746bb1e3d9eef8eba96ee6cc65a"
+   "size": 23066,
+   "sha256": "9520670de0b149e4266518e53bc772e43b18dbbe0f5ebb542c15c0bb4c64351d"
   },
   {
    "path": "ASSET_MANIFEST.md",
@@ -876,20 +1014,20 @@
   {
    "path": "HANDOFF.md",
    "role": "交付文档",
-   "size": 78508,
-   "sha256": "9cc78943ecc8571dc7d8b0c9f0ae868c304af849aae4f0a09f7e5449114ad45e"
+   "size": 80219,
+   "sha256": "5004d7bb4b97e8c36d5222fbe3009d27e480d4974e393a72d570f7f15093d7e3"
   },
   {
    "path": "KNOWLEDGE.md",
    "role": "交付文档",
-   "size": 56865,
-   "sha256": "dbda080e28a8504a5eeee64a2ec76f2c407e7808074cd1877de00984822d8aad"
+   "size": 58576,
+   "sha256": "f8b9caf913cdad3332d797df1c9deacf0fe6fbd2a82bd52d19082a23c948ff08"
   },
   {
    "path": "STATE.md",
    "role": "交付文档",
-   "size": 263158,
-   "sha256": "3570cdd2bfa740ca0cc75d06ad89ab5cf1f97704f9f9573075071b6eb1d9a2ad"
+   "size": 264869,
+   "sha256": "1853bad7824cf75bd7577f916d0733b11a2297b85ef1196878a64a4bd0ae6af8"
   },
   {
    "path": "R75_ERRATA.md",
@@ -900,14 +1038,14 @@
   {
    "path": "PAPER_GUIDE.md",
    "role": "交付文档",
-   "size": 11766,
-   "sha256": "9458d27285b2d2db8071cc444402951a4ef8f507dd682da9b302e05ef632d245"
+   "size": 13477,
+   "sha256": "ff6dcfbfc0dc0527ba69c50d914849556e79f9e6315e3e3a02d658e29cb2f249"
   },
   {
    "path": "FIGURE_GUIDE.md",
    "role": "交付文档",
-   "size": 8332,
-   "sha256": "471b0f8bf0cc23b8509a9e147941e90ff33e0de7ecccadc0fca41dcf8f523679"
+   "size": 10043,
+   "sha256": "bf6c7d394f9649e60a40819357c3bd4fa9512d1c375c2b8e9019625084e33e2a"
   },
   {
    "path": "R77_FIXES.md",

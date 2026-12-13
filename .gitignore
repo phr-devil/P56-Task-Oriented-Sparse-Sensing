@@ -169,6 +169,18 @@ _evidence/r62_out/*
 !_evidence/r62_out/JAPI3_sn_f4i2.pt
 !_evidence/r62_out/JAPI3_sn_f4i3.pt
 
+
+# --- R77-B 交付子集（只放结果 JSON 与新增图表；权重/缓存/中间预测不入库）---
+!_evidence/r62_out/R77B_TOPO.json
+!_evidence/r62_out/R77B_DECODERS.json
+!_evidence/r62_out/R77B_DEC_SUB2X2_K3.json
+!_evidence/r62_out/R77B_GRAN_TRANSFER.json
+!_evidence/r62_out/R77B_PERT.json
+!_evidence/r62_out/R77B_C3.json
+!_evidence/r62_out/R77B_STATS.json
+!_evidence/r77b_c3_preds/
+!_evidence/r77b_c3_preds/*.npz
+
 # --- 杂项 ---
 *.log
 Thumbs.db
