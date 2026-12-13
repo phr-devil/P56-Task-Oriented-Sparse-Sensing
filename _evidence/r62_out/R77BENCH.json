@@ -1,0 +1,220 @@
+{
+ "version": "r77-bench-smoke",
+ "fold": 0,
+ "layout": [
+  38,
+  40,
+  9,
+  21
+ ],
+ "n_test": 200,
+ "rows": [
+  {
+   "kind": "region_mean",
+   "decoder": "ridge",
+   "layout": [
+    38,
+    40,
+    9,
+    21
+   ],
+   "n_train": 400,
+   "n_test": 200,
+   "nominal_err_px_foldmean": 25.412891106226056,
+   "n_subjects": 21,
+   "info": {
+    "name": "ridge",
+    "needs_field": false,
+    "topology": null,
+    "pretrained": true,
+    "trainable": true
+   },
+   "cost": {
+    "kind": "region_mean",
+    "layout": [
+     38,
+     40,
+     9,
+     21
+    ],
+    "n_regions": 4,
+    "nominal_budget_regions": 4,
+    "n_scalars": 4,
+    "scalars_per_region": 1,
+    "coverage_px": 896,
+    "coverage_frac": 0.05555555555555555,
+    "feature_dim": 4,
+    "needs_position_input": false,
+    "spatial_granularity_px": 224,
+    "fill_value": 0.0
+   },
+   "seconds": 0.0
+  },
+  {
+   "kind": "region_mean",
+   "decoder": "mlp",
+   "layout": [
+    38,
+    40,
+    9,
+    21
+   ],
+   "n_train": 400,
+   "n_test": 200,
+   "nominal_err_px_foldmean": 18.63043391557151,
+   "n_subjects": 21,
+   "info": {
+    "name": "mlp",
+    "needs_field": false,
+    "topology": null,
+    "pretrained": true,
+    "trainable": true
+   },
+   "cost": {
+    "kind": "region_mean",
+    "layout": [
+     38,
+     40,
+     9,
+     21
+    ],
+    "n_regions": 4,
+    "nominal_budget_regions": 4,
+    "n_scalars": 4,
+    "scalars_per_region": 1,
+    "coverage_px": 896,
+    "coverage_frac": 0.05555555555555555,
+    "feature_dim": 4,
+    "needs_position_input": false,
+    "spatial_granularity_px": 224,
+    "fill_value": 0.0
+   },
+   "seconds": 1.2
+  },
+  {
+   "kind": "region_mean",
+   "decoder": "japi_legacy",
+   "layout": [
+    38,
+    40,
+    9,
+    21
+   ],
+   "n_train": 400,
+   "n_test": 200,
+   "nominal_err_px_foldmean": 19.773888329329413,
+   "n_subjects": 21,
+   "info": {
+    "name": "japi_legacy",
+    "needs_field": true,
+    "topology": null,
+    "pretrained": true,
+    "trainable": false
+   },
+   "cost": {
+    "kind": "region_mean",
+    "layout": [
+     38,
+     40,
+     9,
+     21
+    ],
+    "n_regions": 4,
+    "nominal_budget_regions": 4,
+    "n_scalars": 4,
+    "scalars_per_region": 1,
+    "coverage_px": 896,
+    "coverage_frac": 0.05555555555555555,
+    "feature_dim": 4,
+    "needs_position_input": false,
+    "spatial_granularity_px": 224,
+    "fill_value": 0.0
+   },
+   "seconds": 0.2
+  },
+  {
+   "kind": "full",
+   "decoder": "japi_legacy",
+   "layout": [
+    38,
+    40,
+    9,
+    21
+   ],
+   "n_train": 400,
+   "n_test": 200,
+   "nominal_err_px_foldmean": 15.620675778365145,
+   "n_subjects": 21,
+   "info": {
+    "name": "japi_legacy",
+    "needs_field": true,
+    "topology": null,
+    "pretrained": true,
+    "trainable": false
+   },
+   "cost": {
+    "kind": "full",
+    "layout": [
+     38,
+     40,
+     9,
+     21
+    ],
+    "n_regions": 4,
+    "nominal_budget_regions": 4,
+    "n_scalars": 896,
+    "scalars_per_region": 224,
+    "coverage_px": 896,
+    "coverage_frac": 0.05555555555555555,
+    "feature_dim": 896,
+    "needs_position_input": false,
+    "spatial_granularity_px": 224,
+    "fill_value": 0.0
+   },
+   "seconds": 0.2
+  }
+ ],
+ "warning": "冒烟：单折、400 训练帧、小样本；**不得**作为性能结论。full+ridge 是故意的不公平组合（896 维线性），用于展示口径差。",
+ "matrix": [
+  {
+   "decoder": "ridge",
+   "measurement": "region_mean",
+   "purpose": "线性基线（k 标量）"
+  },
+  {
+   "decoder": "ridge",
+   "measurement": "region_stats",
+   "purpose": "线性基线（3k 标量）"
+  },
+  {
+   "decoder": "mlp",
+   "measurement": "region_mean",
+   "purpose": "独立非线性（同 k 标量）"
+  },
+  {
+   "decoder": "mlp",
+   "measurement": "region_stats",
+   "purpose": "独立非线性（同 3k 标量）"
+  },
+  {
+   "decoder": "japi_legacy",
+   "measurement": "full",
+   "purpose": "R72 主模型（原口径）"
+  },
+  {
+   "decoder": "japi_legacy",
+   "measurement": "region_mean",
+   "purpose": "同信息对照（区域常数场）"
+  },
+  {
+   "decoder": "japi_anatomical",
+   "measurement": "full",
+   "purpose": "正确拓扑（待 R77-B 训练）"
+  },
+  {
+   "decoder": "japi_independent",
+   "measurement": "full",
+   "purpose": "无链对照（待 R77-B 训练）"
+  }
+ ]
+}

@@ -1,141 +1,271 @@
 {
-  "project": "56 / P56-Task-Oriented-Sparse-Sensing",
-  "manuscript_id": "NOT_ASSIGNED",
-  "delivery": "R76 self-contained research delivery (handoff + errata + recovered R66-R70 evidence)",
-  "scientific_baseline": {
-    "algorithm": "R72",
-    "theory": "T05-C",
-    "integration": "R74",
-    "commit": "c99489969a642ae1b9078c3e34f59d7424628ad4",
-    "tag": "v1.1-r74-final"
+ "project": "56 / P56-Task-Oriented-Sparse-Sensing",
+ "manuscript_id": "NOT_ASSIGNED",
+ "delivery": "R77-A scientific-correctness fixes on branch r77-a-fix (semantics/measurement/contract/statistics); R76 delivery remains the frozen baseline",
+ "revision": {
+  "branch": "r77-a-fix",
+  "base_tag": "v1.2-r76-delivery",
+  "base_commit": "2c7d99f6e2ef204cfec7285016dfa1f0172d7580",
+  "nature": "code + statistics + protocol fixes and recomputation from existing JSON; no retraining; no change to frozen weights/theory/aggregates"
+ },
+ "scientific_baseline": {
+  "algorithm": "R72",
+  "theory": "T05-C",
+  "integration": "R74",
+  "commit": "c99489969a642ae1b9078c3e34f59d7424628ad4",
+  "tag": "v1.1-r74-final"
+ },
+ "entry": [
+  "README.md",
+  "AGENTS.md",
+  "R77_FIXES.md",
+  "PAPER_GUIDE.md",
+  "FIGURE_GUIDE.md",
+  "R75_ERRATA.md",
+  "COAUTHOR_GUIDE.md",
+  "HANDOFF.md"
+ ],
+ "r77_fixes": {
+  "doc": "R77_FIXES.md",
+  "modules": {
+   "semantics": "_evidence/r77_semantics.py",
+   "preproc": "_evidence/r77_prep.py",
+   "measure": "_evidence/r77_measure.py",
+   "contract": "_evidence/r77_contract.py",
+   "stats": "_evidence/r77_stats.py",
+   "models": "_evidence/r77_models.py",
+   "bench": "_evidence/r77_bench.py",
+   "c3": "_evidence/r77_c3.py",
+   "recheck": "_evidence/r77_recheck.py",
+   "topology_check": "_evidence/r77_topo_check.py"
   },
-  "entry": [
-    "README.md",
-    "AGENTS.md",
-    "PAPER_GUIDE.md",
-    "FIGURE_GUIDE.md",
-    "R75_ERRATA.md",
-    "COAUTHOR_GUIDE.md",
-    "HANDOFF.md"
+  "artifacts": [
+   "_evidence/r62_out/R77SEM.json",
+   "_evidence/r62_out/R77TOPO.json",
+   "_evidence/r62_out/R77PREP.json",
+   "_evidence/r62_out/R77MEAS.json",
+   "_evidence/r62_out/R77CONTRACT.json",
+   "_evidence/r62_out/R77C3.json",
+   "_evidence/r62_out/R77RECHECK.json",
+   "_evidence/r62_out/R77BENCH.json",
+   "_evidence/r62_out/XDECANA77.json",
+   "_release/PAPER_TABLE77.json"
   ],
-  "errata": {
-    "file": "R75_ERRATA.md",
-    "scope": "14-channel joint labels only; arrays, weights and aggregate numbers unchanged",
-    "official_order": ["R_Ankle", "R_Knee", "R_Hip", "L_Hip", "L_Knee", "L_Ankle", "R_Wrist", "R_Elbow", "R_Shoulder", "L_Shoulder", "L_Elbow", "L_Wrist", "Thorax", "Head"],
-    "mapping": "_evidence/r62_out/R75MAP.json[cache.channels]",
-    "retracted_claims": ["R67 dataset-label inconsistency (misdiagnosis)", "motion-chain prior benefit narrative", "T4 bone-direction explanation"],
-    "unverified": ["N1 correct-bone-chain retraining", "N2 true-distal retraining", "N3 R60 hard-ceiling recomputation", "N4 left/right chirality check"]
-  },
-  "theory": {
-    "latest_boundary": "theory/THEORY_HANDOFF.md",
-    "claims": "theory/THEORY_CLAIMS.md",
-    "proofs": "theory/THEORY_MASTER.md",
-    "references": "theory/REFERENCES_INDEX.md",
-    "assets": "theory/ASSET_MANIFEST.json"
-  },
-  "algorithm": {
-    "overview": "PROJECT_OVERVIEW.md",
-    "master": "ALGORITHM_MASTER.md",
-    "implementation": [
-      "_evidence/r63_japi3.py",
-      "_evidence/r66_oof2.py",
-      "_evidence/r67_sel.py",
-      "_evidence/r71_lib.py",
-      "_evidence/r71_design.py",
-      "_evidence/r72_xdec.py",
-      "_evidence/r70_sig.py",
-      "_evidence/r72_restat.py"
-    ]
-  },
-  "results": {
-    "index": "VERIFIED_DATA_MASTER.md",
-    "boundary": "LIMITATIONS_AND_FAILURES.md",
-    "artifacts": [
-      "_evidence/r62_out/FINAL67.json",
-      "_evidence/r62_out/KSTAR66.json",
-      "_evidence/r62_out/PERTANA71.json",
-      "_evidence/r62_out/ALG71.json",
-      "_evidence/r62_out/ALG71F.json",
-      "_evidence/r62_out/RESTAT72.json",
-      "_evidence/r62_out/DESIGN71.json",
-      "_evidence/r62_out/XDECANA72.json",
-      "_evidence/r62_out/AUDIT72.json"
-    ],
-    "reports": [
-      "_evidence/R71_RESULTS_2026-12-02.md",
-      "_evidence/R72_RESULTS_2026-12-03.md"
-    ],
-    "recovered_evidence": {
-      "note": "R76: R66-R70 raw artifacts that already existed locally but were blocked by .gitignore, hence registered as missing in R74/R75. Single-dataset, single-model readings: cite at exploratory/report level, not as verified general laws.",
-      "items": [
-        {"path": "_evidence/r62_out/MECH66.json", "role": "mechanism diagnosis", "script": "_evidence/r66_mech.py"},
-        {"path": "_evidence/r62_out/MEAS67.json", "role": "measurement reliability (noise/shift/failure)", "script": "_evidence/r67_meas.py"},
-        {"path": "_evidence/r62_out/ADD69.json", "role": "additivity A/B/C decomposition", "script": "_evidence/r69_add.py"},
-        {"path": "_evidence/r62_out/REG69_f0.json", "role": "per-fold region->joint affinity", "script": "_evidence/r69_regions.py"},
-        {"path": "_evidence/r62_out/REG69_f1.json", "role": "per-fold region->joint affinity", "script": "_evidence/r69_regions.py"},
-        {"path": "_evidence/r62_out/REG69_f2.json", "role": "per-fold region->joint affinity", "script": "_evidence/r69_regions.py"},
-        {"path": "_evidence/r62_out/REG69_f3.json", "role": "per-fold region->joint affinity", "script": "_evidence/r69_regions.py"},
-        {"path": "_evidence/r62_out/REG69_f4.json", "role": "per-fold region->joint affinity", "script": "_evidence/r69_regions.py"},
-        {"path": "_evidence/r62_out/REP69.json", "role": "reproducibility / noise floor", "script": "_evidence/r69_rep.py"},
-        {"path": "_evidence/r62_out/CTXANA70.json", "role": "context analysis; machine source of F8", "script": "_evidence/r70_ctx.py"}
-      ]
+  "closed_in_this_revision": [
+   "D1 joint-name semantics: single source r77_semantics.py (14 official names, legacy names kept only for reproduction)",
+   "D3 DISTAL mislabeled as ankles+wrists: DISTAL_TRUE=[0,5,6,11]; legacy table kept as-is",
+   "D4 percentage-point denominator: ppdiff = 100*(a-b)/R_nominal; old definition kept as *_relpct",
+   "D5 pair guard `if z and f_` -> `if f_ and p_` (sample size unchanged 198-200)",
+   "D6 fold-internal preprocessing interface r77_prep.py (version r77-prep-v1), P1-P8 leakage audit",
+   "D9 perturbation contract: 9 conditions x 9 explicit state fields (r77_contract.py)",
+   "D10 fill-leak flag for unknown failures (explicitly unknown != statistically undetectable)",
+   "D11 MDD separated from significance in r77_stats.py (power only)",
+   "D12 C3 decomposition identity implemented + shape diagnostics (residual <=8.1e-19)",
+   "D13 R60 hard ceiling recomputed: 42.2% (5%) / 49.0% (50%) confirmed on official ankles+wrists; N3 closed",
+   "D15 legacy GRAND non-parent-of-parent (joints 2/4/13) preserved verbatim and locked by test"
+  ],
+  "open_in_this_revision": [
+   "D2 anatomical topology implemented but has no weights (needs R77-B retraining)",
+   "D7 strict inner alpha selection implemented but not executed (R77-B)",
+   "D8 multi-granularity framework + smoke benchmark only; full fair-comparison matrix is R77-B",
+   "N1/N2 (bone-chain retrain, true-distal specialist) and N4 (left/right chirality) still not done"
+  ]
+ },
+ "errata": {
+  "file": "R75_ERRATA.md",
+  "scope": "14-channel joint labels only; arrays, weights and aggregate numbers unchanged",
+  "official_order": [
+   "R_Ankle",
+   "R_Knee",
+   "R_Hip",
+   "L_Hip",
+   "L_Knee",
+   "L_Ankle",
+   "R_Wrist",
+   "R_Elbow",
+   "R_Shoulder",
+   "L_Shoulder",
+   "L_Elbow",
+   "L_Wrist",
+   "Thorax",
+   "Head"
+  ],
+  "mapping": "_evidence/r62_out/R75MAP.json[cache.channels]",
+  "retracted_claims": [
+   "R67 dataset-label inconsistency (misdiagnosis)",
+   "motion-chain prior benefit narrative",
+   "T4 bone-direction explanation"
+  ],
+  "unverified": [
+   "N1 correct-bone-chain retraining",
+   "N2 true-distal retraining",
+   "N3 R60 hard-ceiling recomputation",
+   "N4 left/right chirality check"
+  ]
+ },
+ "theory": {
+  "latest_boundary": "theory/THEORY_HANDOFF.md",
+  "claims": "theory/THEORY_CLAIMS.md",
+  "proofs": "theory/THEORY_MASTER.md",
+  "references": "theory/REFERENCES_INDEX.md",
+  "assets": "theory/ASSET_MANIFEST.json"
+ },
+ "algorithm": {
+  "overview": "PROJECT_OVERVIEW.md",
+  "master": "ALGORITHM_MASTER.md",
+  "implementation": [
+   "_evidence/r63_japi3.py",
+   "_evidence/r77_semantics.py",
+   "_evidence/r77_prep.py",
+   "_evidence/r77_measure.py",
+   "_evidence/r77_contract.py",
+   "_evidence/r66_oof2.py",
+   "_evidence/r67_sel.py",
+   "_evidence/r71_lib.py",
+   "_evidence/r71_design.py",
+   "_evidence/r72_xdec.py",
+   "_evidence/r70_sig.py",
+   "_evidence/r72_restat.py"
+  ]
+ },
+ "results": {
+  "index": "VERIFIED_DATA_MASTER.md",
+  "boundary": "LIMITATIONS_AND_FAILURES.md",
+  "artifacts": [
+   "_evidence/r62_out/FINAL67.json",
+   "_evidence/r62_out/KSTAR66.json",
+   "_evidence/r62_out/PERTANA71.json",
+   "_evidence/r62_out/ALG71.json",
+   "_evidence/r62_out/ALG71F.json",
+   "_evidence/r62_out/RESTAT72.json",
+   "_evidence/r62_out/DESIGN71.json",
+   "_evidence/r62_out/XDECANA72.json",
+   "_evidence/r62_out/XDECANA77.json",
+   "_evidence/r62_out/AUDIT72.json",
+   "_release/PAPER_TABLE77.json"
+  ],
+  "reports": [
+   "_evidence/R71_RESULTS_2026-12-02.md",
+   "_evidence/R72_RESULTS_2026-12-03.md"
+  ],
+  "recovered_evidence": {
+   "note": "R76: R66-R70 raw artifacts that already existed locally but were blocked by .gitignore, hence registered as missing in R74/R75. Single-dataset, single-model readings: cite at exploratory/report level, not as verified general laws.",
+   "items": [
+    {
+     "path": "_evidence/r62_out/MECH66.json",
+     "role": "mechanism diagnosis",
+     "script": "_evidence/r66_mech.py"
     },
-    "interpretation": "PAPER_GUIDE.md §4 and FIGURE_GUIDE.md §2 resolve identified conflicts without rewriting frozen evidence"
+    {
+     "path": "_evidence/r62_out/MEAS67.json",
+     "role": "measurement reliability (noise/shift/failure)",
+     "script": "_evidence/r67_meas.py"
+    },
+    {
+     "path": "_evidence/r62_out/ADD69.json",
+     "role": "additivity A/B/C decomposition",
+     "script": "_evidence/r69_add.py"
+    },
+    {
+     "path": "_evidence/r62_out/REG69_f0.json",
+     "role": "per-fold region->joint affinity",
+     "script": "_evidence/r69_regions.py"
+    },
+    {
+     "path": "_evidence/r62_out/REG69_f1.json",
+     "role": "per-fold region->joint affinity",
+     "script": "_evidence/r69_regions.py"
+    },
+    {
+     "path": "_evidence/r62_out/REG69_f2.json",
+     "role": "per-fold region->joint affinity",
+     "script": "_evidence/r69_regions.py"
+    },
+    {
+     "path": "_evidence/r62_out/REG69_f3.json",
+     "role": "per-fold region->joint affinity",
+     "script": "_evidence/r69_regions.py"
+    },
+    {
+     "path": "_evidence/r62_out/REG69_f4.json",
+     "role": "per-fold region->joint affinity",
+     "script": "_evidence/r69_regions.py"
+    },
+    {
+     "path": "_evidence/r62_out/REP69.json",
+     "role": "reproducibility / noise floor",
+     "script": "_evidence/r69_rep.py"
+    },
+    {
+     "path": "_evidence/r62_out/CTXANA70.json",
+     "role": "context analysis; machine source of F8",
+     "script": "_evidence/r70_ctx.py"
+    }
+   ]
   },
-  "figures": {
-    "guide": "FIGURE_GUIDE.md",
-    "data": "_release/FIGDATA72.json",
-    "extra_data": [
-      "_evidence/r62_out/FINAL67.json",
-      "_evidence/r62_out/XDECANA72.json"
-    ],
-    "plot": "tools/plot_paper.py",
-    "command": "python tools/plot_paper.py --out paper_figures",
-    "requires_original_data": false,
-    "panels": 17,
-    "theory_panels": ["TC1_equal_nominal", "TC2_context_reversal"],
-    "outputs": [
-      "SVG",
-      "PNG",
-      "CSV"
-    ],
-    "output_files": 51
-  },
-  "reproduction": {
-    "guide": "REPRODUCIBILITY.md",
-    "environment": "_release/ENV.json",
-    "requirements": "requirements.txt",
-    "data_guide": "_data_staging/README.md",
-    "preprocess": "_data_staging/tools/r32_slp_cache.py",
-    "splits": "_release/DATA_SPLITS.json",
-    "models": "_release/MODEL_INDEX.json",
-    "runbook": "_release/RUNBOOK.sh",
-    "verify": "tools/verify_release.py",
-    "asset_manifest": "_release/ASSET_MANIFEST.json",
-    "repo_manifest": "_release/REPO_MANIFEST.json"
-  },
-  "continuation": {
-    "handoff": "HANDOFF.md",
-    "knowledge": "KNOWLEDGE.md",
-    "state": "STATE.md",
-    "archive": "ARCHIVE_INDEX.md",
-    "theory_next": "theory/THEORY_HANDOFF.md"
-  },
-  "external_dependencies": [
-    "Authorized private GitHub access",
-    "SLP v2022 raw data/cache under source license only for full reproduction, not writing/redrawing",
-    "Matplotlib and NumPy for plotting; environment in requirements/ENV"
+  "interpretation": "PAPER_GUIDE.md §4 and FIGURE_GUIDE.md §2 resolve identified conflicts without rewriting frozen evidence"
+ },
+ "figures": {
+  "guide": "FIGURE_GUIDE.md",
+  "data": "_release/FIGDATA72.json",
+  "extra_data": [
+   "_evidence/r62_out/FINAL67.json",
+   "_evidence/r62_out/XDECANA72.json"
   ],
-  "known_gaps": [
-    "Single SLP dataset",
-    "Digital rather than physical disturbance",
-    "Weak ridge cross-decoder controls",
-    "Output decomposition and shape assumptions unvalidated on real JAPI",
-    "Prior literature not full-text priority-verified",
-    "The 14-channel labels in R55-R74 used a wrong anatomical order; R75_ERRATA.md maps them (arrays, weights and aggregate numbers unchanged)",
-    "The JAPI ORDER/PARENT connectivity is a fixed-index table written on array positions, not an anatomical topology; 7 of 13 edges are anatomically adjacent",
-    "Per-joint errors come from the energy-order layout (14-joint mean 15.17/12.81 px at k=4/12), not the main table plain values (14.92/12.24 px)",
-    "Ablation weights (93 files) are not registered, so ablation tables cannot be reproduced from the repo alone"
+  "plot": "tools/plot_paper.py",
+  "command": "python tools/plot_paper.py --out paper_figures",
+  "requires_original_data": false,
+  "panels": 17,
+  "theory_panels": [
+   "TC1_equal_nominal",
+   "TC2_context_reversal"
   ],
-  "policy": "Read-only by default; use actual Git SHA, cite exact evidence path/key, distinguish proof/synthetic/real-data digital perturbation/reported audit/independent reproduction. No extra prompt or Skill required."
+  "outputs": [
+   "SVG",
+   "PNG",
+   "CSV"
+  ],
+  "output_files": 51
+ },
+ "reproduction": {
+  "guide": "REPRODUCIBILITY.md",
+  "environment": "_release/ENV.json",
+  "requirements": "requirements.txt",
+  "data_guide": "_data_staging/README.md",
+  "preprocess": "_data_staging/tools/r32_slp_cache.py",
+  "splits": "_release/DATA_SPLITS.json",
+  "models": "_release/MODEL_INDEX.json",
+  "runbook": "_release/RUNBOOK.sh",
+  "verify": "tools/verify_release.py",
+  "asset_manifest": "_release/ASSET_MANIFEST.json",
+  "repo_manifest": "_release/REPO_MANIFEST.json"
+ },
+ "continuation": {
+  "handoff": "HANDOFF.md",
+  "knowledge": "KNOWLEDGE.md",
+  "state": "STATE.md",
+  "archive": "ARCHIVE_INDEX.md",
+  "theory_next": "theory/THEORY_HANDOFF.md"
+ },
+ "external_dependencies": [
+  "Authorized private GitHub access",
+  "SLP v2022 raw data/cache under source license only for full reproduction, not writing/redrawing",
+  "Matplotlib and NumPy for plotting; environment in requirements/ENV"
+ ],
+ "known_gaps": [
+  "Single SLP dataset",
+  "Digital rather than physical disturbance",
+  "Weak ridge cross-decoder controls",
+  "Output decomposition and shape assumptions unvalidated on real JAPI",
+  "Prior literature not full-text priority-verified",
+  "The 14-channel labels in R55-R74 used a wrong anatomical order; R75_ERRATA.md maps them (arrays, weights and aggregate numbers unchanged)",
+  "The JAPI ORDER/PARENT connectivity is a fixed-index table written on array positions, not an anatomical topology; only 6 of 13 edges are anatomically adjacent; legacy GRAND is not parent-of-parent at joints 2/4/13 and is preserved on purpose",
+  "Per-joint errors come from the energy-order layout (14-joint mean 15.17/12.81 px at k=4/12), not the main table plain values (14.92/12.24 px)",
+  "Ablation weights (93 files) are not registered, so ablation tables cannot be reproduced from the repo alone",
+  "R77: JAPI consumes the full 192x84 field while ridge consumes 4-12 scalars, so the R67-R72 architecture comparison is not a same-information comparison; r77_measure provides the fix but a fair retrained comparison is R77-B",
+  "R77: normalization mu/sd was fit on all subjects (weak leak, |dmu|/sd <= 0.013); frozen weights must still use the global parameters",
+  "R77: R72 ridge alpha was selected by CV on the full outer-train set; in nested layout selection this can include the inner held-out group (hyperparameter-level); strict selection is implemented but not run",
+  "R77: unknown-failure conditions replace readings with the fill value, so the fill value itself leaks failure (fill_leak=True); cannot be called statistically undetectable"
+ ],
+ "policy": "Read-only by default; use actual Git SHA, cite exact evidence path/key, distinguish proof/synthetic/real-data digital perturbation/reported audit/independent reproduction. No extra prompt or Skill required."
 }

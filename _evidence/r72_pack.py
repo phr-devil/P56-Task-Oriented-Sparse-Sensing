@@ -181,6 +181,15 @@ ART = [
     ("KSTAR66.json", "k*(ε) 经验表"),
     ("FINAL67.json", "R67 唯一权威数字源"),
     ("R75MAP.json", "R75 14 通道映射 + 溯源 + 两种校验机制"),
+    ("XDECANA77.json", "交叉解码器分析（R77-A 修正 pp 分母；不覆盖 XDECANA72）"),
+    ("R77SEM.json", "R77-A 语义源自检：14 官方名 + 三模式拓扑 + 边分类"),
+    ("R77TOPO.json", "R77-A Legacy 前向逐位等价 + 独立模式不变性"),
+    ("R77PREP.json", "R77-A 折内预处理与 P1–P8 泄漏审计"),
+    ("R77MEAS.json", "R77-A 五测量算子 + 三比较口径成本表"),
+    ("R77CONTRACT.json", "R77-A 九扰动条件 + 状态分离 + 信息隔离"),
+    ("R77RECHECK.json", "R77-A 已有数据复算：R60 硬上限、逐关节份额、A1–A9"),
+    ("R77C3.json", "R77-A C3 代数分解 + 形状条件诊断"),
+    ("R77BENCH.json", "R77-A 多粒度 × 多解码器小规模真实前向"),
     ("JOINT67.json", "R75 引用的逐关节误差（旧名序，映射见 R75MAP）"),
     ("VALUE65_f0.json", "R75 引用的逐关节价值集中度"),
     ("REGION67.json", "R75 引用的区域→关节亲和（含旧 caveat 原文）"),
@@ -282,7 +291,7 @@ def manifest():
     for nm in ("PROJECT_OVERVIEW.md", "ALGORITHM_MASTER.md", "VERIFIED_DATA_MASTER.md",
                "REPRODUCIBILITY.md", "LIMITATIONS_AND_FAILURES.md", "ASSET_MANIFEST.md",
                "HANDOFF.md", "KNOWLEDGE.md", "STATE.md", "R75_ERRATA.md",
-               "PAPER_GUIDE.md", "FIGURE_GUIDE.md",
+               "PAPER_GUIDE.md", "FIGURE_GUIDE.md", "R77_FIXES.md",
                "README.md", "AGENTS.md", "ARCHIVE_INDEX.md", "COAUTHOR_GUIDE.md",
                os.path.join("theory", "README.md"),
                os.path.join("_data_staging", "README.md"),
@@ -376,7 +385,12 @@ def figdata():
                              for k, v in R["ALG71F"].items() if not v.get("degenerate")]
 
     # F7 交叉解码器（若已跑）
-    xp = os.path.join(DEST, "XDECANA72.json")
+    # R77-A：优先用修正 pp 分母后的 XDECANA77，回退到冻结的 XDECANA72
+    xp = os.path.join(DEST, "XDECANA77.json")
+    xsrc = "XDECANA77.json"
+    if not os.path.exists(xp):
+        xp = os.path.join(DEST, "XDECANA72.json")
+        xsrc = "XDECANA72.json"
     if os.path.exists(xp):
         XA = jl(xp)
         out["F7_cross_decoder"] = {
@@ -385,7 +399,7 @@ def figdata():
             "selection": {k: {m: v.get(m) for m in ("nomopt", "plainrob", "partialrob",
                                                     "failrob", "rob6")}
                           for k, v in XA["q3_selection"].items()},
-            "src": "XDECANA72.json"}
+            "src": xsrc}
 
     # F8 次可加（来自 R71 §3.3 / MODEL70）
     out["F8_subadditive"] = {

@@ -1,4 +1,4 @@
-# P56｜图表资产与绘制指南（R76）
+# P56｜图表资产与绘制指南（R77-A）
 
 直接从冻结 JSON 画图；不需要原始 SLP/模型权重。所有输出是基于现有数据的重绘，非新实验。建议安装 matplotlib（已有 requirements.txt / ENV.json 记录历史环境），在仓库根目录运行：
 
@@ -21,7 +21,7 @@ python tools/plot_paper.py --out paper_figures
 | F5 | FIGDATA72:F5_design_satisfaction；DESIGN71.json | ε=14/16 px 的已测候选满足率 ×100；无其他 ε 的逐候选库，不插值。 |
 | F6 | FIGDATA72:F6_forest；RESTAT72.json:ALG71 | 点与已有 cluster CI；不以 MDD 判断显著；多重比较族40，退化自比较不作独立效应。 |
 | F6b | FIGDATA72:F6_forest_fail；RESTAT72.json:ALG71F | 点估计与 MDD 阈值（族12），无 CI；以 x 标记阈值，不画区间。failrob3|fail1 +0.232 不过正确阈值。 |
-| F7a/b/c | FIGDATA72:F7_cross_decoder.magnitude/transfer；XDECANA72.q1_magnitude/q2_transfer/q3_selection | 五特征×3 k 的 fail/partial 比值及 zm−partial 配对差 pp；JAPI F1 只作参考，非同布局配对强对照；k4 的 170 布局-折 Spearman 热图，不能将 n=170 当独立主体；selection 另有各轴 px。 |
+| F7a/b/c | FIGDATA72:F7_cross_decoder.magnitude/transfer；**XDECANA77**.q1_magnitude/q2_transfer/q3_selection | 五特征×3 k 的 fail/partial 比值及 zm−partial 配对差 **pp**（R77 修正分母：`100(a−b)/R_nominal`；旧 `XDECANA72` 的 −12.6~−19.6 实为相对变化，新值 −15.7~−26.9，方向 15/15 未翻转）。JAPI F1 只作参考，非同布局配对强对照；**且 JAPI 吃全场 896 px、岭吃 4–12 标量，此面板不是同信息对照**；k4 的 170 布局-折 Spearman 热图，不能将 n=170 当独立主体；selection 另有各轴 px。 |
 | F8 | FIGDATA72:F8_subadditive；_evidence/R71_RESULTS_2026-12-02.md §3.3 | 仅 D 侧 m=2/3/6/11 已测组合 vs 一阶求和；沿原记录损伤百分比口径，D 与 T 不混。R² 在 m2 为 +0.053，非全部负。 |
 | F9 | FIGDATA72:F9_kstar；KSTAR66.json:summary/folds | 各折 g/energy 的经验阈值—最小已测预算；null=未达，不填 0/72/∞；画各折点，注明未达数量，不画理论下界。 |
 | TC1 | theory/56_sub_T02/T02_EVIDENCE.json:equal_pairs[fragile/stable].risk_by_noise | **合成构造**（非实测）：三组 ε 下 fragile 与 stable 的同名义风险（噪声方差 0 处同为 ≈0.2）、不同噪声敏感度；横轴 symlog、纵轴 log 的 Bayes risk。用于 C1 反例示意，不能读成实测风险曲线。 |
@@ -35,7 +35,12 @@ python tools/plot_paper.py --out paper_figures
 - F9 9.5 px 的 g/energy 五折结果为 [null,null,72,null,72]。f0 未达与普遍不可达不同；空值不要插值。
 - F6b 不含 CI，原 verdict 含“显著变差”仅指报告 MDD 判定，不可升级为推断显著。R71/R72 的显著条目计数文字不一致，不在图中统计星号。
 - 原始 MECH66、MEAS67、ADD69、REG69_f*、REP69、CTXANA70 已在 **R76 入仓**（此前本地存在但被 `.gitignore` 挡住，R74/R75 误登记为缺失）。F8 的 `measured_D` 与 `CTXANA70.json[curve]` 逐值一致（2.217/3.143/5.067/6.409），因此 F8 可追溯到机器源；MECH66/MEAS67/ADD69/REG69/REP69 可按 `_evidence/r66_mech.py`…`r70_ctx.py` 重跑。**但**这些是 R66–R70 的单库、单模型结果，仍按 `VERIFIED_DATA_MASTER` 的档位引用（探索性/报告级），不因文件入仓而升级为已验证规律。
-- **关节命名（R75 勘误 / R76 统一）**：F1–F9 全部没有关节维；TC1/TC2 是数学合成构造，不含 SLP 关节标签。若新增逐关节面板或图注，必须使用官方名序（`R75_ERRATA.md` §2），数据源写 `JOINT67.json[per_k]`；该序列的 14 关节均值为 15.17/12.81 px（k=4/12，`energy` 布局），**不可与主表 14.92/12.24 混用**。图注不得再出现 `LShin/LHand/LFoot/Waist` 等旧名。
+- **关节命名（R75 勘误 / R76 统一 / R77-A 落实）**：F1–F9 全部没有关节维；TC1/TC2 是数学合成构造，不含 SLP 关节标签。若新增逐关节面板或图注，必须使用官方名序（`R75_ERRATA.md` §2），数据源写 `JOINT67.json[per_k]`；该序列的 14 关节均值为 15.17/12.81 px（k=4/12，`energy` 布局），**不可与主表 14.92/12.24 混用**。图注不得再出现 `LShin/LHand/LFoot/Waist` 等旧名。**"真远端"必须写 `R_Ankle/L_Ankle/R_Wrist/L_Wrist`（`[0,5,6,11]`）**；R60 的 42.2%/49.0% 正是这四个关节的份额（已复算确认），不要沿用旧的 `LFoot/RHand` 标签。
+- **R77-A 之后画图的三档状态**（合作作者按此判断能不能用）：
+  1. **可直接用**：G0a/b、G1、F3、F4、F5、F6、F6b、F8、F9、TC1、TC2 ——不涉及本轮修正的语义/分母。
+  2. **需换数据源后可用**：F7a/b/c ——把 `XDECANA72` 换成 `XDECANA77`（只影响两个 pp 字段，其余逐位相同）。
+  3. **必须等 R77-B 新训练**：任何"骨链 vs 无链""多粒度测量 vs 多解码器""新预处理"的面板——目前 `anatomical`/`independent` 无权重，画出来只能是结构示意。
+- **不得再画**：W1–W3 三张（"误差在骨段方向"等已撤回，见 `R75_ERRATA.md` §6.3）。
 
 ## 3. 理论图与论文编排（可由合作作者重组）
 建议 5 个主图组：研究系统/严格嵌套协议（根据 ALGORITHM_MASTER §1–3 与代码绘制示意）、任务预算与选点 G0/G1/F9、两级不可辨识 C1/C2 的数学示意（MASTER §2–3 与 T02/T03 JSON）、解码器反证 F1/F2/F7、选择方法与限制 F3/F4/F5/F6/F8。理论图必须标注 mathematical construction / synthetic，而非实验。流程图不编造硬件照片或实验设备；可在 caption 中给出处。图组只是建议，不固定期刊格式。

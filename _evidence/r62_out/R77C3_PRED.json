@@ -1,0 +1,58 @@
+{
+ "version": "r77-c3",
+ "keys": [
+  "frame_id",
+  "sid",
+  "layout",
+  "pert",
+  "pred",
+  "target",
+  "visible"
+ ],
+ "items": [
+  {
+   "i": 0,
+   "layout": [
+    38,
+    40,
+    9,
+    21
+   ],
+   "pert": "pair(0, 1)"
+  },
+  {
+   "i": 1,
+   "layout": [
+    38,
+    40,
+    9,
+    21
+   ],
+   "pert": "pair(0, 2)"
+  },
+  {
+   "i": 2,
+   "layout": [
+    38,
+    40,
+    9,
+    21
+   ],
+   "pert": "pair(1, 2)"
+  },
+  {
+   "i": 3,
+   "layout": [
+    38,
+    40,
+    9,
+    21
+   ],
+   "pert": "pair(2, 3)"
+  }
+ ],
+ "meta": {
+  "fold": 0,
+  "note": "示范样本，非全量"
+ }
+}

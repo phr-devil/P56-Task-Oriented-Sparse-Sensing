@@ -1,8 +1,10 @@
 # ALGORITHM_MASTER
 
-**版本**：R72（2026-12-03）· 冻结
+**版本**：R77-A（修复分支，基于 R72 冻结科学基线）· 科学基线 **R72 冻结**、拓扑/测量/统计接口 **R77-A 新增**
 **范围**：只写**有效**的算法与工具。已退役的方法在 `LIMITATIONS_AND_FAILURES.md` §3，**不得**从本文件引用。
 **自包含**：所有公式、协议、判据都在本文内定义，不依赖历史对话。
+**R77-A 变更摘要**：§1.5 拓扑三模式落地；§1.6 新增统一测量接口与折内预处理；§3、§4 补扰动契约与统计修正。
+逐项缺陷表与未验证项见 `R77_FIXES.md`。
 
 ---
 
@@ -17,6 +19,12 @@
 | **统计判定** | 折为随机效应 SE + MDD + cluster bootstrap | **有效** | `r70_sig.py`、`r71_stat.py` |
 | **外部基线套件** | 6 个几何/能量/聚类强基线 | **有效（对照）** | `r71_alg.py`、`r72_xdec.py` |
 | **交叉解码器验证器** | 换线性解码器重做全部扰动 | **有效（验证）** | `r72_xdec.py` |
+| **拓扑三模式**（R77-A） | `legacy`/`anatomical`/`independent`，语义唯一源 | **实现+测试**（新权重待 R77-B） | `r77_semantics.py`、`r63_japi3.py` |
+| **统一测量接口**（R77-A） | 5 算子 × 3 口径，带泄漏隔离测试 | **实现+测试**（性能待 R77-B） | `r77_measure.py` |
+| **折内预处理**（R77-A） | 内外折主体级隔离 + 版本化参数 | **实现+测试**（旧结果不受影响） | `r77_prep.py` |
+| **扰动契约**（R77-A） | 9 条件 + 状态分离 + 信息隔离 | **实现+测试** | `r77_contract.py` |
+| **统一统计**（R77-A） | 主体等权/配对/CI/MDD/等效 | **实现+测试**（已复算既有表） | `r77_stats.py`、`r77_recheck.py` |
+| **C3 分解验证**（R77-A） | 上下文/J_loss/J_output 三分解 | **实现+测试**（非因果证明） | `r77_c3.py` |
 | 鲁棒重排（ECR / plainrob / rob6 / rob12 / DiffRob） | 花算力换可靠性 | **退役** | 见 LIMITATIONS §3 |
 
 ---
@@ -76,40 +84,131 @@ P (B,192,84) ──区域聚合──> x (B,2,12,6)        # 2 通道 = 均值 /
 
 **后果**：JAPI 上的"丢失 vs 移动"比值（×4.6）**不能**当成数据的性质外推。R72 用 5 个线性口径 × 3 个 k 复算得 **0.32–0.43**（全部反向，15/15）。这一条已写进 `PROJECT_OVERVIEW` §0 与 `LIMITATIONS` §2。
 
-### 1.5 ⚠ 拓扑先验的语义勘误（R75）
+### 1.5 ⚠ 拓扑先验的语义勘误（R75 发现 / R77 实现）
 
-`ORDER` / `PARENT` / `GRAND` 与 `DISTAL` / `DIRJ` 是**按一张自拟标签表**设计的
+`ORDER` / `PARENT` / `GRAND` 与 `DISTAL` / `DIRJ` 原按一张自拟标签表设计
 （`r55_data.JOINT_NAMES`：`Head, Neck, Thorax, Waist, Hip, LThigh, …, ?`）。
 缓存与权重的**数组顺序**没有问题——它严格等于官方 SLP 名序
 `R_Ankle, R_Knee, R_Hip, L_Hip, L_Knee, L_Ankle, R_Wrist, R_Elbow, R_Shoulder, L_Shoulder,
 L_Elbow, L_Wrist, Thorax, Head`（重建核对见 `R75_ERRATA.md` §1）；**错的是名字**。
 
-于是这张树按官方名序读出来是：
+按官方名序读出来，13 条父子边的真实面貌是：
 
-| 实际边 | 官方名 | 解剖相邻 |
+| 类别 | 条数 | 明细 |
 |---|---|---|
-| 6 ← 5 | `R_Wrist ← L_Ankle` | ❌ 跨身体 |
-| 8 ← 4 | `R_Shoulder ← L_Knee` | ❌ |
-| 9 ← 8 | `L_Shoulder ← R_Shoulder` | ❌ |
-| 11 ← 2 | `L_Wrist ← R_Hip` | ❌ |
-| 12 ← 2 | `Thorax ← R_Hip` | ❌ |
-| 13 ← 3 | `Head ← L_Hip` | ❌ |
+| 与解剖父子关系**完全一致** | **5** | `R_Ankle←R_Knee`、`R_Knee←R_Hip`、`L_Knee←L_Hip`、`L_Ankle←L_Knee`、`L_Elbow←L_Shoulder` |
+| 解剖相邻但**方向相反** | **2** | `R_Elbow←R_Wrist`（应为腕←肘）、`Thorax←R_Hip`（应为髋←胸） |
+| 左右**髋横向**连接（非父子） | **1** | `R_Hip←L_Hip` |
+| **明确跨身体** | **5** | `R_Wrist←L_Ankle`、`R_Shoulder←L_Knee`、`L_Shoulder←R_Shoulder`、`L_Wrist←R_Hip`、`Head←L_Hip` |
 
-13 条边里 **7 条**解剖相邻。`DISTAL = [7,10,11,12]` 实际是
-`R_Elbow, L_Elbow, L_Wrist, Thorax`（不是注释写的"双踝+双腕"）；
-`DIRJ = [6,7,9,10,11,12]` 实际是
-`R_Wrist, R_Elbow, L_Shoulder, L_Elbow, L_Wrist, Thorax`（不是"腕/踝/小腿"）。
+合计 13。旧文档写的"7 条解剖相邻"是**无向**计数——把上面 2 条反向边也算成了相邻，
+偏乐观；按有向父子关系只成立 5 条。
 
-**结论（R76 统一口径）**：原模型的连接结构是**固定索引（fixed-index）连接表**——按数组下标
-`ORDER/PARENT` 写死，不是从人体解剖推导出来的拓扑。它既不是骨链，也不是运动链；
-13 条边只有 7 条在官方名序下解剖相邻（跨身体的如 `R_Wrist←L_Ankle`、`Head←L_Hip`）。
+`DISTAL = [7,10,11,12]` 实际是 `R_Elbow, L_Elbow, L_Wrist, Thorax`（不是注释写的"双踝+双腕"）；
+真远端应为 `DISTAL_TRUE = [0,5,6,11]`（`R_Ankle, L_Ankle, R_Wrist, L_Wrist`）。
+`DIRJ = [6,7,9,10,11,12]` 实际是 `R_Wrist, R_Elbow, L_Shoulder, L_Elbow, L_Wrist, Thorax`（不是"腕/踝/小腿"）。
+
+**结论（R76/R77 统一口径）**：原模型的连接结构是**固定索引（fixed-index）连接表**——按数组下标
+`ORDER/PARENT` 写死，不是从人体解剖推导出来的拓扑。它既不是骨链，也不是运动链。
 因此本仓库任何位置都**不得**把该结构描述为"符合人体解剖"或"骨链约束"。
 
-**处置**：
-- **不动** `ORDER`/`PARENT`/权重——改索引等于改前向，必须重训（本轮禁止；且用户约束明确）。
+#### 1.5.1 R77 的实现状态：三种明确独立的模式
+
+语义与拓扑的**唯一权威源**是 `_evidence/r77_semantics.py`（14 官方名 + 13 边解剖树 + 三模式
+`TOPO` + 结构自检 `TOPO_CHECKS`）。`r63_japi3.py` 不再持有任何硬编码索引表，全部从这里取。
+
+| 模式 | `JAPI(topo=…)` | 结构 | 权重 | 用途 |
+|---|---|---|---|---|
+| `legacy` | 默认 | 原固定索引 13 边（上表），`GRAND` 保留 R63 手写遗留 | 30 个冻结 `*.pt` | **可复现 R67–R72 全部结果** |
+| `anatomical` | 显式传入 | 13 边解剖树，根 `Thorax`，2 条 `spine_proxy`（`R_Hip←Thorax`、`L_Hip←Thorax`） | **无** | R77-B 重训对照 |
+| `independent` | 显式传入 | 14 根 / 0 边（`use_chain=False`，物理上不读父/祖父） | **无** | 链先验归零对照 |
+
+`anatomical` 的拓扑序 `[12,13,8,7,6,9,10,11,2,1,0,3,4,5]`（父先于子）；
+`grand == parent[parent]` 严格成立。`legacy` 的 `GRAND` **不是** parent-of-parent：
+关节 `2/4/13` 的 `grand=3`，这是 R63 手写遗留，为保前向等价**逐字保留**（`R77_FIXES.md` §2）。
+
+**Legacy 前向等价已逐位验证**：同一 30 权重 + 同一 32 帧 + 布局 `[38,40,9,21]`，
+`max|Δpred| = 0.0`，参数 926,889 一致，`state_dict` 缺/多 0/0（`_evidence/r77_topo_check.py` → `R77TOPO.json`）。
+⇒ 重构**没有**改变任何冻结行为。
+
+#### 1.5.2 ⚠ `refine=0` / `dirw=0` 的遮蔽效应（最容易误报的一条）
+
+冻结主模型是 `JAPI-V3-I` = `ionly` + `refine=0`。在这个配置下：
+
+- **`DISTAL` 整段被跳过**（远端精修参数不构造、不参与前向）；
+- **`DIRJ` 只喂 `self._dir` 诊断输出**（`dirw=0` 时连损失项都没有）。
+
+⇒ 修正 `DISTAL` / `DIRJ` **不会改变主模型任何一位数字**。任何"修了拓扑所以主表精度变了"
+的说法都是误报。同理，`anatomical` / `independent` 在**没有新权重**之前，只能做结构测试，
+不能产出性能数字。**"正确骨链是否有用"必须等 R77-B 重训**（`R75_ERRATA.md` §6.4 N1/N2）。
+
+#### 1.5.3 处置
+
+- **不动** `legacy` 的 `ORDER`/`PARENT`/权重——改索引等于改前向，必须重训。
 - **不再主张**"人体运动链先验带来收益"：`nochain` 仅 −1.46%（0.8–1.2× 种子 sd，噪声内），
   且这棵树本身没有解剖含义。可以说"带逐关节链式传递"，不能说"用了骨链"。
-- 想验证"正确骨链是否有用"= 新实验（`R75_ERRATA.md` §6.4 N1/N2）。
+- **真远端口径已改**：R60 的"49% 硬上限"经复算确认对应官方踝+腕 `[0,5,6,11]`
+  （42.2% @5% / 49.0% @50%），与原文一致 ⇒ 该结论**成立**，只需把名字从 `LFoot/RHand`
+  换成 `R_Ankle/L_Wrist`（原 `DISTAL` 四个关节份额为 33.2%/29.9%）。详见 `R77_FIXES.md` §7。
+- **左右手性未核证**（`CHIRALITY_VERIFIED=False`），因此不得做"左手比右手误差高"的解剖学解释。
+
+### 1.6 统一测量接口与折内预处理（R77-A 新增）
+
+这一节是 R77-B "多粒度测量 + 多解码器公平比较"的**契约**。两个模块都只做实现与测试，
+**没有**产出任何新性能数字（那需要重训，归 R77-B）。
+
+#### 1.6.1 测量算子（`_evidence/r77_measure.py`）
+
+统一接口 `z_i = M_i(P) + ε_i`，`P` 是 192×84 压力场，`M` 由算子 + 布局决定：
+
+| `kind` | 名义测量位置 | 每区标量 | 4 区特征维 | 感知覆盖（4 区） | 可回读内部信息 |
+|---|---|---|---|---|---|
+| `point` | 区中心单像素 | 1 | 4 | 4 px | 仅中心像素 |
+| `region_mean` | 整区平均 | 1 | 4 | 896 px | 整区均值 |
+| `sub2x2` | 2×2 子块各一均值 | 4 | 16 | 896 px | 子块均值 |
+| `region_stats` | 均值/最大/标准差 | 3 | 12 | 896 px | 三项统计量 |
+| `full` | 整区 16×14 场 | 224 | 896 | 896 px | 全部像素 |
+
+**三种比较口径必须分开实验，不得混成一个结论**：
+
+- **C-R 同区域数**（都读 4 个区）——默认口径；
+- **C-S 同标量预算**（都读 12 个标量）→ `point` 12 区 / `region_mean` 12 区 / `sub2x2` 3 区 /
+  `region_stats` 4 区 / `full` 1 区；
+- **C-A 同覆盖面积**——`point` 要凑够 896 px 需 896 个标量，**预算爆炸**，不能当同预算口径。
+
+**硬约束（已写成测试）**：聚合后解码器不得访问被聚合删掉的内部信息。
+`assert_no_hidden_info` 对每种粒度按其定义施加"合法扰动"（`point` 只保留中心像素、
+`sub2x2` 只在子块内重排、其余整区重排），断言输出逐位不变。
+
+**成本口径警告**：以上"标量数"是**算法读出数**，不等于传感器数 / 硬件通道数 / 能耗 / 制造成本。
+未经硬件验证不得互换。
+
+#### 1.6.2 折内预处理（`_evidence/r77_prep.py`，`version="r77-prep-v1"`）
+
+R56 的 `Data` 用**全数据集** `mu/sd` 归一化，且填充值 `x0 = (0-mu)/sd` 同源。实测
+`|Δmu|/sd ≤ 0.013`、`mean|Δxn| ≤ 0.009` ⇒ 是**弱泄漏**，不是致命错误，但违反隔离原则。
+
+正确做法（已实现）：外层只用外层训练主体、内层只用内层训练主体拟合预处理，
+测试只应用冻结变换：
+
+```
+outer:  mu,sd,prior,meanE  ← fit(xn[outer_train_subjects])      # 主体级隔离
+inner:  mu,sd,prior,meanE  ← fit(xn[inner_train_subjects])      # 再隔离一层
+test :  z = (x - mu_outer)/sd_outer                              # 只 apply，不 refit
+alpha : nested_alpha(strict=True)  ← 只用 inner_train 做 CV
+```
+
+预处理参数落盘为 `Preproc.to_json()`，带 `version` 字段，保证**权重 ↔ 配置 ↔ 归一化**
+一一对应。`leakage_audit()` 输出 P1–P8 八个通道的检查结果。
+
+**两条禁令**：
+
+1. **不得**用新归一化加载旧权重、再把精度变化解释成"泄漏的影响"——那是把两个变量一起改了。
+   要比较必须做**匹配训练条件**的受控实验（同预处理重训）。
+2. **不得**用逐帧全场归一化引入未读区域信息（会把手伸进不可访问区域）。
+
+**为什么旧结果仍然可读**：R67–R72 的模型是在旧 `mu/sd` 下训练的，权重与那份归一化自洽。
+R77-A **保留**原缓存与 R76 划分不变，旧数字继续有效；新协议只用于新训练。
 
 ---
 
@@ -214,6 +313,40 @@ col(S)   = 偶列优先
 
 「同成本」= 每个方法的前向次数如实记账（`ALG71.json[cost]`）：`nomopt` 0、`plainrob` 2、`diffrob3` 3、`diffrob6`/`rob6` 6、`rob12` 12。R72 审计的实际前向为 **6,174** 次（条件 6,378，缓存命中 204）。
 
+### 3.5 R77-A 补的扰动契约（`_evidence/r77_contract.py`）
+
+原协议有四处**语义未定义**，R77-A 用显式状态对象补齐（不改历史实现，`r71_pert.py` 保留作复现）：
+
+**（a）9 种条件统一定义**：`normal / shift_known / shift_unknown / loss_known / loss_unknown /
+noise / drift / stuck / multi_fail`。
+
+**（b）状态必须分离**，不能塞进一个 `hidden` 标志：
+
+| 字段 | 含义 |
+|---|---|
+| `nominal_layout` | 设计者**打算**读的位置（名义预算的依据） |
+| `actual_layout` | 扰动后**真的**读到的位置 |
+| `observed_values` | 读到的数值（可能含填充值） |
+| `availability` | 逐槽位"是否有效读数"（名义槽位对齐） |
+| `exposed_mask` | 解码器**被允许**知道的故障位置（`*_unknown` 条件下必须全 0） |
+| `nominal_budget` / `effective_budget` | 名义预算 / 实际有效读数数（可因越界、重叠而不同） |
+
+**（c）三条硬规则**：
+
+1. **`*_unknown` 条件下 `exposed_mask` 全 0**——不得通过 mask / 预算 / 辅助特征泄露故障位置。
+2. **填充值本身是线索**：`loss_unknown` 用常量填充（R71 的 `v = xn*keep + x0*(1-keep)`），
+   读到的值与"正常读数"不同 ⇒ `fill_leak=True` 必须记录。**"显式未知"≠"统计不可检测"**。
+3. **未知位置的偏移不得默认把 `actual_layout` 当输入**——那等于把答案告诉模型。
+
+**（d）刚体 vs 逐区**：整布局共模平移不可能产生碰撞（`n_collisions=0`，已实测）；
+碰撞只在**逐区不同位移**时出现（R68 隐含假设，R77 显式记录）。
+
+**（e）信息隔离测试**：固定合法观测，任意改**不可访问区域**的压力场，模型输入与确定性预测
+必须逐位不变（`information_isolation`，已通过）。
+
+**（f）测量信息一致性**：JAPI 吃全场、岭吃标量，两者的 `available` 含义不同。
+`decoder_parity()` 输出各解码器的"它到底看到了什么"，跨解码器比较前必须先对齐这张表。
+
 ---
 
 ## 4. 统计判定
@@ -250,6 +383,43 @@ F < 3 的折集 → 不判定（记"未定（欠功效）"）
 ### 4.3 等效性检验（TOST）
 
 要声称"实质等效"，用 δ=0.25 px 的等效界：`|μ| < δ` 且 CI ⊂ (−δ, δ)。本任务只有 `rand|common`（μ=+0.002）满足，其余多为"未定（欠功效）"——**必须区分"证明无效应"与"没测出来"**。
+
+### 4.4 R77-A 修的分母错误 + 统一统计模块
+
+**（a）百分点差 vs 相对变化（`r72_xdec_ana.py` 已修）**
+
+`XDECANA72.json` 里的 `pair_zm_minus_partial_pp` / `pair_fail_minus_partial_pp`
+实际算的是 `100(R_zero − R_partial)/R_partial`——这是**相对变化**，不是百分点差。正确：
+`100(R_zero − R_partial)/R_nominal`。
+
+两条都保留、各自明确命名（`r77_xdec_ana.py` 输出到 `XDECANA77.json`，**不覆盖**冻结件）：
+
+| 指标 | 公式 | 值域 |
+|---|---|---|
+| `pair_*_pp` | `100(a−b)/R_nominal` | 百分点 |
+| `pair_*_relpct` | `100(a−b)/b` | 相对变化 % |
+
+修后幅度从 −12.6~−19.6 变成 **−15.7~−26.9**，但 **15/15 的方向判定一条未翻转**，
+且其余字段与 `XDECANA72.json` 逐位相同（样本量未变，198–200）。⇒ 旧结论成立，只需换口径。
+
+顺带修了 `if z and f_` 的进入条件（原写法会静默跳过真值为 0 的配对）。
+
+**（b）唯一统计模块（`_evidence/r77_stats.py`）**
+
+`subject_mean`（主体等权）/ `mean_of_max` / `max_of_mean`（两者不可互换）/
+`paired(mode=diff|pct|pp)` / `ratio` / `bootstrap_ci` / `paired_test(t/wilcox/z)` /
+`holm` / `mdd` / `noninferiority` / `equivalence`。
+
+**四条口径纪律**：
+
+1. **配对差值必须匹配**：公共主体 + 公共布局 + 相同扰动条件，不能靠列表位置对齐。
+2. **平均误差 vs 配对差**：`mean(a−b) ≠ mean(a) − mean(b)` 只在配对完整时相等，缺一项必须显式记 NaN，不得静默填 0。
+3. **MDD 只用于功效与可检测效应**，不再当显著性检验用。
+4. **5 个重叠训练折不是 5 个独立实验**：主体级 bootstrap **不能**反映重训不确定性，必须写在 CI 旁边。
+
+**（c）唯一论文数字源**：`_release/PAPER_TABLE77.json`（14 条，每条带数值/单位/统计总体/
+样本与配对范围/模型与布局配置/版本与证据路径/CI 与适用条件/解释边界）。历史 JSON 与冻结报告
+**不改**，用新文件 + 勘误索引覆盖现行引用口径。
 
 ---
 
@@ -369,6 +539,9 @@ JAPI 的掩码通道是"训练出来的"，它可能把"布局脆弱性"变成**
 6. **线程数改变浮点归约顺序** —— 同结论比较必须同 `--threads`；跨线程数的差异不得当效应。
 7. **numpy 多维索引**：`feature_tensor('pool')` 不能用 `array_split` 的多维索引，用显式 `slice` + `reshape(n, NRG)`。
 8. **QR 主元返回的是列号不是区号**：p=3 时列号可 ≥72，必须 `// nf` 映射回区号并去重。
+9. **`refine=0` 下改 `DISTAL`/`DIRJ` 不改主模型精度**（§1.5.2）——改完别急着说"性能变了"。
+10. **`region_stats` 的 `max|Δ|` 有 1e-6 量级浮点噪声**——`measure()` 内部先转 `float64` 再求和，否则会误判"可回读内部信息"。
+11. **改折内预处理后不能加载旧权重**（§1.6.2）——权重与归一化是一对。
 
 ---
 
@@ -378,9 +551,24 @@ JAPI 的掩码通道是"训练出来的"，它可能把"布局脆弱性"变成**
 # 全部命令见 _release/RUNBOOK.sh；最短路径：
 cd _evidence
 python -u r72_xdec.py --folds 0,1,2,3,4 --ks 4,8,12 --feats mean   # ~5 min/口径
-python -u r72_xdec_ana.py                                          # 零前向
+python -u r77_xdec_ana.py                                          # 零前向（修 pp 分母，输出 XDECANA77）
 python -u r72_audit.py                                             # 126 项检查
 python -u r72_pack.py                                              # 重建 _release/
 ```
 
-权重索引：`_release/MODEL_INDEX.json`（30 个 `.pt` 的 sha256）。数据划分：`_release/DATA_SPLITS.json`（受试者 → 折的完整映射）。图表数据：`_release/FIGDATA72.json`（F1–F9）。
+**R77-A 新增自检（全部零训练、CPU、<2 min）**：
+
+```bash
+cd _evidence
+python -u r77_semantics.py      # 14 官方名 + 三模式结构自检（打印边表）
+python -u r77_topo_check.py     # Legacy 前向逐位等价（需要 R76 参考副本，见 R77_REF）
+python -u r77_prep.py           # 折内预处理 + P1–P8 泄漏审计
+python -u r77_measure.py        # 5 算子 + 三口径成本表
+python -u r77_contract.py       # 9 条件 + 信息隔离 + 解码器对齐
+python -u r77_recheck.py        # R60 复算 + 论文总表（写 PAPER_TABLE77.json）
+python -u r77_c3.py             # C3 分解 + 形状条件诊断
+python -u r77_bench.py --full   # 8 组小规模真实前向（无训练热启动除外）
+cd .. && python -m pytest p_b/tests -q          # 155 项
+```
+
+权重索引：`_release/MODEL_INDEX.json`（30 个 `.pt` 的 sha256）。数据划分：`_release/DATA_SPLITS.json`（受试者 → 折的完整映射）。图表数据：`_release/FIGDATA72.json`（F1–F9）。论文数字唯一源：`_release/PAPER_TABLE77.json`。

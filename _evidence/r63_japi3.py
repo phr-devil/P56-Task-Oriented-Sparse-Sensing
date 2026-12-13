@@ -59,17 +59,33 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEST = os.path.join(HERE, "r61_out")
 os.makedirs(DEST, exist_ok=True)
 DIAG = float(np.hypot(R, C))
-JN = ["Head", "Neck", "Thorax", "Waist", "Hip", "LThigh", "LShin",
-      "LFoot", "RThigh", "RShin", "RFoot", "LHand", "RHand", "?"]
-# 拓扑序 + 父索引（-1 表示根）。索引与 r55_data.JOINT_NAMES 一致
-ORDER = [3, 2, 1, 0, 11, 12, 4, 5, 6, 7, 8, 9, 10, 13]
-PARENT = {3: -1, 2: 3, 1: 2, 0: 1, 11: 2, 12: 2, 4: 3, 5: 4, 6: 5, 7: 6,
-          8: 4, 9: 8, 10: 9, 13: 3}
-GRAND = {3: -1, 2: 3, 1: 3, 0: 2, 11: 3, 12: 3, 4: 3, 5: 3, 6: 4, 7: 5,
-         8: 3, 9: 4, 10: 8, 13: 3}
-DISTAL = [7, 10, 11, 12]     # 双踝 + 双腕
-# R63：方向场监督覆盖"腕/踝/小腿"，故在 DISTAL 之外加入双小腿（6,9）
-DIRJ = [6, 7, 9, 10, 11, 12]
+# R77：关节名与拓扑的唯一权威源在 r77_semantics。`JN` 保留为 **R55–R76 旧名**
+# （历史产物标签兼容，勿用于新结论）；`JN_OFFICIAL` 才是官方 SLP 名序。
+import r77_semantics as SEM  # noqa: E402
+
+JN = list(SEM.LEGACY_NAMES)          # 旧名，仅历史兼容
+JN_OFFICIAL = list(SEM.JOINT_NAMES)  # 官方名（R77 起新代码/新图注一律用这个）
+# 拓扑序 + 父索引（-1 表示根）。以下为 **R63 冻结的 legacy 固定索引结构**
+# （按旧名自洽；按官方名解释时 13 条边仅 7 条解剖相邻，见 R75_ERRATA §5）。
+ORDER = list(SEM.LEGACY_ORDER)
+PARENT = dict(SEM.LEGACY_PARENT)
+GRAND = dict(SEM.LEGACY_GRAND)
+DISTAL = list(SEM.LEGACY_DISTAL)     # 冻结口径：不是"双踝+双腕"
+DIRJ = list(SEM.LEGACY_DIRJ)         # 冻结口径：不是"腕/踝"
+TOPOLOGY_MODES = ("legacy", "anatomical", "independent")
+
+
+def topology_of(mode):
+    """返回 (order, parent, grand, distal, dirj)。legacy 与冻结值逐项相同。"""
+    mode = str(mode or "legacy").lower()
+    if mode not in TOPOLOGY_MODES:
+        raise ValueError("unknown topology mode %r; expected one of %r"
+                         % (mode, TOPOLOGY_MODES))
+    order, parent, grand = SEM.TOPO[mode]
+    if mode == "legacy":
+        return list(order), dict(parent), dict(grand), list(SEM.LEGACY_DISTAL), list(SEM.LEGACY_DIRJ)
+    # anatomical / independent：远端与骨段监督用官方口径（真远端 = 双踝+双腕）
+    return list(order), dict(parent), dict(grand), list(SEM.DISTAL_TRUE), list(SEM.BONE_SUPERVISION)
 KS = [1, 2, 4, 10, 20, 36, 72]
 BUDGETS = [k / 72.0 for k in KS]
 PRAD, PG = 16.0, 5
@@ -116,10 +132,20 @@ class Trunk(nn.Module):
 
 class JAPI(nn.Module):
     def __init__(self, w=32, cond=128, nexp=3, zlat=8, qdim=96, ablate="none", rgrid=3,
-                 dfreeze=False):
+                 dfreeze=False, topo="legacy"):
         super().__init__()
         self.ab = ablate
         self.dfreeze = bool(dfreeze)
+        # R77：拓扑模式。默认 "legacy" ⇒ 与 R63 冻结前向逐位一致。
+        self.topo = str(topo or "legacy").lower()
+        (_o, _p, _g, _d, _dj) = topology_of(self.topo)
+        self.order = list(_o)
+        self.parent = dict(_p)
+        self.grand = dict(_g)
+        self.distal = list(_d)
+        self.dirj = list(_dj)
+        # independent 必须**结构上**不读父/祖父（不靠 parent 表恰为 -1）
+        self.use_chain = (self.topo != "independent")
         self.trunk = Trunk(w)
         d = self.trunk.d
         self.eb = nn.Sequential(nn.Linear(2, 32), nn.SiLU(), nn.Linear(32, 32), nn.SiLU())
@@ -226,9 +252,9 @@ class JAPI(nn.Module):
         if self.ab in ("noattn", "plain"):
             fj = g[:, None, :].expand(B, NJ, -1)
         dirs = {}
-        for j in ORDER:
-            p, gp = PARENT[j], GRAND[j]
-            noch = self.ab in ("nochain", "plain")
+        for j in self.order:
+            p, gp = self.parent[j], self.grand[j]
+            noch = (self.ab in ("nochain", "plain")) or (not self.use_chain)
             pj_p = out[:, p] if p >= 0 and not noch else torch.zeros(B, 2, device=x.device)
             pj_g = out[:, gp] if gp >= 0 and not noch else torch.zeros(B, 2, device=x.device)
             if self.ab == "gchain":
@@ -252,7 +278,7 @@ class JAPI(nn.Module):
             h = self.node[j](h)
             h = h * (1 + torch.tanh(gam)) + bet
             # R63：骨段方向场（单位向量），只对腕/踝/小腿
-            if j in DIRJ:
+            if j in self.dirj:
                 # R64：`dfreeze` 让方向头只读冻结特征（纯探针），不向主干回传梯度
                 hin = h.detach() if self.dfreeze else h
                 dirs[j] = nn.functional.normalize(self.dh[j](hin), dim=-1, eps=1e-6)
@@ -280,7 +306,7 @@ class JAPI(nn.Module):
                                           bvec[:, None], en[:, j]], -1))
                 gj = torch.sigmoid(-4.0 + gz + self.cj[j])
             ycorr = yD[:, j]
-            if j in DISTAL:
+            if j in self.distal:
                 ycorr = ycorr + self.dref(torch.cat([h, hd[:, j], yD[:, j], pj[:, j]], -1)).clamp(-0.4, 0.4)
             out[:, j] = base + gj * (ycorr - base)
             wgt[:, j] = lam * (1 - gj[:, 0]) + gj[:, 0]
@@ -307,7 +333,8 @@ class JAPI(nn.Module):
                                        self.jemb[None].expand(B, -1, -1)], -1))
             out = out + rd.reshape(B, NJ, 2).clamp(-0.15, 0.15) / DIAG
         self._dbg = (yD, out)
-        self._dir = torch.stack([dirs[j] for j in DIRJ], 1) if dirs else None
+        self._dir = (torch.stack([dirs[j] for j in self.dirj], 1)
+                     if all(j in dirs for j in self.dirj) else None)
         return out, ls, wgt, (mu, lv)
 
 

@@ -1,0 +1,274 @@
+{
+ "kinds": {
+  "point": {
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "kind": "point",
+   "note": "粒度以下的改动不影响读数 ⇒ 无隐藏高分辨率信息；单点测量无聚合，覆盖仅 1 px/区"
+  },
+  "region_mean": {
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "kind": "region_mean",
+   "note": "粒度以下的改动不影响读数 ⇒ 无隐藏高分辨率信息"
+  },
+  "sub2x2": {
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "kind": "sub2x2",
+   "note": "粒度以下的改动不影响读数 ⇒ 无隐藏高分辨率信息"
+  },
+  "region_stats": {
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "kind": "region_stats",
+   "note": "粒度以下的改动不影响读数 ⇒ 无隐藏高分辨率信息；max/std 保留散布但不含位置信息"
+  },
+  "full": {
+   "ok": true,
+   "max_abs_diff": null,
+   "note": "full 保留全部像素，聚合检验不适用（信息本就全量）"
+  }
+ },
+ "cost": {
+  "point": {
+   "kind": "point",
+   "n_regions": 4,
+   "nominal_budget_regions": 4,
+   "n_scalars": 4,
+   "coverage_px": 4,
+   "coverage_frac": 0.000248015873015873,
+   "scalars_per_region": 1,
+   "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量"
+  },
+  "region_mean": {
+   "kind": "region_mean",
+   "n_regions": 4,
+   "nominal_budget_regions": 4,
+   "n_scalars": 4,
+   "coverage_px": 896,
+   "coverage_frac": 0.05555555555555555,
+   "scalars_per_region": 1,
+   "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量"
+  },
+  "sub2x2": {
+   "kind": "sub2x2",
+   "n_regions": 4,
+   "nominal_budget_regions": 4,
+   "n_scalars": 16,
+   "coverage_px": 896,
+   "coverage_frac": 0.05555555555555555,
+   "scalars_per_region": 4,
+   "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量"
+  },
+  "region_stats": {
+   "kind": "region_stats",
+   "n_regions": 4,
+   "nominal_budget_regions": 4,
+   "n_scalars": 12,
+   "coverage_px": 896,
+   "coverage_frac": 0.05555555555555555,
+   "scalars_per_region": 3,
+   "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量"
+  },
+  "full": {
+   "kind": "full",
+   "n_regions": 4,
+   "nominal_budget_regions": 4,
+   "n_scalars": 896,
+   "coverage_px": 896,
+   "coverage_frac": 0.05555555555555555,
+   "scalars_per_region": 224,
+   "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量"
+  }
+ },
+ "plans": {
+  "C-R": {
+   "point": {
+    "kind": "point",
+    "n_regions": 4,
+    "nominal_budget_regions": 4,
+    "n_scalars": 4,
+    "coverage_px": 4,
+    "coverage_frac": 0.000248015873015873,
+    "scalars_per_region": 1,
+    "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+    "k": 4,
+    "feasible": true
+   },
+   "region_mean": {
+    "kind": "region_mean",
+    "n_regions": 4,
+    "nominal_budget_regions": 4,
+    "n_scalars": 4,
+    "coverage_px": 896,
+    "coverage_frac": 0.05555555555555555,
+    "scalars_per_region": 1,
+    "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+    "k": 4,
+    "feasible": true
+   },
+   "sub2x2": {
+    "kind": "sub2x2",
+    "n_regions": 4,
+    "nominal_budget_regions": 4,
+    "n_scalars": 16,
+    "coverage_px": 896,
+    "coverage_frac": 0.05555555555555555,
+    "scalars_per_region": 4,
+    "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+    "k": 4,
+    "feasible": true
+   },
+   "region_stats": {
+    "kind": "region_stats",
+    "n_regions": 4,
+    "nominal_budget_regions": 4,
+    "n_scalars": 12,
+    "coverage_px": 896,
+    "coverage_frac": 0.05555555555555555,
+    "scalars_per_region": 3,
+    "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+    "k": 4,
+    "feasible": true
+   },
+   "full": {
+    "kind": "full",
+    "n_regions": 4,
+    "nominal_budget_regions": 4,
+    "n_scalars": 896,
+    "coverage_px": 896,
+    "coverage_frac": 0.05555555555555555,
+    "scalars_per_region": 224,
+    "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+    "k": 4,
+    "feasible": true
+   }
+  },
+  "C-S": {
+   "point": {
+    "kind": "point",
+    "n_regions": 4,
+    "nominal_budget_regions": 4,
+    "n_scalars": 4,
+    "coverage_px": 4,
+    "coverage_frac": 0.000248015873015873,
+    "scalars_per_region": 1,
+    "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+    "k": 4,
+    "feasible": true
+   },
+   "region_mean": {
+    "kind": "region_mean",
+    "n_regions": 4,
+    "nominal_budget_regions": 4,
+    "n_scalars": 4,
+    "coverage_px": 896,
+    "coverage_frac": 0.05555555555555555,
+    "scalars_per_region": 1,
+    "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+    "k": 4,
+    "feasible": true
+   },
+   "sub2x2": {
+    "kind": "sub2x2",
+    "n_regions": 1,
+    "nominal_budget_regions": 1,
+    "n_scalars": 4,
+    "coverage_px": 224,
+    "coverage_frac": 0.013888888888888888,
+    "scalars_per_region": 4,
+    "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+    "k": 1,
+    "feasible": true
+   },
+   "region_stats": {
+    "kind": "region_stats",
+    "n_regions": 2,
+    "nominal_budget_regions": 2,
+    "n_scalars": 6,
+    "coverage_px": 448,
+    "coverage_frac": 0.027777777777777776,
+    "scalars_per_region": 3,
+    "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+    "k": 2,
+    "feasible": true
+   },
+   "full": {
+    "kind": "full",
+    "n_regions": 1,
+    "nominal_budget_regions": 1,
+    "n_scalars": 224,
+    "coverage_px": 224,
+    "coverage_frac": 0.013888888888888888,
+    "scalars_per_region": 224,
+    "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+    "k": 1,
+    "feasible": true
+   }
+  },
+  "C-A": {
+   "point": {
+    "kind": "point",
+    "n_regions": 896,
+    "nominal_budget_regions": 896,
+    "n_scalars": 896,
+    "coverage_px": 896,
+    "coverage_frac": 0.05555555555555555,
+    "scalars_per_region": 1,
+    "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+    "k": 896,
+    "feasible": false,
+    "caveat": "point 达到同覆盖需 k=覆盖像素数，标量预算远大于其它算子；不得当成同预算比较"
+   },
+   "region_mean": {
+    "kind": "region_mean",
+    "n_regions": 4,
+    "nominal_budget_regions": 4,
+    "n_scalars": 4,
+    "coverage_px": 896,
+    "coverage_frac": 0.05555555555555555,
+    "scalars_per_region": 1,
+    "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+    "k": 4,
+    "feasible": true
+   },
+   "sub2x2": {
+    "kind": "sub2x2",
+    "n_regions": 4,
+    "nominal_budget_regions": 4,
+    "n_scalars": 16,
+    "coverage_px": 896,
+    "coverage_frac": 0.05555555555555555,
+    "scalars_per_region": 4,
+    "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+    "k": 4,
+    "feasible": true
+   },
+   "region_stats": {
+    "kind": "region_stats",
+    "n_regions": 4,
+    "nominal_budget_regions": 4,
+    "n_scalars": 12,
+    "coverage_px": 896,
+    "coverage_frac": 0.05555555555555555,
+    "scalars_per_region": 3,
+    "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+    "k": 4,
+    "feasible": true
+   },
+   "full": {
+    "kind": "full",
+    "n_regions": 4,
+    "nominal_budget_regions": 4,
+    "n_scalars": 896,
+    "coverage_px": 896,
+    "coverage_frac": 0.05555555555555555,
+    "scalars_per_region": 224,
+    "note": "标量数≠传感器数≠硬件通道≠能耗；本表只描述数字测量",
+    "k": 4,
+    "feasible": true
+   }
+  }
+ }
+}

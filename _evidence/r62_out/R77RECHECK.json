@@ -1,0 +1,704 @@
+{
+ "version": "r77",
+ "recomputed_from": "既有 JSON，无新前向",
+ "main_table": {
+  "rows": [
+   {
+    "k": 1,
+    "err_px": 17.788599842180666,
+    "delta_px_vs_seeded_lcb": 0.423682572088923,
+    "method": "每折最优布局（plain）",
+    "folds": 5,
+    "evidence": "_evidence/r62_out/FINAL67.json:table.1.plain"
+   },
+   {
+    "k": 2,
+    "err_px": 16.376220245205158,
+    "delta_px_vs_seeded_lcb": 0.03986092417010646,
+    "method": "每折最优布局（plain）",
+    "folds": 5,
+    "evidence": "_evidence/r62_out/FINAL67.json:table.2.plain"
+   },
+   {
+    "k": 4,
+    "err_px": 14.918339407126487,
+    "delta_px_vs_seeded_lcb": 0.3241080710569311,
+    "method": "每折最优布局（plain）",
+    "folds": 5,
+    "evidence": "_evidence/r62_out/FINAL67.json:table.4.plain"
+   },
+   {
+    "k": 8,
+    "err_px": 13.193559641188116,
+    "delta_px_vs_seeded_lcb": 0.6070839216976265,
+    "method": "每折最优布局（plain）",
+    "folds": 5,
+    "evidence": "_evidence/r62_out/FINAL67.json:table.8.plain"
+   },
+   {
+    "k": 12,
+    "err_px": 12.23538640021645,
+    "delta_px_vs_seeded_lcb": 0.5702684534958721,
+    "method": "每折最优布局（plain）",
+    "folds": 5,
+    "evidence": "_evidence/r62_out/FINAL67.json:table.12.plain"
+   }
+  ],
+  "ks": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10,
+   12
+  ],
+  "n_subj_per_fold": {
+   "0": 21,
+   "1": 21,
+   "2": 20,
+   "3": 20,
+   "4": 20
+  }
+ },
+ "pp_metric": {
+  "available": true,
+  "definition_old": "100*(R_c - R_partial)/R_partial  ← 被命名为 pp（百分点），实为相对变化",
+  "definition_new": "100*(R_c - R_partial)/R_nominal  ← 真正的百分点差（共同名义分母）",
+  "rows": [
+   {
+    "key": "mean|k4",
+    "old_pair_zm_minus_partial_pp": -12.835838587720836,
+    "new_pair_zm_minus_partial_pp": -15.918114506181345,
+    "new_relpct_same_as_old": -12.835838587720836,
+    "old_pair_fail_minus_partial_pp": -9.101725949183338,
+    "new_pair_fail_minus_partial_pp": -11.243534447068507,
+    "ratio_fail_partial": 0.36893082500908997,
+    "n": 198,
+    "flag_zm_gt_partial_old": false,
+    "flag_zm_gt_partial_new": false
+   },
+   {
+    "key": "mean|k8",
+    "old_pair_zm_minus_partial_pp": -16.10685112322708,
+    "new_pair_zm_minus_partial_pp": -20.990912423209064,
+    "new_relpct_same_as_old": -16.10685112322708,
+    "old_pair_fail_minus_partial_pp": -11.452298312260485,
+    "new_pair_fail_minus_partial_pp": -15.207288092697542,
+    "ratio_fail_partial": 0.3647671666659169,
+    "n": 200,
+    "flag_zm_gt_partial_old": false,
+    "flag_zm_gt_partial_new": false
+   },
+   {
+    "key": "mean|k12",
+    "old_pair_zm_minus_partial_pp": -19.223123164752295,
+    "new_pair_zm_minus_partial_pp": -25.514666649455794,
+    "new_relpct_same_as_old": -19.223123164752295,
+    "old_pair_fail_minus_partial_pp": -12.751771347697348,
+    "new_pair_fail_minus_partial_pp": -17.27185963455949,
+    "ratio_fail_partial": 0.3758794285096542,
+    "n": 200,
+    "flag_zm_gt_partial_old": false,
+    "flag_zm_gt_partial_new": false
+   },
+   {
+    "key": "rich|k4",
+    "old_pair_zm_minus_partial_pp": -14.113112911399723,
+    "new_pair_zm_minus_partial_pp": -17.915976189076403,
+    "new_relpct_same_as_old": -14.113112911399723,
+    "old_pair_fail_minus_partial_pp": -10.754855769031279,
+    "new_pair_fail_minus_partial_pp": -13.488887431309545,
+    "ratio_fail_partial": 0.3864300673985807,
+    "n": 198,
+    "flag_zm_gt_partial_old": false,
+    "flag_zm_gt_partial_new": false
+   },
+   {
+    "key": "rich|k8",
+    "old_pair_zm_minus_partial_pp": -16.41556203612025,
+    "new_pair_zm_minus_partial_pp": -22.10672499112561,
+    "new_relpct_same_as_old": -16.41556203612025,
+    "old_pair_fail_minus_partial_pp": -13.049911251947094,
+    "new_pair_fail_minus_partial_pp": -17.634317969576884,
+    "ratio_fail_partial": 0.3897204581740014,
+    "n": 200,
+    "flag_zm_gt_partial_old": false,
+    "flag_zm_gt_partial_new": false
+   },
+   {
+    "key": "rich|k12",
+    "old_pair_zm_minus_partial_pp": -17.992438468706386,
+    "new_pair_zm_minus_partial_pp": -24.3583897174099,
+    "new_relpct_same_as_old": -17.992438468706386,
+    "old_pair_fail_minus_partial_pp": -12.926768343501115,
+    "new_pair_fail_minus_partial_pp": -17.70413905607016,
+    "ratio_fail_partial": 0.4258848416101816,
+    "n": 200,
+    "flag_zm_gt_partial_old": false,
+    "flag_zm_gt_partial_new": false
+   },
+   {
+    "key": "mean_aug2|k4",
+    "old_pair_zm_minus_partial_pp": -12.632409100427372,
+    "new_pair_zm_minus_partial_pp": -15.698281152440869,
+    "new_relpct_same_as_old": -12.632409100427372,
+    "old_pair_fail_minus_partial_pp": -9.286346800613435,
+    "new_pair_fail_minus_partial_pp": -11.457551272659032,
+    "ratio_fail_partial": 0.3558694830957856,
+    "n": 198,
+    "flag_zm_gt_partial_old": false,
+    "flag_zm_gt_partial_new": false
+   },
+   {
+    "key": "mean_aug2|k8",
+    "old_pair_zm_minus_partial_pp": -16.144677772378337,
+    "new_pair_zm_minus_partial_pp": -21.1233417114059,
+    "new_relpct_same_as_old": -16.144677772378337,
+    "old_pair_fail_minus_partial_pp": -12.097651196689704,
+    "new_pair_fail_minus_partial_pp": -16.073874388328466,
+    "ratio_fail_partial": 0.33038849543848076,
+    "n": 200,
+    "flag_zm_gt_partial_old": false,
+    "flag_zm_gt_partial_new": false
+   },
+   {
+    "key": "mean_aug2|k12",
+    "old_pair_zm_minus_partial_pp": -19.22999680604323,
+    "new_pair_zm_minus_partial_pp": -25.506349914458614,
+    "new_relpct_same_as_old": -19.22999680604323,
+    "old_pair_fail_minus_partial_pp": -13.793890362839637,
+    "new_pair_fail_minus_partial_pp": -18.559046379138092,
+    "ratio_fail_partial": 0.320802957503974,
+    "n": 200,
+    "flag_zm_gt_partial_old": false,
+    "flag_zm_gt_partial_new": false
+   },
+   {
+    "key": "mean_aug2_mask|k4",
+    "old_pair_zm_minus_partial_pp": -12.632169528563773,
+    "new_pair_zm_minus_partial_pp": -15.69878580982118,
+    "new_relpct_same_as_old": -12.632169528563773,
+    "old_pair_fail_minus_partial_pp": -9.160803581999396,
+    "new_pair_fail_minus_partial_pp": -11.314149365225079,
+    "ratio_fail_partial": 0.363845362134288,
+    "n": 198,
+    "flag_zm_gt_partial_old": false,
+    "flag_zm_gt_partial_new": false
+   },
+   {
+    "key": "mean_aug2_mask|k8",
+    "old_pair_zm_minus_partial_pp": -16.148387230577057,
+    "new_pair_zm_minus_partial_pp": -21.12711627069514,
+    "new_relpct_same_as_old": -16.148387230577057,
+    "old_pair_fail_minus_partial_pp": -12.14041084631766,
+    "new_pair_fail_minus_partial_pp": -16.122376097464098,
+    "ratio_fail_partial": 0.32848677889466654,
+    "n": 200,
+    "flag_zm_gt_partial_old": false,
+    "flag_zm_gt_partial_new": false
+   },
+   {
+    "key": "mean_aug2_mask|k12",
+    "old_pair_zm_minus_partial_pp": -19.23489193235345,
+    "new_pair_zm_minus_partial_pp": -25.514365591815196,
+    "new_relpct_same_as_old": -19.23489193235345,
+    "old_pair_fail_minus_partial_pp": -13.396269266256652,
+    "new_pair_fail_minus_partial_pp": -18.06241290985715,
+    "ratio_fail_partial": 0.33917038929801385,
+    "n": 200,
+    "flag_zm_gt_partial_old": false,
+    "flag_zm_gt_partial_new": false
+   },
+   {
+    "key": "pool|k4",
+    "old_pair_zm_minus_partial_pp": -13.667747035944979,
+    "new_pair_zm_minus_partial_pp": -17.47608700514819,
+    "new_relpct_same_as_old": -13.667747035944979,
+    "old_pair_fail_minus_partial_pp": -10.948683809718593,
+    "new_pair_fail_minus_partial_pp": -14.042406111823334,
+    "ratio_fail_partial": 0.3576522695573827,
+    "n": 198,
+    "flag_zm_gt_partial_old": false,
+    "flag_zm_gt_partial_new": false
+   },
+   {
+    "key": "pool|k8",
+    "old_pair_zm_minus_partial_pp": -16.850746514315457,
+    "new_pair_zm_minus_partial_pp": -22.77275632200759,
+    "new_relpct_same_as_old": -16.850746514315457,
+    "old_pair_fail_minus_partial_pp": -13.316958369042872,
+    "new_pair_fail_minus_partial_pp": -18.23495278833532,
+    "ratio_fail_partial": 0.3722877031406898,
+    "n": 200,
+    "flag_zm_gt_partial_old": false,
+    "flag_zm_gt_partial_new": false
+   },
+   {
+    "key": "pool|k12",
+    "old_pair_zm_minus_partial_pp": -19.555797847790146,
+    "new_pair_zm_minus_partial_pp": -26.85216155821022,
+    "new_relpct_same_as_old": -19.555797847790146,
+    "old_pair_fail_minus_partial_pp": -14.736029363490706,
+    "new_pair_fail_minus_partial_pp": -20.502483367035158,
+    "ratio_fail_partial": 0.370995578233834,
+    "n": 200,
+    "flag_zm_gt_partial_old": false,
+    "flag_zm_gt_partial_new": false
+   }
+  ],
+  "n_rows": 15,
+  "n_flag_flip": 0,
+  "delta_pp_range": [
+   -7.296363710420074,
+   -3.0658720520134963
+  ],
+  "old_is_exactly_relpct": true,
+  "verdict": "旧值 = 相对变化（逐位可复现）；新值幅度更大但**方向判定一条未翻转**",
+  "affected_conclusion": "X2『净零位移比同向更差』仍被 15/15 否证；数值应引用新 pp。"
+ },
+ "r60_ceiling": {
+  "available": true,
+  "rows": [
+   {
+    "budget": 0.05,
+    "n": 2835,
+    "sum_err_normalized": 1.3128075469394136,
+    "official_group_share_pct": 42.23756522925475,
+    "legacy_group_share_pct": 33.159188905997404,
+    "per_joint": {
+     "R_Ankle": 0.11324446246298561,
+     "R_Knee": 0.09772207109802561,
+     "R_Hip": 0.032335043053893585,
+     "L_Hip": 0.04121412383729914,
+     "L_Knee": 0.09144124134234415,
+     "L_Ankle": 0.11630337440911181,
+     "R_Wrist": 0.1712414956566554,
+     "R_Elbow": 0.1179268128217435,
+     "R_Shoulder": 0.06200346901299135,
+     "L_Shoulder": 0.07199348175683473,
+     "L_Elbow": 0.1130164383590737,
+     "L_Wrist": 0.15370861144436113,
+     "Thorax": 0.05066447183665231,
+     "Head": 0.07999244984744149
+    }
+   },
+   {
+    "budget": 0.14,
+    "n": 2835,
+    "sum_err_normalized": 1.1417178207242074,
+    "official_group_share_pct": 45.67443534385532,
+    "legacy_group_share_pct": 31.99061291248521,
+    "per_joint": {
+     "R_Ankle": 0.11639085730004378,
+     "R_Knee": 0.09082700777332237,
+     "R_Hip": 0.029448457714701816,
+     "L_Hip": 0.03530654313281784,
+     "L_Knee": 0.08732737421905439,
+     "L_Ankle": 0.11849954163964932,
+     "R_Wrist": 0.15052141248894244,
+     "R_Elbow": 0.10089389420524639,
+     "R_Shoulder": 0.044214799017212224,
+     "L_Shoulder": 0.048396630663670934,
+     "L_Elbow": 0.09331452132040288,
+     "L_Wrist": 0.13606135640731656,
+     "Thorax": 0.034972756647777166,
+     "Head": 0.05554266819404918
+    }
+   },
+   {
+    "budget": 0.28,
+    "n": 2835,
+    "sum_err_normalized": 1.0184924981965409,
+    "official_group_share_pct": 48.02677097740347,
+    "legacy_group_share_pct": 33.22084980399375,
+    "per_joint": {
+     "R_Ankle": 0.11206651498879074,
+     "R_Knee": 0.07308417893676697,
+     "R_Hip": 0.02800402660966043,
+     "L_Hip": 0.03210628196773431,
+     "L_Knee": 0.0704160313908286,
+     "L_Ankle": 0.10765790710494086,
+     "R_Wrist": 0.13560112504116564,
+     "R_Elbow": 0.08788454680508458,
+     "R_Shoulder": 0.03898877736242583,
+     "L_Shoulder": 0.04104967623615299,
+     "L_Elbow": 0.08992143317146632,
+     "L_Wrist": 0.1338235123959907,
+     "Thorax": 0.026722370718275053,
+     "Head": 0.0411661154672579
+    }
+   },
+   {
+    "budget": 0.5,
+    "n": 2835,
+    "sum_err_normalized": 0.9188707558266216,
+    "official_group_share_pct": 49.02271218192328,
+    "legacy_group_share_pct": 29.85104882827493,
+    "per_joint": {
+     "R_Ankle": 0.10866452072686156,
+     "R_Knee": 0.06915077864842613,
+     "R_Hip": 0.029665728108459306,
+     "L_Hip": 0.0327761152469148,
+     "L_Knee": 0.0726832181259359,
+     "L_Ankle": 0.11031473035640928,
+     "R_Wrist": 0.11512355468941121,
+     "R_Elbow": 0.06791554374080785,
+     "R_Shoulder": 0.03706091016671662,
+     "L_Shoulder": 0.03787503931230102,
+     "L_Elbow": 0.06735918668058764,
+     "L_Wrist": 0.1163525601800657,
+     "Thorax": 0.022665267389082495,
+     "Head": 0.031263602454642075
+    }
+   }
+  ],
+  "check_vs_r60": [
+   {
+    "budget": 0.05,
+    "reported_pct": 42.2,
+    "recomputed_official_pct": 42.23756522925475,
+    "abs_diff": 0.0375652292547457
+   },
+   {
+    "budget": 0.5,
+    "reported_pct": 49.0,
+    "recomputed_official_pct": 49.02271218192328,
+    "abs_diff": 0.02271218192328206
+   }
+  ],
+  "official_group": [
+   0,
+   5,
+   6,
+   11
+  ],
+  "official_group_names": [
+   "R_Ankle",
+   "L_Ankle",
+   "R_Wrist",
+   "L_Wrist"
+  ],
+  "legacy_group": [
+   7,
+   10,
+   11,
+   12
+  ],
+  "legacy_group_names": [
+   "R_Elbow",
+   "L_Elbow",
+   "L_Wrist",
+   "Thorax"
+  ],
+  "verdict": "R60 报的 42.2%/49.0% 与**官方踝+腕**分组复算一致（差值 <0.15 pp）；N3『需按官方分组重算』关闭：数值成立，仅名称口径需统一",
+  "note": "旧分组 [7,10,11,12] 的实际成员是 R_Elbow/L_Elbow/L_Wrist/Thorax，其份额仅 33.2%/29.9%；R60 当年用的正是官方踝/腕索引。"
+ },
+ "joint_share": {
+  "available": true,
+  "by_k": {
+   "k1": {
+    "mean_px_energy_layout": 18.18,
+    "official_share_pct": {
+     "R_Ankle": 8.378681020764985,
+     "R_Knee": 7.406636151110937,
+     "R_Hip": 3.3365420505667647,
+     "L_Hip": 3.3864408777478734,
+     "L_Knee": 7.5406164666129705,
+     "L_Ankle": 8.54802270985993,
+     "R_Wrist": 12.274718582401823,
+     "R_Elbow": 8.745260593678172,
+     "R_Shoulder": 4.839400428265525,
+     "L_Shoulder": 5.248413649490207,
+     "L_Elbow": 8.549201422313027,
+     "L_Wrist": 11.680254601889871,
+     "Thorax": 4.033554014498163,
+     "Head": 6.032257430799756
+    },
+    "true_distal_share_pct_recomputed": 40.88167691491661,
+    "true_distal_share_pct_r75": 40.88,
+    "legacy_distal_share_pct_r75": 33.01,
+    "worst3": [
+     {
+      "name": "R_Wrist",
+      "px": 31.241
+     },
+     {
+      "name": "L_Wrist",
+      "px": 29.728
+     },
+     {
+      "name": "R_Elbow",
+      "px": 22.258
+     }
+    ],
+    "best3": [
+     {
+      "name": "R_Hip",
+      "px": 8.492
+     },
+     {
+      "name": "L_Hip",
+      "px": 8.619
+     },
+     {
+      "name": "Thorax",
+      "px": 10.266
+     }
+    ]
+   },
+   "k4": {
+    "mean_px_energy_layout": 15.172,
+    "official_share_pct": {
+     "R_Ankle": 8.806899766021854,
+     "R_Knee": 6.031175116400596,
+     "R_Hip": 2.577996638623813,
+     "L_Hip": 2.7790201164712136,
+     "L_Knee": 6.037295269121946,
+     "L_Ankle": 8.683555149637733,
+     "R_Wrist": 13.926642907919948,
+     "R_Elbow": 9.277680744587196,
+     "R_Shoulder": 4.755829445467086,
+     "L_Shoulder": 5.016171326613719,
+     "L_Elbow": 8.827143348100163,
+     "L_Wrist": 13.386186344526935,
+     "Thorax": 4.087791236882865,
+     "Head": 5.806612589624928
+    },
+    "true_distal_share_pct_recomputed": 44.80328416810647,
+    "true_distal_share_pct_r75": 44.8,
+    "legacy_distal_share_pct_r75": 35.58,
+    "worst3": [
+     {
+      "name": "R_Wrist",
+      "px": 29.582
+     },
+     {
+      "name": "L_Wrist",
+      "px": 28.434
+     },
+     {
+      "name": "R_Elbow",
+      "px": 19.707
+     }
+    ],
+    "best3": [
+     {
+      "name": "R_Hip",
+      "px": 5.476
+     },
+     {
+      "name": "L_Hip",
+      "px": 5.903
+     },
+     {
+      "name": "Thorax",
+      "px": 8.683
+     }
+    ]
+   },
+   "k8": {
+    "mean_px_energy_layout": 13.74,
+    "official_share_pct": {
+     "R_Ankle": 9.517992119025587,
+     "R_Knee": 6.1197117933895475,
+     "R_Hip": 2.721951320946965,
+     "L_Hip": 2.902340379076949,
+     "L_Knee": 6.291263347230743,
+     "L_Ankle": 9.522150944573253,
+     "R_Wrist": 14.463875401586593,
+     "R_Elbow": 9.219076532787142,
+     "R_Shoulder": 4.350651376051403,
+     "L_Shoulder": 4.75717657333569,
+     "L_Elbow": 8.03329139850906,
+     "L_Wrist": 13.499547727721692,
+     "Thorax": 3.431550930017363,
+     "Head": 5.169420155748018
+    },
+    "true_distal_share_pct_recomputed": 47.00356619290713,
+    "true_distal_share_pct_r75": 47.0,
+    "legacy_distal_share_pct_r75": 34.18,
+    "worst3": [
+     {
+      "name": "R_Wrist",
+      "px": 27.823
+     },
+     {
+      "name": "L_Wrist",
+      "px": 25.968
+     },
+     {
+      "name": "L_Ankle",
+      "px": 18.317
+     }
+    ],
+    "best3": [
+     {
+      "name": "R_Hip",
+      "px": 5.236
+     },
+     {
+      "name": "L_Hip",
+      "px": 5.583
+     },
+     {
+      "name": "Thorax",
+      "px": 6.601
+     }
+    ]
+   },
+   "k12": {
+    "mean_px_energy_layout": 12.808,
+    "official_share_pct": {
+     "R_Ankle": 9.510743783217055,
+     "R_Knee": 6.062025620005242,
+     "R_Hip": 2.785631828144083,
+     "L_Hip": 2.993647978674162,
+     "L_Knee": 6.1997735802758305,
+     "L_Ankle": 9.82025843078862,
+     "R_Wrist": 15.314004004171474,
+     "R_Elbow": 9.30495836888569,
+     "R_Shoulder": 4.140246384813148,
+     "L_Shoulder": 4.653873394567042,
+     "L_Elbow": 7.7428853457362266,
+     "L_Wrist": 13.495396318169904,
+     "Thorax": 3.249624957476591,
+     "Head": 4.726930005074925
+    },
+    "true_distal_share_pct_recomputed": 48.14040253634706,
+    "true_distal_share_pct_r75": 48.14,
+    "legacy_distal_share_pct_r75": 33.79,
+    "worst3": [
+     {
+      "name": "R_Wrist",
+      "px": 27.46
+     },
+     {
+      "name": "L_Wrist",
+      "px": 24.199
+     },
+     {
+      "name": "L_Ankle",
+      "px": 17.609
+     }
+    ],
+    "best3": [
+     {
+      "name": "R_Hip",
+      "px": 4.995
+     },
+     {
+      "name": "L_Hip",
+      "px": 5.368
+     },
+     {
+      "name": "Thorax",
+      "px": 5.827
+     }
+    ]
+   }
+  },
+  "note": "份额按 per-joint 误差在 14 关节上的**算术和**归一；与主表 mean_px 口径不同（主表是可见关节均值）"
+ },
+ "affected": [
+  {
+   "id": "A1",
+   "item": "X2『净零位移比同向更差』的百分点数值",
+   "action": "correct",
+   "old": "−12.6 ~ −19.6 pp（实为相对 partial 的百分比）",
+   "new": "−15.7 ~ −26.9 pp（除以名义误差）",
+   "verdict_unchanged": true,
+   "evidence": "XDECANA72 vs XDECANA77",
+   "note": "15/15 方向判定不变；引用须写 new，并在方法里说明旧值是 relpct"
+  },
+  {
+   "id": "A2",
+   "item": "R60『踝+腕占 42.2%/49.0% 总误差』",
+   "action": "retain",
+   "old": "—",
+   "new": "复算 42.2%/49.0%（官方分组）",
+   "verdict_unchanged": true,
+   "evidence": "ERRDEC.json",
+   "note": "N3 关闭；仅把『踝+腕』明确为 R_Ankle/L_Ankle/R_Wrist/L_Wrist"
+  },
+  {
+   "id": "A3",
+   "item": "旧 DISTAL=[7,10,11,12] 被称作『双踝+双腕』",
+   "action": "retract",
+   "old": "DISTAL = 双踝+双腕",
+   "new": "旧 DISTAL 实际是 R_Elbow/L_Elbow/L_Wrist/Thorax，份额 33.2%/29.9%",
+   "verdict_unchanged": false,
+   "evidence": "R77SEM + ERRDEC",
+   "note": "R75 W-类撤回的延伸；模型 DISTAL 精修路径不代表远端专项"
+  },
+  {
+   "id": "A4",
+   "item": "逐关节最差/最好关节",
+   "action": "relabel",
+   "old": "最差 LShin/LHand（29.58/28.43）；最好 Thorax/Hip",
+   "new": "最差 R_Wrist/L_Wrist；最好 R_Hip/L_Hip",
+   "verdict_unchanged": true,
+   "evidence": "R75MAP.json",
+   "note": "R75 R1–R9 已定；R77 起全部文档统一"
+  },
+  {
+   "id": "A5",
+   "item": "『运动链先验带来收益』",
+   "action": "retract",
+   "old": "运动链先验是主要收益来源之一",
+   "new": "nochain 仅 −1.46%（噪声内）；且 legacy 链非解剖拓扑",
+   "verdict_unchanged": false,
+   "evidence": "ALGORITHM_MASTER §1.5 / R75 §5",
+   "note": "R75 W2；R77 增加 anatomical/independent 两模式供 R77-B 重训检验"
+  },
+  {
+   "id": "A6",
+   "item": "『JAPI 吃区域完整压力图 vs 岭回归吃压缩标量』的架构对照",
+   "action": "downgrade",
+   "old": "JAPI 与岭回归是「同信息、不同解码器」的对照",
+   "new": "两者测量信息不同（896 vs 4–12 标量/4 区），只能作『不同测量+不同解码器』的联合比较",
+   "verdict_unchanged": false,
+   "evidence": "r77_measure.cost",
+   "note": "R77-B 用统一测量算子重做公平对照"
+  },
+  {
+   "id": "A7",
+   "item": "归一化用全数据集 mu/sd",
+   "action": "correct",
+   "old": "x = (log1p(P)/log1p64 − mu_all)/sd_all，填充值同源",
+   "new": "R77 起新实验用折内 mu/sd（r77_prep）；冻结权重仍配全局参数",
+   "verdict_unchanged": null,
+   "evidence": "R77PREP.json",
+   "note": "量化差异 |Δmu|/sd ≤ 0.013；属弱泄漏，不得据此外推性能变化"
+  },
+  {
+   "id": "A8",
+   "item": "R72 岭回归内层 α 选择",
+   "action": "pending",
+   "old": "外层训练集 4 折 CV 选 α",
+   "new": "对报告测试折合法；嵌套选点场景存在超参级弱污染，R77-B 用 strict 内层选 α",
+   "verdict_unchanged": null,
+   "evidence": "r77_prep.nested_alpha",
+   "note": "未运行，标注待实证"
+  },
+  {
+   "id": "A9",
+   "item": "未知失效用填充值掩盖",
+   "action": "document",
+   "old": "drop unknown 视为『不可检测』",
+   "new": "填充值本身可提示失效（fill_leak=True），不等于统计不可检测",
+   "verdict_unchanged": null,
+   "evidence": "r77_contract",
+   "note": "R77-B 需在『暴露/不暴露』两种掩码下分别评估"
+  }
+ ],
+ "unresolved": [
+  "N1 正确骨链重训（anatomical 模式已实现，未训练）",
+  "N2 真远端专项重训（DISTAL 已改官方口径，未训练）",
+  "N4 左右手性核证（CHIRALITY_VERIFIED=False）",
+  "全量 102 人 M-B 重建（仅 3 人抽样）",
+  "R77-B 统一测量算子下的公平对照（未训练）"
+ ]
+}

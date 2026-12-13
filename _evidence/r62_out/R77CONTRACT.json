@@ -1,0 +1,176 @@
+{
+ "canon": {
+  "conditions": [
+   "normal",
+   "shift_known",
+   "shift_unknown",
+   "loss_known",
+   "loss_unknown",
+   "noise",
+   "drift",
+   "stuck",
+   "multi_fail"
+  ],
+  "notes": {
+   "shift_known": "已知位置偏移：暴露 actual_layout，读数来自 actual",
+   "shift_unknown": "未知位置偏移：**不**暴露 actual，模型按 nominal 解读",
+   "loss_known": "已知失效：exposed_mask=0（模型知道这一槽没读数）",
+   "loss_unknown": "未知失效：exposed_mask=1，读数被填充；填充值本身是线索（fill_leak=True）",
+   "stuck": "卡死/饱和：读数被钳到常数，模型不知道是故障",
+   "drift": "增益/偏置漂移：v' = g·v + b，幅值为数字模拟，无硬件标定"
+  },
+  "fields": [
+   "nominal_layout",
+   "actual_layout",
+   "observed_values",
+   "availability",
+   "exposed_mask",
+   "nominal_budget",
+   "effective_budget",
+   "failure_state",
+   "fill_leak"
+  ],
+  "rules": [
+   "unknown 条件不得通过 mask/预算/辅助特征告知故障位置",
+   "shift_unknown 不得默认把 actual_layout 作为模型输入",
+   "nominal_budget 与 effective_budget 必须分别报告",
+   "越界丢区、碰撞重复读取必须计数（n_out_of_bounds / n_collisions）",
+   "标量读数数≠传感器数≠硬件通道≠能耗"
+  ]
+ },
+ "examples": [
+  {
+   "cond": "normal",
+   "nominal_budget": 4,
+   "effective_budget": 4,
+   "n_unique_actual": 4,
+   "n_collisions": 0,
+   "n_out_of_bounds": 0,
+   "fill_leak": false,
+   "meta": {}
+  },
+  {
+   "cond": "shift_known",
+   "nominal_budget": 4,
+   "effective_budget": 4,
+   "n_unique_actual": 4,
+   "n_collisions": 0,
+   "n_out_of_bounds": 0,
+   "fill_leak": false,
+   "meta": {
+    "dr": 0,
+    "dc": 0,
+    "n_out_of_bounds": 0,
+    "exposes_actual_position": true
+   }
+  },
+  {
+   "cond": "shift_unknown",
+   "nominal_budget": 4,
+   "effective_budget": 4,
+   "n_unique_actual": 4,
+   "n_collisions": 0,
+   "n_out_of_bounds": 0,
+   "fill_leak": false,
+   "meta": {
+    "dr": 0,
+    "dc": 0,
+    "n_out_of_bounds": 0,
+    "exposes_actual_position": false
+   }
+  },
+  {
+   "cond": "loss_known",
+   "nominal_budget": 4,
+   "effective_budget": 3,
+   "n_unique_actual": 3,
+   "n_collisions": 0,
+   "n_out_of_bounds": 0,
+   "fill_leak": false,
+   "meta": {
+    "drop": [
+     38
+    ],
+    "fill_value": -0.34108164597458684,
+    "note": "掩码显式告知失效"
+   }
+  },
+  {
+   "cond": "loss_unknown",
+   "nominal_budget": 4,
+   "effective_budget": 3,
+   "n_unique_actual": 3,
+   "n_collisions": 0,
+   "n_out_of_bounds": 0,
+   "fill_leak": true,
+   "meta": {
+    "drop": [
+     38
+    ],
+    "fill_value": -0.34108164597458684,
+    "note": "填充值本身可提示失效，属数字模拟的已知局限"
+   }
+  },
+  {
+   "cond": "noise",
+   "nominal_budget": 4,
+   "effective_budget": 4,
+   "n_unique_actual": 4,
+   "n_collisions": 0,
+   "n_out_of_bounds": 0,
+   "fill_leak": false,
+   "meta": {
+    "sigma": 0.2,
+    "unit": "标准化读数场",
+    "stage": "测量后、编码前"
+   }
+  },
+  {
+   "cond": "drift",
+   "nominal_budget": 4,
+   "effective_budget": 4,
+   "n_unique_actual": 4,
+   "n_collisions": 0,
+   "n_out_of_bounds": 0,
+   "fill_leak": false,
+   "meta": {
+    "gain": 1.15,
+    "bias": 0.05,
+    "note": "数字模拟工况，无真实硬件标定依据"
+   }
+  },
+  {
+   "cond": "stuck",
+   "nominal_budget": 4,
+   "effective_budget": 4,
+   "n_unique_actual": 4,
+   "n_collisions": 0,
+   "n_out_of_bounds": 0,
+   "fill_leak": false,
+   "meta": {
+    "mode": "constant",
+    "value": 1.0,
+    "stuck_regions": [
+     9
+    ],
+    "note": "模型不知道这些槽位已卡死"
+   }
+  },
+  {
+   "cond": "multi_fail",
+   "nominal_budget": 4,
+   "effective_budget": 3,
+   "n_unique_actual": 4,
+   "n_collisions": 0,
+   "n_out_of_bounds": 0,
+   "fill_leak": false,
+   "meta": {
+    "mode": "independent",
+    "victims": [
+     21
+    ],
+    "expose": 0.0
+   }
+  }
+ ]
+}

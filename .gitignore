@@ -124,6 +124,19 @@ _evidence/r62_out/*
 !_evidence/r62_out/UNSEEN69.json
 !_evidence/r62_out/VALID68.json
 
+# R77-A：语义/拓扑/预处理/测量/契约/统计/C3/基准 产物（合计 ~450 KB）
+!_evidence/r62_out/R77SEM.json
+!_evidence/r62_out/R77TOPO.json
+!_evidence/r62_out/R77PREP.json
+!_evidence/r62_out/R77MEAS.json
+!_evidence/r62_out/R77CONTRACT.json
+!_evidence/r62_out/R77RECHECK.json
+!_evidence/r62_out/R77C3.json
+!_evidence/r62_out/R77C3_PRED.json
+!_evidence/r62_out/R77C3_PRED.npz
+!_evidence/r62_out/R77BENCH.json
+!_evidence/r62_out/XDECANA77.json
+
 # r62_out：30 个冻结权重（逐文件放行，该目录另有 93 个消融权重不交付）
 !_evidence/r62_out/JAPI3_m_f0s0.pt
 !_evidence/r62_out/JAPI3_m_f1s0.pt
@@ -163,3 +176,5 @@ Thumbs.db
 
 # 本地生成的校验输出
 _release/VERIFY_REPORT.json
+# 图表由 tools/plot_paper.py 重绘（2.1 MB，源数据在 _release/FIGDATA72.json）
+paper_figures/

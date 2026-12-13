@@ -1,0 +1,702 @@
+{
+ "source": "SLP_RD.py joints_name[:14] (sha256 7daadca9...)",
+ "n_joints": 14,
+ "joint_names": [
+  "R_Ankle",
+  "R_Knee",
+  "R_Hip",
+  "L_Hip",
+  "L_Knee",
+  "L_Ankle",
+  "R_Wrist",
+  "R_Elbow",
+  "R_Shoulder",
+  "L_Shoulder",
+  "L_Elbow",
+  "L_Wrist",
+  "Thorax",
+  "Head"
+ ],
+ "official_index_1based": {
+  "R_Ankle": 1,
+  "R_Knee": 2,
+  "R_Hip": 3,
+  "L_Hip": 4,
+  "L_Knee": 5,
+  "L_Ankle": 6,
+  "R_Wrist": 7,
+  "R_Elbow": 8,
+  "R_Shoulder": 9,
+  "L_Shoulder": 10,
+  "L_Elbow": 11,
+  "L_Wrist": 12,
+  "Thorax": 13,
+  "Head": 14
+ },
+ "cn": {
+  "R_Ankle": "右踝",
+  "R_Knee": "右膝",
+  "R_Hip": "右髋",
+  "L_Hip": "左髋",
+  "L_Knee": "左膝",
+  "L_Ankle": "左踝",
+  "R_Wrist": "右腕",
+  "R_Elbow": "右肘",
+  "R_Shoulder": "右肩",
+  "L_Shoulder": "左肩",
+  "L_Elbow": "左肘",
+  "L_Wrist": "左腕",
+  "Thorax": "胸（躯干）",
+  "Head": "头"
+ },
+ "legacy_names": [
+  "Head",
+  "Neck",
+  "Thorax",
+  "Waist",
+  "Hip",
+  "LThigh",
+  "LShin",
+  "LFoot",
+  "RThigh",
+  "RShin",
+  "RFoot",
+  "LHand",
+  "RHand",
+  "?"
+ ],
+ "legacy_to_official": {
+  "Head": "R_Ankle",
+  "Neck": "R_Knee",
+  "Thorax": "R_Hip",
+  "Waist": "L_Hip",
+  "Hip": "L_Knee",
+  "LThigh": "L_Ankle",
+  "LShin": "R_Wrist",
+  "LFoot": "R_Elbow",
+  "RThigh": "R_Shoulder",
+  "RShin": "L_Shoulder",
+  "RFoot": "L_Elbow",
+  "LHand": "L_Wrist",
+  "RHand": "Thorax",
+  "?": "Head"
+ },
+ "topology": {
+  "legacy": {
+   "order": [
+    3,
+    2,
+    1,
+    0,
+    11,
+    12,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    13
+   ],
+   "order_names": [
+    "L_Hip",
+    "R_Hip",
+    "R_Knee",
+    "R_Ankle",
+    "L_Wrist",
+    "Thorax",
+    "L_Knee",
+    "L_Ankle",
+    "R_Wrist",
+    "R_Elbow",
+    "R_Shoulder",
+    "L_Shoulder",
+    "L_Elbow",
+    "Head"
+   ],
+   "parent": {
+    "3": -1,
+    "2": 3,
+    "1": 2,
+    "0": 1,
+    "11": 2,
+    "12": 2,
+    "4": 3,
+    "5": 4,
+    "6": 5,
+    "7": 6,
+    "8": 4,
+    "9": 8,
+    "10": 9,
+    "13": 3
+   },
+   "parent_names": {
+    "R_Ankle": "R_Knee",
+    "R_Knee": "R_Hip",
+    "R_Hip": "L_Hip",
+    "L_Hip": null,
+    "L_Knee": "L_Hip",
+    "L_Ankle": "L_Knee",
+    "R_Wrist": "L_Ankle",
+    "R_Elbow": "R_Wrist",
+    "R_Shoulder": "L_Knee",
+    "L_Shoulder": "R_Shoulder",
+    "L_Elbow": "L_Shoulder",
+    "L_Wrist": "R_Hip",
+    "Thorax": "R_Hip",
+    "Head": "L_Hip"
+   },
+   "grand": {
+    "3": -1,
+    "2": 3,
+    "1": 3,
+    "0": 2,
+    "11": 3,
+    "12": 3,
+    "4": 3,
+    "5": 3,
+    "6": 4,
+    "7": 5,
+    "8": 3,
+    "9": 4,
+    "10": 8,
+    "13": 3
+   },
+   "grand_names": {
+    "R_Ankle": "R_Hip",
+    "R_Knee": "L_Hip",
+    "R_Hip": "L_Hip",
+    "L_Hip": null,
+    "L_Knee": "L_Hip",
+    "L_Ankle": "L_Hip",
+    "R_Wrist": "L_Knee",
+    "R_Elbow": "L_Ankle",
+    "R_Shoulder": "L_Hip",
+    "L_Shoulder": "L_Knee",
+    "L_Elbow": "R_Shoulder",
+    "L_Wrist": "L_Hip",
+    "Thorax": "L_Hip",
+    "Head": "L_Hip"
+   },
+   "check": {
+    "mode": "legacy",
+    "n_nodes": 14,
+    "n_edges": 13,
+    "n_roots": 1,
+    "root": "L_Hip",
+    "connected": true,
+    "acyclic": true,
+    "parent_before_child": true
+   }
+  },
+  "anatomical": {
+   "order": [
+    12,
+    13,
+    8,
+    7,
+    6,
+    9,
+    10,
+    11,
+    2,
+    1,
+    0,
+    3,
+    4,
+    5
+   ],
+   "order_names": [
+    "Thorax",
+    "Head",
+    "R_Shoulder",
+    "R_Elbow",
+    "R_Wrist",
+    "L_Shoulder",
+    "L_Elbow",
+    "L_Wrist",
+    "R_Hip",
+    "R_Knee",
+    "R_Ankle",
+    "L_Hip",
+    "L_Knee",
+    "L_Ankle"
+   ],
+   "parent": {
+    "12": -1,
+    "13": 12,
+    "8": 12,
+    "7": 8,
+    "6": 7,
+    "9": 12,
+    "10": 9,
+    "11": 10,
+    "2": 12,
+    "1": 2,
+    "0": 1,
+    "3": 12,
+    "4": 3,
+    "5": 4
+   },
+   "parent_names": {
+    "R_Ankle": "R_Knee",
+    "R_Knee": "R_Hip",
+    "R_Hip": "Thorax",
+    "L_Hip": "Thorax",
+    "L_Knee": "L_Hip",
+    "L_Ankle": "L_Knee",
+    "R_Wrist": "R_Elbow",
+    "R_Elbow": "R_Shoulder",
+    "R_Shoulder": "Thorax",
+    "L_Shoulder": "Thorax",
+    "L_Elbow": "L_Shoulder",
+    "L_Wrist": "L_Elbow",
+    "Thorax": null,
+    "Head": "Thorax"
+   },
+   "grand": {
+    "0": 2,
+    "1": 12,
+    "2": -1,
+    "3": -1,
+    "4": 12,
+    "5": 3,
+    "6": 8,
+    "7": 12,
+    "8": -1,
+    "9": -1,
+    "10": 12,
+    "11": 9,
+    "12": -1,
+    "13": -1
+   },
+   "grand_names": {
+    "R_Ankle": "R_Hip",
+    "R_Knee": "Thorax",
+    "R_Hip": null,
+    "L_Hip": null,
+    "L_Knee": "Thorax",
+    "L_Ankle": "L_Hip",
+    "R_Wrist": "R_Shoulder",
+    "R_Elbow": "Thorax",
+    "R_Shoulder": null,
+    "L_Shoulder": null,
+    "L_Elbow": "Thorax",
+    "L_Wrist": "L_Shoulder",
+    "Thorax": null,
+    "Head": null
+   },
+   "check": {
+    "mode": "anatomical",
+    "n_nodes": 14,
+    "n_edges": 13,
+    "n_roots": 1,
+    "root": "Thorax",
+    "connected": true,
+    "acyclic": true,
+    "parent_before_child": true
+   }
+  },
+  "independent": {
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "order_names": [
+    "R_Ankle",
+    "R_Knee",
+    "R_Hip",
+    "L_Hip",
+    "L_Knee",
+    "L_Ankle",
+    "R_Wrist",
+    "R_Elbow",
+    "R_Shoulder",
+    "L_Shoulder",
+    "L_Elbow",
+    "L_Wrist",
+    "Thorax",
+    "Head"
+   ],
+   "parent": {
+    "0": -1,
+    "1": -1,
+    "2": -1,
+    "3": -1,
+    "4": -1,
+    "5": -1,
+    "6": -1,
+    "7": -1,
+    "8": -1,
+    "9": -1,
+    "10": -1,
+    "11": -1,
+    "12": -1,
+    "13": -1
+   },
+   "parent_names": {
+    "R_Ankle": null,
+    "R_Knee": null,
+    "R_Hip": null,
+    "L_Hip": null,
+    "L_Knee": null,
+    "L_Ankle": null,
+    "R_Wrist": null,
+    "R_Elbow": null,
+    "R_Shoulder": null,
+    "L_Shoulder": null,
+    "L_Elbow": null,
+    "L_Wrist": null,
+    "Thorax": null,
+    "Head": null
+   },
+   "grand": {
+    "0": -1,
+    "1": -1,
+    "2": -1,
+    "3": -1,
+    "4": -1,
+    "5": -1,
+    "6": -1,
+    "7": -1,
+    "8": -1,
+    "9": -1,
+    "10": -1,
+    "11": -1,
+    "12": -1,
+    "13": -1
+   },
+   "grand_names": {
+    "R_Ankle": null,
+    "R_Knee": null,
+    "R_Hip": null,
+    "L_Hip": null,
+    "L_Knee": null,
+    "L_Ankle": null,
+    "R_Wrist": null,
+    "R_Elbow": null,
+    "R_Shoulder": null,
+    "L_Shoulder": null,
+    "L_Elbow": null,
+    "L_Wrist": null,
+    "Thorax": null,
+    "Head": null
+   },
+   "check": {
+    "mode": "independent",
+    "n_nodes": 14,
+    "n_edges": 0,
+    "n_roots": 14,
+    "root": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "connected": true,
+    "acyclic": true,
+    "parent_before_child": true
+   }
+  }
+ },
+ "edges": {
+  "anatomical": [
+   [
+    "Head",
+    "Thorax",
+    "direct"
+   ],
+   [
+    "R_Shoulder",
+    "Thorax",
+    "direct"
+   ],
+   [
+    "R_Elbow",
+    "R_Shoulder",
+    "direct"
+   ],
+   [
+    "R_Wrist",
+    "R_Elbow",
+    "direct"
+   ],
+   [
+    "L_Shoulder",
+    "Thorax",
+    "direct"
+   ],
+   [
+    "L_Elbow",
+    "L_Shoulder",
+    "direct"
+   ],
+   [
+    "L_Wrist",
+    "L_Elbow",
+    "direct"
+   ],
+   [
+    "R_Hip",
+    "Thorax",
+    "spine_proxy"
+   ],
+   [
+    "R_Knee",
+    "R_Hip",
+    "direct"
+   ],
+   [
+    "R_Ankle",
+    "R_Knee",
+    "direct"
+   ],
+   [
+    "L_Hip",
+    "Thorax",
+    "spine_proxy"
+   ],
+   [
+    "L_Knee",
+    "L_Hip",
+    "direct"
+   ],
+   [
+    "L_Ankle",
+    "L_Knee",
+    "direct"
+   ]
+  ],
+  "legacy": [
+   [
+    "R_Ankle",
+    "R_Knee",
+    "legacy"
+   ],
+   [
+    "R_Knee",
+    "R_Hip",
+    "legacy"
+   ],
+   [
+    "R_Hip",
+    "L_Hip",
+    "legacy"
+   ],
+   [
+    "L_Hip",
+    null,
+    "legacy"
+   ],
+   [
+    "L_Knee",
+    "L_Hip",
+    "legacy"
+   ],
+   [
+    "L_Ankle",
+    "L_Knee",
+    "legacy"
+   ],
+   [
+    "R_Wrist",
+    "L_Ankle",
+    "legacy"
+   ],
+   [
+    "R_Elbow",
+    "R_Wrist",
+    "legacy"
+   ],
+   [
+    "R_Shoulder",
+    "L_Knee",
+    "legacy"
+   ],
+   [
+    "L_Shoulder",
+    "R_Shoulder",
+    "legacy"
+   ],
+   [
+    "L_Elbow",
+    "L_Shoulder",
+    "legacy"
+   ],
+   [
+    "L_Wrist",
+    "R_Hip",
+    "legacy"
+   ],
+   [
+    "Thorax",
+    "R_Hip",
+    "legacy"
+   ],
+   [
+    "Head",
+    "L_Hip",
+    "legacy"
+   ]
+  ]
+ },
+ "distal_true": [
+  0,
+  5,
+  6,
+  11
+ ],
+ "distal_true_names": [
+  "R_Ankle",
+  "L_Ankle",
+  "R_Wrist",
+  "L_Wrist"
+ ],
+ "symmetric_pairs": [
+  [
+   0,
+   5
+  ],
+  [
+   1,
+   4
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   6,
+   11
+  ],
+  [
+   7,
+   10
+  ],
+  [
+   8,
+   9
+  ]
+ ],
+ "symmetric_pairs_names": [
+  [
+   "R_Ankle",
+   "L_Ankle"
+  ],
+  [
+   "R_Knee",
+   "L_Knee"
+  ],
+  [
+   "R_Hip",
+   "L_Hip"
+  ],
+  [
+   "R_Wrist",
+   "L_Wrist"
+  ],
+  [
+   "R_Elbow",
+   "L_Elbow"
+  ],
+  [
+   "R_Shoulder",
+   "L_Shoulder"
+  ]
+ ],
+ "bone_supervision": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  13
+ ],
+ "bolt": {
+  "legacy_distal": [
+   7,
+   10,
+   11,
+   12
+  ],
+  "legacy_dirj": [
+   6,
+   7,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ "groups": {
+  "lower_right": [
+   0,
+   1,
+   2
+  ],
+  "lower_left": [
+   5,
+   4,
+   3
+  ],
+  "upper_right": [
+   6,
+   7,
+   8
+  ],
+  "upper_left": [
+   11,
+   10,
+   9
+  ],
+  "trunk_head": [
+   12,
+   13
+  ],
+  "distal_true": [
+   0,
+   5,
+   6,
+   11
+  ],
+  "proximal": [
+   2,
+   3,
+   8,
+   9,
+   12
+  ]
+ },
+ "chirality_verified": false,
+ "chirality_note": "左右手性未独立核证（需官方成像/坐标约定或独立标注核验）。在此状态解除前，禁止输出具解剖意义的左右差异结论。"
+}

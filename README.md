@@ -2,6 +2,11 @@
 
 > **R76 交付入口（2026-12-06）**：以 R74 commit `c99489969a642ae1b9078c3e34f59d7424628ad4` 为科学基线，R75 写作/图表资产与 R75 通道勘误已合并。先读 [manifest.json](manifest.json)、[AGENTS.md](AGENTS.md)、[PAPER_GUIDE.md](PAPER_GUIDE.md) 和 [FIGURE_GUIDE.md](FIGURE_GUIDE.md)，按索引取理论、代码、真实结果；无需历史对话或另行上传 MD。**历史文档的过强表述以 PAPER_GUIDE 的引用边界为准**，原始结果与证明不改。只绘图时可运行 `python tools/plot_paper.py --out paper_figures`（需 matplotlib；不需要 SLP、权重或训练）。
 
+> **R77-A 研发分支（2026-12-13）**：`r77-a-fix` 在 R76 基线上修了关节语义、测量粒度、扰动契约与统计口径，
+> 新增 `r77_semantics / r77_prep / r77_measure / r77_contract / r77_stats / r77_models / r77_bench / r77_c3`。
+> **冻结权重、协议、理论原件、聚合主表均未改动**；新口径见 [`R77_FIXES.md`](R77_FIXES.md) 与 `_release/PAPER_TABLE77.json`。
+> 本分支**未**替换 R76 正式交付，也未打新标签——最终交付在 R77-D。
+
 **用少量压力读出区估计 14 个卧位全身关节的 2D 坐标，并回答"预算锁死时读出点该放在哪、被推动或脱落时会怎样坏"。**
 
 > **接收说明（自包含）**：收到本项目 URL 后，首先阅读 `README.md`、`manifest.json` 和 `AGENTS.md`，固定实际 Git 版本（`git log -1`），再按索引读取核心理论、算法、原始结果、论文及图表材料。完整理解研究问题、理论与边界、算法、真实成果、失败经验、复现条件及后续任务，注明证据来源和不可读内容。**无需额外 Prompt、Skill 或 MD 文件**。默认只读；用户要求绘图、写作或继续研发时，按仓库内 `FIGURE_GUIDE.md`、`PAPER_GUIDE.md`、`HANDOFF.md` 的对应说明开展工作。
@@ -35,7 +40,7 @@
 
 > R71 曾报「丢失 6 区比移动 6 区严重 **4.6 倍**」「净零形变比同向位移更糟 **+2.90 pp**」。
 > **R72 用闭式岭回归（无注意力 / 无训练 / 无先验）在同一 SLP 与相应候选/扰动协议上对照（精确布局集合与聚合口径见 FIGURE_GUIDE），两条都不复现**：
-> fail/partial = **0.32–0.43**（反而更轻 2.3–3.1 倍），zeromean−partial = **−12.6 ~ −19.6 pp**（反而更轻）。
+> fail/partial = **0.32–0.43**（反而更轻 2.3–3.1 倍），zeromean−partial = **−15.7 ~ −26.9 pp**（反而更轻；R72 原文的 −12.6~−19.6 是"相对 partial 的百分比"，R77 已改为对名义误差的百分点，见 `R77_FIXES.md` §6）。
 > **5 个特征口径 × 3 个 k = 15/15 全部反向。**
 > 即使给线性解码器补上「每槽读数指示位 + 训练期丢槽增广」（`aug2_mask` 口径），结论一字不变
 > ⇒ 补充指示位未复现 JAPI 的方向，注意力/掩码通道是待验证解释，非已隔离因果机制。
@@ -69,7 +74,7 @@
 ```bash
 pip install -r requirements.txt          # 实际只需 numpy + torch(cpu) + pytest
 python tools/verify_release.py           # 校验全部交付文件的 sha256
-pytest p_b/tests -q                      # 120 项协议测试，不读数据
+pytest p_b/tests -q                      # 155 项测试（120 协议 + 35 R77），不读数据
 python -m py_compile _evidence/r7*.py    # 语法门禁
 ```
 
@@ -97,6 +102,7 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 ├── README.md                     ← 你在这里
 ├── manifest.json                 机器可读入口（AI 先读这个）
 ├── R75_ERRATA.md                 **14 通道映射 + 标签勘误（引用逐关节结论前必读）**
+├── R77_FIXES.md                  **R77-A 修复清单：语义/测量/契约/统计 + 未验证项**
 ├── AGENTS.md                     ← 给 AI 协作者的规则与检索协议
 ├── PAPER_GUIDE.md                论文写作口径 + 主张—理论—证据索引
 ├── FIGURE_GUIDE.md               17 面板的数据源、单位与统计边界
@@ -125,10 +131,11 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 │   └── plot_paper.py             17 面板 / 51 文件重绘入口（需 matplotlib；不需要数据/权重）
 ├── p_b/                          SEALED 协议 + 120 项门禁测试（**不要改**）
 ├── _release/                     机器可读交付：ENV / MODEL_INDEX / DATA_SPLITS
-│                                 / ASSET_MANIFEST.json（交付面 171 条 / 170 唯一）
-│                                 / REPO_MANIFEST.json（仓库面 596）/ FIGDATA72 / R75_FIXED / RUNBOOK.sh
+│                                 / ASSET_MANIFEST.json（交付面 184 条 / 183 唯一）
+│                                 / REPO_MANIFEST.json / FIGDATA72 / R75_FIXED / PAPER_TABLE77 / RUNBOOK.sh
 ├── _evidence/
 │   ├── r55_data.py … r72_pack.py 全部脚本（含已退役方法，按轮次命名）
+│   ├── r77_*.py                 **R77 修复模块**：semantics / prep / measure / contract / stats / models / bench / c3
 │   ├── R*_RESULTS_*.md           27 份轮次报告（含失败轮）
 │   └── r62_out/                  85 个产物（51 交付面 + 34 历史证据）+ 30 个冻结权重
 └── _data_staging/
@@ -201,6 +208,10 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 | **T1** | C3.1 的 `J_loss` / `J_output` 占比未在真实 JAPI 上闭环 | 输出分解仍是代数恒等式，不能说"哪一项主导" |
 | **T2** | C3.3 的有限测量锐界未在真实数据上验证形状约束 | 不能把它当"未知扰动风险保证" |
 | **T3** | 参考文献只到摘要级，未做全文优先权核证 | 不能宣称数学首创 |
+| **U6** | **「同信息」架构对照不成立**：JAPI 吃 896 像素，岭吃 4–12 标量 | R67–R72 的"JAPI vs 岭"只能读作"不同测量 + 不同解码器"；`r77_measure` 已给五种算子与三口径，公平对照待 R77-B |
+| **U7** | 归一化 mu/sd 与填充值用全数据集 | 弱泄漏（\|Δmu\|/sd ≤ 0.013），已提供折内接口 `r77_prep`；冻结权重仍须配全局参数 |
+| **U8** | R72 岭 α 在内层 OOF 场景可能含内层留出组 | 超参级污染；`nested_alpha(strict=True)` 已实现，**未运行** |
+| **U9** | 正确骨链（`anatomical`）与无链（`independent`）无权重 | R77-B 重训才能回答"骨链是否有用" |
 
 完整清单与优先级见 `LIMITATIONS_AND_FAILURES.md` §9 与 `HANDOFF.md` §11.5。
 
@@ -230,6 +241,6 @@ bash _release/RUNBOOK.sh                 # 最短复现路径（零训练，复�
 
 ---
 
-**版本**：R72（主线）+ T05-C（理论）· R76 交付整合（含 R75 写作/图表资产与 R75 标签勘误）
-**标签**：`v1.0-r72-frozen`（主线冻结）、`v1.1-r74-final`（主副线合并交付；R76 以它为科学基线）、`v1.2-r76-delivery`（本轮交付）
+**版本**：R72（主线）+ T05-C（理论）· R76 交付整合 · **R77-A 修复分支**（`r77-a-fix`，未合并、未打标签）
+**标签**：`v1.0-r72-frozen`（主线冻结）、`v1.1-r74-final`（主副线合并交付）、`v1.2-r76-delivery`（R76 正式交付）
 **提交**：见 `git log -1`
