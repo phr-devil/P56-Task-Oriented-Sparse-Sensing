@@ -1,0 +1,1890 @@
+{
+ "version": "figdata77c-v2",
+ "generated_for": "R77-D 最终交付",
+ "note": "R76 的 FIGDATA72.json 与 R77-B 的 FIGDATA77.json 逐位未动；本文件只装 R77-C/D 结果，且全部来自 *_V2 证据",
+ "units": {
+  "slp": "px（主体等权，仅可见关节）",
+  "bedpress": "原生质心单位（x∈[7.4,70.4]、y∈[0.1,25.2]），不与 SLP 比较"
+ },
+ "definitions": {
+  "R0": "名义误差（干净测量）",
+  "damage": "R_h − R_0（同主体、同布局、同解码器）",
+  "worst_abs": "H_opt 内最坏条件的绝对误差",
+  "worst_rel_damage_drop": "1 − damage_method / damage_nominal_opt",
+  "tost": "双单侧检验，裕度 0.30 px（预先固定，不随结果调整）",
+  "equiv_single": "该格 TOST 通过（单项等效）",
+  "equiv_family": "族内 TOST p 经 Holm 校正后仍通过（多项同时等效）"
+ },
+ "B1_joint": {
+  "status": "ready",
+  "source": "R77C_JOINT.json",
+  "meta": {
+   "purpose": "同一标量预算下，六类布局/粒度策略的外层测试误差",
+   "sample": "5 折受试者隔离，外层测试 21/21/20/20/20 主体",
+   "model": "逐关节 masked Ridge（α 由设计侧内层 CV 固定）",
+   "budget": "B=12 与 B=24 个标量读数",
+   "error_bar": "5 折均值的折间标准差（sd，非 CI）",
+   "claims_supported": [
+    "任务导向布局显著优于能量序/均匀/随机（TOST 与差异检验均通过）",
+    "JAGO 与固定粒度贪心在 0.30 px 裕度下等效（不构成性能优势）"
+   ],
+   "claims_not_supported": [
+    "JAGO 是更优算法",
+    "粒度维度在所有预算下都无价值"
+   ]
+  },
+  "data": {
+   "budgets": [
+    12,
+    24
+   ],
+   "methods": [
+    "energy",
+    "uniform",
+    "random",
+    "greedy_fixed",
+    "plain_ls",
+    "random_search",
+    "jago"
+   ],
+   "err_px": {
+    "12": {
+     "energy": 17.192680231841802,
+     "uniform": 17.088109881838058,
+     "random": 17.72098788135895,
+     "greedy_fixed": 15.52198066694815,
+     "plain_ls": 15.734562486202979,
+     "random_search": 16.12846394378977,
+     "jago": 15.658454465461258
+    },
+    "24": {
+     "energy": 15.446137177042568,
+     "uniform": 15.057962809471553,
+     "random": 16.187999667805858,
+     "greedy_fixed": 14.02127231111927,
+     "plain_ls": 14.253568658798454,
+     "random_search": 14.726626803074236,
+     "jago": 14.068805566795941
+    }
+   },
+   "sd_px": {
+    "12": {
+     "energy": 0.511570116974772,
+     "uniform": 0.4277936990021981,
+     "random": 0.5170772155863929,
+     "greedy_fixed": 0.5247105783916679,
+     "plain_ls": 0.435593668151195,
+     "random_search": 0.4349069718732167,
+     "jago": 0.454231296643948
+    },
+    "24": {
+     "energy": 0.47280288021595235,
+     "uniform": 0.5235754767527804,
+     "random": 0.4410781763677238,
+     "greedy_fixed": 0.4146428955728211,
+     "plain_ls": 0.36653023013146524,
+     "random_search": 0.47799095903934197,
+     "jago": 0.45264623198659815
+    }
+   },
+   "scalars": {
+    "12": {
+     "energy": 12.0,
+     "uniform": 12.0,
+     "random": 12.0,
+     "greedy_fixed": 12.0,
+     "plain_ls": 12.0,
+     "random_search": 11.4,
+     "jago": 12.0
+    },
+    "24": {
+     "energy": 24.0,
+     "uniform": 24.0,
+     "random": 24.0,
+     "greedy_fixed": 24.0,
+     "plain_ls": 24.0,
+     "random_search": 23.8,
+     "jago": 24.0
+    }
+   },
+   "zero_info_px": 20.19852968823246
+  }
+ },
+ "B2_transfer": {
+  "status": "ready",
+  "source": "R77C_TRANSFER.json",
+  "meta": {
+   "purpose": "单区价值排序 / 贪心布局 / 联合最优三口径的设计侧—评价侧迁移",
+   "sample": "设计侧=外层训练折内 25% 主体；评价侧=外层测试主体",
+   "model": "逐关节 masked Ridge（同 α）",
+   "budget": "k=4/8/12 区 × region_mean（预算 4/8/12 标量）",
+   "error_bar": "无（5 折均值）",
+   "claims_supported": [
+    "单区价值排序与联合布局性能不等价（region_mean/region_stats k=12 差 4.1%/4.5%）",
+    "跨粒度迁移惩罚很小（+0.5%~+2.3%）"
+   ],
+   "claims_not_supported": [
+    "排序可以直接当布局用",
+    "point 粒度下排序也够用（该档差 ≤0.6%）"
+   ]
+  },
+  "data": {
+   "ks": [
+    4,
+    8,
+    12
+   ],
+   "kinds": [
+    "point",
+    "region_mean",
+    "region_stats",
+    "sub2x2"
+   ],
+   "spearman": {
+    "point|region_mean": 0.7855360473342337,
+    "point|region_stats": 0.7302849057817223,
+    "point|sub2x2": 0.8163354556563123,
+    "region_mean|region_stats": 0.8883658113061934,
+    "region_mean|sub2x2": 0.8501254099942118,
+    "region_stats|sub2x2": 0.7873175123802174
+   },
+   "topk_overlap": {
+    "point|region_mean|k12": 0.6166666666666667,
+    "point|region_mean|k4": 0.55,
+    "point|region_mean|k8": 0.6,
+    "point|region_stats|k12": 0.5833333333333334,
+    "point|region_stats|k4": 0.5,
+    "point|region_stats|k8": 0.6,
+    "point|sub2x2|k12": 0.6000000000000001,
+    "point|sub2x2|k4": 0.5,
+    "point|sub2x2|k8": 0.525,
+    "region_mean|region_stats|k12": 0.8,
+    "region_mean|region_stats|k4": 0.8,
+    "region_mean|region_stats|k8": 0.775,
+    "region_mean|sub2x2|k12": 0.7,
+    "region_mean|sub2x2|k4": 0.3,
+    "region_mean|sub2x2|k8": 0.525,
+    "region_stats|sub2x2|k12": 0.5833333333333333,
+    "region_stats|sub2x2|k4": 0.3,
+    "region_stats|sub2x2|k8": 0.45
+   },
+   "grid_px": {
+    "point>point|k4": 18.95819961397285,
+    "point>point|k8": 18.392127664387356,
+    "point>point|k12": 18.035820744253307,
+    "point>region_mean|k4": 17.53721408265557,
+    "point>region_mean|k8": 16.529396983369416,
+    "point>region_mean|k12": 15.7222031027003,
+    "point>region_stats|k4": 16.66438522547479,
+    "point>region_stats|k8": 15.54669638656868,
+    "point>region_stats|k12": 14.6416333804132,
+    "point>sub2x2|k4": 17.13775398121384,
+    "point>sub2x2|k8": 16.012160968386613,
+    "point>sub2x2|k12": 15.350806966724189,
+    "region_mean>point|k4": 19.16153813555803,
+    "region_mean>point|k8": 18.634021492249943,
+    "region_mean>point|k12": 18.282997751607134,
+    "region_mean>region_mean|k4": 17.309821370373648,
+    "region_mean>region_mean|k8": 16.327593417951622,
+    "region_mean>region_mean|k12": 15.510383588966969,
+    "region_mean>region_stats|k4": 16.286433553083235,
+    "region_mean>region_stats|k8": 15.201417618287355,
+    "region_mean>region_stats|k12": 14.425576368325668,
+    "region_mean>sub2x2|k4": 16.9757755320901,
+    "region_mean>sub2x2|k8": 16.036287036311474,
+    "region_mean>sub2x2|k12": 15.324683402519275,
+    "region_stats>point|k4": 19.201630882253703,
+    "region_stats>point|k8": 18.772136753764396,
+    "region_stats>point|k12": 18.39654184657974,
+    "region_stats>region_mean|k4": 17.32883269702581,
+    "region_stats>region_mean|k8": 16.45233630952513,
+    "region_stats>region_mean|k12": 15.592762113702836,
+    "region_stats>region_stats|k4": 16.211586814528516,
+    "region_stats>region_stats|k8": 15.151574327256224,
+    "region_stats>region_stats|k12": 14.317557427406115,
+    "region_stats>sub2x2|k4": 17.198199104910962,
+    "region_stats>sub2x2|k8": 16.054950894787126,
+    "region_stats>sub2x2|k12": 15.253385537691884,
+    "sub2x2>point|k4": 19.162432279883014,
+    "sub2x2>point|k8": 18.667152979895565,
+    "sub2x2>point|k12": 18.21439547564284,
+    "sub2x2>region_mean|k4": 17.359023018149298,
+    "sub2x2>region_mean|k8": 16.5085851369931,
+    "sub2x2>region_mean|k12": 15.611708838115666,
+    "sub2x2>region_stats|k4": 16.385170877688218,
+    "sub2x2>region_stats|k8": 15.344376819358473,
+    "sub2x2>region_stats|k12": 14.532968578679334,
+    "sub2x2>sub2x2|k4": 16.78419268352733,
+    "sub2x2>sub2x2|k8": 15.903419023349887,
+    "sub2x2>sub2x2|k12": 15.074009173530968
+   }
+  }
+ },
+ "B3_equivalence": {
+  "status": "ready",
+  "source": "R77C_STATS_V2.json",
+  "meta": {
+   "purpose": "拓扑/归一化消融在主体级配对下的等效性与可检出性",
+   "sample": "102 个唯一主体（5 折合并，每折主体不重叠）",
+   "model": "JAPI-V3-I 变体（A1 解剖 / I1 独立 / L1 legacy / L0 全量归一化）",
+   "budget": "energy 与 randA/randB 布局 × k=4/8/12/24",
+   "error_bar": "主体级 bootstrap 95% CI（不含重训方差）",
+   "claims_supported": [
+    "A1−L1 在 12/12 格等效（TOST 通过）",
+    "A1−I1 在 k≥8 的 9 格可检出且未达等效（+0.206~+0.476 px）",
+    "L0−L1 等效但存在 0.06–0.23 px 的可检出乐观偏差"
+   ],
+   "claims_not_supported": [
+    "所有解剖先验都无效",
+    "泄漏完全无影响"
+   ]
+  },
+  "data": {
+   "margin_px": 0.3,
+   "cells": {
+    "A1-L1|energy|k4": {
+     "mean": 0.012155808830632138,
+     "lo": -0.05346209988387462,
+     "hi": 0.07889007831213445,
+     "p_diff": 0.7210893140863498,
+     "p_holm_diff": 1.0,
+     "p_tost": 9.921186498304692e-14,
+     "p_holm_tost": 1.0913305148135162e-12,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "A1-L1|energy|k8": {
+     "mean": 0.055254895602637424,
+     "lo": -0.03571290829729276,
+     "hi": 0.14825988378404312,
+     "p_diff": 0.24588871552272398,
+     "p_holm_diff": 0.9835548620908959,
+     "p_tost": 5.936253050153135e-07,
+     "p_holm_tost": 3.763406630183118e-06,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "A1-L1|energy|k12": {
+     "mean": 0.03843919726787176,
+     "lo": -0.05994446458550034,
+     "hi": 0.13664754504161947,
+     "p_diff": 0.4471197569444965,
+     "p_holm_diff": 1.0,
+     "p_tost": 5.376295185975883e-07,
+     "p_holm_tost": 3.763406630183118e-06,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "A1-L1|energy|k24": {
+     "mean": 0.010080798358181861,
+     "lo": -0.09140812357519655,
+     "hi": 0.10977789721654065,
+     "p_diff": 0.8454351362818042,
+     "p_holm_diff": 1.0,
+     "p_tost": 8.45415461617244e-08,
+     "p_holm_tost": 7.608739154555195e-07,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "A1-I1|energy|k4": {
+     "mean": 0.16788507006493553,
+     "lo": 0.0861285328790701,
+     "hi": 0.24885063972612764,
+     "p_diff": 0.000125714499733615,
+     "p_holm_diff": 0.0007542869984016899,
+     "p_tost": 0.001110901922884661,
+     "p_holm_tost": 0.005554509614423305,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": true,
+     "claim": "等效（族内同时等效）且差异检验显著：|Δ|<裕度但非零",
+     "n_subject": 102
+    },
+    "A1-I1|energy|k8": {
+     "mean": 0.2546281934343934,
+     "lo": 0.13672623576853526,
+     "hi": 0.3712038067884497,
+     "p_diff": 4.0903850350987004e-05,
+     "p_holm_diff": 0.00032723080280789603,
+     "p_tost": 0.22316341308517493,
+     "p_holm_tost": 0.6694902392555248,
+     "equiv_single": false,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效",
+     "n_subject": 102
+    },
+    "A1-I1|energy|k12": {
+     "mean": 0.2694070900753514,
+     "lo": 0.15506604199633606,
+     "hi": 0.38196735537527177,
+     "p_diff": 8.898409105154452e-06,
+     "p_holm_diff": 8.898409105154452e-05,
+     "p_tost": 0.29810090575307596,
+     "p_holm_tost": 0.6694902392555248,
+     "equiv_single": false,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效",
+     "n_subject": 102
+    },
+    "A1-I1|energy|k24": {
+     "mean": 0.30217585086458093,
+     "lo": 0.17585427005768772,
+     "hi": 0.4325660356143039,
+     "p_diff": 1.4655412412758637e-05,
+     "p_holm_diff": 0.00013189871171482773,
+     "p_tost": 0.5130514285206491,
+     "p_holm_tost": 0.6694902392555248,
+     "equiv_single": false,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效",
+     "n_subject": 102
+    },
+    "L0-L1|energy|k4": {
+     "mean": -0.05984102910380241,
+     "lo": -0.10193653536848066,
+     "hi": -0.018207265499460196,
+     "p_diff": 0.006119046114169624,
+     "p_holm_diff": 0.03059523057084812,
+     "p_tost": 2.1917049156394177e-31,
+     "p_holm_tost": 2.630045898767301e-30,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": true,
+     "claim": "等效（族内同时等效）且差异检验显著：|Δ|<裕度但非零",
+     "n_subject": 102
+    },
+    "L0-L1|energy|k8": {
+     "mean": -0.10936972048113162,
+     "lo": -0.15913216388115953,
+     "hi": -0.05807188485417539,
+     "p_diff": 6.535559508986519e-05,
+     "p_holm_diff": 0.0004574891656290563,
+     "p_tost": 4.056843749822292e-11,
+     "p_holm_tost": 4.056843749822292e-10,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": true,
+     "claim": "等效（族内同时等效）且差异检验显著：|Δ|<裕度但非零",
+     "n_subject": 102
+    },
+    "L0-L1|energy|k12": {
+     "mean": -0.15414802676029682,
+     "lo": -0.2047908780513015,
+     "hi": -0.10262755000790007,
+     "p_diff": 8.163892434230975e-08,
+     "p_holm_diff": 8.980281677654073e-07,
+     "p_tost": 1.61129189657494e-07,
+     "p_holm_tost": 1.289033517259952e-06,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": true,
+     "claim": "等效（族内同时等效）且差异检验显著：|Δ|<裕度但非零",
+     "n_subject": 102
+    },
+    "L0-L1|energy|k24": {
+     "mean": -0.2262342683765901,
+     "lo": -0.27741482500056275,
+     "hi": -0.1758731478878145,
+     "p_diff": 1.2522027085148264e-13,
+     "p_holm_diff": 1.5026432502177917e-12,
+     "p_tost": 0.003115093499285959,
+     "p_holm_tost": 0.012460373997143837,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": true,
+     "claim": "等效（族内同时等效）且差异检验显著：|Δ|<裕度但非零",
+     "n_subject": 102
+    },
+    "A1-L1|randA|k4": {
+     "mean": 0.026587797618268218,
+     "lo": -0.04328040057958172,
+     "hi": 0.10012458024674215,
+     "p_diff": 0.46809965114876717,
+     "p_holm_diff": 1.0,
+     "p_tost": 1.3368112813750536e-11,
+     "p_holm_tost": 1.470492409512559e-10,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "A1-L1|randA|k8": {
+     "mean": 0.0025034467588418863,
+     "lo": -0.08881912962237964,
+     "hi": 0.09297292843309883,
+     "p_diff": 0.9571772664534192,
+     "p_holm_diff": 1.0,
+     "p_tost": 2.500302574956292e-09,
+     "p_holm_tost": 2.2502723174606628e-08,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "A1-L1|randA|k12": {
+     "mean": 0.045351790510966924,
+     "lo": -0.056043606337886104,
+     "hi": 0.14860675095716155,
+     "p_diff": 0.3888662266863565,
+     "p_holm_diff": 1.0,
+     "p_tost": 2.161955008666546e-06,
+     "p_holm_tost": 1.2971730051999277e-05,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "A1-L1|randA|k24": {
+     "mean": 0.0008837220859458275,
+     "lo": -0.08954044265392615,
+     "hi": 0.08972849705297613,
+     "p_diff": 0.9846367926700902,
+     "p_holm_diff": 1.0,
+     "p_tost": 1.317595563932132e-09,
+     "p_holm_tost": 1.317595563932132e-08,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "A1-I1|randA|k4": {
+     "mean": 0.1250844940295954,
+     "lo": 0.02599122750428339,
+     "hi": 0.2262762152888361,
+     "p_diff": 0.01630964714257717,
+     "p_holm_diff": 0.11416752999804018,
+     "p_tost": 0.00045838486023866036,
+     "p_holm_tost": 0.0018335394409546414,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "A1-I1|randA|k8": {
+     "mean": 0.2920241536580775,
+     "lo": 0.17057534611065353,
+     "hi": 0.4215120953552013,
+     "p_diff": 1.630136639060618e-05,
+     "p_holm_diff": 0.000179315030296668,
+     "p_tost": 0.45090657568018283,
+     "p_holm_tost": 1.0,
+     "equiv_single": false,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效",
+     "n_subject": 102
+    },
+    "A1-I1|randA|k12": {
+     "mean": 0.47621318290040565,
+     "lo": 0.30510600179864117,
+     "hi": 0.6574866393297294,
+     "p_diff": 6.159279061513574e-07,
+     "p_holm_diff": 7.391134873816289e-06,
+     "p_tost": 0.9742112744204495,
+     "p_holm_tost": 1.0,
+     "equiv_single": false,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效",
+     "n_subject": 102
+    },
+    "A1-I1|randA|k24": {
+     "mean": 0.30292835044301997,
+     "lo": 0.14620731983552596,
+     "hi": 0.46474609498435987,
+     "p_diff": 0.0003030902800242864,
+     "p_holm_diff": 0.0030309028002428644,
+     "p_tost": 0.5143933647347918,
+     "p_holm_tost": 1.0,
+     "equiv_single": false,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效",
+     "n_subject": 102
+    },
+    "L0-L1|randA|k4": {
+     "mean": -0.01923270729755845,
+     "lo": -0.088181806990397,
+     "hi": 0.049093829689746564,
+     "p_diff": 0.5920405492131648,
+     "p_holm_diff": 1.0,
+     "p_tost": 2.2888357875672227e-12,
+     "p_holm_tost": 2.7466029450806673e-11,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "L0-L1|randA|k8": {
+     "mean": -0.03548382456552651,
+     "lo": -0.1177844127004982,
+     "hi": 0.04893020859128927,
+     "p_diff": 0.4100225903414345,
+     "p_holm_diff": 1.0,
+     "p_tost": 7.233870835676726e-09,
+     "p_holm_tost": 5.063709584973708e-08,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "L0-L1|randA|k12": {
+     "mean": -0.13229975756176277,
+     "lo": -0.2230720243674274,
+     "hi": -0.04308768925767508,
+     "p_diff": 0.0050985185044578555,
+     "p_holm_diff": 0.040788148035662844,
+     "p_tost": 0.00022386856894540674,
+     "p_holm_tost": 0.0011193428447270337,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": true,
+     "claim": "等效（族内同时等效）且差异检验显著：|Δ|<裕度但非零",
+     "n_subject": 102
+    },
+    "L0-L1|randA|k24": {
+     "mean": -0.10153741585935291,
+     "lo": -0.16257924662235368,
+     "hi": -0.039926940230293376,
+     "p_diff": 0.001956906329845717,
+     "p_holm_diff": 0.017612156968611455,
+     "p_tost": 5.796752078346401e-09,
+     "p_holm_tost": 4.637401662677121e-08,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": true,
+     "claim": "等效（族内同时等效）且差异检验显著：|Δ|<裕度但非零",
+     "n_subject": 102
+    },
+    "A1-L1|randB|k4": {
+     "mean": 0.003033641643633988,
+     "lo": -0.08054429071311722,
+     "hi": 0.08933243945899194,
+     "p_diff": 0.9452407367833591,
+     "p_holm_diff": 1.0,
+     "p_tost": 4.971270520182474e-10,
+     "p_holm_tost": 5.965524624218969e-09,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "A1-L1|randB|k8": {
+     "mean": 0.0011430902803217964,
+     "lo": -0.08888582987866636,
+     "hi": 0.09066623651371926,
+     "p_diff": 0.9804627957645791,
+     "p_holm_diff": 1.0,
+     "p_tost": 2.2615876259194873e-09,
+     "p_holm_tost": 2.487746388511436e-08,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "A1-L1|randB|k12": {
+     "mean": 0.05307677518072549,
+     "lo": -0.035673349076784676,
+     "hi": 0.14249934201263648,
+     "p_diff": 0.24565199864589243,
+     "p_holm_diff": 0.9826079945835697,
+     "p_tost": 1.9260901040084782e-07,
+     "p_holm_tost": 1.7334810936076304e-06,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "A1-L1|randB|k24": {
+     "mean": 0.08002673678185625,
+     "lo": -0.021893851387918273,
+     "hi": 0.18357177964149154,
+     "p_diff": 0.1325428533953585,
+     "p_holm_diff": 0.6627142669767926,
+     "p_tost": 3.2462125416189256e-05,
+     "p_holm_tost": 0.00019477275249713552,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "A1-I1|randB|k4": {
+     "mean": 0.180642264466443,
+     "lo": 0.07322798653995315,
+     "hi": 0.28744324755368517,
+     "p_diff": 0.0013504849266673495,
+     "p_holm_diff": 0.010803879413338796,
+     "p_tost": 0.015854614517749003,
+     "p_holm_tost": 0.06341845807099601,
+     "equiv_single": true,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "单项等效且差异检验显著，但族内同时等效未通过：|Δ|<裕度但非零",
+     "n_subject": 102
+    },
+    "A1-I1|randB|k8": {
+     "mean": 0.20609426443492454,
+     "lo": 0.08906542776719872,
+     "hi": 0.3266255882386262,
+     "p_diff": 0.0010771326322982638,
+     "p_holm_diff": 0.009694193690684375,
+     "p_tost": 0.06407524624331257,
+     "p_holm_tost": 0.1922257387299377,
+     "equiv_single": false,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效",
+     "n_subject": 102
+    },
+    "A1-I1|randB|k12": {
+     "mean": 0.336873832983923,
+     "lo": 0.21880714191161788,
+     "hi": 0.45506395220359924,
+     "p_diff": 2.0377025755795483e-07,
+     "p_holm_diff": 2.445243090695458e-06,
+     "p_tost": 0.7285900577241533,
+     "p_holm_tost": 1.0,
+     "equiv_single": false,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效",
+     "n_subject": 102
+    },
+    "A1-I1|randB|k24": {
+     "mean": 0.41968475562171426,
+     "lo": 0.2719087769871464,
+     "hi": 0.573193130043725,
+     "p_diff": 2.8128418426045974e-07,
+     "p_holm_diff": 3.0941260268650573e-06,
+     "p_tost": 0.9402153012399745,
+     "p_holm_tost": 1.0,
+     "equiv_single": false,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效",
+     "n_subject": 102
+    },
+    "L0-L1|randB|k4": {
+     "mean": 0.04441605706737496,
+     "lo": -0.03889909618905825,
+     "hi": 0.12631977303249536,
+     "p_diff": 0.2995785448261301,
+     "p_holm_diff": 0.9826079945835697,
+     "p_tost": 1.5509447616612662e-08,
+     "p_holm_tost": 1.5509447616612662e-07,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "L0-L1|randB|k8": {
+     "mean": -0.1023309241864407,
+     "lo": -0.1840027167818972,
+     "hi": -0.018752551406209086,
+     "p_diff": 0.017885146179788095,
+     "p_holm_diff": 0.10731087707872858,
+     "p_tost": 5.0327582489240186e-06,
+     "p_holm_tost": 3.522930774246813e-05,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异",
+     "n_subject": 102
+    },
+    "L0-L1|randB|k12": {
+     "mean": -0.11745256745726862,
+     "lo": -0.1909698314453012,
+     "hi": -0.04104288885167122,
+     "p_diff": 0.003044787593881062,
+     "p_holm_diff": 0.021313513157167435,
+     "p_tost": 3.8120116341300303e-06,
+     "p_holm_tost": 3.0496093073040242e-05,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": true,
+     "claim": "等效（族内同时等效）且差异检验显著：|Δ|<裕度但非零",
+     "n_subject": 102
+    },
+    "L0-L1|randB|k24": {
+     "mean": -0.1456912632137639,
+     "lo": -0.2172685346708771,
+     "hi": -0.06995009045353984,
+     "p_diff": 0.0002867614803567582,
+     "p_holm_diff": 0.002867614803567582,
+     "p_tost": 6.486433097685484e-05,
+     "p_holm_tost": 0.0003243216548842742,
+     "equiv_single": true,
+     "equiv_family": true,
+     "diff_sig": true,
+     "claim": "等效（族内同时等效）且差异检验显著：|Δ|<裕度但非零",
+     "n_subject": 102
+    }
+   },
+   "families": {
+    "layout=energy": {
+     "m": 12,
+     "n_equiv_single": 9,
+     "n_equiv_family": 9,
+     "n_diff_sig": 8
+    },
+    "layout=randA": {
+     "m": 12,
+     "n_equiv_single": 9,
+     "n_equiv_family": 9,
+     "n_diff_sig": 5
+    },
+    "layout=randB": {
+     "m": 12,
+     "n_equiv_single": 9,
+     "n_equiv_family": 8,
+     "n_diff_sig": 6
+    }
+   },
+   "variance": {
+    "A1-L1": {
+     "sd_fold_of_paired_diff": 0.41892974519131077,
+     "sd_seed_of_paired_diff": 0.4526901233432021,
+     "se_subject": 0.05157798390544591,
+     "mean_paired_px": 0.010080798358181861,
+     "n_subject": 102,
+     "n_fold": 5,
+     "n_seeds_per_variant": [
+      2,
+      2
+     ],
+     "fold_paired_means": [
+      -0.49380805887210255,
+      0.4697713354391152,
+      0.38409405923808404,
+      -0.006681436151583564,
+      -0.30076199185513686
+     ],
+     "retrain_var_available": true,
+     "note": "sd_fold_of_paired_diff 是配对差的折间离散；sd_seed_of_paired_diff 是配对差的种子间离散；se_subject 是条件于已训练模型的主体级标准误。三者不可互相替代，也不可相加当总不确定度。"
+    },
+    "A1-I1": {
+     "sd_fold_of_paired_diff": 0.6254403053366127,
+     "sd_seed_of_paired_diff": null,
+     "se_subject": 0.06633267719304425,
+     "mean_paired_px": 0.30217585086458093,
+     "n_subject": 102,
+     "n_fold": 5,
+     "n_seeds_per_variant": [
+      2,
+      1
+     ],
+     "fold_paired_means": [
+      -0.47081549741251727,
+      0.5129974505160264,
+      0.19144899990233039,
+      1.2292781024226218,
+      0.07607868632572563
+     ],
+     "retrain_var_available": false,
+     "note": "sd_fold_of_paired_diff 是配对差的折间离散；sd_seed_of_paired_diff 是配对差的种子间离散；se_subject 是条件于已训练模型的主体级标准误。三者不可互相替代，也不可相加当总不确定度。"
+    },
+    "L0-L1": {
+     "sd_fold_of_paired_diff": 0.1342233571086705,
+     "sd_seed_of_paired_diff": 0.1818692253721856,
+     "se_subject": 0.026401581177101816,
+     "mean_paired_px": -0.2262342683765901,
+     "n_subject": 102,
+     "n_fold": 5,
+     "n_seeds_per_variant": [
+      2,
+      2
+     ],
+     "fold_paired_means": [
+      -0.2678813002040056,
+      -0.3894969329166952,
+      -0.0893207277000474,
+      -0.2917300450312132,
+      -0.08249685121261277
+     ],
+     "retrain_var_available": true,
+     "note": "sd_fold_of_paired_diff 是配对差的折间离散；sd_seed_of_paired_diff 是配对差的种子间离散；se_subject 是条件于已训练模型的主体级标准误。三者不可互相替代，也不可相加当总不确定度。"
+    }
+   }
+  }
+ },
+ "B3b_joint_equiv": {
+  "status": "ready",
+  "source": "R77C_STATS_V2.json",
+  "meta": {
+   "purpose": "JAGO 与六个基线的同主体配对差",
+   "sample": "102 个唯一主体",
+   "model": "逐关节 masked Ridge",
+   "budget": "B=12 / B=24",
+   "error_bar": "主体级 bootstrap 95% CI",
+   "claims_supported": [
+    "JAGO 显著优于能量/均匀/随机（−1.4~−2.1 px）",
+    "JAGO 与固定粒度贪心等效（+0.136 / +0.047 px）"
+   ],
+   "claims_not_supported": [
+    "JAGO 是性能优势型创新"
+   ]
+  },
+  "data": {
+   "margin_px": 0.3,
+   "cells": {
+    "jago-energy|B12": {
+     "mean": -1.5379254445956894,
+     "lo": -1.7702519757187993,
+     "hi": -1.2964305202110367,
+     "p_holm_diff": 1.2376679170412342e-21,
+     "p_holm_tost": 1.0,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效"
+    },
+    "jago-uniform|B12": {
+     "mean": -1.4323500267418359,
+     "lo": -1.6899364777647408,
+     "hi": -1.1691908223920968,
+     "p_holm_diff": 9.601534025309716e-18,
+     "p_holm_tost": 1.0,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效"
+    },
+    "jago-random|B12": {
+     "mean": -2.065385113976427,
+     "lo": -2.366221469340715,
+     "hi": -1.746773179261177,
+     "p_holm_diff": 1.4186511230065464e-22,
+     "p_holm_tost": 1.0,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效"
+    },
+    "jago-greedy_fixed|B12": {
+     "mean": 0.1355951705505754,
+     "lo": 0.034499010683438684,
+     "hi": 0.23953151023095634,
+     "p_holm_diff": 0.020954577139400653,
+     "p_holm_tost": 0.006196855358727745,
+     "equiv_family": true,
+     "diff_sig": true,
+     "claim": "等效（族内同时等效）且差异检验显著：|Δ|<裕度但非零"
+    },
+    "jago-plain_ls|B12": {
+     "mean": -0.07913688616515133,
+     "lo": -0.22239179664887257,
+     "hi": 0.07338753369387548,
+     "p_holm_diff": 0.2954267111356488,
+     "p_holm_tost": 0.010314212046907412,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异"
+    },
+    "jago-random_search|B12": {
+     "mean": -0.47251593691164095,
+     "lo": -0.6265307667848683,
+     "hi": -0.3196504234976237,
+     "p_holm_diff": 9.932446618802471e-08,
+     "p_holm_tost": 1.0,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效"
+    },
+    "jago-energy|B24": {
+     "mean": -1.3765845854042476,
+     "lo": -1.53888451030636,
+     "hi": -1.2147508742194748,
+     "p_holm_diff": 1.452792474119359e-29,
+     "p_holm_tost": 1.0,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效"
+    },
+    "jago-uniform|B24": {
+     "mean": -0.9889820517571298,
+     "lo": -1.154956721026985,
+     "hi": -0.8328240831258292,
+     "p_holm_diff": 1.2755498452191113e-20,
+     "p_holm_tost": 1.0,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效"
+    },
+    "jago-random|B24": {
+     "mean": -2.119142231021246,
+     "lo": -2.343624361010931,
+     "hi": -1.8934608424398647,
+     "p_holm_diff": 1.0189329204806531e-32,
+     "p_holm_tost": 1.0,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效"
+    },
+    "jago-greedy_fixed|B24": {
+     "mean": 0.04676103180336655,
+     "lo": -0.03787236729270665,
+     "hi": 0.13264698379233605,
+     "p_holm_diff": 0.2874560265044899,
+     "p_holm_tost": 2.382776631581257e-07,
+     "equiv_family": true,
+     "diff_sig": false,
+     "claim": "等效（族内同时等效），未检出差异"
+    },
+    "jago-plain_ls|B24": {
+     "mean": -0.18478610373270662,
+     "lo": -0.30330926674654746,
+     "hi": -0.06947105808069429,
+     "p_holm_diff": 0.005254847303475417,
+     "p_holm_tost": 0.14311604184850335,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "单项等效且差异检验显著，但族内同时等效未通过：|Δ|<裕度但非零"
+    },
+    "jago-random_search|B24": {
+     "mean": -0.6580227766790265,
+     "lo": -0.7935123395573376,
+     "hi": -0.5252531589644508,
+     "p_holm_diff": 1.327528619419005e-15,
+     "p_holm_tost": 1.0,
+     "equiv_family": false,
+     "diff_sig": true,
+     "claim": "存在可检出差异，且未达等效"
+    }
+   }
+  }
+ },
+ "B4_robust": {
+  "status": "ready",
+  "source": "R77C_IACS_V2.json",
+  "meta": {
+   "purpose": "名义约束下的鲁棒布局设计：约束代价与最坏风险",
+   "sample": "设计侧=25% 验证主体；外层=测试主体（5 折）",
+   "model": "逐关节 masked Ridge（干净训练，扰动仅作用于部署）",
+   "budget": "B=12 标量；ε=0.30 px；各搜索方法 300 次评估上限",
+   "error_bar": "5 折均值的折间 sd",
+   "claims_supported": [
+    "名义最优在 stuck 下最坏误差 50.14 px（远差于零信息地板）",
+    "约束内鲁棒搜索把最坏损伤从 +34.48 降到 +19.07~+18.62（41–46%）",
+    "放弃名义约束可再多削 ~12–17 个百分点，但 40% 折次违反约束"
+   ],
+   "claims_not_supported": [
+    "交互代理有效（ρ=0.11–0.28，5/5 折失效）",
+    "57–63% 是满足约束时的削减率（那是无约束档）",
+    "鲁棒布局的机制已被直接证据确认（仅解释性假设）"
+   ]
+  },
+  "data": {
+   "methods": [
+    "nominal_opt",
+    "robust_greedy",
+    "robust_ls",
+    "robust_ls_uncon",
+    "random_search",
+    "iacs"
+   ],
+   "nominal_px": {
+    "nominal_opt": 15.658454465461258,
+    "robust_greedy": 15.698424869786681,
+    "robust_ls": 15.805258992652105,
+    "robust_ls_uncon": 16.272197524212213,
+    "random_search": 16.017508487736755,
+    "iacs": 15.764254885190104
+   },
+   "opt_worst_abs": {
+    "nominal_opt": 50.140472833853515,
+    "robust_greedy": 35.912344884507434,
+    "robust_ls": 34.87242057110583,
+    "robust_ls_uncon": 28.456422669815367,
+    "random_search": 58.81473279702247,
+    "iacs": 34.381628715005775
+   },
+   "opt_worst_damage": {
+    "nominal_opt": 34.48201836839226,
+    "robust_greedy": 20.21392001472075,
+    "robust_ls": 19.067161578453725,
+    "robust_ls_uncon": 12.184225145603154,
+    "random_search": 42.797224309285724,
+    "iacs": 18.61737382981567
+   },
+   "test_worst_abs": {
+    "nominal_opt": 18.910374017409925,
+    "robust_greedy": 18.42935361920122,
+    "robust_ls": 18.286564917703544,
+    "robust_ls_uncon": 18.8155042320214,
+    "random_search": 20.58003121076113,
+    "iacs": 18.604010297188026
+   },
+   "worst_abs_drop": {
+    "nominal_opt": 0.0,
+    "robust_greedy": 14.228127949346081,
+    "robust_ls": 15.268052262747688,
+    "robust_ls_uncon": 21.684050164038148,
+    "random_search": -8.674259963168957,
+    "iacs": 15.75884411884774
+   },
+   "worst_rel_damage_drop": {
+    "nominal_opt": 0.0,
+    "robust_greedy": 0.41378373508292887,
+    "robust_ls": 0.4470404436669657,
+    "robust_ls_uncon": 0.646649885298717,
+    "random_search": -0.2411461490466449,
+    "iacs": 0.46008456839982503
+   },
+   "outer_feasible_frac": {
+    "nominal_opt": {
+     "nominal_opt": 1.0,
+     "energy": 1.0
+    },
+    "robust_greedy": {
+     "nominal_opt": 1.0,
+     "energy": 1.0
+    },
+    "robust_ls": {
+     "nominal_opt": 1.0,
+     "energy": 1.0
+    },
+    "robust_ls_uncon": {
+     "nominal_opt": 0.0,
+     "energy": 1.0
+    },
+    "random_search": {
+     "nominal_opt": 0.2,
+     "energy": 1.0
+    },
+    "iacs": {
+     "nominal_opt": 1.0,
+     "energy": 1.0
+    }
+   },
+   "design_feasible_frac": {
+    "nominal_opt": {
+     "nominal_opt": 1.0,
+     "energy": 1.0
+    },
+    "robust_greedy": {
+     "nominal_opt": 1.0,
+     "energy": 1.0
+    },
+    "robust_ls": {
+     "nominal_opt": 1.0,
+     "energy": 1.0
+    },
+    "robust_ls_uncon": {
+     "nominal_opt": 0.0,
+     "energy": 1.0
+    },
+    "random_search": {
+     "nominal_opt": 0.0,
+     "energy": 1.0
+    },
+    "iacs": {
+     "nominal_opt": 1.0,
+     "energy": 1.0
+    }
+   },
+   "calls": {
+    "nominal_opt": [
+     2831,
+     2448,
+     2877,
+     3181,
+     2054
+    ],
+    "robust_greedy": [
+     798,
+     798,
+     798,
+     798,
+     798
+    ],
+    "robust_ls": [
+     300,
+     300,
+     300,
+     300,
+     300
+    ],
+    "robust_ls_uncon": [
+     300,
+     300,
+     300,
+     300,
+     300
+    ],
+    "random_search": [
+     300,
+     300,
+     300,
+     300,
+     300
+    ],
+    "iacs": [
+     259,
+     450,
+     448,
+     260,
+     435
+    ]
+   },
+   "eps_px": 0.3,
+   "H_opt": [
+    "shift_common_unknown",
+    "loss_unknown",
+    "noise_l",
+    "stuck",
+    "multi_fail"
+   ],
+   "H_test": [
+    "shift_zeromean_unknown",
+    "drift",
+    "noise_s",
+    "shift_common_known"
+   ],
+   "proxy_rho": [
+    0.2017797552836485,
+    0.11056729699666296,
+    0.25873192436040043,
+    0.18309232480533927,
+    0.2756395995550612
+   ]
+  }
+ },
+ "B5_bedpress": {
+  "status": "ready",
+  "source": "R77C_BEDPRESS_V2.json",
+  "meta": {
+   "purpose": "在独立数据集的原生任务上复验同一方法论",
+   "sample": "13 受试者 × 25 静态配置 = 325；5 折主体隔离",
+   "model": "岭回归（目标尺度只由设计训练主体拟合）",
+   "budget": "B=12 标量；网格 13×8=104 区（每区 2×8 px）",
+   "error_bar": "5 折均值的折间 sd",
+   "claims_supported": [
+    "任务导向布局在原生任务上同样优于能量/均匀/随机（2.805 vs 3.178/3.454/3.326）",
+    "JAGO 未超固定粒度贪心（2.826 vs 2.805，CI 含 0）"
+   ],
+   "claims_not_supported": [
+    "跨数据集零样本迁移",
+    "与 SLP 的像素误差可比"
+   ]
+  },
+  "data": {
+   "methods": [
+    "energy",
+    "uniform",
+    "random",
+    "greedy_fixed",
+    "jago"
+   ],
+   "err": {
+    "energy": 3.177703858135728,
+    "uniform": 3.453902013759999,
+    "random": 3.325625189864726,
+    "greedy_fixed": 2.8052430962767936,
+    "jago": 2.8257013002322204
+   },
+   "sd": {
+    "energy": 0.13868102187237355,
+    "uniform": 0.12415376063446436,
+    "random": 0.1639471837876445,
+    "greedy_fixed": 0.06161150663668524,
+    "jago": 0.09620718244118784
+   },
+   "subj_equal": {
+    "energy": 3.177703858135728,
+    "uniform": 3.453902013759999,
+    "random": 3.325625189864726,
+    "greedy_fixed": 2.8052430962767936,
+    "jago": 2.825701300232221
+   },
+   "paired": [
+    {
+     "pair": "greedy_fixed-energy",
+     "n_subject": 13,
+     "mean": -0.38264681570729664,
+     "sd": 0.2622179396846829,
+     "se": 0.07272617129843445,
+     "ci": {
+      "lo": -0.5276171740034649,
+      "hi": -0.2572981020601502,
+      "n_boot": 10000,
+      "note": "主体级 bootstrap；固定 OOF 预测，不含重训方差"
+     },
+     "per_subject": {
+      "1": -0.2517987816342404,
+      "2": -0.9218218647475358,
+      "3": -0.10941766124905206,
+      "4": -0.30806347300116954,
+      "5": -0.4001030224393616,
+      "6": -0.22543649976368219,
+      "7": -0.24589154101006017,
+      "8": -0.8330071774447187,
+      "9": -0.1760279882691833,
+      "10": -0.14170127297666424,
+      "11": -0.6658232401514388,
+      "12": -0.4073301181091673,
+      "13": -0.28798596339858307
+     }
+    },
+    {
+     "pair": "greedy_fixed-uniform",
+     "n_subject": 13,
+     "mean": -0.6547683919807932,
+     "sd": 0.22164551928417728,
+     "se": 0.061473406519687974,
+     "ci": {
+      "lo": -0.7760845336786362,
+      "hi": -0.5436955872571124,
+      "n_boot": 10000,
+      "note": "主体级 bootstrap；固定 OOF 预测，不含重训方差"
+     },
+     "per_subject": {
+      "1": -0.33770824030668445,
+      "2": -1.1199395398869507,
+      "3": -0.49186171920057475,
+      "4": -0.5254429577170021,
+      "5": -0.8357938081125846,
+      "6": -0.3563230637467578,
+      "7": -0.4663283115664498,
+      "8": -0.811677783845163,
+      "9": -0.6800148486360422,
+      "10": -0.6077182334851137,
+      "11": -0.8107664225928621,
+      "12": -0.7957225761579627,
+      "13": -0.6726915904961626
+     }
+    },
+    {
+     "pair": "greedy_fixed-random",
+     "n_subject": 13,
+     "mean": -0.5184317426895765,
+     "sd": 0.29197401555747254,
+     "se": 0.08097902186119907,
+     "ci": {
+      "lo": -0.6775779696416934,
+      "hi": -0.3731985140466025,
+      "n_boot": 10000,
+      "note": "主体级 bootstrap；固定 OOF 预测，不含重训方差"
+     },
+     "per_subject": {
+      "1": -0.13079404226962188,
+      "2": -0.9588866642068878,
+      "3": -1.1835173200000062,
+      "4": -0.19943690593955443,
+      "5": -0.34870384073301475,
+      "6": -0.6475977087059213,
+      "7": -0.6545769433053397,
+      "8": -0.5176004789038302,
+      "9": -0.49560789101388547,
+      "10": -0.29954982787431783,
+      "11": -0.44973344389511727,
+      "12": -0.444931125187368,
+      "13": -0.4086764629296309
+     }
+    },
+    {
+     "pair": "greedy_fixed-jago",
+     "n_subject": 13,
+     "mean": -0.025864008159696566,
+     "sd": 0.06622765159051328,
+     "se": 0.01836824566639691,
+     "ci": {
+      "lo": -0.06166043497777674,
+      "hi": 0.00650338030184852,
+      "n_boot": 10000,
+      "note": "主体级 bootstrap；固定 OOF 预测，不含重训方差"
+     },
+     "per_subject": {
+      "1": -0.08621886390360656,
+      "2": -0.13130122085184004,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": -0.0020438764213079885,
+      "7": -0.13654694723948646,
+      "8": 0.0,
+      "9": -0.10326862055616104,
+      "10": 0.002274651742620204,
+      "11": 0.05644344174668481,
+      "12": 0.06442932940704171,
+      "13": 0.0
+     }
+    }
+   ],
+   "budget": 12,
+   "grid": [
+    13,
+    8
+   ],
+   "audit": {
+    "n_config": 325,
+    "n_subject": 13,
+    "n_mattress": 5,
+    "n_trial": 5,
+    "per_subject_n": {
+     "1": 25,
+     "2": 25,
+     "3": 25,
+     "4": 25,
+     "5": 25,
+     "6": 25,
+     "7": 25,
+     "8": 25,
+     "9": 25,
+     "10": 25,
+     "11": 25,
+     "12": 25,
+     "13": 25
+    },
+    "n_duplicate_key": 0,
+    "n_nan_P": 0,
+    "n_nan_C": 0,
+    "n_allzero_config": 0,
+    "P_range": [
+     0.0,
+     253.0
+    ],
+    "C_range": {
+     "x": [
+      7.364283561706543,
+      70.43428039550781
+     ],
+     "y": [
+      0.09003224223852158,
+      25.196502685546875
+     ]
+    },
+    "label_semantics": "11 个压力质心的垫面像素坐标；缓存未保存质心→身体部位映射，故按 11 个空间量处理，不主张解剖学对应",
+    "unit": "垫面像素坐标（x 沿 64 列、y 沿 26 行）"
+   }
+  }
+ },
+ "B6_decoders": {
+  "status": "ready",
+  "source": "R77C_SHARED_POS.json",
+  "meta": {
+   "purpose": "共享多布局解码器 vs 定布局 specialist",
+   "sample": "设计验证集（外层训练折内 25% 主体），3 折",
+   "model": "SetDecoder(32.0 万参数) / masked Ridge / 定布局 MLP",
+   "budget": "energy 布局 k=4/8，全 region_mean",
+   "error_bar": "3 折 sd",
+   "claims_supported": [
+    "SetDecoder 在干净数据上比 specialist 差 1.5–2.1 px（分布代价）",
+    "SetDecoder 的损伤敏感度更小（shift/loss/noise_l 均更稳）"
+   ],
+   "claims_not_supported": [
+    "非线性优于线性",
+    "SetDecoder 的绝对误差可用于能力结论"
+   ]
+  },
+  "data": {
+   "summary": {
+    "k4|normal": {
+     "setdecoder": {
+      "mean": 19.66883812979312,
+      "sd": 0.5809384987984867
+     },
+     "ridge": {
+      "mean": 18.19621440122416,
+      "sd": 0.4944014957401089
+     },
+     "mlp": {
+      "mean": 17.57139340973102,
+      "sd": 0.6051191487814549
+     }
+    },
+    "k4|shift_common_known": {
+     "setdecoder": {
+      "mean": 19.641048839164633,
+      "sd": 0.5544911635219871
+     },
+     "ridge": {
+      "mean": 18.48730234621973,
+      "sd": 0.5946439738057127
+     },
+     "mlp": {
+      "mean": 17.836353106310867,
+      "sd": 0.7156143012275007
+     }
+    },
+    "k4|shift_common_unknown": {
+     "setdecoder": {
+      "mean": 19.62325553777382,
+      "sd": 0.5524582523880487
+     },
+     "ridge": {
+      "mean": 18.48730234621973,
+      "sd": 0.5946439738057127
+     },
+     "mlp": {
+      "mean": 17.836353106310867,
+      "sd": 0.7156143012275007
+     }
+    },
+    "k4|loss_known": {
+     "setdecoder": {
+      "mean": 19.73401421505559,
+      "sd": 0.5865580761781569
+     },
+     "ridge": {
+      "mean": 19.899465418325796,
+      "sd": 0.4880472451677915
+     },
+     "mlp": {
+      "mean": 21.369624014115132,
+      "sd": 0.5964467650277367
+     }
+    },
+    "k4|loss_unknown": {
+     "setdecoder": {
+      "mean": 20.244552250588452,
+      "sd": 0.16375785198087747
+     },
+     "ridge": {
+      "mean": 19.899465418325796,
+      "sd": 0.4880472451677915
+     },
+     "mlp": {
+      "mean": 21.369624014115132,
+      "sd": 0.5964467650277367
+     }
+    },
+    "k4|noise_l": {
+     "setdecoder": {
+      "mean": 21.29800295099777,
+      "sd": 0.387103394564085
+     },
+     "ridge": {
+      "mean": 20.068308225627003,
+      "sd": 0.5200710234702409
+     },
+     "mlp": {
+      "mean": 22.046975418554624,
+      "sd": 0.7651196855289937
+     }
+    },
+    "k8|normal": {
+     "setdecoder": {
+      "mean": 19.842072737259077,
+      "sd": 0.5169510594193419
+     },
+     "ridge": {
+      "mean": 17.36635767552819,
+      "sd": 0.44325780827833694
+     },
+     "mlp": {
+      "mean": 16.426808440671234,
+      "sd": 0.30359437321238064
+     }
+    },
+    "k8|shift_common_known": {
+     "setdecoder": {
+      "mean": 19.845098084913424,
+      "sd": 0.47161329463555546
+     },
+     "ridge": {
+      "mean": 17.598604932400466,
+      "sd": 0.49545531197959203
+     },
+     "mlp": {
+      "mean": 16.721389578116852,
+      "sd": 0.46145921185826977
+     }
+    },
+    "k8|shift_common_unknown": {
+     "setdecoder": {
+      "mean": 19.8335139527854,
+      "sd": 0.4690725935905544
+     },
+     "ridge": {
+      "mean": 17.598604932400466,
+      "sd": 0.49545531197959203
+     },
+     "mlp": {
+      "mean": 16.721389578116852,
+      "sd": 0.46145921185826977
+     }
+    },
+    "k8|loss_known": {
+     "setdecoder": {
+      "mean": 19.860112515438143,
+      "sd": 0.5317713930046044
+     },
+     "ridge": {
+      "mean": 19.896738339690998,
+      "sd": 0.5392652165580103
+     },
+     "mlp": {
+      "mean": 20.760544036081313,
+      "sd": 1.076229083875815
+     }
+    },
+    "k8|loss_unknown": {
+     "setdecoder": {
+      "mean": 20.172678706729666,
+      "sd": 0.13940503673231583
+     },
+     "ridge": {
+      "mean": 19.896738339690998,
+      "sd": 0.5392652165580103
+     },
+     "mlp": {
+      "mean": 20.760544036081313,
+      "sd": 1.076229083875815
+     }
+    },
+    "k8|noise_l": {
+     "setdecoder": {
+      "mean": 21.82889678012828,
+      "sd": 0.5223463010055768
+     },
+     "ridge": {
+      "mean": 20.090042563068682,
+      "sd": 0.40482229485859983
+     },
+     "mlp": {
+      "mean": 21.837308399520666,
+      "sd": 0.35838691403476514
+     }
+    }
+   },
+   "position_effect": {
+    "k4": {
+     "setdecoder": 0.01779330139081381,
+     "mlp": 0.0
+    },
+    "k8": {
+     "setdecoder": 0.011584132128026189,
+     "mlp": 0.0
+    }
+   },
+   "params": 319900,
+   "train_seconds": [
+    195.3,
+    187.7,
+    194.9
+   ]
+  }
+ },
+ "B7_mlp_position": {
+  "status": "ready",
+  "source": "R77C_MLP_POS.json",
+  "meta": {
+   "purpose": "定布局 specialist 的位置通道：区分数值伪影与信息缺失",
+   "sample": "设计验证集，5 折",
+   "model": "MLP(256) 三变体：只吃读数 / 吃读数+坐标(原始 sd) / 吃读数+坐标(sd 保护)",
+   "budget": "energy 布局 k=4/8",
+   "error_bar": "5 折 sd",
+   "claims_supported": [
+    "零方差位置列 + sd+1e-9 会数值爆炸（误差 ~6e4 px）",
+    "加 sd 保护后位置效应仍为 0 ⇒ 定布局下位置元数据无可学信息"
+   ],
+   "claims_not_supported": [
+    "位置编码无效（specialist 结构上无法检验这一点）"
+   ]
+  },
+  "data": {
+   "position_effect": {
+    "k4|mlp_xc": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k4|mlp_coord_raw": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k4|mlp_coord_guard": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k8|mlp_xc": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k8|mlp_coord_raw": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k8|mlp_coord_guard": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "summary": {
+    "k4|normal|mlp_xc": {
+     "mean": 17.55858076208648,
+     "sd": 0.4368251436097795,
+     "per_fold": [
+      18.06319852233241,
+      17.203627256156242,
+      17.01178553343876,
+      17.708196164614304,
+      17.806096333890675
+     ]
+    },
+    "k4|normal|mlp_coord_raw": {
+     "mean": 17.647469933393467,
+     "sd": 0.4412806932953665,
+     "per_fold": [
+      18.25730233207906,
+      17.34383348036981,
+      17.113044350419706,
+      17.801389673849066,
+      17.721779830249687
+     ]
+    },
+    "k4|normal|mlp_coord_guard": {
+     "mean": 17.647469895816688,
+     "sd": 0.4412806451877946,
+     "per_fold": [
+      18.257302159209225,
+      17.34383353584474,
+      17.113044285110664,
+      17.80138970942449,
+      17.721779789494313
+     ]
+    },
+    "k4|shift_common_known|mlp_xc": {
+     "mean": 17.77641344306892,
+     "sd": 0.49032398877878836,
+     "per_fold": [
+      18.518443160783892,
+      17.39275684478543,
+      17.278289132212315,
+      17.791622130644974,
+      17.900955946917975
+     ]
+    },
+    "k4|shift_common_known|mlp_coord_raw": {
+     "mean": 17.83782717628292,
+     "sd": 0.5060789860847572,
+     "per_fold": [
+      18.661731736967827,
+      17.457816908629724,
+      17.389510655578395,
+      17.850987061777705,
+      17.829089518460965
+     ]
+    },
+    "k4|shift_common_known|mlp_coord_guard": {
+     "mean": 17.83782712695139,
+     "sd": 0.506078893830801,
+     "per_fold": [
+      18.661731526034377,
+      17.457816994377374,
+      17.389510614134466,
+      17.85098707746902,
+      17.829089422741692
+     ]
+    },
+    "k4|shift_common_unknown|mlp_xc": {
+     "mean": 17.77641344306892,
+     "sd": 0.49032398877878836,
+     "per_fold": [
+      18.518443160783892,
+      17.39275684478543,
+      17.278289132212315,
+      17.791622130644974,
+      17.900955946917975
+     ]
+    },
+    "k4|shift_common_unknown|mlp_coord_raw": {
+     "mean": 17.83782717628292,
+     "sd": 0.5060789860847572,
+     "per_fold": [
+      18.661731736967827,
+      17.457816908629724,
+      17.389510655578395,
+      17.850987061777705,
+      17.829089518460965
+     ]
+    },
+    "k4|shift_common_unknown|mlp_coord_guard": {
+     "mean": 17.83782712695139,
+     "sd": 0.506078893830801,
+     "per_fold": [
+      18.661731526034377,
+      17.457816994377374,
+      17.389510614134466,
+      17.85098707746902,
+      17.829089422741692
+     ]
+    },
+    "k8|normal|mlp_xc": {
+     "mean": 16.589921450338615,
+     "sd": 0.31581584543431457,
+     "per_fold": [
+      16.84494695384728,
+      16.45636140445735,
+      16.119266192332578,
+      16.894129562394905,
+      16.634903138660952
+     ]
+    },
+    "k8|normal|mlp_coord_raw": {
+     "mean": 16.578436833179715,
+     "sd": 0.3113106954198017,
+     "per_fold": [
+      16.75067433795654,
+      16.381076200770785,
+      16.148674812240504,
+      16.93014681111032,
+      16.681612003820437
+     ]
+    },
+    "k8|normal|mlp_coord_guard": {
+     "mean": 16.5784368317749,
+     "sd": 0.3113107135714476,
+     "per_fold": [
+      16.750674563053266,
+      16.381076098585687,
+      16.148674836407302,
+      16.93014677067847,
+      16.68161189014979
+     ]
+    },
+    "k8|shift_common_known|mlp_xc": {
+     "mean": 16.85940150723163,
+     "sd": 0.3653677416782184,
+     "per_fold": [
+      17.347657179345966,
+      16.729870287968488,
+      16.358616284510802,
+      17.025104850441295,
+      16.835758933891604
+     ]
+    },
+    "k8|shift_common_known|mlp_coord_raw": {
+     "mean": 16.8032255698608,
+     "sd": 0.35410109601984613,
+     "per_fold": [
+      17.22179331137572,
+      16.629747967469708,
+      16.312627158702508,
+      17.038747066385955,
+      16.813212345370104
+     ]
+    },
+    "k8|shift_common_known|mlp_coord_guard": {
+     "mean": 16.80322563120414,
+     "sd": 0.35410115377825113,
+     "per_fold": [
+      17.22179366528453,
+      16.62974789892059,
+      16.31262731353701,
+      17.038747062294398,
+      16.813212215984183
+     ]
+    },
+    "k8|shift_common_unknown|mlp_xc": {
+     "mean": 16.85940150723163,
+     "sd": 0.3653677416782184,
+     "per_fold": [
+      17.347657179345966,
+      16.729870287968488,
+      16.358616284510802,
+      17.025104850441295,
+      16.835758933891604
+     ]
+    },
+    "k8|shift_common_unknown|mlp_coord_raw": {
+     "mean": 16.8032255698608,
+     "sd": 0.35410109601984613,
+     "per_fold": [
+      17.22179331137572,
+      16.629747967469708,
+      16.312627158702508,
+      17.038747066385955,
+      16.813212345370104
+     ]
+    },
+    "k8|shift_common_unknown|mlp_coord_guard": {
+     "mean": 16.80322563120414,
+     "sd": 0.35410115377825113,
+     "per_fold": [
+      17.22179366528453,
+      16.62974789892059,
+      16.31262731353701,
+      17.038747062294398,
+      16.813212215984183
+     ]
+    }
+   },
+   "train_input_meta": {
+    "k4": {
+     "n_const_cols": 6,
+     "train_sd_min": 0.0
+    },
+    "k8": {
+     "n_const_cols": 11,
+     "train_sd_min": 0.0
+    }
+   }
+  }
+ }
+}

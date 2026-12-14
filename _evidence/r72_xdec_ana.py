@@ -81,6 +81,21 @@ def diff(a, b):
     return np.array([a[s] - b[s] for s in ks]), ks
 
 
+def ppdiff(a, b, nom):
+    """R77：百分点差 = 100*(a-b)/nominal（**共同名义分母**）。
+
+    与 `pctdiff`（以 b 为分母的相对变化）严格区分。零分母跳过并计数。
+    """
+    ks = sorted(set(a) & set(b) & set(nom))
+    vals, used = [], []
+    for s in ks:
+        if not nom[s]:
+            continue
+        vals.append(100.0 * (a[s] - b[s]) / nom[s])
+        used.append(s)
+    return np.array(vals, float), used
+
+
 def load_japi(folds):
     """JAPI 侧读数：E69（nom/whole）+ FIN71（sel/unseen）+ FAIL71（fail），k=4 全池 34。"""
     out = {}
@@ -124,7 +139,20 @@ def main():
     if not data:
         raise SystemExit("XDEC72 缺失")
     JAPI = load_japi(folds)
-    out = {"folds": folds, "decoders": list(data.keys())}
+    out = {"folds": folds, "decoders": list(data.keys()),
+           "metric_definitions": {
+               "pair_fail_minus_partial_pp":
+                   "100*(R_fail - R_partial)/R_nominal，逐受试者配对后取均值（R77 修正口径）",
+               "pair_zm_minus_partial_pp":
+                   "100*(R_zeromean - R_partial)/R_nominal，同上（R77 修正口径）",
+               "pair_fail_minus_partial_relpct":
+                   "100*(R_fail - R_partial)/R_partial（R72 旧口径，保留追溯，勿当百分点）",
+               "pair_zm_minus_partial_relpct":
+                   "100*(R_zeromean - R_partial)/R_partial（R72 旧口径）",
+               "whole/partial/zeromean/fail":
+                   "各自相对 nom 的百分比变化 100*(R_c - R_nom)/R_nom（未变）",
+           },
+           "version": "r77"}
 
     # ---------------------------------------------------------------- §A 名义精度
     print("== §A 名义精度（评估侧，逐受试者均值，px）==")
@@ -180,7 +208,7 @@ def main():
         fs = [F for F in d["folds"] if str(F) in d["fold"]]
         for kk in d["ks"]:
             rec = {"whole": [], "partial": [], "zeromean": [], "fail": [], "fail1": []}
-            pair_fp, pair_zp = [], []
+            pair_fp, pair_zp, rel_fp, rel_zp = [], [], [], []
             for F in fs:
                 rows = d["fold"][str(F)]["k"]["k%d" % kk]["rows"]
                 for r in rows:
@@ -198,17 +226,28 @@ def main():
                         x, _ = pctdiff(dd, nom)
                         if len(x):
                             rec[nm].append(float(np.nanmean(x)))
-                    if z and f_:
-                        x, _ = pctdiff(f_, p_)
+                    # R77 修复：百分点差用共同名义分母 nom；相对变化（旧口径）另存
+                    if f_ and p_:
+                        x, _ = ppdiff(f_, p_, nom)
                         if len(x):
                             pair_fp.append(float(np.nanmean(x)))
+                        x2, _ = pctdiff(f_, p_)
+                        if len(x2):
+                            rel_fp.append(float(np.nanmean(x2)))
                     if z and p_:
-                        x, _ = pctdiff(z, p_)
+                        x, _ = ppdiff(z, p_, nom)
                         if len(x):
                             pair_zp.append(float(np.nanmean(x)))
+                        x2, _ = pctdiff(z, p_)
+                        if len(x2):
+                            rel_zp.append(float(np.nanmean(x2)))
             row = {nm: (float(np.nanmean(v)) if v else None) for nm, v in rec.items()}
+            # 主指标（R77 起）：百分点差 / 名义误差
             row["pair_fail_minus_partial_pp"] = float(np.nanmean(pair_fp)) if pair_fp else None
             row["pair_zm_minus_partial_pp"] = float(np.nanmean(pair_zp)) if pair_zp else None
+            # 旧口径（R72 原样保留，便于追溯；名称明确写 relpct = 相对变化）
+            row["pair_fail_minus_partial_relpct"] = float(np.nanmean(rel_fp)) if rel_fp else None
+            row["pair_zm_minus_partial_relpct"] = float(np.nanmean(rel_zp)) if rel_zp else None
             row["ratio_fail_partial"] = (row["fail"] / row["partial"]
                                          if row["fail"] and row["partial"] else None)
             row["n"] = len(rec["whole"])
@@ -375,6 +414,7 @@ def main():
         flags[key] = {
             "fail_gt_partial": bool((row["pair_fail_minus_partial_pp"] or -1) > 0),
             "zm_gt_partial": bool((row["pair_zm_minus_partial_pp"] or -1) > 0),
+            "zm_gt_partial_relpct": bool((row.get("pair_zm_minus_partial_relpct") or -1) > 0),
             "ratio": row["ratio_fail_partial"]}
         print("   %-12s 丢失>移动 %s (×%.2f)   净零>同向 %s (%+.2f pp)"
               % (key, "✓" if flags[key]["fail_gt_partial"] else "✗",
@@ -383,11 +423,13 @@ def main():
                  row["pair_zm_minus_partial_pp"] or np.nan))
     out["flags"] = flags
 
-    tmp = os.path.join(DEST, "XDECANA72.json.tmp")
+    # R77：不覆盖冻结的 XDECANA72.json；新口径写入 XDECANA77.json
+    name = os.environ.get("R77_XDEC_OUT", "XDECANA77.json")
+    tmp = os.path.join(DEST, name + ".tmp")
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
-    os.replace(tmp, os.path.join(DEST, "XDECANA72.json"))
-    print("\nsaved XDECANA72.json")
+    os.replace(tmp, os.path.join(DEST, name))
+    print("\nsaved " + name + "（R72 冻结版 XDECANA72.json 未改动）")
 
 
 if __name__ == "__main__":

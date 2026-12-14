@@ -1,0 +1,1419 @@
+{
+ "margin_px": 0.3,
+ "rules": {
+  "equivalence": "TOST，双单侧，alpha=0.05；未通过只写『差值在容差内』",
+  "unit": "主体（同主体多种子先按算术均值聚合，再配对）",
+  "holm_family": "同一比较族内全部格子；族=同一对被试者+同一布局或预算",
+  "p_source": "主体级配对差的 t 检验；CI 为主体级 bootstrap"
+ },
+ "topology": {
+  "margin": 0.3,
+  "alpha": 0.05,
+  "source": "R77B_TOPO.json",
+  "families": {
+   "layout=energy": {
+    "family_id": "topology|layout=energy",
+    "m": 12,
+    "cells": {
+     "A1-L1|energy|k4": {
+      "mean_px": 0.012155808830632138,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.05346209988387462,
+       "hi": 0.07889007831213445,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.7210893140863498,
+      "tost": {
+       "p_tost": 9.921186498304692e-14,
+       "p_lower": 2.6645352591003757e-15,
+       "p_upper": 9.921186498304692e-14,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.012155808830632138,
+       "se": 0.033954632861913685
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 1.0,
+      "holm_m": 12
+     },
+     "A1-L1|energy|k8": {
+      "mean_px": 0.055254895602637424,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.03571290829729276,
+       "hi": 0.14825988378404312,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.24588871552272398,
+      "tost": {
+       "p_tost": 5.936253050153135e-07,
+       "p_lower": 1.2447931574399718e-11,
+       "p_upper": 5.936253050153135e-07,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.055254895602637424,
+       "se": 0.047340790697756895
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.9835548620908959,
+      "holm_m": 12
+     },
+     "A1-L1|energy|k12": {
+      "mean_px": 0.03843919726787176,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.05994446458550034,
+       "hi": 0.13664754504161947,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.4471197569444965,
+      "tost": {
+       "p_tost": 5.376295185975883e-07,
+       "p_lower": 5.483400400407845e-10,
+       "p_upper": 5.376295185975883e-07,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.03843919726787176,
+       "se": 0.05036544993503282
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 1.0,
+      "holm_m": 12
+     },
+     "A1-L1|energy|k24": {
+      "mean_px": 0.010080798358181861,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.09140812357519655,
+       "hi": 0.10977789721654065,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.8454351362818042,
+      "tost": {
+       "p_tost": 8.45415461617244e-08,
+       "p_lower": 1.4694870209552846e-08,
+       "p_upper": 8.45415461617244e-08,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.010080798358181861,
+       "se": 0.05157798390544591
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 1.0,
+      "holm_m": 12
+     },
+     "A1-I1|energy|k4": {
+      "mean_px": 0.16788507006493553,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": 0.0861285328790701,
+       "hi": 0.24885063972612764,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.000125714499733615,
+      "tost": {
+       "p_tost": 0.001110901922884661,
+       "p_lower": 0.0,
+       "p_upper": 0.001110901922884661,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.16788507006493553,
+       "se": 0.042086170999786295
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.0007542869984016899,
+      "holm_m": 12
+     },
+     "A1-I1|energy|k8": {
+      "mean_px": 0.2546281934343934,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": 0.13672623576853526,
+       "hi": 0.3712038067884497,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 4.0903850350987004e-05,
+      "tost": {
+       "p_tost": 0.22316341308517493,
+       "p_lower": 1.2212453270876722e-15,
+       "p_upper": 0.22316341308517493,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.2546281934343934,
+       "se": 0.05934506838302883
+      },
+      "claim": "差值在容差内但未达等效",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.00032723080280789603,
+      "holm_m": 12
+     },
+     "A1-I1|energy|k12": {
+      "mean_px": 0.2694070900753514,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": 0.15506604199633606,
+       "hi": 0.38196735537527177,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 8.898409105154452e-06,
+      "tost": {
+       "p_tost": 0.29810090575307596,
+       "p_lower": 1.1102230246251565e-16,
+       "p_upper": 0.29810090575307596,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.2694070900753514,
+       "se": 0.057553674011727333
+      },
+      "claim": "差值在容差内但未达等效",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 8.898409105154452e-05,
+      "holm_m": 12
+     },
+     "A1-I1|energy|k24": {
+      "mean_px": 0.30217585086458093,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": 0.17585427005768772,
+       "hi": 0.4325660356143039,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 1.4655412412758637e-05,
+      "tost": {
+       "p_tost": 0.5130514285206491,
+       "p_lower": 4.773959005888173e-15,
+       "p_upper": 0.5130514285206491,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.30217585086458093,
+       "se": 0.06633267719304425
+      },
+      "claim": "存在可检出差异",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.00013189871171482773,
+      "holm_m": 12
+     },
+     "L0-L1|energy|k4": {
+      "mean_px": -0.05984102910380241,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.10193653536848066,
+       "hi": -0.018207265499460196,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.006119046114169624,
+      "tost": {
+       "p_tost": 2.1917049156394177e-31,
+       "p_lower": 0.0,
+       "p_upper": 2.1917049156394177e-31,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -0.05984102910380241,
+       "se": 0.02136978637962672
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.03059523057084812,
+      "holm_m": 12
+     },
+     "L0-L1|energy|k8": {
+      "mean_px": -0.10936972048113162,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.15913216388115953,
+       "hi": -0.05807188485417539,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 6.535559508986519e-05,
+      "tost": {
+       "p_tost": 4.056843749822292e-11,
+       "p_lower": 4.056843749822292e-11,
+       "p_upper": 6.034767635357708e-29,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -0.10936972048113162,
+       "se": 0.026250292948308947
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.0004574891656290563,
+      "holm_m": 12
+     },
+     "L0-L1|energy|k12": {
+      "mean_px": -0.15414802676029682,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.2047908780513015,
+       "hi": -0.10262755000790007,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 8.163892434230975e-08,
+      "tost": {
+       "p_tost": 1.61129189657494e-07,
+       "p_lower": 1.61129189657494e-07,
+       "p_upper": 8.843333065700431e-32,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -0.15414802676029682,
+       "se": 0.026645797340638218
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 8.980281677654073e-07,
+      "holm_m": 12
+     },
+     "L0-L1|energy|k24": {
+      "mean_px": -0.2262342683765901,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.27741482500056275,
+       "hi": -0.1758731478878145,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 1.2522027085148264e-13,
+      "tost": {
+       "p_tost": 0.003115093499285959,
+       "p_lower": 0.003115093499285959,
+       "p_upper": 4.3807602376330835e-37,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -0.2262342683765901,
+       "se": 0.026401581177101816
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 1.5026432502177917e-12,
+      "holm_m": 12
+     }
+    }
+   },
+   "layout=randA": {
+    "family_id": "topology|layout=randA",
+    "m": 12,
+    "cells": {
+     "A1-L1|randA|k4": {
+      "mean_px": 0.026587797618268218,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.04328040057958172,
+       "hi": 0.10012458024674215,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.46809965114876717,
+      "tost": {
+       "p_tost": 1.3368112813750536e-11,
+       "p_lower": 9.325873406851315e-15,
+       "p_upper": 1.3368112813750536e-11,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.026587797618268218,
+       "se": 0.036505378676527464
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 1.0,
+      "holm_m": 12
+     },
+     "A1-L1|randA|k8": {
+      "mean_px": 0.0025034467588418863,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.08881912962237964,
+       "hi": 0.09297292843309883,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.9571772664534192,
+      "tost": {
+       "p_tost": 2.500302574956292e-09,
+       "p_lower": 1.5120503737975355e-09,
+       "p_upper": 2.500302574956292e-09,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.0025034467588418863,
+       "se": 0.04650688965536577
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 1.0,
+      "holm_m": 12
+     },
+     "A1-L1|randA|k12": {
+      "mean_px": 0.045351790510966924,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.056043606337886104,
+       "hi": 0.14860675095716155,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.3888662266863565,
+      "tost": {
+       "p_tost": 2.161955008666546e-06,
+       "p_lower": 1.0116794069148227e-09,
+       "p_upper": 2.161955008666546e-06,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.045351790510966924,
+       "se": 0.05240513958917779
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 1.0,
+      "holm_m": 12
+     },
+     "A1-L1|randA|k24": {
+      "mean_px": 0.0008837220859458275,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.08954044265392615,
+       "hi": 0.08972849705297613,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.9846367926700902,
+      "tost": {
+       "p_tost": 1.317595563932132e-09,
+       "p_lower": 1.09899478406561e-09,
+       "p_upper": 1.317595563932132e-09,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.0008837220859458275,
+       "se": 0.04577956602300709
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 1.0,
+      "holm_m": 12
+     },
+     "A1-I1|randA|k4": {
+      "mean_px": 0.1250844940295954,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": 0.02599122750428339,
+       "hi": 0.2262762152888361,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.01630964714257717,
+      "tost": {
+       "p_tost": 0.00045838486023866036,
+       "p_lower": 2.3936408410918375e-13,
+       "p_upper": 0.00045838486023866036,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.1250844940295954,
+       "se": 0.05120524114218836
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.11416752999804018,
+      "holm_m": 12
+     },
+     "A1-I1|randA|k8": {
+      "mean_px": 0.2920241536580775,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": 0.17057534611065353,
+       "hi": 0.4215120953552013,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 1.630136639060618e-05,
+      "tost": {
+       "p_tost": 0.45090657568018283,
+       "p_lower": 2.886579864025407e-15,
+       "p_upper": 0.45090657568018283,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.2920241536580775,
+       "se": 0.06448690656091853
+      },
+      "claim": "差值在容差内但未达等效",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.000179315030296668,
+      "holm_m": 12
+     },
+     "A1-I1|randA|k12": {
+      "mean_px": 0.47621318290040565,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": 0.30510600179864117,
+       "hi": 0.6574866393297294,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 6.159279061513574e-07,
+      "tost": {
+       "p_tost": 0.9742112744204495,
+       "p_lower": 3.6193270602780103e-14,
+       "p_upper": 0.9742112744204495,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.47621318290040565,
+       "se": 0.08944863841498801
+      },
+      "claim": "存在可检出差异",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 7.391134873816289e-06,
+      "holm_m": 12
+     },
+     "A1-I1|randA|k24": {
+      "mean_px": 0.30292835044301997,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": 0.14620731983552596,
+       "hi": 0.46474609498435987,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.0003030902800242864,
+      "tost": {
+       "p_tost": 0.5143933647347918,
+       "p_lower": 1.6353918219635943e-11,
+       "p_upper": 0.5143933647347918,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.30292835044301997,
+       "se": 0.08094688813050102
+      },
+      "claim": "存在可检出差异",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.0030309028002428644,
+      "holm_m": 12
+     },
+     "L0-L1|randA|k4": {
+      "mean_px": -0.01923270729755845,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.088181806990397,
+       "hi": 0.049093829689746564,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.5920405492131648,
+      "tost": {
+       "p_tost": 2.2888357875672227e-12,
+       "p_lower": 2.2888357875672227e-12,
+       "p_upper": 1.050689685161912e-14,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -0.01923270729755845,
+       "se": 0.03577558576717839
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 1.0,
+      "holm_m": 12
+     },
+     "L0-L1|randA|k8": {
+      "mean_px": -0.03548382456552651,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.1177844127004982,
+       "hi": 0.04893020859128927,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.4100225903414345,
+      "tost": {
+       "p_tost": 7.233870835676726e-09,
+       "p_lower": 7.233870835676726e-09,
+       "p_upper": 2.6075625669978468e-12,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -0.03548382456552651,
+       "se": 0.04289159635169008
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 1.0,
+      "holm_m": 12
+     },
+     "L0-L1|randA|k12": {
+      "mean_px": -0.13229975756176277,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.2230720243674274,
+       "hi": -0.04308768925767508,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.0050985185044578555,
+      "tost": {
+       "p_tost": 0.00022386856894540674,
+       "p_lower": 0.00022386856894540674,
+       "p_upper": 1.175510157852601e-15,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -0.13229975756176277,
+       "se": 0.0462049895224798
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.040788148035662844,
+      "holm_m": 12
+     },
+     "L0-L1|randA|k24": {
+      "mean_px": -0.10153741585935291,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.16257924662235368,
+       "hi": -0.039926940230293376,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.001956906329845717,
+      "tost": {
+       "p_tost": 5.796752078346401e-09,
+       "p_lower": 5.796752078346401e-09,
+       "p_upper": 1.09117648724737e-22,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -0.10153741585935291,
+       "se": 0.03193151129573345
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.017612156968611455,
+      "holm_m": 12
+     }
+    }
+   },
+   "layout=randB": {
+    "family_id": "topology|layout=randB",
+    "m": 12,
+    "cells": {
+     "A1-L1|randB|k4": {
+      "mean_px": 0.003033641643633988,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.08054429071311722,
+       "hi": 0.08933243945899194,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.9452407367833591,
+      "tost": {
+       "p_tost": 4.971270520182474e-10,
+       "p_lower": 2.5803603698193456e-10,
+       "p_upper": 4.971270520182474e-10,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.003033641643633988,
+       "se": 0.04405805496827014
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 1.0,
+      "holm_m": 12
+     },
+     "A1-L1|randB|k8": {
+      "mean_px": 0.0011430902803217964,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.08888582987866636,
+       "hi": 0.09066623651371926,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.9804627957645791,
+      "tost": {
+       "p_tost": 2.2615876259194873e-09,
+       "p_lower": 1.7982174638220272e-09,
+       "p_upper": 2.2615876259194873e-09,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.0011430902803217964,
+       "se": 0.046562807170576384
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 1.0,
+      "holm_m": 12
+     },
+     "A1-L1|randB|k12": {
+      "mean_px": 0.05307677518072549,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.035673349076784676,
+       "hi": 0.14249934201263648,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.24565199864589243,
+      "tost": {
+       "p_tost": 1.9260901040084782e-07,
+       "p_lower": 3.396838366143129e-12,
+       "p_upper": 1.9260901040084782e-07,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.05307677518072549,
+       "se": 0.04545169587433558
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.9826079945835697,
+      "holm_m": 12
+     },
+     "A1-L1|randB|k24": {
+      "mean_px": 0.08002673678185625,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.021893851387918273,
+       "hi": 0.18357177964149154,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.1325428533953585,
+      "tost": {
+       "p_tost": 3.2462125416189256e-05,
+       "p_lower": 5.4548920935815204e-11,
+       "p_upper": 3.2462125416189256e-05,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.08002673678185625,
+       "se": 0.052774288056870476
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.6627142669767926,
+      "holm_m": 12
+     },
+     "A1-I1|randB|k4": {
+      "mean_px": 0.180642264466443,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": 0.07322798653995315,
+       "hi": 0.28744324755368517,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.0013504849266673495,
+      "tost": {
+       "p_tost": 0.015854614517749003,
+       "p_lower": 2.2537527399890678e-14,
+       "p_upper": 0.015854614517749003,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.180642264466443,
+       "se": 0.0547936458986104
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.010803879413338796,
+      "holm_m": 12
+     },
+     "A1-I1|randB|k8": {
+      "mean_px": 0.20609426443492454,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": 0.08906542776719872,
+       "hi": 0.3266255882386262,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.0010771326322982638,
+      "tost": {
+       "p_tost": 0.06407524624331257,
+       "p_lower": 2.8388402739665253e-13,
+       "p_upper": 0.06407524624331257,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.20609426443492454,
+       "se": 0.06121531716356247
+      },
+      "claim": "差值在容差内但未达等效",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.009694193690684375,
+      "holm_m": 12
+     },
+     "A1-I1|randB|k12": {
+      "mean_px": 0.336873832983923,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": 0.21880714191161788,
+       "hi": 0.45506395220359924,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 2.0377025755795483e-07,
+      "tost": {
+       "p_tost": 0.7285900577241533,
+       "p_lower": 0.0,
+       "p_upper": 0.7285900577241533,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.336873832983923,
+       "se": 0.06038708758025039
+      },
+      "claim": "存在可检出差异",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 2.445243090695458e-06,
+      "holm_m": 12
+     },
+     "A1-I1|randB|k24": {
+      "mean_px": 0.41968475562171426,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": 0.2719087769871464,
+       "hi": 0.573193130043725,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 2.8128418426045974e-07,
+      "tost": {
+       "p_tost": 0.9402153012399745,
+       "p_lower": 7.771561172376096e-16,
+       "p_upper": 0.9402153012399745,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.41968475562171426,
+       "se": 0.07623787977428582
+      },
+      "claim": "存在可检出差异",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 3.0941260268650573e-06,
+      "holm_m": 12
+     },
+     "L0-L1|randB|k4": {
+      "mean_px": 0.04441605706737496,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.03889909618905825,
+       "hi": 0.12631977303249536,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.2995785448261301,
+      "tost": {
+       "p_tost": 1.5509447616612662e-08,
+       "p_lower": 7.042144645197368e-13,
+       "p_upper": 1.5509447616612662e-08,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.04441605706737496,
+       "se": 0.042597326425514545
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.9826079945835697,
+      "holm_m": 12
+     },
+     "L0-L1|randB|k8": {
+      "mean_px": -0.1023309241864407,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.1840027167818972,
+       "hi": -0.018752551406209086,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.017885146179788095,
+      "tost": {
+       "p_tost": 5.0327582489240186e-06,
+       "p_lower": 5.0327582489240186e-06,
+       "p_upper": 6.776518339706891e-16,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -0.1023309241864407,
+       "se": 0.04250810940031454
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.10731087707872858,
+      "holm_m": 12
+     },
+     "L0-L1|randB|k12": {
+      "mean_px": -0.11745256745726862,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.1909698314453012,
+       "hi": -0.04104288885167122,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.003044787593881062,
+      "tost": {
+       "p_tost": 3.8120116341300303e-06,
+       "p_lower": 3.8120116341300303e-06,
+       "p_upper": 8.096804682352755e-19,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -0.11745256745726862,
+       "se": 0.038679693431476356
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.021313513157167435,
+      "holm_m": 12
+     },
+     "L0-L1|randB|k24": {
+      "mean_px": -0.1456912632137639,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.2172685346708771,
+       "hi": -0.06995009045353984,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.0002867614803567582,
+      "tost": {
+       "p_tost": 6.486433097685484e-05,
+       "p_lower": 6.486433097685484e-05,
+       "p_upper": 2.3339808781023723e-20,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -0.1456912632137639,
+       "se": 0.03876680704541651
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs (seeds collapsed)",
+      "p_holm": 0.002867614803567582,
+      "holm_m": 12
+     }
+    }
+   }
+  },
+  "variance": {
+   "A1-L1": {
+    "sd_fold": 0.7581960538057204,
+    "sd_seed": 0.36338976775690335,
+    "se_subject": 0.05157798390544591,
+    "n_subject": 102,
+    "note": "sd_fold 是折均值之间的离散；sd_seed 是同一折同变体跨种子的离散；se_subject 才是配对差的标准误"
+   },
+   "A1-I1": {
+    "sd_fold": 0.7221981323924097,
+    "sd_seed": 0.2762727387477194,
+    "se_subject": 0.06633267719304425,
+    "n_subject": 102,
+    "note": "sd_fold 是折均值之间的离散；sd_seed 是同一折同变体跨种子的离散；se_subject 才是配对差的标准误"
+   },
+   "L0-L1": {
+    "sd_fold": 0.6508712093966676,
+    "sd_seed": 0.5129409900647961,
+    "se_subject": 0.026401581177101816,
+    "n_subject": 102,
+    "note": "sd_fold 是折均值之间的离散；sd_seed 是同一折同变体跨种子的离散；se_subject 才是配对差的标准误"
+   }
+  }
+ },
+ "joint": {
+  "margin": 0.3,
+  "source": "R77C_JOINT.json",
+  "families": {
+   "B=12": {
+    "family_id": "joint|B=12",
+    "m": 6,
+    "cells": {
+     "jago-energy|B12": {
+      "mean_px": -1.5379254445956894,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -1.7702519757187993,
+       "hi": -1.2964305202110367,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 2.4753358340824684e-22,
+      "tost": {
+       "p_tost": 1.0,
+       "p_lower": 1.0,
+       "p_upper": 9.600917091560824e-28,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -1.5379254445956894,
+       "se": 0.12254953559805147
+      },
+      "claim": "存在可检出差异",
+      "p_source": "paired t on subject-level diffs",
+      "p_holm": 1.2376679170412342e-21,
+      "holm_m": 6
+     },
+     "jago-uniform|B12": {
+      "mean_px": -1.4323500267418359,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -1.6899364777647408,
+       "hi": -1.1691908223920968,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 2.400383506327429e-18,
+      "tost": {
+       "p_tost": 0.9999999999998973,
+       "p_lower": 0.9999999999998973,
+       "p_upper": 1.6548019160310398e-23,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -1.4323500267418359,
+       "se": 0.1336809271536248
+      },
+      "claim": "存在可检出差异",
+      "p_source": "paired t on subject-level diffs",
+      "p_holm": 9.601534025309716e-18,
+      "holm_m": 6
+     },
+     "jago-random|B12": {
+      "mean_px": -2.065385113976427,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -2.366221469340715,
+       "hi": -1.746773179261177,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 2.364418538344244e-23,
+      "tost": {
+       "p_tost": 1.0,
+       "p_lower": 1.0,
+       "p_upper": 1.37928621812589e-27,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -2.065385113976427,
+       "se": 0.15853927535333845
+      },
+      "claim": "存在可检出差异",
+      "p_source": "paired t on subject-level diffs",
+      "p_holm": 1.4186511230065464e-22,
+      "holm_m": 6
+     },
+     "jago-greedy_fixed|B12": {
+      "mean_px": 0.1355951705505754,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": 0.034499010683438684,
+       "hi": 0.23953151023095634,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.010477288569700326,
+      "tost": {
+       "p_tost": 0.0010328092264546241,
+       "p_lower": 1.6220358389773537e-13,
+       "p_upper": 0.0010328092264546241,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.1355951705505754,
+       "se": 0.05198469071027377
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs",
+      "p_holm": 0.020954577139400653,
+      "holm_m": 6
+     },
+     "jago-plain_ls|B12": {
+      "mean_px": -0.07913688616515133,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.22239179664887257,
+       "hi": 0.07338753369387548,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.2954267111356488,
+      "tost": {
+       "p_tost": 0.0020628424093814823,
+       "p_lower": 0.0020628424093814823,
+       "p_upper": 1.029438184701768e-06,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -0.07913688616515133,
+       "se": 0.07524346175205475
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs",
+      "p_holm": 0.2954267111356488,
+      "holm_m": 6
+     },
+     "jago-random_search|B12": {
+      "mean_px": -0.47251593691164095,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.6265307667848683,
+       "hi": -0.3196504234976237,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 3.310815539600824e-08,
+      "tost": {
+       "p_tost": 0.984413050347605,
+       "p_lower": 0.984413050347605,
+       "p_upper": 1.3295280685395998e-16,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -0.47251593691164095,
+       "se": 0.07894173498748228
+      },
+      "claim": "存在可检出差异",
+      "p_source": "paired t on subject-level diffs",
+      "p_holm": 9.932446618802471e-08,
+      "holm_m": 6
+     }
+    }
+   },
+   "B=24": {
+    "family_id": "joint|B=24",
+    "m": 6,
+    "cells": {
+     "jago-energy|B24": {
+      "mean_px": -1.3765845854042476,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -1.53888451030636,
+       "hi": -1.2147508742194748,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 2.905584948238718e-30,
+      "tost": {
+       "p_tost": 1.0,
+       "p_lower": 1.0,
+       "p_upper": 3.4283184987688677e-37,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -1.3765845854042476,
+       "se": 0.08386064269376325
+      },
+      "claim": "存在可检出差异",
+      "p_source": "paired t on subject-level diffs",
+      "p_holm": 1.452792474119359e-29,
+      "holm_m": 6
+     },
+     "jago-uniform|B24": {
+      "mean_px": -0.9889820517571298,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -1.154956721026985,
+       "hi": -0.8328240831258292,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 3.1888746130477783e-21,
+      "tost": {
+       "p_tost": 0.9999999999998411,
+       "p_lower": 0.9999999999998411,
+       "p_upper": 4.0079501133342627e-29,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -0.9889820517571298,
+       "se": 0.08218426933259766
+      },
+      "claim": "存在可检出差异",
+      "p_source": "paired t on subject-level diffs",
+      "p_holm": 1.2755498452191113e-20,
+      "holm_m": 6
+     },
+     "jago-random|B24": {
+      "mean_px": -2.119142231021246,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -2.343624361010931,
+       "hi": -1.8934608424398647,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 1.698221534134422e-33,
+      "tost": {
+       "p_tost": 1.0,
+       "p_lower": 1.0,
+       "p_upper": 2.2106127743462182e-38,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -2.119142231021246,
+       "se": 0.11699318938126015
+      },
+      "claim": "存在可检出差异",
+      "p_source": "paired t on subject-level diffs",
+      "p_holm": 1.0189329204806531e-32,
+      "holm_m": 6
+     },
+     "jago-greedy_fixed|B24": {
+      "mean_px": 0.04676103180336655,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.03787236729270665,
+       "hi": 0.13264698379233605,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.2874560265044899,
+      "tost": {
+       "p_tost": 3.971294385968762e-08,
+       "p_lower": 1.5248913243226525e-12,
+       "p_upper": 3.971294385968762e-08,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": 0.04676103180336655,
+       "se": 0.04372800881598161
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs",
+      "p_holm": 0.2874560265044899,
+      "holm_m": 6
+     },
+     "jago-plain_ls|B24": {
+      "mean_px": -0.18478610373270662,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.30330926674654746,
+       "hi": -0.06947105808069429,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 0.0026274236517377083,
+      "tost": {
+       "p_tost": 0.02862320836970067,
+       "p_lower": 0.02862320836970067,
+       "p_upper": 6.777601817467087e-13,
+       "equiv": true,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -0.18478610373270662,
+       "se": 0.059901342956346144
+      },
+      "claim": "等效（TOST 通过）",
+      "p_source": "paired t on subject-level diffs",
+      "p_holm": 0.005254847303475417,
+      "holm_m": 6
+     },
+     "jago-random_search|B24": {
+      "mean_px": -0.6580227766790265,
+      "n_unique_subject": 102,
+      "ci": {
+       "lo": -0.7935123395573376,
+       "hi": -0.5252531589644508,
+       "n": 102,
+       "n_boot": 10000,
+       "stat": "mean",
+       "seed": 0,
+       "caveat": "固定 OOF 预测下的抽样不确定性；不含模型重训方差"
+      },
+      "p_t": 4.42509539806335e-16,
+      "tost": {
+       "p_tost": 0.9999996117662096,
+       "p_lower": 0.9999996117662096,
+       "p_upper": 6.602205823616114e-26,
+       "equiv": false,
+       "n": 102,
+       "margin": 0.3,
+       "mean": -0.6580227766790265,
+       "se": 0.06793889695009586
+      },
+      "claim": "存在可检出差异",
+      "p_source": "paired t on subject-level diffs",
+      "p_holm": 1.327528619419005e-15,
+      "holm_m": 6
+     }
+    }
+   }
+  }
+ }
+}

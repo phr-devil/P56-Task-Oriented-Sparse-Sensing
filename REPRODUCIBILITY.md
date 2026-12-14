@@ -1,8 +1,9 @@
 # REPRODUCIBILITY
 
-**版本**：R72（2026-12-03）· 冻结
+**版本**：R77-A（修复分支，基于 R72 冻结科学基线 `v1.2-r76-delivery` = `2c7d99f6`）
 **目标**：任何拿到本仓库 + SLP 数据的人，能在 **同一台 CPU 机器上、零训练、30 分钟内**复现本文档 §6 的 8 个关键数字，并在 3 小时内复现全部主表。
-**原则**：**只记录路径与 sha256**。交付面 **118 个文件 / 297.7 MB**（30 个权重 113.6 MB + 36 个产物 182.5 MB + 代码/测试/文档/报告 1.6 MB）；`_evidence/r62_out/` 整目录 1.7 GB，其中大部分是消融权重与非交付中间件。校验信息在 `_release/ASSET_MANIFEST.json`。
+**R77-A 增量**：新增 8 个零训练自检脚本（§6.1，全部 CPU、<2 min），测试数 120 → **155**；冻结数字一个未改。
+**原则**：**只记录路径与 sha256**。交付面 **184 条 / 183 个唯一文件 / 290.6 MB** 全量（清单内 177.0 MB + 30 个权重 113.6 MB）；`_evidence/r62_out/` 整目录 1.7 GB，其中大部分是消融权重与非交付中间件。校验信息在 `_release/ASSET_MANIFEST.json`。
 
 ---
 
@@ -170,8 +171,8 @@ test  = subs[perm[F::5]]          # F = 0..4
 cd _evidence
 
 # (0) 门禁 —— 必须先过
-python -m py_compile r7*.py
-(cd .. && pytest p_b/tests -q)                     # 期望 120 passed
+python -m py_compile r7*.py r77_*.py
+(cd .. && pytest p_b/tests -q)                     # 期望 155 passed（120 原有 + 13 语义 + 22 方法）
 python -c "import hashlib;print(hashlib.sha256(open('../p_b/protocol.py','rb').read()).hexdigest())"
 # 期望 14678defeb9290586495c8b997f14a580ff235250de347860a9c046d99deb3c2
 
@@ -198,6 +199,24 @@ python -u r72_audit.py      # → AUDIT72.json（126 项，期望 0 失败）
 | 8 | 审计 | **126 项 / 0 失败** | `AUDIT72.json` |
 
 > 第 5 条在 R72 后被降级为 **JAPI 特定**（见 `LIMITATIONS` §2）。它能复现，但**不能外推**。
+
+### 6.1 R77-A 新增自检（8 个脚本，全部零训练）
+
+```bash
+cd _evidence
+python -u r77_semantics.py     # 14 官方名 + 三模式结构自检（打印 5/2/1/5 边分类）
+python -u r77_topo_check.py    # Legacy 前向逐位等价 → R77TOPO.json（期望 max|Δ| = 0.0）
+python -u r77_prep.py          # 折内预处理 + P1–P8 泄漏审计 → R77PREP.json
+python -u r77_measure.py       # 5 算子 + 三口径成本表 → R77MEAS.json（期望 5/5 ok）
+python -u r77_contract.py      # 9 条件 + 信息隔离 + 解码器对齐 → R77CONTRACT.json
+python -u r77_recheck.py       # R60 复算 + 论文总表 → R77RECHECK.json / PAPER_TABLE77.json
+python -u r77_c3.py            # C3 分解 + 形状条件诊断 → R77C3.json（残差 <1e-15）
+python -u r77_bench.py --full  # 8 组小规模真实前向 → R77BENCH.json（full+JAPI 应 ≈15.6 px）
+```
+
+**三个能一眼判断"环境对不对"的数字**：`R77TOPO.json[legacy_equivalence][max_abs_delta] = 0.0`；
+`R77MEAS.json` 的 5 个算子 `ok=True`；`R77BENCH.json` 的 `full+JAPI` 名义误差 **15.62 px**
+（与 R72 主表 15.57/15.62 同量级）。任一不符先查 §9 的线程数与环境条目。
 
 ---
 
@@ -277,6 +296,12 @@ python -u r72_audit.py     # 内含 126 项逐条重算
 6. **内层模型只训练 60 人**（外层 81 人）。内层读数系统性偏高 0.6–0.7 px，这是嵌套的代价，不是错误。
 7. **`energy` 在 k=4 与 `nomopt` 选中同一候选** ⇒ μ 恒为 0，是"退化自比较"，不是"等效"。
 8. **打印 0 值不能用 `x or nan`**（0.0 是 falsy）。所有"0 变成 NaN"的怪现象都先查这一条。
+9. **百分点差 ≠ 相对变化**：`100(a−b)/R_nominal` vs `100(a−b)/b`。R72 的两个 `pair_*_pp` 实际是后者，
+   R77 改到 `XDECANA77.json`（新名 `pair_*_pp` + 旧口径保留为 `pair_*_relpct`）。两套数不可互换。
+10. **R77 预处理参数带版本号**（`r77-prep-v1`）。**不得**用新 `mu/sd` 加载旧权重，
+    也不得把由此产生的精度变化当成"泄漏的影响"——权重与归一化是一对。
+11. **改了 `DISTAL`/`DIRJ` 但主表没变是正常的**：`refine=0` 下这两段不参与主前向
+    （`ALGORITHM_MASTER.md` §1.5.2）。
 
 ---
 
@@ -300,3 +325,62 @@ python -u r72_audit.py     # 内含 126 项逐条重算
 - **数据**：SLP 原始数据按原许可（非商业科研），**本仓库不转发**。
 - **权重**：由上述数据训练，随仓库提供用于复现；再分发请同时遵守数据许可。
 - 引用时请指明 **R72 冻结版本**与 `_release/ASSET_MANIFEST.json` 的 `generated` 时间戳。
+  引用 R77-A 的修复/接口时，另注明分支 `r77-a-fix` 与相应 commit。
+
+---
+
+## 12. R77-D 复现入口（2026-12-20，标签 `v1.3-r77-delivery`）
+
+R77-A/B/C/D 的修复与复算**全部可离线重跑**，只复用 Gram 内核、逐主体结果与已训练权重，
+**不需要重训 JAPI、不需要 GPU、不下载新数据**。总耗时约 **1.5 CPU·h**（IACS 592 s + MLP 位置 239 s + 其余 <200 s）。
+
+### 12.1 一键顺序（每条都可单独跑）
+
+```bash
+cd /d/workbuddy-work/56
+
+# (0) 门禁：先确认测试全绿（约 40 s）
+python -m pytest p_b/tests -q
+# 期望 180 passed
+
+# (1) §2.1 鲁棒约束修复：字典序约束进入搜索 + 参考同集合重算（592 s）
+python _evidence/r77c_iacs.py --folds 0,1,2,3,4 --budget 12 --max-calls 300 \
+  --out _evidence/r62_out/R77C_IACS_V2.json
+
+# (2) §2.2 BedPress 标准化泄漏修复 + 尺度对照（约 60 s）
+python _evidence/r77c_bedpress.py --folds 5 --budget 12 --max-calls 6000 \
+  --compare-scale --out _evidence/r62_out/R77C_BEDPRESS_V2.json
+
+# (3) §2.3 统计口径：双族 Holm + 四象限判定 + 配对差方差（约 20 s，零训练）
+python _evidence/r77c_stats.py --out _evidence/r62_out/R77C_STATS_V2.json
+
+# (4) §2.3 位置通道专项诊断：三变体 × 5 折 × k=4/8（239 s）
+python _evidence/r77c_mlp_pos.py --folds 0,1,2,3,4 --ks 4,8 --epochs 150 \
+  --out _evidence/r62_out/R77C_MLP_POS.json
+
+# (5) §4 图表与 Origin 数据（约 10 s；写 _release/FIGDATA77C.json + fig77c/C1–C7.png + fig77c/tables/T1–T9.{csv,tsv}）
+python _evidence/r77c_fig.py --render _release/fig77c
+```
+
+### 12.2 关键校验点（数字对不上时按序查）
+
+| 检查 | 期望值 | 查什么 |
+|---|---|---|
+| 约束是否真的进了搜索 | `robust_ls` 与 `robust_ls_uncon` 的 `design_feasible` 必须不同（5/5 vs 0/5） | 若两者相同 ⇒ 约束未生效 |
+| 参考是否同集合重算 | `R0_d_nominal` ∈ [14.34,15.37]、`R0_o_nominal` ∈ [15.17,16.22] | 若外层用到设计侧值 ⇒ 跨集合比较 |
+| 调用预算 | 每方法 `calls.used ≤ calls.cap`，且 `iacs` 的 `probe_calls` 单列 | 若 `used` 超出 ⇒ 记账错位 |
+| 等效与差异可否并存 | `R77C_STATS_V2.json` 中必须存在 `equiv_single=True` 且 `diff_sig=True` 的格子（`L0−L1` 8/12 格） | 若没有 ⇒ 判定逻辑退回旧版 |
+| 配对差方差 | `sd_fold_of_paired_diff` ≠ 两模型误差折均值的 SD；`A1−I1` 的 `sd_seed` 必须为 `null` | 若为数值 ⇒ 用了非配对口径 |
+| BedPress 尺度 | `layout_identical=True`、最大绝对偏差 ≈3e-9 | 若偏差大 ⇒ 标准化仍泄漏 |
+| 位置通道 | 三变体位置效应全 `0.000`；`train_sd_min=0.0`、`n_const_cols>0` | 若非 0 ⇒ 坐标列有方差，机制不同 |
+
+### 12.3 冻结资产不变性（R77-D 未触碰）
+
+`_evidence/r62_out/` 下 R72/R77-B/R77-C 的**历史 JSON 全部保留原样**，R77-D 只新增 `*_V2.json` 与 `R77C_MLP_POS.json`。
+`theory/` 字节未改。`p_b/` 除 `tests/test_r77c_methods.py` 追加 9 项外未改。
+`_release/FIGDATA72.json`、`FIGDATA77.json` 未改；`FIGDATA77C.json` 升级到 `version="figdata77c-v2"`。
+
+### 12.4 新增依赖
+
+无。`r77c_mlp_pos.py` 复用 `_evidence/r77c_shared_run.py` 的 `T.MLP`，只用 numpy + 既有 torch 权重路径；
+绘图只用 matplotlib（与 R72 的 `tools/plot_paper.py` 一致）。

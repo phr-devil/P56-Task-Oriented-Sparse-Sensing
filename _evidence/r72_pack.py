@@ -158,6 +158,16 @@ CODE_GROUPS = [
     ("R72 新增", ["r72_xdec.py", "r72_xdec_ana.py", "r72_audit.py", "r72_restat.py",
                 "r72_pack.py"]),
     ("R75 勘误校验", ["r75_errata.py", "r75_fixed.py"]),
+    ("R77 修正与 R77-B", ["r77_sem.py", "r77_prep.py", "r77_measure.py", "r77_contract.py",
+                        "r77_stats.py", "r77_c3.py", "r77_models.py", "r77_bench.py",
+                        "r77_train.py", "r77_fig.py",
+                        "r77b_train.py", "r77b_eval.py", "r77b_dec.py", "r77b_pert.py",
+                        "r77b_theory.py", "r77b_gran_transfer.py", "r77b_stats.py"]),
+    ("R77-C/D 联合优化、鲁棒、统计、外部验证", [
+        "r77c_common.py", "r77c_fast.py", "r77c_pert.py", "r77c_shared.py",
+        "r77c_shared_run.py", "r77c_joint.py", "r77c_transfer.py",
+        "r77c_iacs.py", "r77c_stats.py", "r77c_bedpress.py",
+        "r77c_mlp_pos.py", "r77c_fig.py"]),
 ]
 ART = [
     ("E69_f%d.json", "候选池 + 两端标称/共模（R69，5 折）"),
@@ -181,6 +191,23 @@ ART = [
     ("KSTAR66.json", "k*(ε) 经验表"),
     ("FINAL67.json", "R67 唯一权威数字源"),
     ("R75MAP.json", "R75 14 通道映射 + 溯源 + 两种校验机制"),
+    ("XDECANA77.json", "交叉解码器分析（R77-A 修正 pp 分母；不覆盖 XDECANA72）"),
+    ("R77SEM.json", "R77-A 语义源自检：14 官方名 + 三模式拓扑 + 边分类"),
+    ("R77TOPO.json", "R77-A Legacy 前向逐位等价 + 独立模式不变性"),
+    ("R77PREP.json", "R77-A 折内预处理与 P1–P8 泄漏审计"),
+    ("R77MEAS.json", "R77-A 五测量算子 + 三比较口径成本表"),
+    ("R77CONTRACT.json", "R77-A 九扰动条件 + 状态分离 + 信息隔离"),
+    ("R77RECHECK.json", "R77-A 已有数据复算：R60 硬上限、逐关节份额、A1–A9"),
+    ("R77C3.json", "R77-A C3 代数分解 + 形状条件诊断"),
+    ("R77BENCH.json", "R77-A 多粒度 × 多解码器小规模真实前向"),
+    ("R77B_TOPO.json", "R77-B 拓扑 × 归一化受控训练矩阵（L0/L1/A1/I1）"),
+    ("R77B_TOPO_SMOKE.json", "R77-B 拓扑评估单折冒烟（口径自检用，不用于结论）"),
+    ("R77B_DECODERS.json", "R77-B 多粒度 × 多解码器（C-R/C-S 双口径 + 主体配对）"),
+    ("R77B_GRAN_TRANSFER.json", "R77-B 布局迁移：单区价值排序跨粒度一致性"),
+    ("R77B_PERT.json", "R77-B 12 扰动条件（契约合法观测 + 两解码器同读数）"),
+    ("R77B_C3.json", "R77-B C3 欧氏/平方双口径 + 形状诊断（真实模型）"),
+    ("R77B_STATS.json", "R77-B 统一统计：预定义族 + Holm + 预设容差判等效"),
+    ("R77B_CHECKS.json", "R77-B 口径自检汇总（见 §1 各表）"),
     ("JOINT67.json", "R75 引用的逐关节误差（旧名序，映射见 R75MAP）"),
     ("VALUE65_f0.json", "R75 引用的逐关节价值集中度"),
     ("REGION67.json", "R75 引用的区域→关节亲和（含旧 caveat 原文）"),
@@ -191,6 +218,19 @@ ART = [
     ("REG69_f%d.json", "R69 逐折区域→关节亲和与参考集"),
     ("REP69.json", "R69 重复性：τ/λ/k 与噪声地板"),
     ("CTXANA70.json", "R70 上下文分析：次可加曲线、单区统计、残差（F8 机器源）"),
+    # ---- R77-C（历史证据，字节未改）----
+    ("R77C_JOINT.json", "R77-C 七方法 × B=12/24 联合优化（历史）"),
+    ("R77C_TRANSFER.json", "R77-C 单区价值/贪心/联合搜索 + 迁移矩阵（历史）"),
+    ("R77C_STATS.json", "R77-C 统计（历史，口径已被 R77C_STATS_V2 取代）"),
+    ("R77C_IACS.json", "R77-C 鲁棒优化（历史，其 57–63%/90% 已撤回）"),
+    ("R77C_BEDPRESS.json", "R77-C 外部验证（历史，尺度泄漏已修正）"),
+    ("R77C_SHARED_POS.json", "R77-C SetDecoder 位置通道（历史）"),
+    ("R77C_SHARED_CONV.json", "R77-C 共享解码器收敛诊断（历史）"),
+    # ---- R77-D（本轮权威证据）----
+    ("R77C_IACS_V2.json", "R77-D 约束真正进入搜索后的鲁棒优化（6 方法，权威）"),
+    ("R77C_BEDPRESS_V2.json", "R77-D 尺度只由设计训练主体拟合的外部验证（权威）"),
+    ("R77C_STATS_V2.json", "R77-D 双族 Holm + 四象限判定 + 配对差方差（权威）"),
+    ("R77C_MLP_POS.json", "R77-D 位置通道三变体诊断（权威）"),
 ]
 
 
@@ -278,11 +318,27 @@ def manifest():
                 role = ("理论包 T05-C（原始包，SHA256SUMS 内）"
                         if r not in ("README.md",) else "理论包入口（本仓库撰写）")
                 art.append(entry(p, role))
+    # R77-D 发布面：版本化图数据 + 面板 + Origin 可读表格
+    rel77c = os.path.join(REL, "FIGDATA77C.json")
+    if os.path.exists(rel77c):
+        art.append(entry(rel77c, "R77-D 版本化图数据（v2，每面板带 meta）"))
+    figdir = os.path.join(REL, "fig77c")
+    if os.path.isdir(figdir):
+        for fn in sorted(os.listdir(figdir)):
+            if fn.lower().endswith(".png"):
+                art.append(entry(os.path.join(figdir, fn), "R77-D 面板 PNG"))
+        tabs = os.path.join(figdir, "tables")
+        if os.path.isdir(tabs):
+            for fn in sorted(os.listdir(tabs)):
+                art.append(entry(os.path.join(tabs, fn),
+                                 "R77-D Origin 可读表格（CSV/TSV）"))
     docs = []
     for nm in ("PROJECT_OVERVIEW.md", "ALGORITHM_MASTER.md", "VERIFIED_DATA_MASTER.md",
                "REPRODUCIBILITY.md", "LIMITATIONS_AND_FAILURES.md", "ASSET_MANIFEST.md",
                "HANDOFF.md", "KNOWLEDGE.md", "STATE.md", "R75_ERRATA.md",
-               "PAPER_GUIDE.md", "FIGURE_GUIDE.md",
+               "PAPER_GUIDE.md", "FIGURE_GUIDE.md", "R77_FIXES.md",
+               "PAPER_RESULTS_MASTER.md", "ERRATA_INDEX.md",
+               "R77B_RESULTS.md", "R77C_RESULTS.md", "R77D_RESULTS.md",
                "README.md", "AGENTS.md", "ARCHIVE_INDEX.md", "COAUTHOR_GUIDE.md",
                os.path.join("theory", "README.md"),
                os.path.join("_data_staging", "README.md"),
@@ -376,7 +432,10 @@ def figdata():
                              for k, v in R["ALG71F"].items() if not v.get("degenerate")]
 
     # F7 交叉解码器（若已跑）
+    # R77-B：FIGDATA72 必须与 R76 冻结内容逐位一致 ⇒ 只读冻结的 XDECANA72。
+    # 新的 pp 口径写到独立的 _release/FIGDATA77.json（见 _evidence/r77_fig.py）。
     xp = os.path.join(DEST, "XDECANA72.json")
+    xsrc = "XDECANA72.json"
     if os.path.exists(xp):
         XA = jl(xp)
         out["F7_cross_decoder"] = {
@@ -385,7 +444,7 @@ def figdata():
             "selection": {k: {m: v.get(m) for m in ("nomopt", "plainrob", "partialrob",
                                                     "failrob", "rob6")}
                           for k, v in XA["q3_selection"].items()},
-            "src": "XDECANA72.json"}
+            "src": xsrc}
 
     # F8 次可加（来自 R71 §3.3 / MODEL70）
     out["F8_subadditive"] = {

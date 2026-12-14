@@ -1,0 +1,6 @@
+method,err_native_config_equal,sd_fold,err_native_subject_equal,budget_scalars
+energy,3.1777,0.138681,3.1777,12
+uniform,3.4539,0.124154,3.4539,12
+random,3.32563,0.163947,3.32563,12
+greedy_fixed,2.80524,0.0616115,2.80524,12
+jago,2.8257,0.0962072,2.8257,12

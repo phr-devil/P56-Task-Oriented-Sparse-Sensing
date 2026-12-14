@@ -2522,7 +2522,7 @@ E 证据追溯 24 项（20 条主结论 + 4 条满足率逐条重算）、F 泄�
 **B｜溯源（四步）**
 - 官方索引：从 `SLP_RD.py`（sha256 `7daadca9…`）读名序，非读图猜。
 - 缓存：重建受试者 1/50/102，`J` 3,780/3,780、`V` 1,890/1,890、`P` 6,531,840/6,531,840 全等，max|Δ|=0.0。
-- 模型：输出 `(B,14,2)` 与 `ds.J` 逐通道对齐、无置换；但 `ORDER`/`PARENT` 建在旧名上（13 边 7 边解剖相邻），
+- 模型：输出 `(B,14,2)` 与 `ds.J` 逐通道对齐、无置换；但 `ORDER`/`PARENT` 建在旧名上（13 边 7 边解剖相邻——**【R77-A 修正】无向计数，有向只成立 5 条**），
   `DISTAL` 实际是 `R_Elbow/L_Elbow/L_Wrist/Thorax`，`DIRJ` 实际是 `R_Wrist/R_Elbow/L_Shoulder/L_Elbow/L_Wrist/Thorax`。
 - 图表：`FIGDATA72.json` 无关节维（`joint_named_panels=0`），图数据不受影响。
 
@@ -2565,6 +2565,7 @@ E 证据追溯 24 项（20 条主结论 + 4 条满足率逐条重算）、F 泄�
 **B｜语义统一**
 - 官方名序写入 `AGENTS` 事实卡、`README` 勘误块、`VDM` §4.1、`PAPER_GUIDE` §4、`FIGURE_GUIDE` §2。
 - 明确 `ORDER/PARENT` 是**固定索引连接表**，13 边仅 7 边解剖相邻；不再宣称解剖拓扑/骨链。
+  **【R77-A 修正】** "7 条"是**无向**计数（含 2 条反向边）；按有向父子只成立 **5** 条。见 §R77-A B 节。
 - `VDM` §4.1 新增逐关节表（k=4/12，官方名）；注明 `energy` 序列均值 15.17/12.81 ≠ 主表 14.92/12.24。
 
 **C｜撤下与挂起**
@@ -2579,3 +2580,193 @@ E 证据追溯 24 项（20 条主结论 + 4 条满足率逐条重算）、F 泄�
 **E｜未解决（延续）**
 ① 全量 102 人 M-B 重建未做；② N1–N4 未做；③ 单数据集与弱交叉解码器（D2/D3）未变；
 ④ `manifest.json` 不入 `ASSET_MANIFEST`（自引用哈希会失效），由 `REPO_MANIFEST` 覆盖。
+
+---
+
+## R77-A（研发分支 `r77-a-fix`，基于 `v1.2-r76-delivery` = `2c7d99f6`）｜全面科学正确性修复与统一实验基础建设
+
+**定位**：**不是**新一轮实验，**不产生任何新的性能数字**。科学基线与冻结数字仍是 R72；
+本轮只做修复、复算、接口与测试。完整重训与核心实验归 R77-B，原创算法归 R77-C，
+主线合并与交付标签归 R77-D。
+
+### A｜实际发现的缺陷（15 条，D1–D15）
+
+高影响且本轮已修：D1 关节语义分散在 5 处硬编码 → 收敛为 `r77_semantics.py` 单一源；
+D4 `pair_*_pp` 分母错（相对变化当百分点）；D5 折内预处理用全数据集 `mu/sd`；
+D6 内层 α 超参级污染（`cv_alpha` 在外层全主体上 CV）；D7 多粒度测量混口径比较；
+D8 "JAPI vs 岭"非同信息对照；D10 扰动状态未分离（`hidden` 一标志承载多语义）；
+D13 `region_energy` 维度索引错。
+已修但**结论不变**：D3 `DISTAL` 名字错（R60 数字本身正确）、D9 `if z and f_` 静默跳过。
+降级/撤回：D11 W3 骨向解释（已在 R75 撤）、D12 "49% 硬上限"名字口径（数值成立）。
+详见 `R77_FIXES.md` §1。
+
+### B｜语义与拓扑（实现 + 测试，无权重）
+
+- 新增 `_evidence/r77_semantics.py`：14 官方名、13 边解剖树（根 `Thorax`，2 条 `spine_proxy`）、
+  三种模式 `legacy`/`anatomical`/`independent`、`DISTAL_TRUE=[0,5,6,11]`、6 组对称对、
+  手性显式未核证（`CHIRALITY_VERIFIED=False`）。
+- `r63_japi3.py` 改为全部从 SEM 取值；`JAPI(topo=…)` 三模式可切。
+- **Legacy 前向逐位等价**：同 30 权重 + 同 32 帧 + 布局 `[38,40,9,21]`，
+  `max|Δpred| = 0.0`，参数 926,889 一致，`state_dict` 缺/多 0/0（`R77TOPO.json`）。
+- **13 条边精确分解**（修正 R75/R76 的"7 条"）：5 条与解剖父子一致、2 条方向相反
+  （`R_Elbow←R_Wrist`、`Thorax←R_Hip`）、1 条左右髋横向（`R_Hip←L_Hip`）、
+  5 条跨身体（`R_Wrist←L_Ankle`、`R_Shoulder←L_Knee`、`L_Shoulder←R_Shoulder`、
+  `L_Wrist←R_Hip`、`Head←L_Hip`）。
+- `legacy` 的 `GRAND` 非 parent-of-parent（关节 2/4/13 为 3），逐字保留。
+- **`refine=0` 遮蔽效应**：`DISTAL` 整段跳过、`DIRJ` 只喂 `_dir` ⇒ 改这两个表**不改主模型精度**。
+
+### C｜预处理与隔离
+
+- `_evidence/r77_prep.py`（`version="r77-prep-v1"`）：外层/内层各自只用本层训练主体拟合
+  `mu/sd/prior/meanE`，测试只 apply 冻结变换；`nested_alpha(strict=True)` 只用内层训练做 CV。
+- 泄漏量化：`|Δmu|/sd ≤ 0.013`、`mean|Δxn| ≤ 0.009` ⇒ **弱泄漏**，非致命，但违反隔离原则。
+- **未做**：用新归一化重训（那是 R77-B）；也**没有**产出任何"泄漏导致 X px"的数字。
+- 原缓存与 R76 划分**原样保留**，旧数字继续有效。
+
+### D｜多粒度测量
+
+- `_evidence/r77_measure.py`：`point / region_mean / sub2x2 / region_stats / full` 五算子，
+  每区标量 1/1/4/3/224，4 区特征维 4/4/16/12/896，覆盖 4/896/896/896/896 px。
+- 三种比较口径 C-R（同区域数）/ C-S（同标量预算）/ C-A（同覆盖面积）；C-S(12) 下
+  point 12 区 / region_mean 12 区 / sub2x2 3 区 / region_stats 4 区 / full 1 区。
+- 泄漏测试：5/5 算子 `max|Δ|=0.0`。
+
+### E｜扰动契约
+
+- `_evidence/r77_contract.py`：9 条件（normal/shift_known/shift_unknown/loss_known/
+  loss_unknown/noise/drift/stuck/multi_fail），状态分离为
+  `nominal_layout/actual_layout/observed_values/availability/exposed_mask/nominal_budget/effective_budget`。
+- 实测：刚体平移 `n_collisions=0`；`dr=-1` 于首行 ⇒ 4 区全越界、有效预算 0；
+  `loss_unknown` `fill_leak=True`（填充值本身是线索）；信息隔离测试输入逐位不变。
+
+### F｜统计
+
+- `r72_xdec_ana.py` 新增 `ppdiff(a,b,nom) = 100(a−b)/R_nominal`；`pair_*_pp` 与 `pair_*_relpct`
+  分名并存；修 `if z and f_` 的进入条件。
+- 输出改到 `XDECANA77.json`，**不覆盖**冻结的 `XDECANA72.json`。
+- 复算结果：新 pp = **−15.7~−26.9**（旧 −12.6~−19.6），**15/15 方向判定一条未翻转**；
+  除两个 pair 指标外其余字段与 `XDECANA72` **逐位相同**，样本量未变（198–200）。
+- 新增 `_evidence/r77_stats.py`：主体等权、`mean_of_max` vs `max_of_mean`、配对（diff/pct/pp）、
+  CI、t/wilcox/z、Holm、MDD（仅功效）、非劣、等效。
+- 唯一论文数字源 `_release/PAPER_TABLE77.json`（14 条，带总体/样本/配置/CI/边界）。
+
+### G｜R60 硬上限复算（N3 关闭）
+
+- 官方踝+腕 `[0,5,6,11]` 复算得 **42.2%（5%）/ 49.0%（50%）**，与原文一致 ⇒ **结论成立**。
+- 原 `DISTAL=[7,10,11,12]` 四个关节的份额为 **33.2% / 29.9%**（≠42.2/49.0）
+  ⇒ 证明 R60 报的数字本来就对应官方踝+腕，只是名字标错。
+- **N3 关闭**；`DISTAL_TRUE` 成为唯一口径。
+
+### H｜C3 分解与形状条件
+
+- `_evidence/r77_c3.py`：实现 `R_AB − R_A − R_B + R_0 = ‖J‖² + 2⟨d_A,d_B⟩ + 2⟨J, e0+d_A+d_B⟩`，
+  实测恒等式残差 **≤8.1e−19**。
+- 4 区实测：J_loss = +1.0e−5/+2.7e−4/+1.5e−4/−8.0e−5，J_output = +1.9e−4/+1.8e−4/+1.1e−4/+2.4e−4。
+- 形状条件：单调性 3/3 通过、次模性仅 1/4 成立（3/4 超模）、离散凹性在 k=3→4 处轻微违反
+  （d²=+7.2e−5）⇒ **不得默认真实模型满足 C3.3**。
+- 分解是**代数恒等式**，**不是因果证明**。
+
+### I｜统一模型接口与冒烟
+
+- `_evidence/r77_models.py`：`RidgeDecoder`（闭式岭，截距不惩罚）/ `MLPDecoder`（Adam+SiLU+掩码 MSE）/
+  `JAPIDecoder`（`topo/ckpt/prior/refine`，`needs_field=True`）。
+- `_evidence/r77_bench.py` 8 组小规模真实前向（fold0，400 训练/200 测试，布局 `[38,40,9,21]`）：
+  `full`+JAPI **15.62 px**（与 R72 主表一致，证明框架正确）、`region_mean`+JAPI **19.77**、
+  `region_mean`+MLP 18.63、`region_mean`+Ridge 25.41。
+  ⇒ 同一冻结模型换测量掉 **4.15 px**，坐实 D7/D8。
+
+### J｜验证记录（本轮实测）
+
+| 项 | 结果 |
+|---|---|
+| `pytest p_b/tests` | **155 passed**（120 原有 + 13 语义 + 22 方法） |
+| `R77TOPO.json` | `legacy_equivalence=PASS`（max\|Δ\|=0.0）、`independent_parent_invariance=PASS` |
+| `R77MEAS.json` | 5/5 算子 `ok=True`，误差 `max\|Δ\|=0.0` |
+| `R77CONTRACT.json` | 9 条件全生成，越界/碰撞/`fill_leak` 计数正确 |
+| `R77C3.json` | 恒等式残差 ≤8.1e−19 |
+| `R77RECHECK.json` | pp verdict：旧值=相对变化；新值方向 15/15 未翻转 |
+| 冻结资产 | R76 标签 `v1.2-r76-delivery` 未移动；理论包、`p_b/protocol.py`、历史权重、原始 JSON 均未改 |
+
+### K｜未运行 / 待 R77-B
+
+1. `anatomical` / `independent` 的**重训**（回答"骨链是否有用"）。
+2. `r77-prep-v1` 预处理下的**同架构对照重训**（回答"泄漏的实际影响"）。
+3. 多粒度 × 多解码器的**完整公平比较矩阵**（C-R/C-S/C-A 三套口径各一轮）。
+4. 真远端（`DISTAL_TRUE`）专项训练。
+5. 左右手性独立核证（N4）。
+6. ECR / DiffRob / plainrob 的大量重试（明确不做）。
+7. 全量 102 人 M-B 缓存重建核验（缺可信对照数组，保留为未验证）。
+
+---
+
+## R77-B 增补（2026-12-13，commit 见交付记录）
+
+本节由 R77-B 追加，不覆盖以上任何冻结内容。**唯一权威结果文档：`R77B_RESULTS.md`**。
+
+- 统一基础：`_evidence/r77_contract.py`（观测契约 v2）、`r77_measure.py`（五算子公平成本）、
+  `r77_train.py`（正式训练 + 严格内层 α）、`r77_c3.py`（欧氏/平方双口径）、`r77_fig.py`（FIGDATA77 入口）。
+- 拓扑受控（5 折 × 2 种子 / I1 为 seed 0）：`A1−L1 = +0.029 px (Holm p=0.176，NS)`、
+  `A1−I1 = +0.249 px (Holm p=2.2e-16，有链更差)`、`L1−L0 = +0.129 px (全局归一化泄漏仅值 0.13 px)`。
+- 多粒度：同 k 下 `sub2x2` 最优、`point` 最差；同 12 标量预算下
+  `region_mean(12区)=15.99 < sub2x2(3区)=16.54 < region_stats(4区)=17.12 ≪ point(12点)=18.21`，
+  `full` 在 B=12 不可行。
+- 解码器：MLP 在 18/19 个格子优于同信息岭回归；`full+ridge` 是伪强对照（比零信息基线还差 0.17–0.78 px）。
+- 扰动：损伤排序**不是数据属性**——k=8 下同一批读数，1 区位移对 JAPI 是 +0.31 px、
+  对 MLP 是 +18.09 px；R72 的"缺测 vs 位移"排序在 k / 位置知识 / 解码器上都会翻转。
+- C3：欧氏恒等式残差 ≤7e-16、上界 35/35 成立但松 2.4–11 倍；上下文项恒为负且随 k 增大（k=12 达 −0.45）；
+  C3.3 的单调/次模/凹性在真实模型上大面积不成立，**尖锐区间界不可用**。
+- 证据文件：`_evidence/r62_out/R77B_TOPO.json` / `R77B_DECODERS.json` / `R77B_PERT.json` /
+  `R77B_C3.json` / `R77B_GRAN_TRANSFER.json` / `R77B_STATS.json`；图数据 `_release/FIGDATA77.json`
+  （`FIGDATA72.json` 逐位未动）。
+
+---
+
+## R77-C/D 增补（R77-D 修正后，分支 `r77-d` → `main`）
+
+本节由 R77-D 重写，**取代 R77-C 同名小节**。以上冻结状态未动。
+**权威结果总表 `PAPER_RESULTS_MASTER.md`；勘误索引 `ERRATA_INDEX.md`。**
+
+### 当前状态
+
+| 项 | 状态 |
+|---|---|
+| 分支 | `r77-d` → 已合并 `main` |
+| 交付标签 | `v1.3-r77-delivery`（旧标签 R72/R74/R76 未移动） |
+| 冻结证据 | `FIGDATA72.json`、`FIGDATA77.json`、6 个 `R77B_*.json`、R76 标签、35 个权重 —— **逐位未动** |
+| 测试 | `p_b/tests` 全套 **180 passed** |
+| 计算 | R77-C ≈3.1 CPU·h + R77-D ≈0.55 CPU·h（IACS 重跑 0.17 h、MLP 位置诊断 0.07 h、BedPress 0.05 h、统计与绘图 <0.01 h） |
+
+### R77-D 修好的四件事
+
+| 缺陷 | 性质 | 修复 |
+|---|---|---|
+| 鲁棒搜索**从未执行**名义约束；`constraint_ok` 跨集合比较 | 实质科研缺陷 | 字典序目标 `(violation, worst)` 进入每一步比较；设计侧/外层各自重算 `R0_ref`；两种参考定义分列 |
+| BedPress 目标标准化尺度用了含测试受试者的全体配置 | 数据泄漏（影响 3e-9） | 尺度只由设计训练主体拟合；保留泄漏版作对照量化影响 |
+| TOST 与差异检验共用一套 Holm；两个检验都不显著时误判"可检出差异"；`variance_split` 名不符实 | 统计口径 | 双族 Holm + 四象限判定 + 单项/族内同时等效分列 + 配对差方差分解 |
+| R77-C 的 57–63% / 90% / "泄漏与 0 不可区分" / 位置效应表述 | 过强或错误主张 | 逐条写入 `ERRATA_INDEX.md`（34 条，4 种状态） |
+
+### 现行核心数值（一页）
+
+```
+地板 20.20 px ｜ 裕度 0.30 px ｜ 主体等权 ｜ 102 唯一主体
+B=12: greedy 15.52  jago 15.66  energy 17.19  uniform 17.09  random 17.72
+B=24: greedy 14.02  jago 14.07  energy 15.45  uniform 15.06  random 16.19
+排序 vs 布局: region_mean k12 +4.1% ｜ region_stats k12 +4.5% ｜ point ≤0.6%
+拓扑: A1-L1 12/12 等效 (|Δ|≤0.080) ｜ A1-I1 k≥8 九格可检出 (+0.206~+0.476)
+泄漏: L0-L1 12/12 等效但 8/12 格可检出 (-0.060~-0.226)
+鲁棒: nominal_opt 最坏 50.14 (+34.48) → 约束内 34.87/34.38 (+19.07/+18.62) = 44.7%/46.0%
+      无约束 28.46 (+12.18) = 64.7% 但 0/5 可行
+BedPress: greedy 2.805 < jago 2.826 < energy 3.178 < random 3.326 < uniform 3.454
+JAGO-greedy: +0.136 / +0.047 / +0.021 —— 均等效
+IACS 代理 ρ: 0.111/0.183/0.202/0.259/0.276 —— 5/5 失效
+位置效应: specialist 0.000（5 折×2k）｜ SetDecoder +0.008~+0.021，80ep 单折 -0.010
+```
+
+### 明确"未做"的清单（不得假装已做）
+
+- 未在 SLP 医院场景做任何评价（`site` 全 0，无标签）。
+- 未做同任务跨数据集迁移（BedPress 是不同任务）。
+- 未把 JAGO / IACS 作为性能优势型创新。
+- 未做 `full` 粒度在 B=12 的布局搜索（不可行）；`full→point` 迁移未重验（已撤回）。
+- 未做 Gram 内核的近邻文献核证。
+- 未做 IACS 的逐主体误差保存（只有 5 折均值±sd，故未做主体级配对检验；结论"无优势"不受影响）。

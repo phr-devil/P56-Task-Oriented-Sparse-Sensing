@@ -1,0 +1,124 @@
+{
+ "version": "r77-prep-v1",
+ "global": {
+  "mu": 0.06615199148654938,
+  "sd": 0.1939476728439331
+ },
+ "folds": [
+  {
+   "fold": 0,
+   "mu_train": 0.0670253336429596,
+   "sd_train": 0.19519343972206116,
+   "d_mu_over_sd": 0.004502978270396588,
+   "d_sd_over_sd": 0.006423211270652896,
+   "mean_abs_dxn_all": 0.004474233370274305,
+   "mean_abs_dxn_test": 0.004363383166491985,
+   "x0_global": -0.34108164597458684,
+   "x0_fold": -0.3433790282009373
+  },
+  {
+   "fold": 1,
+   "mu_train": 0.06596891582012177,
+   "sd_train": 0.19368775188922882,
+   "d_mu_over_sd": -0.0009439436098567197,
+   "d_sd_over_sd": -0.0013401602137986946,
+   "mean_abs_dxn_all": 0.0009452137746848166,
+   "mean_abs_dxn_test": 0.0009500996675342321,
+   "x0_global": -0.34108164597458684,
+   "x0_fold": -0.3405941530977642
+  },
+  {
+   "fold": 2,
+   "mu_train": 0.06450999528169632,
+   "sd_train": 0.19139792025089264,
+   "d_mu_over_sd": -0.008466181526057024,
+   "d_sd_over_sd": -0.013146600604443526,
+   "mean_abs_dxn_all": 0.008578972890973091,
+   "mean_abs_dxn_test": 0.009041388519108295,
+   "x0_global": -0.34108164597458684,
+   "x0_fold": -0.3370464799049741
+  },
+  {
+   "fold": 3,
+   "mu_train": 0.06648749113082886,
+   "sd_train": 0.19460907578468323,
+   "d_mu_over_sd": 0.0017298461969659812,
+   "d_sd_over_sd": 0.0034102133377096177,
+   "mean_abs_dxn_all": 0.0017239677254110575,
+   "mean_abs_dxn_test": 0.0016998633509501815,
+   "x0_global": -0.34108164597458684,
+   "x0_fold": -0.3416464050442902
+  },
+  {
+   "fold": 4,
+   "mu_train": 0.06677664071321487,
+   "sd_train": 0.1948278397321701,
+   "d_mu_over_sd": 0.00322071008899469,
+   "d_sd_over_sd": 0.004538166791747262,
+   "mean_abs_dxn_all": 0.003206158522516489,
+   "mean_abs_dxn_test": 0.0031465033534914255,
+   "x0_global": -0.34108164597458684,
+   "x0_fold": -0.34274691340320124
+  }
+ ],
+ "channels": [
+  {
+   "id": "P1",
+   "name": "归一化 mu/sd 用全数据集",
+   "status": "LEAK(weak)",
+   "fixed_in": "r77_prep.Preproc",
+   "note": "两个标量 + 填充常数；不能反推标签，但违反训练折独立"
+  },
+  {
+   "id": "P2",
+   "name": "缺失填充值 x0 用全数据集 mu/sd",
+   "status": "LEAK(weak)",
+   "fixed_in": "r77_prep.Preproc.x0"
+  },
+  {
+   "id": "P3",
+   "name": "均值姿态先验用测试主体",
+   "status": "OK",
+   "fixed_in": "r63.build_prior 只用 tr；r77_prep 同",
+   "note": "r63 build_prior(ds, tr) 已正确隔离"
+  },
+  {
+   "id": "P4",
+   "name": "区域能量 meanE 用测试主体",
+   "status": "OK",
+   "fixed_in": "r69_lib.build_cand 用折内压力场 (tr)",
+   "note": "需逐脚本人工确认；r69_lib 用 ds.P[tr]"
+  },
+  {
+   "id": "P5",
+   "name": "候选布局成员资格读测试折评估结果",
+   "status": "OK",
+   "fixed_in": "r69_lib.build_cand 只用 ORD/OOF + 折内场",
+   "note": "R67 已修；R72 复述"
+  },
+  {
+   "id": "P6",
+   "name": "内层 OOF 的 alpha 用内层留出组主体",
+   "status": "SUSPECT",
+   "fixed_in": "r77_prep.nested_alpha(strict=True) 未运行",
+   "note": "超参级；R77-B 重跑"
+  },
+  {
+   "id": "P7",
+   "name": "同一姿态不同覆盖条件跨折",
+   "status": "OK",
+   "fixed_in": "folds 按 sid 分组",
+   "note": "cov 条件不改变 sid，故不跨折"
+  },
+  {
+   "id": "P8",
+   "name": "从完整压力场算部署时不可得的特征",
+   "status": "WATCH",
+   "fixed_in": "r77_measure / r77_contract",
+   "note": "仅允许读被测区域；聚合不得回传内部像素"
+  }
+ ],
+ "n_leak_weak": 2,
+ "n_suspect": 1,
+ "policy": "冻结权重必须继续配全局 mu/sd 才能复现 R55–R76 数字；R77-B 新训练一律用 fold-内参数，二者不可混用。"
+}
