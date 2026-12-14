@@ -46,7 +46,10 @@ def main():
     import matplotlib.pyplot as plt
     import numpy as np
     plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
-                         "svg.fonttype": "none", "pdf.fonttype": 42})
+                         "svg.fonttype": "none", "pdf.fonttype": 42,
+                         # 确定性输出：固定 SVG 内的 hash salt，并在保存时去掉时间戳/随机 id，
+                         # 否则每次重绘都会产生只有元数据不同的 diff（数字没变、仓库却变脏）。
+                         "svg.hashsalt": "p56"})
     data = load(args.data)
     if "paper" not in data or "r77" not in data:
         raise SystemExit("%s 不是合并图数据（缺 paper/r77 段）；请改用 _release/FIGDATA.json"
@@ -59,8 +62,10 @@ def main():
     t03 = load("theory/56_sub_T03_increment/T03_INCREMENT_EVIDENCE.json")
     def save(name, fig, header, rows):
         fig.tight_layout()
-        fig.savefig(out / (name + ".svg"), bbox_inches="tight")
-        fig.savefig(out / (name + ".png"), dpi=300, bbox_inches="tight")
+        fig.savefig(out / (name + ".svg"), bbox_inches="tight",
+                    metadata={"Date": None, "Creator": None})
+        fig.savefig(out / (name + ".png"), dpi=300, bbox_inches="tight",
+                    metadata={"Software": None})
         plt.close(fig)
         with (out / (name + ".csv")).open("w", encoding="utf-8", newline="") as h:
             w = csv.writer(h); w.writerow(header); w.writerows(rows)

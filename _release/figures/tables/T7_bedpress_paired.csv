@@ -1,5 +1,5 @@
-pair,mean_diff_native,sd,se,ci_lo,ci_hi,n_subject
-greedy_fixed-energy,-0.382647,0.262218,0.0727262,-0.527617,-0.257298,13
-greedy_fixed-uniform,-0.654768,0.221646,0.0614734,-0.776085,-0.543696,13
-greedy_fixed-random,-0.518432,0.291974,0.080979,-0.677578,-0.373199,13
-greedy_fixed-jago,-0.025864,0.0662277,0.0183682,-0.0616604,0.00650338,13
+pair,mean_diff_native,sd,se,ci_lo,ci_hi,n_subject,mean_diff_from_subject_equal,matches_subject_equal
+greedy_fixed-energy,-0.382647,0.262218,0.0727262,-0.527617,-0.257298,13,-0.382647,1
+greedy_fixed-uniform,-0.654768,0.221646,0.0614734,-0.776085,-0.543696,13,-0.654768,1
+greedy_fixed-random,-0.518432,0.291974,0.080979,-0.677578,-0.373199,13,-0.518432,1
+greedy_fixed-jago,-0.025864,0.0662277,0.0183682,-0.0616604,0.00650338,13,-0.025864,1

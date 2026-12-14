@@ -3,7 +3,7 @@
 **作用**：登记历史上出现过、但已被**取代、撤回、收窄或更名**的科研表述，指明原文出处、当前状态、
 取代者与证据文件。历史报告与冻结 JSON **一律保留不改**；本索引是"哪句话现在还算数"的唯一入口。
 
-**适用版本**：`main`（唯一正式版本）。**条目数**：36 条（E-01 ~ E-36），另有阴性结果 N-01 ~ N-08。
+**适用版本**：`main`（唯一正式版本，2026-12-15）。**条目数**：42 条（E-01 ~ E-42），另有阴性结果 N-01 ~ N-10。
 **数字权威表**：`VERIFIED_DATA_MASTER.md`。**图数据入口**：`_release/FIGDATA.json`。
 **原文出处**：R77 之前的轮次报告已移入 `_archive/history/`，仍可按文件名检索，但**不在现行证据链上**。
 
@@ -41,10 +41,10 @@
 
 | ID | 原表述 | 原文出处 | 状态 | 取代者 | 证据 |
 |---|---|---|---|---|---|
-| E-08 | "名义约束 ε=0.30 内（**0/5 违反**）鲁棒搜索削减最坏损伤 **57–63%**（34.48 → 14.81/12.71）" | `_archive/history/R77C_RESULTS.md §4`、`KNOWLEDGE.md`、`PAPER_GUIDE.md`、`STATE.md` | `WITHDRAWN` | 旧搜索**从未执行约束**，且 `constraint_ok` 拿**设计验证集**的 `R0_ref` 去比**外层测试**误差（跨集合比较，无意义）。约束真正生效后：**41.4%（robust_greedy）/ 44.7%（robust_ls）/ 46.0%（IACS）**，最坏损伤 34.48 → 20.21/19.07/18.62，**设计侧与外层均 5/5 可行** | `R77C_IACS_V2.json` |
+| E-08 | "名义约束 ε=0.30 内（**0/5 违反**）鲁棒搜索削减最坏损伤 **57–63%**（34.48 → 14.81/12.71）" | `_archive/history/R77C_RESULTS.md §4`、`KNOWLEDGE.md`、`PAPER_GUIDE.md`、`STATE.md` | `WITHDRAWN` | 旧搜索**从未执行约束**，且 `constraint_ok` 拿**设计验证集**的 `R0_ref` 去比**外层测试**误差（跨集合比较，无意义）。约束真正生效后，**最坏扰动损伤**降低 **41.38%（robust_greedy）/ 44.70%（robust_ls）/ 46.01%（IACS）**（最坏绝对误差只降 28.38%/30.45%/31.43%，两者分母不同），最坏损伤 34.48 → 20.21/19.07/18.62，**设计侧与外层均 5/5 可行** | `R77C_IACS_V2.json` |
 | E-09 | "放弃名义约束可削 **90%**（+3.31），名义升到 17.62，违反 3/5" | 同上 | `WITHDRAWN` | 90% **不可复现**，且其来源是 `k<B` 的**退化布局**：名义误差本身已很差（≈19 px）⇒ "相对名义损伤"的分母小、损伤空间小，指标被误用。修正后的显式无约束对照（`robust_ls_uncon`）为 **64.7%**（34.48 → 12.18），但**设计侧 0/5、外层 0/5 满足名义约束** | `R77C_IACS_V2.json` |
 | E-10 | "约束满足 **0/5 违反**" 被解释为"严格保证" | `_archive/history/R77C_RESULTS.md §4` | `SUPERSEDED` | 经验满足 ≠ 严格保证。现行报告分四栏：设计侧可行性 / 外层可行性 × 参考=名义最优 / 参考=能量序。两种参考给出的可行域差异极大（能量序参考下**所有**方法 100% 可行），因此**参考定义必须同时声明** | `R77C_IACS_V2.json[summary.*.design_feasible_frac]` |
-| E-11 | "交互感知鲁棒优化（IACS）"作为算法创新 | `_archive/history/R77C_RESULTS.md §4` | `WITHDRAWN` | 加性单区脆弱度代理的 Spearman 仅 **0.111/0.183/0.202/0.259/0.276**（5/5 折 <0.5，代码当场退回真实评估）。IACS 与普通约束局部搜索同为 46.0% vs 44.7%，无稳定优势 ⇒ **只作为可信阴性结果与方法边界** | `R77C_IACS_V2.json[iacs_meta]` |
+| E-11 | "交互感知鲁棒优化（IACS）"作为算法创新 | `_archive/history/R77C_RESULTS.md §4` | `WITHDRAWN` | 加性单区脆弱度代理的 Spearman 仅 **0.111/0.183/0.202/0.259/0.276**（5/5 折 <0.5，代码当场退回真实评估）。IACS 与普通约束局部搜索同为 46.01% vs 44.70%（损伤口径），无稳定优势 ⇒ **只作为可信阴性结果与方法边界** | `R77C_IACS_V2.json[iacs_meta]` |
 | E-12 | `m_random` 在 `k∈[B/3,B]` 上随机 | `r77c_iacs.py` R77-C 版 | `SUPERSEDED` | 固定 `k=B`（同测量预算），否则"同预算随机"被系统性削弱：少测几个区名义误差必然上升，随机搜索在约束下几乎必然不可行 | `R77C_IACS_V2.json` |
 | **E-35** | "**鲁棒重排整条线已关闭**"、"花算力买可靠性没有免费午餐"（作为**领域级**总括） | `README.md §1`（R72 原文，已删）、`PROJECT_OVERVIEW.md §5`、`LIMITATIONS_AND_FAILURES.md §4`、`ALGORITHM_MASTER.md §5`、`KNOWLEDGE.md` | `SCOPE-LIMITED` | **R72 的否证只在其自身协议内成立**：固定 12 区、只换区（ECR / plainrob / rob6 / rob12 / DiffRob 五个选择器）、R72 的扰动度量；在该协议下名义代价 +0.31~+0.54 px、收益 ≤0 仍为真。**但不能推广为"鲁棒布局不可能有收益"**：R77-D 把搜索空间扩到**联合（布局 × 粒度）**、并把名义约束**写进搜索目标**（字典序 `(violation, worst, nominal)`）后，得到最坏损伤 **41.4%–46.0%** 的削减，名义代价仅 +0.04~+0.15 px（远小于 ε=0.30），设计侧与外层 **5/5 可行**（`R77C_IACS_V2.json`）。两者**不矛盾**：差在搜索空间与约束是否进入搜索。写作时只能写"R72 的固定 12 区重排协议下无收益"，不得写"鲁棒布局无收益" | `R77C_IACS_V2.json[summary]`、`VERIFIED_DATA_MASTER.md §8` |
 | **E-36** | "`nomopt` 在四条扰动轴上都是 **Pareto 最优**" | `_evidence/R71_RESULTS_2026-12-02.md`（历史报告，不改） | `SCOPE-LIMITED` | 在 R71 的**候选集合**内为真（该集合不含粒度维度、且搜索不施加名义约束）。R77-D 的 `robust_ls`/`iacs` 在最坏轴上严格优于 `nominal_opt`（50.14 → 34.87/34.38 px），代价是名义 +0.15/+0.10 px ⇒ 在扩展搜索空间内 `nominal_opt` **不再** Pareto 最优。历史报告保留原样，引用须加"在 R71 候选集合内" | `R77C_IACS_V2.json` |
@@ -55,7 +55,7 @@
 |---|---|---|---|---|---|
 | E-13 | `joint_layout()` 为"**联合最优**布局" | `_archive/history/R77C_RESULTS.md §3`、`r77c_transfer.py` 文档串 | `RENAMED` | 实际是**局部搜索**（多起点 + 邻域算子），只能称"联合搜索结果"。已改称 `joint search`；"穷举最优"仅用于小规模参考实验 | `r77c_transfer.py` |
 | E-14 | "所有搜索结果都选 `region_mean` ⇒ `region_mean` 在**所有预算下全局最优**" | `_archive/history/R77C_RESULTS.md §3` | `SCOPE-LIMITED` | 仅在**所测**范围成立：线性标量成本、B=12/24、72 区网格、SLP 任务、masked Ridge 解码器。数学上未证明；`full` 在 B=12 不可行，`full→point` 迁移本轮未重验（已撤回） | `R77C_JOINT.json`、`R77C_BEDPRESS_V2.json` |
-| E-15 | "JAGO 是性能优势型算法创新" | `_archive/history/R77C_RESULTS.md §4` | `WITHDRAWN` | JAGO 未超固定粒度贪心：B=12 **+0.136 px**（TOST 等效）、B=24 **+0.047 px**（等效）；BedPress 上 **+0.021**（CI 含 0）。保留为**可信阴性结果**：线性标量成本下粒度维度无净增益 | `R77C_STATS_V2.json[joint]`、`R77C_BEDPRESS_V2.json[paired]` |
+| E-15 | "JAGO 是性能优势型算法创新" | `_archive/history/R77C_RESULTS.md §4` | `WITHDRAWN` | JAGO 未超固定粒度贪心：B=12 **+0.136 px**（TOST 等效）、B=24 **+0.047 px**（等效）；BedPress 上 **+0.026**（13 主体等权，CI 含 0；旧值 +0.021 为折等权口径，见 E-37）。保留为**可信阴性结果**：线性标量成本下粒度维度无净增益 | `R77C_STATS_V2.json[joint]`、`R77C_BEDPRESS_V2.json[paired]` |
 | E-16 | `R77B_GRAN_TRANSFER.json` 的全部迁移结论 | `_archive/history/R77B_RESULTS.md` | `WITHDRAWN` | 选择—评价耦合（同一集合既排序又评价）。由 `R77C_TRANSFER.json` 取代：Spearman 0.73–0.89 但 top-k 重合可低至 0.30；`region_mean`/`region_stats` k=12 上"排序取前 k"比联合搜索差 **4.1%/4.5%**，`point` 下差 ≤0.6% | `R77C_TRANSFER.json` |
 
 ## 5. 解码器与位置编码（§2.3 公平性修复后）
@@ -96,20 +96,40 @@
 | E-33 | "标准化读数 1.6 的卡死" = 实体传感器**满量程故障** | `r77c_pert.py` 注释 | `SCOPE-LIMITED` | 是**数字模拟**（把标准化读数置 1.6），不是硬件故障实测 | `r77c_pert.py`、`p_b/tests/test_r77c_methods.py` |
 | E-34 | "鲁棒布局**通过**挑低信息量区来规避饱和" | `_archive/history/R77C_RESULTS.md §4` | `SCOPE-LIMITED` | 无直接证据（未做逐区饱和诊断），只能作为**解释性假设** | — |
 
+
+---
+
+## 8b. R77-Final-Patch 新增条目（统计口径与计算公平性）
+
+| ID | 原表述 | 原文出处 | 状态 | 取代者 | 证据 |
+|---|---|---|---|---|---|
+| E-37 | BedPress `summary[*].err_raw_subject_equal` 是"主体等权" | `R77C_BEDPRESS_V2.json`（R77-C/D 产出的 `summary` 块） | `SUPERSEDED` | 13 名受试者在 3/3/3/2/2 不等大折里，"每折主体等权再对 5 折等权平均"得到的是**折等权**（与 `err_raw_config_equal` 逐位相同）。真主体等权：energy **3.191343**、uniform 3.463465、random 3.327128、greedy_fixed **2.808697**、jago 2.834561（n=13）。排序不变 | `r77c_derive.bedpress_agg`、`T6/T7` |
+| E-38 | "鲁棒搜索把最坏风险降低 **44.7%**"（把 50.14→34.87 标成 −44.7%） | `README.md §2`、`PROJECT_OVERVIEW.md §5`、`PAPER_GUIDE.md §4`、`COAUTHOR_GUIDE.md §2`、`ALGORITHM_MASTER.md §5.3` | `SUPERSEDED` | **两个分母不同的比率**：`I_abs = 30.4506%`（最坏绝对 50.140→34.872 px）、`I_damage = 44.7040%`（最坏损伤 34.482→19.067 px）。旧写法把损伤率贴到绝对误差上 | `r77c_derive.robust_rates`、`VERIFIED_DATA_MASTER.md §8.1` |
+| E-39 | "各搜索方法 **300 次评估上限**，等计算预算公平比较" | `VERIFIED_DATA_MASTER.md §8` 标题行、`FIGURE_GUIDE.md` B4 元信息、`PAPER_GUIDE.md` | `SUPERSEDED` | 声明上限 200/300，记录用量 200–3181。`nominal_opt` 的 200 **从未生效**（`_JointWrap.calls` 不自增）；其余只在循环边界检查。只能称"**相同标量测量预算**"，不得称等计算预算 | `r77c_derive.budget_audit`、`LIMITATIONS_AND_FAILURES.md L24` |
+| E-40 | "联合粒度优化**普遍无效**"、"`region_mean` 在所有线性标量预算下**必然全局最优**"、"**已充分探索**全部粒度组合" | `AGENTS.md §4`、`LIMITATIONS_AND_FAILURES.md`、`KNOWLEDGE.md` | `SCOPE-LIMITED` | 只能写"在所实施的搜索空间 / 成本模型 / 评价协议下无净增益"。可达空间受限：满预算 `region_mean` 起点、升粒度须先释放标量、邻域以换区为主、只接受严格改进 | `VERIFIED_DATA_MASTER.md §9.3`、`r77c_derive.gran_attribution` |
+| E-41 | H_OPT 的 41%–46%（损伤）被当作"鲁棒改善率"通用于未优化扰动 | `README.md §2`、`PAPER_GUIDE.md`、`ALGORITHM_MASTER.md §5` | `SCOPE-LIMITED` | H_TEST 上同一批布局只剩 `I_abs = 3.299%`、`I_damage = 23.697%`。H_TEST 的 4 类扰动**曾在项目历史研究中被考察**，只是未进入本轮搜索目标 ⇒ 既不是泛化率，也不是"完全未接触的扰动分布" | `r77c_derive.robust_rates`、`VERIFIED_DATA_MASTER.md §8.2` |
+| E-42 | "鲁棒收益来自布局×粒度联合优化" / "IACS 交互代理解释了鲁棒收益" | `ALGORITHM_MASTER.md §5`、`PAPER_GUIDE.md` | `WITHDRAWN` | 6 个鲁棒方法的 5 折最终布局**全部**是 `region_mean`（12/12 读数）；代理 ρ=0.11–0.28，5/5 折退回真实评估。收益归因于**固定粒度条件下的任务导向鲁棒布局优化** | `r77c_derive.gran_attribution`、`VERIFIED_DATA_MASTER.md §8`、`ALGORITHM_MASTER.md §5.3b` |
+
+> 这 6 条由 **R77-Final-Patch** 收口：全部为**口径/表述收窄**，没有一条改动算法、重训权重或重跑搜索。
+> 冻结证据 JSON（`R77C_*_V2.json`、`R77C_JOINT.json`）**逐字节未动**；修正只发生在派生层
+> （`_evidence/r77c_derive.py`）与文书层。
+
 ---
 
 ## 9. 保留但不再作为主张的阴性结果（不撤回，作为方法边界）
 
 | 编号 | 阴性结果 | 证据 |
 |---|---|---|
-| N-01 | JAGO 未超固定粒度贪心（+0.136 / +0.047 px，等效） | `R77C_STATS_V2.json` |
+| N-01 | JAGO 未超固定粒度贪心（+0.136 / +0.047 / +0.026 px，等效） | `R77C_STATS_V2.json`、`R77C_BEDPRESS_V2.json` |
 | N-02 | IACS 交互代理 5/5 折失效（ρ=0.111–0.276） | `R77C_IACS_V2.json` |
 | N-03 | 拓扑先验在所测协议下无可检出收益 | `R77C_STATS_V2.json` |
 | N-04 | 位置元数据通道活跃但无可利用收益、方向不稳定 | `R77C_MLP_POS.json`、`R77C_SHARED_POS.json` |
 | N-05 | `masked Ridge` 只值 0.05–0.14 px | `R77C_STATS.json` |
 | N-06 | C3.3 尖锐区间界在真实模型上不可用（单调/次模/凹性大面积不成立） | `R77B_C3.json` |
 | N-07 | 共享解码器绝对误差不可用于能力结论（80 epoch 反而更差） | `R77C_SHARED_CONV.json` |
-| N-08 | 同预算随机搜索在名义约束下几乎必然不可行（设计侧 0/5、外层 1/5） | `R77C_IACS_V2.json` |
+| N-08 | 同标量预算随机搜索在名义约束下几乎必然不可行（设计侧 0/5、外层 1/5） | `R77C_IACS_V2.json` |
+| N-09 | "等计算预算公平比较"不成立：声明 200/300，记录 200–3181 | `r77c_derive.budget_audit` |
+| N-10 | 联合（布局×粒度）搜索在所实施空间内最终布局全为 `region_mean` | `r77c_derive.gran_attribution` |
 
 ---
 
@@ -123,3 +143,7 @@
 6. **绝对与相对损伤不互替**：`worst_abs`（px）与 `worst_rel_damage`（%）必须同时给。
 7. **经验满足 ≠ 严格保证**：约束满足率是实测比例，不是定理。
 8. **不跨数据集比误差**：SLP 是 px，BedPress 是原生质心单位。
+9. **两种改善率不互换**：`I_abs`（分母 `W_ref≈50 px`）与 `I_damage`（分母 `D_ref≈34 px`）；
+   写百分数必须说明是哪一个（E-38）。
+10. **折等权 ≠ 主体等权**：BedPress 五折 3/3/3/2/2，主体等权才是主口径（E-37）。
+11. **声明上限 ≠ 实际调用**：记录值 200–3181，只作同标量预算比较（E-39）。

@@ -31,6 +31,9 @@ jobs:
       - name: 交付面 + 理论面哈希
         run: python tools/verify_release.py
 
+      - name: 派生统计恒等式（主体等权 / 两率两组 / 预算 / 粒度归因）
+        run: python _evidence/r77c_derive.py --check
+
       - name: 协议测试（p_b/tests 全套；本环境不装 torch，torch 依赖断言跳过）
         run: python -m pytest p_b/tests -q -rs
 
@@ -114,12 +117,12 @@ jobs:
           if r.returncode != 0:
               sys.exit("FIGDATA.json 与证据不一致（请重跑 tools/build_figdata.py）")
           d = json.loads(before)
-          assert d["version"] == "figdata-final-1", d["version"]
+          assert d["version"] == "figdata-final-2", d["version"]
           assert len(d["paper"]) >= 10 and len(d["r77"]) >= 7
           print("paper 面板 %d / r77 面板 %d" % (len(d["paper"]), len(d["r77"])))
           PY
 
-      - name: 口径不变量（约束进搜索 / 等效与可检出并存 / 位置零效应）
+      - name: 口径不变量（约束进搜索 / 等效与可检出并存 / 位置零效应 / 两率两组 / 预算 / 归因）
         run: |
           python - <<'PY'
           import json, sys
@@ -131,6 +134,44 @@ jobs:
           print("robust_ls 设计侧可行 %s / 无约束对照 %s（参考=名义最优）" % (fd, fu))
           assert fd > fu, "约束未生效：可行率与无约束对照相同"
           assert 0.35 < ls["worst_rel_damage_drop"] < 0.55, ls["worst_rel_damage_drop"]
+
+          # --- N05/N08：两种改善率分母不同，且 H_TEST 远小于 H_OPT
+          sys.path.insert(0, "_evidence")
+          import r77c_derive as DV
+          rr = DV.robust_rates(d)
+          h = rr["robust_ls"]["h_opt"]; t_ = rr["robust_ls"]["h_test"]
+          print("robust_ls I_abs=%.4f%% I_damage=%.4f%%（H_OPT）；H_TEST %.4f%% / %.4f%%"
+                % (h["I_abs_pct"], h["I_damage_pct"], t_["I_abs_pct"], t_["I_damage_pct"]))
+          assert abs(h["I_abs_pct"] - 30.4506) < 5e-3, h["I_abs_pct"]
+          assert abs(h["I_damage_pct"] - 44.7040) < 5e-3, h["I_damage_pct"]
+          assert h["I_abs_pct"] < h["I_damage_pct"] - 5, "两率未区分（分母相同？）"
+          assert t_["I_damage_pct"] < 0.75 * h["I_damage_pct"], "H_TEST 被当成 H_OPT 的泛化率"
+
+          # --- N07：声明上限与实际用量必须不等（记录到的越界不得被抹掉）
+          bud = DV.budget_audit(d)["methods"]
+          print("nominal_opt 声明 %s / 记录 %d–%d / 强制=%s"
+                % (bud["nominal_opt"]["declared_cap"], bud["nominal_opt"]["used_min"],
+                   bud["nominal_opt"]["used_max"], bud["nominal_opt"]["cap_enforced"]))
+          assert bud["nominal_opt"]["used_max"] > bud["nominal_opt"]["declared_cap"]
+          assert bud["nominal_opt"]["cap_enforced"] is False
+
+          # --- N13：鲁棒方法最终布局的粒度必须是 region_mean
+          gran = DV.gran_attribution(d)
+          bad = [m for m, v in gran.items() if not v["all_region_mean"]]
+          print("最终布局非 region_mean 的方法 =", bad or "无")
+          assert not bad, bad
+
+          # --- N02：BedPress 主体等权锚点（13 人，折 3/3/3/2/2）
+          bed = DV._load(DV.BED)
+          agg = DV.bedpress_agg(bed)
+          for m, want in (("energy", 3.191343), ("uniform", 3.463465), ("random", 3.327128),
+                          ("greedy_fixed", 2.808697), ("jago", 2.834561)):
+              assert agg[m]["n_subject"] == 13, (m, agg[m]["n_subject"])
+              assert abs(agg[m]["subj_equal"] - want) < 5e-6, (m, agg[m]["subj_equal"])
+              assert abs(agg[m]["subj_equal"] - agg[m]["fold_equal"]) > 1e-6, m
+          print("BedPress 主体等权 =", {m: round(agg[m]["subj_equal"], 6) for m in agg})
+          for p in DV.bedpress_paired(bed, agg):
+              assert p["matches"], p
 
           st = json.load(open("_evidence/r62_out/R77C_STATS_V2.json", encoding="utf-8"))
           both = [cid for fam in st["topology"]["families"].values()

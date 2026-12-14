@@ -2,10 +2,10 @@
   "project": "56 / P56-Task-Oriented-Sparse-Sensing",
   "manuscript_id": "NOT_ASSIGNED",
   "version": {
-    "tag": "v1.4-r77-final",
-    "date": "2026-12-14",
+    "tag": "v1.5-r77-final-patch",
+    "date": "2026-12-15",
     "branch": "main",
-    "note": "main 是唯一正式版本。v1.0-r72-frozen / v1.1-r74-final / v1.2-r76-delivery / v1.3-r77-delivery 均为历史快照，不代表最新内容。"
+    "note": "main 是唯一正式版本。v1.0-r72-frozen / v1.1-r74-final / v1.2-r76-delivery / v1.3-r77-delivery / v1.4-r77-final 均为历史快照，不代表最新内容。R77-Final-Patch 只修正统计口径与科学归因，未改动算法、权重或搜索。"
   },
   "delivery": "任务导向稀疏压力测量的单一定稿：问题定义、算法实现、真实结果、统计口径、论文材料、图表数据与复现入口统一为一套。",
   "entry": [
@@ -29,17 +29,19 @@
   "canonical": {
     "numbers": {
       "file": "VERIFIED_DATA_MASTER.md",
-      "rule": "每个数字带证据文件与字段；与行文冲突时以 _evidence/r62_out/*.json 为准"
+      "rule": "每个数字带证据文件与字段；与行文冲突时以 _evidence/r62_out/*.json 为准",
+      "derived": "_evidence/r77c_derive.py（主体等权 / 两率两组 / 预算审计 / 粒度归因；--check 校验恒等式）"
     },
     "figures": {
       "data": "_release/FIGDATA.json",
-      "version": "figdata-final-1",
+      "version": "figdata-final-2",
       "builder": "tools/build_figdata.py",
       "plot": "tools/plot_paper.py",
       "command": "python tools/build_figdata.py && python tools/plot_paper.py --out paper_figures",
       "panels": 24,
       "tables": 9,
-      "requires_original_data": false
+      "requires_original_data": false,
+      "derived_stats": "_evidence/r77c_derive.py"
     },
     "evidence": "_evidence/r62_out/",
     "protocol": "p_b/protocol.py",
@@ -72,17 +74,27 @@
       "point_pct": 0.6
     },
     "robust_b12_px": {
-      "nominal_opt_worst_abs": 50.14,
-      "robust_ls_worst_abs": 34.87,
-      "robust_greedy_worst_abs": 35.91,
-      "iacs_worst_abs": 34.38,
-      "unconstrained_worst_abs": 28.46,
-      "constrained_rel_damage_drop": [
-        0.414,
-        0.447,
-        0.46
-      ],
-      "unconstrained_rel_damage_drop": 0.647,
+      "reference": "nominal_opt",
+      "perturbation_sets": "H_OPT=5 optimised / H_TEST=4 non-optimised（两者都在外层测试主体上评价）",
+      "nominal_opt_worst_abs_h_opt": 50.14,
+      "robust_ls_worst_abs_h_opt": 34.87,
+      "robust_greedy_worst_abs_h_opt": 35.91,
+      "iacs_worst_abs_h_opt": 34.38,
+      "unconstrained_worst_abs_h_opt": 28.46,
+      "robust_ls_I_abs_pct_h_opt": 30.4506,
+      "robust_greedy_I_abs_pct_h_opt": 28.3765,
+      "iacs_I_abs_pct_h_opt": 31.4294,
+      "robust_ls_I_damage_pct_h_opt": 44.704,
+      "robust_greedy_I_damage_pct_h_opt": 41.3784,
+      "iacs_I_damage_pct_h_opt": 46.0085,
+      "unconstrained_I_damage_pct": 64.665,
+      "robust_ls_delta_nominal_px": 0.146805,
+      "robust_ls_h_test": {
+        "worst_abs_px": 18.286565,
+        "worst_damage_px": 2.481306,
+        "I_abs_pct": 3.2988,
+        "I_damage_pct": 23.6972
+      },
       "constrained_feasible": "5/5 design, 5/5 outer",
       "unconstrained_feasible": "0/5 design, 0/5 outer"
     },
@@ -92,17 +104,76 @@
       "search_seconds": 599
     },
     "bedpress_native_units": {
-      "greedy_fixed": 2.805,
-      "jago": 2.826,
-      "energy": 3.178,
-      "random": 3.326,
-      "uniform": 3.454,
+      "aggregation": "13-subject equal weight (folds 3/3/3/2/2 ⇒ fold-equal ≠ subject-equal)",
+      "greedy_fixed": 2.808697,
+      "jago": 2.834561,
+      "energy": 3.191343,
+      "random": 3.327128,
+      "uniform": 3.463465,
+      "fold_equal_reference": {
+        "greedy_fixed": 2.805243,
+        "jago": 2.825701,
+        "energy": 3.177704,
+        "random": 3.325625,
+        "uniform": 3.453902
+      },
       "paired_greedy_minus_energy": [
-        -0.383,
-        -0.528,
-        -0.257
-      ]
-    }
+        -0.382647,
+        -0.527617,
+        -0.257298
+      ],
+      "n_subject": 13
+    },
+    "search_budget": {
+      "note": "声明上限 ≠ 实际调用：只能作相同标量测量预算比较，不得称等计算预算",
+      "nominal_opt": {
+        "declared_cap": 200,
+        "used_per_fold": [
+          2831,
+          2448,
+          2877,
+          3181,
+          2054
+        ],
+        "cap_enforced": false
+      },
+      "robust_ls": {
+        "declared_cap": 300,
+        "used_per_fold": [
+          300,
+          300,
+          300,
+          300,
+          300
+        ],
+        "cap_enforced": true
+      },
+      "iacs": {
+        "declared_cap": 300,
+        "used_per_fold": [
+          259,
+          450,
+          448,
+          260,
+          435
+        ],
+        "cap_enforced": "boundary-only"
+      },
+      "layout_search_used": {
+        "greedy_fixed_b12": 798,
+        "greedy_fixed_b24": 1452,
+        "plain_ls_range": [
+          547,
+          1409
+        ],
+        "random_search": 6000,
+        "jago_range": [
+          2051,
+          3606
+        ]
+      }
+    },
+    "robust_final_layout_granularity": "all 6 methods × 5 folds = region_mean (12/12 scalars)"
   },
   "method_components": {
     "decoder": "JAPI-V3-I（区域 token + 掩码注意力 + 逐关节链式 + 闭式收缩；≈9.27e5 参数）",
@@ -140,11 +211,13 @@
     "rule": "只读；不得作为证据引用；数字一律以 VERIFIED_DATA_MASTER.md 为准"
   },
   "negative_results": [
-    "JAGO 未超固定粒度贪心（+0.136 / +0.047 / +0.021 px，均等效）",
+    "JAGO 未超固定粒度贪心（+0.136 / +0.047 / +0.026 px，均等效）",
     "IACS 交互代理失效（Spearman 0.111–0.276，5/5 折 <0.5）",
     "位置元数据零方差 ⇒ 零效应（5 折 × k=4/8 全 0.000）",
     "解剖拓扑在所测协议下无可检出收益（A1−L1 ≤0.080 px，12/12 等效）",
-    "同预算随机搜索在名义约束下几乎必然不可行（设计侧 0/5）"
+    "同预算随机搜索在名义约束下几乎必然不可行（设计侧 0/5）",
+    "等计算预算公平比较不成立（声明 200/300，记录 200–3181）",
+    "联合（布局×粒度）搜索在所实施空间内最终布局全为 region_mean"
   ],
   "known_gaps": [
     "无同任务第二数据集；BedPress 只是原生任务复验，不构成跨数据集迁移",
@@ -154,7 +227,9 @@
     "鲁棒布局作用机制无直接证据，只能作解释性假设",
     "Gram 内核为经典方法组合，理论原创性未做近邻文献核证",
     "C3.3 尖锐区间界只在 k=4–12 采样范围内成立",
-    "评估侧 2,000 帧、内层 60 人，统计功效受限"
+    "评估侧 2,000 帧、内层 60 人，统计功效受限",
+    "鲁棒收益只在 H_OPT 的 5 个已优化扰动上大；H_TEST 仅 3.3%/23.7%，且 H_TEST 扰动历史上被考察过",
+    "评价调用不等量（nominal_opt 上限未生效）；无法声称搜索效率优势或等计算预算比较"
   ],
   "policy": "只读优先；引用必须给证据路径与字段；区分证明/实验/解释；被撤回表述不得以任何形式复活；不跨数据集比误差；不改 SEALED 协议与冻结权重。",
   "external_dependencies": [

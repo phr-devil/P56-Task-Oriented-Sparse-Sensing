@@ -17,8 +17,10 @@ Origin / Excel / pandas 直接读）。**不要**直接读 `FIGDATA72.json` / `F
 
 | 层 | 文件 | 角色 |
 |---|---|---|
-| 入口 | `_release/FIGDATA.json` | 唯一图数据；`version="figdata-final-1"`；`paper` 段 17 面板、`r77` 段 7 面板 |
-| 上游 | `_release/FIGDATA72.json`、`FIGDATA77C.json` | 冻结源，逐位未动；由 `build_figdata.py` 合并 |
+| 入口 | `_release/FIGDATA.json` | 唯一图数据；`version="figdata-final-2"`；`paper` 段 17 面板、`r77` 段 7 面板 + 派生块（`rates`/`budget`/`gran_attribution`） |
+| 上游 | `_release/FIGDATA72.json` | 冻结源（R72 口径，逐位未动），由 `build_figdata.py` 原样并入 `paper` 段 |
+| 派生 | `_release/FIGDATA77C.json` | `r77c_fig.render()` 写出的快照，与 `FIGDATA.json.r77` 同源；**不是**入口 |
+| 派生统计 | `_evidence/r77c_derive.py` | 主体等权 / 两率两组 / 预算 / 粒度归因；`--check` 校验恒等式 |
 | 证据 | `_evidence/r62_out/*.json` | 数字的机器源 |
 | 表格 | `_release/figures/tables/T1–T9.{csv,tsv}` | R77 面板的逐行数据 |
 
@@ -64,12 +66,17 @@ BedPress 一律**原生质心单位**。两者**不可**画在同一坐标轴、
 | `C2_transfer` | 跨粒度迁移惩罚（k=12） | % | 无 | 迁移代价 ≤2.3% | 正文 §4.2 |
 | `C3_equivalence` | 拓扑/归一化森林（族内等效着色） | px | 主体级 95% CI | A1−L1 等效；A1−I1 可检出 | 正文 §4.4 |
 | `C6_joint_equiv` | JAGO vs 六基线森林 | px | 主体级 95% CI | JAGO 无净增益 | 正文 §4.3 / 补充 |
-| `C4_robust` | 名义 vs 最坏绝对（6 方法） | px | 无 | 41–46% 削减 + 5/5 可行 | 正文 §4.3 |
-| `C5_bedpress` | BedPress 5 方法 | **原生单位** | 折间 SD | 排序复现 | 正文 §4.6 |
+| `C4_robust` | 名义 / H_OPT 最坏绝对 / H_TEST 最坏绝对（6 方法 × 3 组柱） | px | 无 | 绝对 −28~−31%、损伤 −41~−46%（H_OPT）；H_TEST 仅 −3.3%/−23.7% | 正文 §4.3 |
+| `C5_bedpress` | BedPress 5 方法（13 主体等权） | **原生单位** | 折间 SD（非主体 CI） | 排序复现 | 正文 §4.6 |
 | `C7_mlp_position` | 位置通道三变体效应 | px | 无 | 全 0（无信号） | **补充材料** |
 
-**C4 读法**：横轴名义误差、纵轴最坏误差。`robust_ls_uncon` 在最坏轴上最低但**不可行**（0/5），
-必须在图注写明，否则会被误读为"最好的方法"。
+**C4 读法**：每组三根柱 = 名义 `R_0`、H_OPT 最坏绝对、H_TEST 最坏绝对。两组"最坏"评价的是
+**不同的扰动集合**，不能相减；`robust_ls_uncon` 的 H_OPT 最坏最低但**不可行**（0/5，违反名义约束），
+必须在图注写明，否则会被误读为"最好的方法"。图中不画百分数——两个改善率分母不同，
+画在同一根轴上会诱导错误比较。
+
+**C5 读法**：柱高为 **13 名受试者等权**的原生单位误差；误差棒是**折间 SD**，不是主体级 CI
+（5 折的测试主体数为 3/3/3/2/2，不能给出有意义的主体级区间宽度）。主体级配对差见 T7。
 
 ---
 
@@ -77,13 +84,13 @@ BedPress 一律**原生质心单位**。两者**不可**画在同一坐标轴、
 
 | 表 | 内容 | 关键列 |
 |---|---|---|
-| `T1_joint_layout` | 七方法 × 两预算 | `k_regions, method, err_px_mean, sd_fold` |
+| `T1_joint_layout` | 七方法 × 两预算 | `budget_scalars, method, err_px_mean, err_px_sd_fold, eval_calls_mean/min/max/cap` |
 | `T2_transfer_grid` | 粒度 × k × (value/joint) | `granularity, k_regions, sel, err_px` |
 | `T3_topology_equivalence` | 拓扑/归一化 12 格/族 | `compare, k_regions, layout, mean_px, ci_lo, ci_hi, p_holm_diff, p_holm_tost, claim` |
 | `T4_joint_equivalence` | JAGO 六组配对 | 同上 |
-| `T5_robust_design` | 六方法名义/最坏/可行/调用 | `method, nominal, worst_abs, worst_rel_damage_drop, feasible_*, calls_used` |
-| `T6_bedpress` | 五方法原生单位 | `method, err_native, sd_fold` |
-| `T7_bedpress_paired` | 主体级配对（n=13） | `compare, mean, ci_lo, ci_hi` |
+| `T5_robust_design` | 六方法名义/最坏/可行/调用 + 两率两组 + 预算 | 旧列保留；新增 `h_opt_I_abs_pct, h_opt_I_damage_pct, delta_nominal_px, h_test_*, declared_eval_cap, eval_calls_min/max, cap_enforced` |
+| `T6_bedpress` | 五方法原生单位 | `err_native_config_equal, sd_fold, err_native_subject_equal, n_subject, sd_subject` |
+| `T7_bedpress_paired` | 主体级配对（n=13） | `pair, mean_diff_native, ci_lo, ci_hi, mean_diff_from_subject_equal, matches_subject_equal` |
 | `T8_mlp_position` | 位置通道三变体 × k | `variant, k_regions, position_effect_px` |
 | `T9_decoders` | 交叉解码器 | `k_regions, condition, decoder, err_px_mean` |
 

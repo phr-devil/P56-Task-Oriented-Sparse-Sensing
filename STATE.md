@@ -1,4 +1,4 @@
-# STATE｜当前状态快照（截至 2026-12-14）
+# STATE｜当前状态快照（截至 2026-12-15，R77-Final-Patch）
 
 **一句话**：项目已交付。`main` 是唯一正式版本；科学结论、算法实现、证据、图表、复现入口
 全部就位并互相可追溯。**不再开展新的算法轮次**。
@@ -10,9 +10,9 @@
 | 项 | 状态 |
 |---|---|
 | 分支 | `main`（无并行研发分支；历史分支只作记录） |
-| 交付标签 | `v1.4-r77-final`（快照）；`v1.0`–`v1.3` 为历史快照 |
+| 交付标签 | `v1.5-r77-final-patch`（快照）；`v1.0`–`v1.4` 为历史快照 |
 | 文档 | 17 份根目录文档（见 `README.md` §4），**无版本分层**；历史轮次报告在 `_archive/history/` |
-| 图数据 | `_release/FIGDATA.json`（`figdata-final-1`），唯一入口 |
+| 图数据 | `_release/FIGDATA.json`（`figdata-final-2`），唯一入口 |
 | 绘图 | `tools/plot_paper.py`（24 面板 + 9 组 csv/tsv） |
 | 证据 | `_evidence/r62_out/*.json`（R72 及以后全部保留，不覆盖） |
 | 理论 | `theory/` 27 项 SHA256SUMS 通过，字节未改 |
@@ -27,7 +27,7 @@
 | 任务导向布局搜索 | 显著优于能量序/均匀/随机 | **已收口** |
 | 单区排序 vs 联合布局 | 不等价（4.1–4.5%） | **已收口** |
 | 精确 Gram 评分 | 精确（4.5e-8）、40 µs/候选 | **已收口** |
-| 约束鲁棒布局 | 41–46% 削减、5/5 可行 | **已收口** |
+| 约束鲁棒布局 | H_OPT 绝对 −30.5%、损伤 −44.7%，5/5 可行；H_TEST 仅 3.3%/23.7% | **已收口（口径修正后）** |
 | JAGO（粒度×布局） | 无净增益（+0.136 px） | **阴性，不再开发** |
 | IACS（交互代理） | 代理失效（ρ<0.3） | **阴性，不再开发** |
 | 位置元数据 | 零方差 ⇒ 零效应 | **机制已查清** |
@@ -54,11 +54,21 @@
 
 > 数字会随文档修订变化，因此**不在文档里写死**；查当前值请读清单文件头部的计数表。
 
+## 4b. 冻结判定
+
+**R77-Final-Patch COMPLETE — Algorithm and Experiment Development Frozen —
+Ready for Manuscript Preparation.**
+
+算法、实验与统计开发**冻结**：不再提出 R78、新算法变体、新实验矩阵或进一步红队审查。
+本轮之后只允许两类动作：① 论文写作；② 在发现**新的错误证据**时按 `ERRATA_INDEX.md` 的流程
+收窄或撤回表述（不新增实验）。
+
 ## 5. 最近一次全量验证
 
 ```bash
 python -m pytest p_b/tests -q          # 全绿
 python tools/verify_release.py         # 交付面 / 仓库面 / 未登记
+python _evidence/r77c_derive.py --check   # 派生统计恒等式
 python tools/build_figdata.py --check  # 图数据一致
 python tools/plot_paper.py --out /tmp/fig   # 24 面板可重建
 ```
@@ -76,5 +86,5 @@ python tools/plot_paper.py --out /tmp/fig   # 24 面板可重建
 
 历史上按轮次（R60…R77）各有独立报告，导致同一指标出现多个数值与多个"最新"入口。
 现行做法：**轮次报告全部移入 `_archive/history/`，根目录只保留一套现行文档**；
-被取代/撤回的表述集中在 `ERRATA_INDEX.md`（36 条）。
+被取代/撤回的表述集中在 `ERRATA_INDEX.md`（42 条）。
 `git log` 与历史标签提供第二重溯源，无需靠文档版本号。

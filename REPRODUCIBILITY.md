@@ -123,6 +123,10 @@ python tools/verify_release.py
 # (1) 协议测试（CI 环境无 torch/数据 ⇒ 少量 skip，不是失败）
 python -m pytest p_b/tests -q -rs
 
+# (1b) 派生统计（纯读取冻结 JSON，不训练、不搜索）
+python _evidence/r77c_derive.py --check
+#   期望：13 名主体等权 / 两率两组 / 预算 / 粒度归因 全通过
+
 # (2) SEALED 协议未改动
 python -c "import hashlib;print(hashlib.sha256(open('p_b/protocol.py','rb').read()).hexdigest())"
 # 期望 14678defeb9290586495c8b997f14a580ff235250de347860a9c046d99deb3c2
@@ -171,7 +175,11 @@ python _evidence/r77_train.py --fold F --seed 0 --out _evidence/r62_out/JAPI3_m_
 |---|---|---|
 | 约束是否真进了搜索 | `robust_ls` 与 `robust_ls_uncon` 的 `design_feasible` 必须不同（5/5 vs 0/5） | 约束未生效 |
 | 参考是否同集合重算 | 设计侧 `R0_d_nominal` ∈ [14.34,15.37]；外层 `R0_o_nominal` ∈ [15.17,16.22] | 跨集合比较 |
-| 调用预算 | 每方法 `used ≤ cap`，`iacs.probe_calls` 单列 | 记账错位 |
+| 调用预算 | **`used ≤ cap` 在本项目并不成立**：`nominal_opt` 200 → 2054–3181；`iacs` 300 → 259–450。只校验 `used_per_fold` 与 JSON 逐位一致，并核对 `cap_enforced` | 若文档声称"等计算预算"即为错；`r77c_derive.budget_audit` 给唯一口径 |
+| 两种改善率 | `I_abs(robust_ls) ≈ 30.4506%`、`I_damage ≈ 44.7040%`（差 > 1%） | 分母未区分 / 口径被混用 |
+| BedPress 主体等权 | `energy=3.191343`、`greedy=2.808697`、`jago=2.834561`（n=13） | 用了折等权（3.1777 / 2.8052 / 2.8257） |
+| 配对差一致性 | `mean(greedy−base) == subj_equal[greedy]−subj_equal[base]` | 配对样本与均值样本不同源 |
+| 粒度归因 | 6 个鲁棒方法的 5 折 `gran` 全为 `region_mean` | 联合粒度真产生过收益 ⇒ 归因段必须改写 |
 | 等效与差异可否并存 | 必须存在 `equiv_single=True` 且 `diff_sig=True` 的格子（`L0−L1` 8/12） | 判定逻辑退回旧版 |
 | 配对差方差 | `A1−I1` 的 `sd_seed` 必须为 `null` | 用了非配对口径 |
 | BedPress 尺度 | `layout_identical=True`、`max|Δ|≈3e-9` | 标准化仍泄漏 |
@@ -182,16 +190,20 @@ python _evidence/r77_train.py --fold F --seed 0 --out _evidence/r62_out/JAPI3_m_
 
 ---
 
-## 9. 口径陷阱（数字对不上先看这 8 条）
+## 9. 口径陷阱（数字对不上先看这 11 条）
 
 1. px vs 百分点 vs BedPress 原生单位——不可相减。
 2. `25.49`（R72 交叉解码器口径）与 `20.20`（地板）不可相减。
 3. 折间 SD ≠ 主体级 CI ≠ 配对差 SD。
 4. `scalars` 才是成本；`samples`/`support_px` 不是预算。
 5. 主体等权 ≠ 帧等权（后者会被帧多的受试者带偏）。
-6. `H_opt`（设计）与 `H_test`（外层）条件集合不同，不可混。
+6. `H_opt` 与 `H_test` 是**两组扰动集合**（不是"设计侧 / 外层"），两者都在外层测试主体上评价。
+   旧字段 `opt_*` / `test_*` 的前缀即此意；`test_worst_abs` 与"测试集"无关。
 7. 参考布局（名义最优 vs 能量序）会让"可行"翻转。
 8. 单种子变体（I1）的 `sd_seed` 是 `None`，不是 0。
+9. **折等权 ≠ 主体等权**：BedPress 五折大小为 3/3/3/2/2，折等权会被大折主导。
+10. **`I_abs` ≠ `I_damage`**：分母 `W_ref ≈ 50 px` 与 `D_ref ≈ 34 px` 不同，两个百分数不可互换。
+11. **声明上限 ≠ 实际调用**：`nominal_opt` 的上限从未生效（计数包装器不自增），见 L24。
 
 ---
 

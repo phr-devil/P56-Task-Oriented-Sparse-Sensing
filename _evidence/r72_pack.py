@@ -408,7 +408,7 @@ def manifest():
         art.append(entry(relfin, "唯一图数据入口（paper 17 面板 + r77 7 面板，由 build_figdata.py 生成）"))
     rel77c = os.path.join(REL, "FIGDATA77C.json")
     if os.path.exists(rel77c):
-        art.append(entry(rel77c, "R77 面板图数据（上游冻结源，每面板带 meta）"))
+        art.append(entry(rel77c, "R77 面板图数据派生快照（与 FIGDATA.json.r77 同源；不是入口）"))
     figdir = os.path.join(REL, "figures")
     if os.path.isdir(figdir):
         for fn in sorted(os.listdir(figdir)):

@@ -11,7 +11,7 @@
 
 输出（确定性，同输入必同字节）：
   `_release/FIGDATA.json`
-      version  = "figdata-final-1"
+      version  = "figdata-final-2"
       paper    = 原 FIGDATA72 面板字典（逐字保留，不改数值）
       r77      = r77c_fig.build() 的面板字典（B1–B7，每个带 meta）
 
@@ -31,7 +31,7 @@ REL = os.path.join(ROOT, "_release")
 EVI = os.path.join(ROOT, "_evidence")
 OUT = os.path.join(REL, "FIGDATA.json")
 
-VERSION = "figdata-final-1"
+VERSION = "figdata-final-2"
 
 
 def build() -> dict:
@@ -44,7 +44,7 @@ def build() -> dict:
         "version": VERSION,
         "generated_by": "tools/build_figdata.py",
         "note": ("唯一图数据入口。paper 段是 R72 冻结面板（数值逐字未改）；"
-                 "r77 段来自 R77C_*_V2 证据。绘图请用 tools/plot_paper.py。"),
+                 "r77 段来自 R77C_*_V2 证据 + r77c_derive 确定性派生。绘图请用 tools/plot_paper.py。"),
         "units": {"slp": "px（14 关节平均欧氏距离 × DIAG，主体等权，仅可见关节）",
                   "bedpress": "原生质心单位（不与 SLP 的 px 比较）"},
         "paper": paper,

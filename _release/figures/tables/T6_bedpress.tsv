@@ -1,6 +1,6 @@
-method	err_native_config_equal	sd_fold	err_native_subject_equal	budget_scalars
-energy	3.1777	0.138681	3.1777	12
-uniform	3.4539	0.124154	3.4539	12
-random	3.32563	0.163947	3.32563	12
-greedy_fixed	2.80524	0.0616115	2.80524	12
-jago	2.8257	0.0962072	2.8257	12
+method	err_native_config_equal	sd_fold	err_native_subject_equal	budget_scalars	n_subject	sd_subject
+energy	3.1777	0.138681	3.19134	12	13	0.280482
+uniform	3.4539	0.124154	3.46347	12	13	0.273362
+random	3.32563	0.163947	3.32713	12	13	0.284762
+greedy_fixed	2.80524	0.0616115	2.8087	12	13	0.172518
+jago	2.8257	0.0962072	2.83456	12	13	0.175005

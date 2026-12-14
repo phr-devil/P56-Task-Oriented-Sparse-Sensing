@@ -8,7 +8,8 @@
    样本/模型/预算/条件、**当前可支持的科研主张**（以及不可支持的）。
 3. 同时导出 `tables/*.csv` 与 `tables/*.tsv`（UTF-8，无 BOM，制表符分隔），
    可直接拖进 Origin / Excel / pandas，列名即字段名。
-4. 与 R76 的 `FIGDATA72.json`、R77-B 的 `FIGDATA77.json` 完全隔离，逐位不动。
+4. 与 R76 的 `FIGDATA72.json`、R77-B 的 `FIGDATA77.json` 完全隔离，逐位不动；
+   R77 面板的**唯一入口**是 `_release/FIGDATA.json` 的 `r77` 段。
 5. R77-D 全部改用 `*_V2` 证据（约束修正后的 IACS、尺度修正后的 BedPress、
    双族 Holm 的统计）。
 
@@ -18,7 +19,8 @@
 
 交付入口是 `tools/plot_paper.py`（默认读 `_release/FIGDATA.json`，一次画完全部 24 个面板）；
 本文件只保留 R77 面板的独立渲染能力（C1–C7 + T1–T9）。
-本文件保留独立入口，只用于重建 R77 面板与 `FIGDATA77C.json`。
+本文件保留独立入口，只用于重建 R77 面板与 `FIGDATA77C.json`（派生快照，与
+`_release/FIGDATA.json` 的 `r77` 段同源；**不是**数据入口）。
 """
 import argparse
 import csv
@@ -42,6 +44,8 @@ def _load(name):
     return json.load(open(p, encoding="utf-8"))
 
 
+import r77c_derive as DV             # noqa: E402  （纯派生：不重训、不重搜索）
+
 ORDER = ("energy", "uniform", "random", "greedy_fixed", "plain_ls",
          "random_search", "jago")
 ROB_ORDER = ("nominal_opt", "robust_greedy", "robust_ls", "robust_ls_uncon",
@@ -51,17 +55,23 @@ BP_ORDER = ("energy", "uniform", "random", "greedy_fixed", "jago")
 
 # ------------------------------------------------------------------ 图数据
 def build():
-    d = {"version": "figdata77c-v2",
-         "generated_for": "R77-D 最终交付",
+    d = {"version": "figdata77c-v3",
+         "generated_for": "R77-Final-Patch（派生快照；入口仍是 _release/FIGDATA.json）",
          "note": ("R76 的 FIGDATA72.json 与 R77-B 的 FIGDATA77.json 逐位未动；"
-                  "本文件只装 R77-C/D 结果，且全部来自 *_V2 证据"),
+                  "本文件只装 R77-C/D 结果，全部来自 *_V2 证据 + r77c_derive 确定性派生"),
          "units": {"slp": "px（主体等权，仅可见关节）",
                    "bedpress": "原生质心单位（x∈[7.4,70.4]、y∈[0.1,25.2]），不与 SLP 比较"},
          "definitions": {
              "R0": "名义误差（干净测量）",
              "damage": "R_h − R_0（同主体、同布局、同解码器）",
-             "worst_abs": "H_opt 内最坏条件的绝对误差",
-             "worst_rel_damage_drop": "1 − damage_method / damage_nominal_opt",
+             "worst_abs": "扰动集合内最坏条件的绝对误差（折级风险的 5 折均值）",
+             "worst_damage": "同一集合内 max_h (R_h − R_0)，相对各自名义误差",
+             "I_abs": "100 × (1 − W_method / W_ref)，最坏绝对误差降低率",
+             "I_damage": "100 × (1 − D_method / D_ref)，最坏扰动损伤降低率",
+             "delta_nominal": "R_method,0 − R_ref,0，名义精度代价（+ = 更差）",
+             "worst_rel_damage_drop": "I_damage 的比例形式（0–1），等同 I_damage/100",
+             "h_opt": "参与设计侧鲁棒优化的扰动类型（5 类）",
+             "h_test": "未纳入该轮搜索目标的扰动类型（4 类）；两者都在外层测试主体上评价",
              "tost": "双单侧检验，裕度 0.30 px（预先固定，不随结果调整）",
              "equiv_single": "该格 TOST 通过（单项等效）",
              "equiv_family": "族内 TOST p 经 Holm 校正后仍通过（多项同时等效）",
@@ -69,19 +79,33 @@ def build():
 
     j = _load("R77C_JOINT.json")
     if j:
+        ev = {}
+        for B in j["budgets"]:
+            per = {}
+            for c in j["cells"]:
+                for m, v in c["budgets"][str(B)]["calls"].items():
+                    if m in ("total", "jago_incl_construction"):
+                        continue
+                    per.setdefault(m, []).append(int(v))
+            ev[str(B)] = {m: {"mean": sum(v) / len(v), "min": min(v), "max": max(v),
+                              "cap": int(j["max_calls"])} for m, v in per.items()}
         d["B1_joint"] = {"status": "ready",
                          "source": "R77C_JOINT.json",
                          "meta": {
                              "purpose": "同一标量预算下，六类布局/粒度策略的外层测试误差",
                              "sample": "5 折受试者隔离，外层测试 21/21/20/20/20 主体",
                              "model": "逐关节 masked Ridge（α 由设计侧内层 CV 固定）",
-                             "budget": "B=12 与 B=24 个标量读数",
+                             "budget": ("B=12 与 B=24 个**标量读数**（不是等计算预算）。"
+                                        "记录的评价调用：greedy 798/1452、"
+                                        "plain_ls 547–1409、random_search 恒 6000（触顶）、"
+                                        "jago 2051–3606；见 data.eval_calls"),
                              "error_bar": "5 折均值的折间标准差（sd，非 CI）",
                              "claims_supported": [
                                  "任务导向布局显著优于能量序/均匀/随机（TOST 与差异检验均通过）",
                                  "JAGO 与固定粒度贪心在 0.30 px 裕度下等效（不构成性能优势）"],
                              "claims_not_supported": [
-                                 "JAGO 是更优算法", "粒度维度在所有预算下都无价值"]},
+                                 "JAGO 是更优算法", "粒度维度在所有预算下都无价值",
+                                 "各方法在同等计算预算下比较（记录调用数差近一个量级）"]},
                          "data": {
                              "budgets": j["budgets"],
                              "methods": list(j["summary"][str(j["budgets"][0])]),
@@ -91,6 +115,7 @@ def build():
                                            for m in j["summary"][B]} for B in j["summary"]},
                              "scalars": {B: {m: j["summary"][B][m]["scalars"]
                                              for m in j["summary"][B]} for B in j["summary"]},
+                             "eval_calls": ev,
                              "zero_info_px": float(np.mean(
                                  [c["zero_info_px"] for c in j["cells"]]))}}
     else:
@@ -198,22 +223,36 @@ def build():
     i = _load("R77C_IACS_V2.json")
     if i:
         sm = i["summary"]
+        rates = DV.robust_rates(i)
+        bud = DV.budget_audit(i)
+        gran = DV.gran_attribution(i)
         d["B4_robust"] = {"status": "ready",
                           "source": "R77C_IACS_V2.json",
+                          "derived_by": "r77c_derive.robust_rates / budget_audit",
                           "meta": {
                               "purpose": "名义约束下的鲁棒布局设计：约束代价与最坏风险",
                               "sample": "设计侧=25% 验证主体；外层=测试主体（5 折）",
                               "model": "逐关节 masked Ridge（干净训练，扰动仅作用于部署）",
-                              "budget": "B=12 标量；ε=0.30 px；各搜索方法 300 次评估上限",
-                              "error_bar": "5 折均值的折间 sd",
+                              "budget": ("B=12 标量；ε=0.30 px。**评价调用并不等量**："
+                                         "声明上限 200/300，记录用量 200–3181，"
+                                         "见 data.budget（不得作等计算预算比较）"),
+                              "error_bar": "5 折均值的折间 sd（不是主体级 CI）",
+                              "definition_note": ("I_abs 与 I_damage 分母不同"
+                                                  "（W_ref≈50 px vs D_ref≈34 px），"
+                                                  "不可互相代替"),
                               "claims_supported": [
-                                  "名义最优在 stuck 下最坏误差 50.14 px（远差于零信息地板）",
-                                  "约束内鲁棒搜索把最坏损伤从 +34.48 降到 +19.07~+18.62（41–46%）",
-                                  "放弃名义约束可再多削 ~12–17 个百分点，但 40% 折次违反约束"],
+                                  "名义最优在 stuck 下最坏误差 50.14 px（远差于零信息地板 20.20）",
+                                  "H_OPT 内最坏绝对误差降低 28.4%–31.4%（robust_greedy/ls/iacs）",
+                                  "H_OPT 内最坏扰动损伤降低 41.4%–46.0%，名义代价 +0.04~+0.15 px",
+                                  "H_TEST 上同一批布局的改善小得多（绝对 0.5%–3.3%、损伤 12.7%–23.7%）",
+                                  "放弃名义约束可到损伤 −64.7%，但设计侧与外层 0/5 可行"],
                               "claims_not_supported": [
-                                  "交互代理有效（ρ=0.11–0.28，5/5 折失效）",
+                                  "交互代理有效（ρ=0.11–0.28，5/5 折退回真实评估）",
+                                  "44.7% 是最坏绝对误差的降低率（那是损伤降低率）",
                                   "57–63% 是满足约束时的削减率（那是无约束档）",
-                                  "鲁棒布局的机制已被直接证据确认（仅解释性假设）"]},
+                                  "方法间在同等计算预算下比较（记录用量差一个量级）",
+                                  "鲁棒收益来自布局×粒度的联合优化（最终布局全是 region_mean）",
+                                  "H_TEST 的改善可当作未知扰动分布的泛化率"]},
                           "data": {
                               "methods": [m for m in ROB_ORDER if m in sm],
                               "nominal_px": {m: sm[m]["nominal_px"]["mean"] for m in sm},
@@ -234,33 +273,46 @@ def build():
                               "eps_px": i["eps_px"], "H_opt": i["H_opt"],
                               "H_test": i["H_test"],
                               "proxy_rho": [c["iacs_meta"]["proxy_spearman"]
-                                            for c in i["cells"]]}}
+                                            for c in i["cells"]],
+                              # --- R77-Final-Patch 新增：两种改善率 × 两组扰动
+                              "rates": {m: rates[m] for m in rates if not m.startswith("_")},
+                              "reference": rates["_ref"],
+                              "budget": bud,
+                              "gran_attribution": gran}}
     else:
         d["B4_robust"] = {"status": "pending"}
 
     b = _load("R77C_BEDPRESS_V2.json")
     if b:
+        agg = DV.bedpress_agg(b)
+        pairs = DV.bedpress_paired(b, agg)
         d["B5_bedpress"] = {"status": "ready",
                             "source": "R77C_BEDPRESS_V2.json",
+                            "derived_by": "r77c_derive.bedpress_agg / bedpress_paired",
                             "meta": {
                                 "purpose": "在独立数据集的原生任务上复验同一方法论",
                                 "sample": "13 受试者 × 25 静态配置 = 325；5 折主体隔离",
                                 "model": "岭回归（目标尺度只由设计训练主体拟合）",
                                 "budget": "B=12 标量；网格 13×8=104 区（每区 2×8 px）",
-                                "error_bar": "5 折均值的折间 sd",
+                                "aggregation": ("主口径 = 13 名主体等权（每名 1/13）。"
+                                                "折大小 3/3/3/2/2 不等 ⇒ 折等权 ≠ 主体等权；"
+                                                "`sd_fold` 是折间 SD，不是主体级 CI"),
+                                "error_bar": "C5 条形图为原生单位均值；误差棒为折间 sd",
                                 "claims_supported": [
-                                    "任务导向布局在原生任务上同样优于能量/均匀/随机（2.805 vs 3.178/3.454/3.326）",
-                                    "JAGO 未超固定粒度贪心（2.826 vs 2.805，CI 含 0）"],
+                                    "任务导向布局在原生任务上同样优于能量/均匀/随机"
+                                    "（2.809 vs 3.191/3.463/3.327，13 主体等权）",
+                                    "JAGO 未超固定粒度贪心（2.835 vs 2.809，配对 CI 含 0）"],
                                 "claims_not_supported": [
                                     "跨数据集零样本迁移", "与 SLP 的像素误差可比"]},
-                            "data": {"methods": [m for m in BP_ORDER if m in b["summary"]],
-                                     "err": {m: b["summary"][m]["err_raw_config_equal"]
-                                             for m in b["summary"]},
-                                     "sd": {m: b["summary"][m]["sd_fold"]
-                                            for m in b["summary"]},
-                                     "subj_equal": {m: b["summary"][m]["err_raw_subject_equal"]
-                                                    for m in b["summary"]},
+                            "data": {"methods": [m for m in BP_ORDER if m in agg],
+                                     "err": {m: agg[m]["fold_equal"] for m in agg},
+                                     "sd": {m: agg[m]["sd_fold"] for m in agg},
+                                     "subj_equal": {m: agg[m]["subj_equal"] for m in agg},
+                                     "subj_sd": {m: agg[m]["subj_sd"] for m in agg},
+                                     "fold_equal": {m: agg[m]["fold_equal"] for m in agg},
+                                     "n_subject": {m: agg[m]["n_subject"] for m in agg},
                                      "paired": b["paired"],
+                                     "paired_check": pairs,
                                      "budget": b["budget"], "grid": b["grid"],
                                      "audit": b["audit"]}}
     else:
@@ -330,16 +382,21 @@ def export_tables(d, outdir):
     b1 = d["B1_joint"]
     if b1["status"] == "ready":
         rows = []
+        ev = b1["data"].get("eval_calls", {})
         for B in b1["data"]["budgets"]:
             for m in ORDER:
                 if m not in b1["data"]["err_px"][str(B)]:
                     continue
+                e = ev.get(str(B), {}).get(m, {})
                 rows.append([B, m, b1["data"]["err_px"][str(B)][m],
                              b1["data"]["sd_px"][str(B)][m],
                              b1["data"]["scalars"][str(B)][m],
-                             b1["data"]["zero_info_px"]])
+                             b1["data"]["zero_info_px"],
+                             e.get("mean"), e.get("min"), e.get("max"), e.get("cap")])
         _w(outdir, "T1_joint_layout", ["budget_scalars", "method", "err_px_mean",
-                                       "err_px_sd_fold", "scalars_used", "zero_info_px"], rows)
+                                       "err_px_sd_fold", "scalars_used", "zero_info_px",
+                                       "eval_calls_mean", "eval_calls_min",
+                                       "eval_calls_max", "eval_calls_cap"], rows)
         made.append("T1_joint_layout")
 
     t = d["B2_transfer"]
@@ -388,7 +445,12 @@ def export_tables(d, outdir):
     b4 = d["B4_robust"]
     if b4["status"] == "ready":
         rows = []
+        rates = b4["data"].get("rates", {})
+        bud = b4["data"].get("budget", {}).get("methods", {})
         for m in b4["data"]["methods"]:
+            r = rates.get(m, {})
+            h, t = r.get("h_opt", {}), r.get("h_test", {})
+            bb = bud.get(m, {})
             rows.append([m, b4["data"]["nominal_px"][m], b4["data"]["opt_worst_abs"][m],
                          b4["data"]["opt_worst_damage"][m],
                          b4["data"]["test_worst_abs"][m],
@@ -398,28 +460,46 @@ def export_tables(d, outdir):
                          b4["data"]["outer_feasible_frac"][m]["nominal_opt"],
                          b4["data"]["design_feasible_frac"][m]["energy"],
                          b4["data"]["outer_feasible_frac"][m]["energy"],
-                         float(np.mean(b4["data"]["calls"][m]))])
+                         float(np.mean(b4["data"]["calls"][m])),
+                         # --- 新增（R77-Final-Patch）：两种改善率 × 两组扰动 + 预算
+                         h.get("I_abs_pct"), h.get("I_damage_pct"),
+                         r.get("delta_nominal_px"),
+                         t.get("worst_abs_px"), t.get("worst_damage_px"),
+                         t.get("I_abs_pct"), t.get("I_damage_pct"),
+                         bb.get("declared_cap"), bb.get("used_min"), bb.get("used_max"),
+                         bb.get("cap_enforced")])
         _w(outdir, "T5_robust_design",
            ["method", "nominal_px", "opt_worst_abs_px", "opt_worst_damage_px",
             "test_worst_abs_px", "worst_abs_drop_px", "worst_rel_damage_drop_frac",
             "design_feasible_frac_ref_nominalopt", "outer_feasible_frac_ref_nominalopt",
             "design_feasible_frac_ref_energy", "outer_feasible_frac_ref_energy",
-            "mean_eval_calls"], rows)
+            "mean_eval_calls",
+            "h_opt_I_abs_pct", "h_opt_I_damage_pct", "delta_nominal_px",
+            "h_test_worst_abs_px", "h_test_worst_damage_px",
+            "h_test_I_abs_pct", "h_test_I_damage_pct",
+            "declared_eval_cap", "eval_calls_min", "eval_calls_max", "cap_enforced"],
+           rows)
         made.append("T5_robust_design")
 
     b5 = d["B5_bedpress"]
     if b5["status"] == "ready":
         rows = [[m, b5["data"]["err"][m], b5["data"]["sd"][m],
-                 b5["data"]["subj_equal"][m], b5["data"]["budget"]]
+                 b5["data"]["subj_equal"][m], b5["data"]["budget"],
+                 b5["data"]["n_subject"][m], b5["data"]["subj_sd"][m]]
                 for m in b5["data"]["methods"]]
         _w(outdir, "T6_bedpress",
            ["method", "err_native_config_equal", "sd_fold", "err_native_subject_equal",
-            "budget_scalars"], rows)
+            "budget_scalars", "n_subject", "sd_subject"],
+           rows)
         made.append("T6_bedpress")
+        chk = {p["pair"]: p for p in b5["data"].get("paired_check", [])}
         rows = [[p["pair"], p["mean"], p["sd"], p["se"], p["ci"]["lo"], p["ci"]["hi"],
-                 p["n_subject"]] for p in b5["data"]["paired"]]
+                 p["n_subject"], chk.get(p["pair"], {}).get("mean_from_subject_equal"),
+                 int(bool(chk.get(p["pair"], {}).get("matches")))]
+                for p in b5["data"]["paired"]]
         _w(outdir, "T7_bedpress_paired",
-           ["pair", "mean_diff_native", "sd", "se", "ci_lo", "ci_hi", "n_subject"], rows)
+           ["pair", "mean_diff_native", "sd", "se", "ci_lo", "ci_hi", "n_subject",
+            "mean_diff_from_subject_equal", "matches_subject_equal"], rows)
         made.append("T7_bedpress_paired")
 
     b7 = d["B7_mlp_position"]
@@ -448,12 +528,12 @@ def export_tables(d, outdir):
 
     with open(os.path.join(outdir, "README_TABLES.md"), "w", encoding="utf-8",
               newline="\n") as f:
-        f.write("# R77-D 表格数据（Origin / Excel / pandas 可直接读）\n\n"
+        f.write("# 表格数据（Origin / Excel / pandas 可直接读）\n\n"
                 "所有 `.csv` 与 `.tsv` 内容相同，仅分隔符不同。UTF-8 无 BOM。\n"
                 "数值统一 6 位有效数字；空串表示该字段不适用。\n\n")
         f.write("| 表 | 内容 | 行数 | 关键列 |\n|---|---|---|---|\n")
         for m in made:
-            f.write("| `%s.csv` | 见 FIGDATA77C.json 对应面板 `meta` | — | — |\n" % m)
+            f.write("| `%s.csv` | 见 `_release/FIGDATA.json` → `r77` 段对应面板 `meta` | — | — |\n" % m)
         f.write("\n**单位纪律**：`px` 列一律为像素；`frac` 列为 0–1 比例；"
                 "BedPress 的 `native` 列为原生质心单位，**不可**与 px 混算。\n")
     return made
@@ -461,10 +541,16 @@ def export_tables(d, outdir):
 
 # ------------------------------------------------------------------ 面板
 def _save(fig, png_path):
-    """同时写 300 dpi PNG 与矢量 SVG；返回 PNG 路径。"""
+    """同时写 PNG 与矢量 SVG；返回 PNG 路径。
+
+    输出确定性：固定 `svg.hashsalt` 并去掉时间戳/软件字段，使"同数据必同字节"，
+    避免重绘产生只有元数据不同的 diff。
+    """
+    import matplotlib
+    matplotlib.rcParams["svg.hashsalt"] = "p56"
     fig.tight_layout()
-    fig.savefig(png_path, dpi=170)
-    fig.savefig(png_path[:-4] + ".svg")
+    fig.savefig(png_path, dpi=170, metadata={"Software": None})
+    fig.savefig(png_path[:-4] + ".svg", metadata={"Date": None, "Creator": None})
     import matplotlib.pyplot as plt
     plt.close(fig)
     return png_path
@@ -576,16 +662,19 @@ def render_panels(d, outdir, write_data=False, tables=True):
     if b4["status"] == "ready":
         ms = b4["data"]["methods"]
         x = np.arange(len(ms))
-        fig, ax = plt.subplots(figsize=(6.4, 3.4))
-        ax.bar(x - 0.2, [b4["data"]["nominal_px"][m] for m in ms], 0.4,
-               label="nominal R0")
-        ax.bar(x + 0.2, [b4["data"]["opt_worst_abs"][m] for m in ms], 0.4,
-               label="worst-case max_h R_h")
+        fig, ax = plt.subplots(figsize=(7.0, 3.6))
+        ax.bar(x - 0.27, [b4["data"]["nominal_px"][m] for m in ms], 0.27,
+               label="nominal R0 (clean)")
+        ax.bar(x, [b4["data"]["opt_worst_abs"][m] for m in ms], 0.27,
+               label="H_OPT worst abs (5 optimised conditions)")
+        ax.bar(x + 0.27, [b4["data"]["test_worst_abs"][m] for m in ms], 0.27,
+               label="H_TEST worst abs (4 non-optimised conditions)")
         ax.set_xticks(x)
         ax.set_xticklabels(ms, rotation=18, fontsize=7)
         ax.set_ylabel("px")
-        ax.set_title("B4 constrained robust design (B=12, eps=0.30 px)", fontsize=9)
-        ax.legend(fontsize=7)
+        ax.set_title("B4 constrained robust design (B=12, eps=0.30 px); "
+                     "I_abs and I_damage are different denominators", fontsize=8)
+        ax.legend(fontsize=6.5)
         p = os.path.join(outdir, "C4_robust.png")
         fig.tight_layout()
         _save(fig, p)
@@ -594,14 +683,16 @@ def render_panels(d, outdir, write_data=False, tables=True):
     b5 = d["B5_bedpress"]
     if b5["status"] == "ready":
         ms = b5["data"]["methods"]
-        fig, ax = plt.subplots(figsize=(4.8, 3.0))
-        ax.bar(range(len(ms)), [b5["data"]["err"][m] for m in ms],
+        fig, ax = plt.subplots(figsize=(5.4, 3.3))
+        ax.bar(range(len(ms)), [b5["data"]["subj_equal"][m] for m in ms],
                yerr=[b5["data"]["sd"][m] for m in ms], color="#6a9f58")
         ax.set_xticks(range(len(ms)))
         ax.set_xticklabels(ms, rotation=18, fontsize=7)
         ax.set_ylabel("centroid error (native units)")
-        ax.set_title("B5 BedPress native-task check (B=%d)" % b5["data"]["budget"],
-                     fontsize=9)
+        ax.set_title("B5 BedPress native task (B=%d)" % b5["data"]["budget"], fontsize=9)
+        ax.text(0.0, -0.30, "bars = 13-subject equal weight; "
+                "error bars = fold-to-fold sd (not a subject-level CI)",
+                transform=ax.transAxes, fontsize=6.5, color="0.35", va="top")
         p = os.path.join(outdir, "C5_bedpress.png")
         fig.tight_layout()
         _save(fig, p)

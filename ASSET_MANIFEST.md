@@ -4,12 +4,12 @@
 > 机器可读版：`_release/ASSET_MANIFEST.json`（逐文件 sha256）。冲突时以 JSON 为准。
 > 仓库面（每个入仓文件，含历史档案）：`_release/REPO_MANIFEST.json`，由 `tools/build_manifest.py` 生成。
 
-**生成日期**：2026-12-14　**版本**：`main`（唯一正式版本）
+**生成日期**：2026-12-15　**版本**：`main`（唯一正式版本）
 
 | 分组 | 数量 | 含义 |
 |---|---|---|
-| code | 72 | 结果脚本与工具（`_evidence/`、`p_b/`、`tools/`） |
-| tests | 8 | 协议测试（`p_b/tests/`） |
+| code | 73 | 结果脚本与工具（`_evidence/`、`p_b/`、`tools/`） |
+| tests | 9 | 协议测试（`p_b/tests/`） |
 | artifacts | 193 | 交付产物（`_release/`：图数据、面板、表格、权重索引、划分） |
 | docs | 21 | 交付文档（根目录 + 数据/理论 README） |
 | reports | 见 REPO_MANIFEST | 轮次证据报告（`_evidence/R*_RESULTS_*.md`） |
@@ -25,25 +25,25 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 
 | 文件 | 字节 | sha256（前 16） |
 |---|---|---|
-| `AGENTS.md` | 5216 | `e799f4d44d48f608` |
-| `ALGORITHM_MASTER.md` | 16893 | `0dde4c54a8eb18ec` |
+| `AGENTS.md` | 6339 | `49cbd2d1f29db399` |
+| `ALGORITHM_MASTER.md` | 18666 | `3e1852d115f6c444` |
 | `ARCHIVE_INDEX.md` | 3782 | `38724a2af96df9de` |
-| `COAUTHOR_GUIDE.md` | 4342 | `d80dc1b11290b37f` |
-| `ERRATA_INDEX.md` | 18083 | `575c7b38530c7724` |
-| `FIGURE_GUIDE.md` | 6872 | `89c5c70159830bd0` |
-| `HANDOFF.md` | 4410 | `d27c20434fb0eddc` |
-| `KNOWLEDGE.md` | 8569 | `a897049969470b8e` |
-| `LIMITATIONS_AND_FAILURES.md` | 11935 | `ae905ebc225f7c44` |
-| `PAPER_GUIDE.md` | 6553 | `c8541ac9eecf14dd` |
-| `PROJECT_OVERVIEW.md` | 7093 | `c3efa238d7b59a45` |
-| `README.md` | 8685 | `a2f4d0fb330e37fc` |
-| `REPRODUCIBILITY.md` | 8682 | `1b6071b5c098f676` |
-| `STATE.md` | 4066 | `5ab76a7bfd55c541` |
+| `COAUTHOR_GUIDE.md` | 4886 | `fcf6c7d20d532793` |
+| `ERRATA_INDEX.md` | 22257 | `1dd7585d2f3f03bb` |
+| `FIGURE_GUIDE.md` | 7933 | `8260c731cdb7b58d` |
+| `HANDOFF.md` | 5404 | `65bdf80afa4a50db` |
+| `KNOWLEDGE.md` | 11186 | `25163e33e88f5dd9` |
+| `LIMITATIONS_AND_FAILURES.md` | 14055 | `76167d7c075fdb6e` |
+| `PAPER_GUIDE.md` | 7026 | `2a4e328d2f3d17aa` |
+| `PROJECT_OVERVIEW.md` | 7912 | `ef3622e4a885dace` |
+| `README.md` | 9620 | `46565f2f5de4b81d` |
+| `REPRODUCIBILITY.md` | 10096 | `9950b43bf535e272` |
+| `STATE.md` | 4577 | `545b23758b0d4dfb` |
 | `TASKSPEC_v1.md` | 42486 | `f7e2b131fcd56a9d` |
-| `VERIFIED_DATA_MASTER.md` | 17460 | `b9c76bb872bdea31` |
+| `VERIFIED_DATA_MASTER.md` | 26835 | `10769dfe4c55c38d` |
 | `_data_staging/README.md` | 5743 | `9970a79fafbae4cb` |
 | `_data_staging/tools/README.md` | 3461 | `379dc2f42ccf37fb` |
-| `manifest.json` | 6476 | `c39dbcf0f9208abd` |
+| `manifest.json` | 9065 | `a60c678fb8bd68ae` |
 | `theory/README.md` | 6668 | `ebd18bf29b2ef05e` |
 
 ## 代码
@@ -51,7 +51,7 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | 组 | 文件 |
 |---|---|
 | 协议/模型 | `protocol.py` |
-| 证据脚本 | `r32_slp_cache.py`, `r55_data.py`, `r55_models.py`, `r55_sparse.py`, `r56_lib.py`, `r63_audit.py`, `r63_flip.py`, `r63_japi3.py`, `r63_layout.py`, `r65_layout.py`, `r65_oof.py`, `r66_oof2.py`, `r67_final.py`, `r67_sel.py`, `r68_lib.py`, `r68_pool.py`, `r68_valid.py`, `r69_eval.py`, `r69_lib.py`, `r70_lib.py`, `r70_sig.py`, `r71_alg.py`, `r71_alg4.py`, `r71_design.py`, `r71_fail.py`, `r71_final.py`, `r71_ledger.py`, `r71_lib.py`, `r71_pert.py`, `r71_pert_ana.py`, `r71_stat.py`, `r72_audit.py`, `r72_pack.py`, `r72_restat.py`, `r72_xdec.py`, `r72_xdec_ana.py`, `r75_errata.py`, `r75_fixed.py`, `r77_bench.py`, `r77_c3.py`, `r77_contract.py`, `r77_fig.py`, `r77_measure.py`, `r77_models.py`, `r77_prep.py`, `r77_semantics.py`, `r77_stats.py`, `r77_train.py`, `r77b_dec.py`, `r77b_eval.py`, `r77b_gran_transfer.py`, `r77b_pert.py`, `r77b_stats.py`, `r77b_theory.py`, `r77b_train.py`, `r77c_bedpress.py`, `r77c_common.py`, `r77c_fast.py`, `r77c_fig.py`, `r77c_iacs.py`, `r77c_joint.py`, `r77c_mlp_pos.py`, `r77c_pert.py`, `r77c_shared.py`, `r77c_shared_run.py`, `r77c_stats.py`, `r77c_transfer.py` |
+| 证据脚本 | `r32_slp_cache.py`, `r55_data.py`, `r55_models.py`, `r55_sparse.py`, `r56_lib.py`, `r63_audit.py`, `r63_flip.py`, `r63_japi3.py`, `r63_layout.py`, `r65_layout.py`, `r65_oof.py`, `r66_oof2.py`, `r67_final.py`, `r67_sel.py`, `r68_lib.py`, `r68_pool.py`, `r68_valid.py`, `r69_eval.py`, `r69_lib.py`, `r70_lib.py`, `r70_sig.py`, `r71_alg.py`, `r71_alg4.py`, `r71_design.py`, `r71_fail.py`, `r71_final.py`, `r71_ledger.py`, `r71_lib.py`, `r71_pert.py`, `r71_pert_ana.py`, `r71_stat.py`, `r72_audit.py`, `r72_pack.py`, `r72_restat.py`, `r72_xdec.py`, `r72_xdec_ana.py`, `r75_errata.py`, `r75_fixed.py`, `r77_bench.py`, `r77_c3.py`, `r77_contract.py`, `r77_fig.py`, `r77_measure.py`, `r77_models.py`, `r77_prep.py`, `r77_semantics.py`, `r77_stats.py`, `r77_train.py`, `r77b_dec.py`, `r77b_eval.py`, `r77b_gran_transfer.py`, `r77b_pert.py`, `r77b_stats.py`, `r77b_theory.py`, `r77b_train.py`, `r77c_bedpress.py`, `r77c_common.py`, `r77c_derive.py`, `r77c_fast.py`, `r77c_fig.py`, `r77c_iacs.py`, `r77c_joint.py`, `r77c_mlp_pos.py`, `r77c_pert.py`, `r77c_shared.py`, `r77c_shared_run.py`, `r77c_stats.py`, `r77c_transfer.py` |
 | 工具 | `build_figdata.py`, `build_manifest.py`, `plot_paper.py`, `verify_release.py` |
 
 ## 测试
@@ -65,6 +65,7 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | `p_b/tests/test_protocol.py` | 20538 | `ff7fdddf48f36a6a` |
 | `p_b/tests/test_r77_methods.py` | 12699 | `d1f91450730276a3` |
 | `p_b/tests/test_r77_semantics.py` | 6588 | `bec9364907e1252b` |
+| `p_b/tests/test_r77c_derive.py` | 5862 | `77a6e7d8adc915a0` |
 | `p_b/tests/test_r77c_methods.py` | 11874 | `4879cb64fb258520` |
 
 ## 交付产物
@@ -149,88 +150,88 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | `_evidence/r62_out/XDEC72_rich.json` | 交叉解码器（线性，均值/最大/标准差）全部读数 | 31775572 | `e0abb41e92de22c1` |
 | `_evidence/r62_out/XDECANA72.json` | 交叉解码器分析（R72） | 251778 | `6e126a4efd1b88cf` |
 | `_evidence/r62_out/XDECANA77.json` | 交叉解码器分析（R77-A 修正 pp 分母；不覆盖 XDECANA72） | 254641 | `7600b50548aea271` |
-| `_release/FIGDATA.json` | 唯一图数据入口（paper 17 面板 + r77 7 面板，由 build_figdata.py 生成） | 116691 | `471e4ca7e8978f07` |
-| `_release/FIGDATA77C.json` | R77 面板图数据（上游冻结源，每面板带 meta） | 53108 | `5af4f480c2e6eadc` |
-| `_release/figures/C1_joint.png` | 交付图快照 C1_joint.png（.png） | 52177 | `bd332853b9ebf7a0` |
-| `_release/figures/C1_joint.svg` | 交付图快照 C1_joint.svg（.svg） | 27344 | `3e4af4f72dcc4a49` |
-| `_release/figures/C2_transfer.png` | 交付图快照 C2_transfer.png（.png） | 66703 | `2a926578b1a1438c` |
-| `_release/figures/C2_transfer.svg` | 交付图快照 C2_transfer.svg（.svg） | 18076 | `247261a2fef5cb42` |
-| `_release/figures/C3_equivalence.png` | 交付图快照 C3_equivalence.png（.png） | 48100 | `51feb3ccdb8b1093` |
-| `_release/figures/C3_equivalence.svg` | 交付图快照 C3_equivalence.svg（.svg） | 15700 | `7f1414b5c7c24dc2` |
-| `_release/figures/C4_robust.png` | 交付图快照 C4_robust.png（.png） | 34071 | `f81d88a1156579e1` |
-| `_release/figures/C4_robust.svg` | 交付图快照 C4_robust.svg（.svg） | 13668 | `f0ba62502bf9dfd6` |
-| `_release/figures/C5_bedpress.png` | 交付图快照 C5_bedpress.png（.png） | 27995 | `35bb637826379d11` |
-| `_release/figures/C5_bedpress.svg` | 交付图快照 C5_bedpress.svg（.svg） | 11729 | `b5792a0678cc0cdf` |
-| `_release/figures/C6_joint_equiv.png` | 交付图快照 C6_joint_equiv.png（.png） | 57336 | `2ad23a52742582e6` |
-| `_release/figures/C6_joint_equiv.svg` | 交付图快照 C6_joint_equiv.svg（.svg） | 16594 | `5723c57ee3e00016` |
-| `_release/figures/C7_mlp_position.png` | 交付图快照 C7_mlp_position.png（.png） | 30165 | `558645241e1d6cd0` |
-| `_release/figures/C7_mlp_position.svg` | 交付图快照 C7_mlp_position.svg（.svg） | 10444 | `0b9de1d50a97d4d3` |
+| `_release/FIGDATA.json` | 唯一图数据入口（paper 17 面板 + r77 7 面板，由 build_figdata.py 生成） | 137338 | `c21cf8e053beffe0` |
+| `_release/FIGDATA77C.json` | R77 面板图数据派生快照（与 FIGDATA.json.r77 同源；不是入口） | 72666 | `3d0e59ef4e58dd41` |
+| `_release/figures/C1_joint.png` | 交付图快照 C1_joint.png（.png） | 52107 | `9931339d3e99ab69` |
+| `_release/figures/C1_joint.svg` | 交付图快照 C1_joint.svg（.svg） | 27149 | `8127cf0ebb811a0a` |
+| `_release/figures/C2_transfer.png` | 交付图快照 C2_transfer.png（.png） | 66633 | `650f251ebaf8014f` |
+| `_release/figures/C2_transfer.svg` | 交付图快照 C2_transfer.svg（.svg） | 17881 | `51b5098671861eed` |
+| `_release/figures/C3_equivalence.png` | 交付图快照 C3_equivalence.png（.png） | 48030 | `95af51ff02a22697` |
+| `_release/figures/C3_equivalence.svg` | 交付图快照 C3_equivalence.svg（.svg） | 15505 | `438a9173c42bd2fc` |
+| `_release/figures/C4_robust.png` | 交付图快照 C4_robust.png（.png） | 42100 | `e04843dc3d52ce9a` |
+| `_release/figures/C4_robust.svg` | 交付图快照 C4_robust.svg（.svg） | 15301 | `4a529271543b44db` |
+| `_release/figures/C5_bedpress.png` | 交付图快照 C5_bedpress.png（.png） | 34097 | `87c8cb2bed862bb1` |
+| `_release/figures/C5_bedpress.svg` | 交付图快照 C5_bedpress.svg（.svg） | 11971 | `1442221f883c65a2` |
+| `_release/figures/C6_joint_equiv.png` | 交付图快照 C6_joint_equiv.png（.png） | 57266 | `7e585d00cc6d915f` |
+| `_release/figures/C6_joint_equiv.svg` | 交付图快照 C6_joint_equiv.svg（.svg） | 16399 | `40fc94c17c15fe18` |
+| `_release/figures/C7_mlp_position.png` | 交付图快照 C7_mlp_position.png（.png） | 30095 | `77f473d9fffd28f8` |
+| `_release/figures/C7_mlp_position.svg` | 交付图快照 C7_mlp_position.svg（.svg） | 10249 | `fe04ebe844f66b4d` |
 | `_release/figures/F1_magnitude.csv` | 交付图快照 F1_magnitude.csv（.csv） | 231 | `84c96edc4443de05` |
-| `_release/figures/F1_magnitude.png` | 交付图快照 F1_magnitude.png（.png） | 64871 | `632889414680437a` |
-| `_release/figures/F1_magnitude.svg` | 交付图快照 F1_magnitude.svg（.svg） | 11137 | `37e0a485923e023c` |
+| `_release/figures/F1_magnitude.png` | 交付图快照 F1_magnitude.png（.png） | 64801 | `6cb23d44124d74ae` |
+| `_release/figures/F1_magnitude.svg` | 交付图快照 F1_magnitude.svg（.svg） | 10942 | `8ecdc1df9788f191` |
 | `_release/figures/F2_scatter.csv` | 交付图快照 F2_scatter.csv（.csv） | 1162 | `b85de3475875db8d` |
-| `_release/figures/F2_scatter.png` | 交付图快照 F2_scatter.png（.png） | 86314 | `ae0885c00734e547` |
-| `_release/figures/F2_scatter.svg` | 交付图快照 F2_scatter.svg（.svg） | 14870 | `ba5381758266a9f6` |
+| `_release/figures/F2_scatter.png` | 交付图快照 F2_scatter.png（.png） | 86244 | `4c7e7e1b41db6563` |
+| `_release/figures/F2_scatter.svg` | 交付图快照 F2_scatter.svg（.svg） | 14675 | `6ab2c1b060c8363d` |
 | `_release/figures/F3_methods.csv` | 交付图快照 F3_methods.csv（.csv） | 957 | `442a4d8590f8e1af` |
-| `_release/figures/F3_methods.png` | 交付图快照 F3_methods.png（.png） | 90544 | `866c94c06679abff` |
-| `_release/figures/F3_methods.svg` | 交付图快照 F3_methods.svg（.svg） | 18736 | `21ba9444efbf8cd1` |
+| `_release/figures/F3_methods.png` | 交付图快照 F3_methods.png（.png） | 90474 | `f3ad3ddf3d76eced` |
+| `_release/figures/F3_methods.svg` | 交付图快照 F3_methods.svg（.svg） | 18541 | `9e9ec1a2b6293e2a` |
 | `_release/figures/F4_rule_comparison.csv` | 交付图快照 F4_rule_comparison.csv（.csv） | 439 | `218239330031d5d5` |
-| `_release/figures/F4_rule_comparison.png` | 交付图快照 F4_rule_comparison.png（.png） | 73396 | `1f18b4b574011871` |
-| `_release/figures/F4_rule_comparison.svg` | 交付图快照 F4_rule_comparison.svg（.svg） | 17473 | `608b552454018b21` |
+| `_release/figures/F4_rule_comparison.png` | 交付图快照 F4_rule_comparison.png（.png） | 73326 | `9532c743530e5397` |
+| `_release/figures/F4_rule_comparison.svg` | 交付图快照 F4_rule_comparison.svg（.svg） | 17278 | `e82554ddbdb74a26` |
 | `_release/figures/F5_satisfaction.csv` | 交付图快照 F5_satisfaction.csv（.csv） | 443 | `37940b0defc31d3c` |
-| `_release/figures/F5_satisfaction.png` | 交付图快照 F5_satisfaction.png（.png） | 67908 | `c9b2fa27dabd83b5` |
-| `_release/figures/F5_satisfaction.svg` | 交付图快照 F5_satisfaction.svg（.svg） | 16882 | `b3d617973e219be1` |
+| `_release/figures/F5_satisfaction.png` | 交付图快照 F5_satisfaction.png（.png） | 67838 | `6d02a251157c750c` |
+| `_release/figures/F5_satisfaction.svg` | 交付图快照 F5_satisfaction.svg（.svg） | 16687 | `7158ee28c8cb94f8` |
 | `_release/figures/F6_forest.csv` | 交付图快照 F6_forest.csv（.csv） | 4620 | `85fe40c3df9a0254` |
-| `_release/figures/F6_forest.png` | 交付图快照 F6_forest.png（.png） | 256735 | `2f98781569419918` |
-| `_release/figures/F6_forest.svg` | 交付图快照 F6_forest.svg（.svg） | 45655 | `9b9855d68eef193a` |
+| `_release/figures/F6_forest.png` | 交付图快照 F6_forest.png（.png） | 256665 | `8845254f1ec5d196` |
+| `_release/figures/F6_forest.svg` | 交付图快照 F6_forest.svg（.svg） | 45460 | `4a144ee0e21000ff` |
 | `_release/figures/F6b_failure.csv` | 交付图快照 F6b_failure.csv（.csv） | 905 | `8df90f341ed91e9d` |
-| `_release/figures/F6b_failure.png` | 交付图快照 F6b_failure.png（.png） | 100682 | `d1a4048d9a85bd6f` |
-| `_release/figures/F6b_failure.svg` | 交付图快照 F6b_failure.svg（.svg） | 21326 | `e606828aa83352cf` |
+| `_release/figures/F6b_failure.png` | 交付图快照 F6b_failure.png（.png） | 100612 | `b7fe007cf1cce844` |
+| `_release/figures/F6b_failure.svg` | 交付图快照 F6b_failure.svg（.svg） | 21131 | `70a110bba203f772` |
 | `_release/figures/F7a_missing_ratio.csv` | 交付图快照 F7a_missing_ratio.csv（.csv） | 763 | `5b794bff5407035c` |
-| `_release/figures/F7a_missing_ratio.png` | 交付图快照 F7a_missing_ratio.png（.png） | 121672 | `ef208d56f61d1f09` |
-| `_release/figures/F7a_missing_ratio.svg` | 交付图快照 F7a_missing_ratio.svg（.svg） | 17823 | `7a9245077f800610` |
+| `_release/figures/F7a_missing_ratio.png` | 交付图快照 F7a_missing_ratio.png（.png） | 121602 | `8be8355e609759da` |
+| `_release/figures/F7a_missing_ratio.svg` | 交付图快照 F7a_missing_ratio.svg（.svg） | 17628 | `9918b8c255441915` |
 | `_release/figures/F7b_balanced_delta.csv` | 交付图快照 F7b_balanced_delta.csv（.csv） | 803 | `1b9656131ac9d0cf` |
-| `_release/figures/F7b_balanced_delta.png` | 交付图快照 F7b_balanced_delta.png（.png） | 139432 | `9672814c42c81489` |
-| `_release/figures/F7b_balanced_delta.svg` | 交付图快照 F7b_balanced_delta.svg（.svg） | 17796 | `fb2cb2d6d5579fd6` |
+| `_release/figures/F7b_balanced_delta.png` | 交付图快照 F7b_balanced_delta.png（.png） | 139362 | `5d27b1c4ce3ffdfd` |
+| `_release/figures/F7b_balanced_delta.svg` | 交付图快照 F7b_balanced_delta.svg（.svg） | 17601 | `27c27cf20408fd36` |
 | `_release/figures/F7c_transfer.csv` | 交付图快照 F7c_transfer.csv（.csv） | 480 | `43853e7fe2aee35d` |
-| `_release/figures/F7c_transfer.png` | 交付图快照 F7c_transfer.png（.png） | 60942 | `dec0d5b096768dbd` |
-| `_release/figures/F7c_transfer.svg` | 交付图快照 F7c_transfer.svg（.svg） | 15335 | `a717c20cde328537` |
+| `_release/figures/F7c_transfer.png` | 交付图快照 F7c_transfer.png（.png） | 60872 | `7b38530a615e5194` |
+| `_release/figures/F7c_transfer.svg` | 交付图快照 F7c_transfer.svg（.svg） | 15140 | `43e6c3be5d20f12a` |
 | `_release/figures/F8_subadditive.csv` | 交付图快照 F8_subadditive.csv（.csv） | 124 | `2bf20fc8cfea0834` |
-| `_release/figures/F8_subadditive.png` | 交付图快照 F8_subadditive.png（.png） | 94890 | `a7222d9db45874ca` |
-| `_release/figures/F8_subadditive.svg` | 交付图快照 F8_subadditive.svg（.svg） | 14178 | `73d3c532e169560b` |
+| `_release/figures/F8_subadditive.png` | 交付图快照 F8_subadditive.png（.png） | 94820 | `571c1ce3fc9b3b5b` |
+| `_release/figures/F8_subadditive.svg` | 交付图快照 F8_subadditive.svg（.svg） | 13983 | `afe89096d69586c3` |
 | `_release/figures/F9_kstar.csv` | 交付图快照 F9_kstar.csv（.csv） | 863 | `c64ded1a280e529b` |
-| `_release/figures/F9_kstar.png` | 交付图快照 F9_kstar.png（.png） | 83902 | `a4abfe137f968cb5` |
-| `_release/figures/F9_kstar.svg` | 交付图快照 F9_kstar.svg（.svg） | 21338 | `2bbb0cc644c63445` |
+| `_release/figures/F9_kstar.png` | 交付图快照 F9_kstar.png（.png） | 83832 | `aaa788bc1138e45c` |
+| `_release/figures/F9_kstar.svg` | 交付图快照 F9_kstar.svg（.svg） | 21143 | `3692f5da100007ee` |
 | `_release/figures/G0a_budget.csv` | 交付图快照 G0a_budget.csv（.csv） | 209 | `47b6b9780cf22770` |
-| `_release/figures/G0a_budget.png` | 交付图快照 G0a_budget.png（.png） | 79205 | `0e859295a9007807` |
-| `_release/figures/G0a_budget.svg` | 交付图快照 G0a_budget.svg（.svg） | 11975 | `a3bfc51109eb6163` |
+| `_release/figures/G0a_budget.png` | 交付图快照 G0a_budget.png（.png） | 79135 | `7254523c03214797` |
+| `_release/figures/G0a_budget.svg` | 交付图快照 G0a_budget.svg（.svg） | 11780 | `4646a26bf9a22fc6` |
 | `_release/figures/G0b_paired_delta.csv` | 交付图快照 G0b_paired_delta.csv（.csv） | 585 | `4219a833dc8963e3` |
-| `_release/figures/G0b_paired_delta.png` | 交付图快照 G0b_paired_delta.png（.png） | 57169 | `0fffe097aee4f172` |
-| `_release/figures/G0b_paired_delta.svg` | 交付图快照 G0b_paired_delta.svg（.svg） | 13673 | `b771c33a2ab793e0` |
+| `_release/figures/G0b_paired_delta.png` | 交付图快照 G0b_paired_delta.png（.png） | 57099 | `45ad09d0372b6fd4` |
+| `_release/figures/G0b_paired_delta.svg` | 交付图快照 G0b_paired_delta.svg（.svg） | 13478 | `ceac73567ad00429` |
 | `_release/figures/G1_external.csv` | 交付图快照 G1_external.csv（.csv） | 1908 | `9981b7dcc554eab3` |
-| `_release/figures/G1_external.png` | 交付图快照 G1_external.png（.png） | 117139 | `6b7413cdc71c3f34` |
-| `_release/figures/G1_external.svg` | 交付图快照 G1_external.svg（.svg） | 22450 | `0b7e248b3e74c721` |
+| `_release/figures/G1_external.png` | 交付图快照 G1_external.png（.png） | 117069 | `fa82ba8f7ef1316f` |
+| `_release/figures/G1_external.svg` | 交付图快照 G1_external.svg（.svg） | 22255 | `d8a4e5e1bf0efe81` |
 | `_release/figures/TC1_equal_nominal.csv` | 交付图快照 TC1_equal_nominal.csv（.csv） | 2476 | `94e5b8608a39d553` |
-| `_release/figures/TC1_equal_nominal.png` | 交付图快照 TC1_equal_nominal.png（.png） | 147540 | `bb0b7e0bab07c005` |
-| `_release/figures/TC1_equal_nominal.svg` | 交付图快照 TC1_equal_nominal.svg（.svg） | 36706 | `d3ce6aab82b22e84` |
+| `_release/figures/TC1_equal_nominal.png` | 交付图快照 TC1_equal_nominal.png（.png） | 147470 | `b328a29efa7433f3` |
+| `_release/figures/TC1_equal_nominal.svg` | 交付图快照 TC1_equal_nominal.svg（.svg） | 36511 | `c88bec34f9c604c2` |
 | `_release/figures/TC2_context_reversal.csv` | 交付图快照 TC2_context_reversal.csv（.csv） | 96 | `a5bc024c6e685369` |
-| `_release/figures/TC2_context_reversal.png` | 交付图快照 TC2_context_reversal.png（.png） | 79941 | `81ddfd1ab49fd2de` |
-| `_release/figures/TC2_context_reversal.svg` | 交付图快照 TC2_context_reversal.svg（.svg） | 12648 | `8bc876bb41703693` |
-| `_release/figures/tables/README_TABLES.md` | Origin 可读表格（CSV/TSV） | 1147 | `13eac07eb7e934e3` |
-| `_release/figures/tables/T1_joint_layout.csv` | Origin 可读表格（CSV/TSV） | 633 | `8eb47e53f66b5d67` |
-| `_release/figures/tables/T1_joint_layout.tsv` | Origin 可读表格（CSV/TSV） | 633 | `a249ee44ec361cd8` |
+| `_release/figures/TC2_context_reversal.png` | 交付图快照 TC2_context_reversal.png（.png） | 79871 | `296cdf8944d4192e` |
+| `_release/figures/TC2_context_reversal.svg` | 交付图快照 TC2_context_reversal.svg（.svg） | 12453 | `576f49916b255f56` |
+| `_release/figures/tables/README_TABLES.md` | Origin 可读表格（CSV/TSV） | 1330 | `bda22c74e0e86a50` |
+| `_release/figures/tables/T1_joint_layout.csv` | Origin 可读表格（CSV/TSV） | 877 | `8b7a12e485c6dd97` |
+| `_release/figures/tables/T1_joint_layout.tsv` | Origin 可读表格（CSV/TSV） | 877 | `33432751c1e6db44` |
 | `_release/figures/tables/T2_transfer_grid.csv` | Origin 可读表格（CSV/TSV） | 1442 | `3490913592a2d6fa` |
 | `_release/figures/tables/T2_transfer_grid.tsv` | Origin 可读表格（CSV/TSV） | 1442 | `a6abb7993879ba9c` |
 | `_release/figures/tables/T3_topology_equivalence.csv` | Origin 可读表格（CSV/TSV） | 5465 | `2d85b726b230dd3e` |
 | `_release/figures/tables/T3_topology_equivalence.tsv` | Origin 可读表格（CSV/TSV） | 5465 | `9dcaf8452349aeb5` |
 | `_release/figures/tables/T4_joint_equivalence.csv` | Origin 可读表格（CSV/TSV） | 1482 | `2c5df79a97c85cd7` |
 | `_release/figures/tables/T4_joint_equivalence.tsv` | Origin 可读表格（CSV/TSV） | 1482 | `7df02c5d2044f26f` |
-| `_release/figures/tables/T5_robust_design.csv` | Origin 可读表格（CSV/TSV） | 695 | `dba0f7b383c0f3c0` |
-| `_release/figures/tables/T5_robust_design.tsv` | Origin 可读表格（CSV/TSV） | 695 | `93c8e8f8fead541c` |
-| `_release/figures/tables/T6_bedpress.csv` | Origin 可读表格（CSV/TSV） | 255 | `041083406ee41772` |
-| `_release/figures/tables/T6_bedpress.tsv` | Origin 可读表格（CSV/TSV） | 255 | `2e4e3b6a2bc519b4` |
-| `_release/figures/tables/T7_bedpress_paired.csv` | Origin 可读表格（CSV/TSV） | 339 | `fb767f2382b12070` |
-| `_release/figures/tables/T7_bedpress_paired.tsv` | Origin 可读表格（CSV/TSV） | 339 | `ca2820c0e0cf4889` |
+| `_release/figures/tables/T5_robust_design.csv` | Origin 可读表格（CSV/TSV） | 1304 | `8bebf285d18ab13d` |
+| `_release/figures/tables/T5_robust_design.tsv` | Origin 可读表格（CSV/TSV） | 1304 | `9a701282dcee4eea` |
+| `_release/figures/tables/T6_bedpress.csv` | Origin 可读表格（CSV/TSV） | 338 | `2d991ba5440b45f2` |
+| `_release/figures/tables/T6_bedpress.tsv` | Origin 可读表格（CSV/TSV） | 338 | `93387ab600e316f8` |
+| `_release/figures/tables/T7_bedpress_paired.csv` | Origin 可读表格（CSV/TSV） | 438 | `76f750c0d5a76040` |
+| `_release/figures/tables/T7_bedpress_paired.tsv` | Origin 可读表格（CSV/TSV） | 438 | `d249f94f648a40b0` |
 | `_release/figures/tables/T8_mlp_position.csv` | Origin 可读表格（CSV/TSV） | 155 | `d0938ffea383765b` |
 | `_release/figures/tables/T8_mlp_position.tsv` | Origin 可读表格（CSV/TSV） | 155 | `90a09cbc460567be` |
 | `_release/figures/tables/T9_decoders.csv` | Origin 可读表格（CSV/TSV） | 1449 | `de4892b03423d995` |

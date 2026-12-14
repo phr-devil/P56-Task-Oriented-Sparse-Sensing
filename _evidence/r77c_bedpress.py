@@ -357,11 +357,19 @@ def main():
     summ = {}
     for n in names:
         v = [c["rows"][n]["err_raw_config_equal"] for c in cells]
-        vs = [c["rows"][n]["err_raw_subject_equal"] for c in cells]
+        # N02 修正：13 名受试者分布在不等大的折（3/3/3/2/2）里，"每折先主体等权、
+        # 再对 5 折等权平均"得到的是**折等权**，不是主体等权。真正的主体等权必须
+        # 把 13 个受试者拉平到同一层（每人 1/13），因此这里跨折池化 per_subject。
+        ps = {}
+        for c in cells:
+            ps.update({int(s): float(x) for s, x in c["rows"][n]["per_subject"].items()})
+        vals = [ps[s] for s in sorted(ps)]
         summ[n] = {"err_raw_config_equal": float(np.mean(v)),
                    "sd_fold": float(np.std(v, ddof=1)) if len(v) > 1 else 0.0,
                    "per_fold": v,
-                   "err_raw_subject_equal": float(np.mean(vs)),
+                   "err_raw_subject_equal": float(np.mean(vals)),
+                   "sd_subject": (float(np.std(vals, ddof=1)) if len(vals) > 1 else 0.0),
+                   "n_subject": len(vals),
                    "scalars": cells[0]["rows"][n]["scalars"],
                    "k": cells[0]["rows"][n]["k"],
                    "gran_mix": cells[0]["rows"][n]["gran_mix"]}
@@ -379,6 +387,10 @@ def main():
                "B3 搜索器对齐 SLP 版：3 起点 + 5 算子 + 6000 次评估上限；realloc 在全区 "
                "region_mean 时等价于 swap，未单独实现",
                "B4 只称原生任务方法验证，不称跨数据集零样本迁移",
+               "B5（R77-Final-Patch，N02）主体等权改为跨折池化 13 名受试者再平均；"
+               "旧版把'每折主体等权、再对 5 折等权平均'写进 err_raw_subject_equal，"
+               "实际得到的是折等权（与 err_raw_config_equal 逐位相同）。"
+               "折等权与 sd_fold 保留为描述统计，不再混充主体级统计量",
            ],
            "note": ("交叉任务不比较像素误差；只检验方法论可复现性。"
                     "搜索器为同一算子的独立实现，非代码共享，故称'方法一致'而非'实现相同'"),

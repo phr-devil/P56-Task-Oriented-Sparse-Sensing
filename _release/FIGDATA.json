@@ -1,7 +1,7 @@
 {
- "version": "figdata-final-1",
+ "version": "figdata-final-2",
  "generated_by": "tools/build_figdata.py",
- "note": "唯一图数据入口。paper 段是 R72 冻结面板（数值逐字未改）；r77 段来自 R77C_*_V2 证据。绘图请用 tools/plot_paper.py。",
+ "note": "唯一图数据入口。paper 段是 R72 冻结面板（数值逐字未改）；r77 段来自 R77C_*_V2 证据 + r77c_derive 确定性派生。绘图请用 tools/plot_paper.py。",
  "units": {
   "slp": "px（14 关节平均欧氏距离 × DIAG，主体等权，仅可见关节）",
   "bedpress": "原生质心单位（不与 SLP 的 px 比较）"
@@ -2681,9 +2681,9 @@
   }
  },
  "r77": {
-  "version": "figdata77c-v2",
-  "generated_for": "R77-D 最终交付",
-  "note": "R76 的 FIGDATA72.json 与 R77-B 的 FIGDATA77.json 逐位未动；本文件只装 R77-C/D 结果，且全部来自 *_V2 证据",
+  "version": "figdata77c-v3",
+  "generated_for": "R77-Final-Patch（派生快照；入口仍是 _release/FIGDATA.json）",
+  "note": "R76 的 FIGDATA72.json 与 R77-B 的 FIGDATA77.json 逐位未动；本文件只装 R77-C/D 结果，全部来自 *_V2 证据 + r77c_derive 确定性派生",
   "units": {
    "slp": "px（主体等权，仅可见关节）",
    "bedpress": "原生质心单位（x∈[7.4,70.4]、y∈[0.1,25.2]），不与 SLP 比较"
@@ -2691,8 +2691,14 @@
   "definitions": {
    "R0": "名义误差（干净测量）",
    "damage": "R_h − R_0（同主体、同布局、同解码器）",
-   "worst_abs": "H_opt 内最坏条件的绝对误差",
-   "worst_rel_damage_drop": "1 − damage_method / damage_nominal_opt",
+   "worst_abs": "扰动集合内最坏条件的绝对误差（折级风险的 5 折均值）",
+   "worst_damage": "同一集合内 max_h (R_h − R_0)，相对各自名义误差",
+   "I_abs": "100 × (1 − W_method / W_ref)，最坏绝对误差降低率",
+   "I_damage": "100 × (1 − D_method / D_ref)，最坏扰动损伤降低率",
+   "delta_nominal": "R_method,0 − R_ref,0，名义精度代价（+ = 更差）",
+   "worst_rel_damage_drop": "I_damage 的比例形式（0–1），等同 I_damage/100",
+   "h_opt": "参与设计侧鲁棒优化的扰动类型（5 类）",
+   "h_test": "未纳入该轮搜索目标的扰动类型（4 类）；两者都在外层测试主体上评价",
    "tost": "双单侧检验，裕度 0.30 px（预先固定，不随结果调整）",
    "equiv_single": "该格 TOST 通过（单项等效）",
    "equiv_family": "族内 TOST p 经 Holm 校正后仍通过（多项同时等效）"
@@ -2704,7 +2710,7 @@
     "purpose": "同一标量预算下，六类布局/粒度策略的外层测试误差",
     "sample": "5 折受试者隔离，外层测试 21/21/20/20/20 主体",
     "model": "逐关节 masked Ridge（α 由设计侧内层 CV 固定）",
-    "budget": "B=12 与 B=24 个标量读数",
+    "budget": "B=12 与 B=24 个**标量读数**（不是等计算预算）。记录的评价调用：greedy 798/1452、plain_ls 547–1409、random_search 恒 6000（触顶）、jago 2051–3606；见 data.eval_calls",
     "error_bar": "5 折均值的折间标准差（sd，非 CI）",
     "claims_supported": [
      "任务导向布局显著优于能量序/均匀/随机（TOST 与差异检验均通过）",
@@ -2712,7 +2718,8 @@
     ],
     "claims_not_supported": [
      "JAGO 是更优算法",
-     "粒度维度在所有预算下都无价值"
+     "粒度维度在所有预算下都无价值",
+     "各方法在同等计算预算下比较（记录调用数差近一个量级）"
     ]
    },
    "data": {
@@ -2787,6 +2794,60 @@
       "plain_ls": 24.0,
       "random_search": 23.8,
       "jago": 24.0
+     }
+    },
+    "eval_calls": {
+     "12": {
+      "greedy_fixed": {
+       "mean": 798.0,
+       "min": 798,
+       "max": 798,
+       "cap": 6000
+      },
+      "plain_ls": {
+       "mean": 754.4,
+       "min": 547,
+       "max": 1104,
+       "cap": 6000
+      },
+      "random_search": {
+       "mean": 6000.0,
+       "min": 6000,
+       "max": 6000,
+       "cap": 6000
+      },
+      "jago": {
+       "mean": 2675.2,
+       "min": 2051,
+       "max": 3178,
+       "cap": 6000
+      }
+     },
+     "24": {
+      "greedy_fixed": {
+       "mean": 1452.0,
+       "min": 1452,
+       "max": 1452,
+       "cap": 6000
+      },
+      "plain_ls": {
+       "mean": 972.0,
+       "min": 788,
+       "max": 1409,
+       "cap": 6000
+      },
+      "random_search": {
+       "mean": 6000.0,
+       "min": 6000,
+       "max": 6000,
+       "cap": 6000
+      },
+      "jago": {
+       "mean": 3201.2,
+       "min": 2782,
+       "max": 3606,
+       "cap": 6000
+      }
      }
     },
     "zero_info_px": 20.19852968823246
@@ -3662,21 +3723,28 @@
   "B4_robust": {
    "status": "ready",
    "source": "R77C_IACS_V2.json",
+   "derived_by": "r77c_derive.robust_rates / budget_audit",
    "meta": {
     "purpose": "名义约束下的鲁棒布局设计：约束代价与最坏风险",
     "sample": "设计侧=25% 验证主体；外层=测试主体（5 折）",
     "model": "逐关节 masked Ridge（干净训练，扰动仅作用于部署）",
-    "budget": "B=12 标量；ε=0.30 px；各搜索方法 300 次评估上限",
-    "error_bar": "5 折均值的折间 sd",
+    "budget": "B=12 标量；ε=0.30 px。**评价调用并不等量**：声明上限 200/300，记录用量 200–3181，见 data.budget（不得作等计算预算比较）",
+    "error_bar": "5 折均值的折间 sd（不是主体级 CI）",
+    "definition_note": "I_abs 与 I_damage 分母不同（W_ref≈50 px vs D_ref≈34 px），不可互相代替",
     "claims_supported": [
-     "名义最优在 stuck 下最坏误差 50.14 px（远差于零信息地板）",
-     "约束内鲁棒搜索把最坏损伤从 +34.48 降到 +19.07~+18.62（41–46%）",
-     "放弃名义约束可再多削 ~12–17 个百分点，但 40% 折次违反约束"
+     "名义最优在 stuck 下最坏误差 50.14 px（远差于零信息地板 20.20）",
+     "H_OPT 内最坏绝对误差降低 28.4%–31.4%（robust_greedy/ls/iacs）",
+     "H_OPT 内最坏扰动损伤降低 41.4%–46.0%，名义代价 +0.04~+0.15 px",
+     "H_TEST 上同一批布局的改善小得多（绝对 0.5%–3.3%、损伤 12.7%–23.7%）",
+     "放弃名义约束可到损伤 −64.7%，但设计侧与外层 0/5 可行"
     ],
     "claims_not_supported": [
-     "交互代理有效（ρ=0.11–0.28，5/5 折失效）",
+     "交互代理有效（ρ=0.11–0.28，5/5 折退回真实评估）",
+     "44.7% 是最坏绝对误差的降低率（那是损伤降低率）",
      "57–63% 是满足约束时的削减率（那是无约束档）",
-     "鲁棒布局的机制已被直接证据确认（仅解释性假设）"
+     "方法间在同等计算预算下比较（记录用量差一个量级）",
+     "鲁棒收益来自布局×粒度的联合优化（最终布局全是 region_mean）",
+     "H_TEST 的改善可当作未知扰动分布的泛化率"
     ]
    },
    "data": {
@@ -3852,21 +3920,961 @@
      0.25873192436040043,
      0.18309232480533927,
      0.2756395995550612
-    ]
+    ],
+    "rates": {
+     "nominal_opt": {
+      "nominal_px": 15.658454465461258,
+      "delta_nominal_px": 0.0,
+      "design_feasible_nominal_opt": 1.0,
+      "outer_feasible_nominal_opt": 1.0,
+      "gran_mix": null,
+      "h_opt": {
+       "conditions": [
+        "shift_common_unknown",
+        "loss_unknown",
+        "noise_l",
+        "stuck",
+        "multi_fail"
+       ],
+       "worst_abs_px": 50.140472833853515,
+       "worst_damage_px": 34.48201836839226,
+       "I_abs_pct": 0.0,
+       "I_damage_pct": 0.0,
+       "abs_drop_px": 0.0
+      },
+      "h_test": {
+       "conditions": [
+        "shift_zeromean_unknown",
+        "drift",
+        "noise_s",
+        "shift_common_known"
+       ],
+       "worst_abs_px": 18.910374017409925,
+       "worst_damage_px": 3.2519195519486646,
+       "I_abs_pct": 0.0,
+       "I_damage_pct": 0.0,
+       "abs_drop_px": 0.0
+      }
+     },
+     "robust_greedy": {
+      "nominal_px": 15.698424869786681,
+      "delta_nominal_px": 0.0399704043254232,
+      "design_feasible_nominal_opt": 1.0,
+      "outer_feasible_nominal_opt": 1.0,
+      "gran_mix": null,
+      "h_opt": {
+       "conditions": [
+        "shift_common_unknown",
+        "loss_unknown",
+        "noise_l",
+        "stuck",
+        "multi_fail"
+       ],
+       "worst_abs_px": 35.912344884507434,
+       "worst_damage_px": 20.21392001472075,
+       "I_abs_pct": 28.37653325785876,
+       "I_damage_pct": 41.37837350829289,
+       "abs_drop_px": 14.228127949346081
+      },
+      "h_test": {
+       "conditions": [
+        "shift_zeromean_unknown",
+        "drift",
+        "noise_s",
+        "shift_common_known"
+       ],
+       "worst_abs_px": 18.42935361920122,
+       "worst_damage_px": 2.7309287494145407,
+       "I_abs_pct": 2.5436852690795653,
+       "I_damage_pct": 16.021023712653893,
+       "abs_drop_px": 0.481020398208706
+      }
+     },
+     "robust_ls": {
+      "nominal_px": 15.805258992652105,
+      "delta_nominal_px": 0.1468045271908469,
+      "design_feasible_nominal_opt": 1.0,
+      "outer_feasible_nominal_opt": 1.0,
+      "gran_mix": null,
+      "h_opt": {
+       "conditions": [
+        "shift_common_unknown",
+        "loss_unknown",
+        "noise_l",
+        "stuck",
+        "multi_fail"
+       ],
+       "worst_abs_px": 34.87242057110583,
+       "worst_damage_px": 19.067161578453725,
+       "I_abs_pct": 30.450555010400905,
+       "I_damage_pct": 44.70404436669657,
+       "abs_drop_px": 15.268052262747688
+      },
+      "h_test": {
+       "conditions": [
+        "shift_zeromean_unknown",
+        "drift",
+        "noise_s",
+        "shift_common_known"
+       ],
+       "worst_abs_px": 18.286564917703544,
+       "worst_damage_px": 2.481305925051441,
+       "I_abs_pct": 3.298766587757962,
+       "I_damage_pct": 23.697192214839536,
+       "abs_drop_px": 0.6238090997063814
+      }
+     },
+     "robust_ls_uncon": {
+      "nominal_px": 16.272197524212213,
+      "delta_nominal_px": 0.6137430587509556,
+      "design_feasible_nominal_opt": 0.0,
+      "outer_feasible_nominal_opt": 0.0,
+      "gran_mix": null,
+      "h_opt": {
+       "conditions": [
+        "shift_common_unknown",
+        "loss_unknown",
+        "noise_l",
+        "stuck",
+        "multi_fail"
+       ],
+       "worst_abs_px": 28.456422669815367,
+       "worst_damage_px": 12.184225145603154,
+       "I_abs_pct": 43.246600876483264,
+       "I_damage_pct": 64.6649885298717,
+       "abs_drop_px": 21.684050164038148
+      },
+      "h_test": {
+       "conditions": [
+        "shift_zeromean_unknown",
+        "drift",
+        "noise_s",
+        "shift_common_known"
+       ],
+       "worst_abs_px": 18.8155042320214,
+       "worst_damage_px": 2.5433067078091844,
+       "I_abs_pct": 0.5016811687657885,
+       "I_damage_pct": 21.79060191433255,
+       "abs_drop_px": 0.09486978538852497
+      }
+     },
+     "random_search": {
+      "nominal_px": 16.017508487736755,
+      "delta_nominal_px": 0.35905402227549743,
+      "design_feasible_nominal_opt": 0.0,
+      "outer_feasible_nominal_opt": 0.2,
+      "gran_mix": null,
+      "h_opt": {
+       "conditions": [
+        "shift_common_unknown",
+        "loss_unknown",
+        "noise_l",
+        "stuck",
+        "multi_fail"
+       ],
+       "worst_abs_px": 58.81473279702247,
+       "worst_damage_px": 42.797224309285724,
+       "I_abs_pct": -17.299916560244966,
+       "I_damage_pct": -24.11461490466449,
+       "abs_drop_px": -8.674259963168957
+      },
+      "h_test": {
+       "conditions": [
+        "shift_zeromean_unknown",
+        "drift",
+        "noise_s",
+        "shift_common_known"
+       ],
+       "worst_abs_px": 20.58003121076113,
+       "worst_damage_px": 4.562522723024374,
+       "I_abs_pct": -8.82931872111059,
+       "I_damage_pct": -40.302447527963906,
+       "abs_drop_px": -1.669657193351206
+      }
+     },
+     "iacs": {
+      "nominal_px": 15.764254885190104,
+      "delta_nominal_px": 0.1058004197288458,
+      "design_feasible_nominal_opt": 1.0,
+      "outer_feasible_nominal_opt": 1.0,
+      "gran_mix": null,
+      "h_opt": {
+       "conditions": [
+        "shift_common_unknown",
+        "loss_unknown",
+        "noise_l",
+        "stuck",
+        "multi_fail"
+       ],
+       "worst_abs_px": 34.381628715005775,
+       "worst_damage_px": 18.61737382981567,
+       "I_abs_pct": 31.429388731667064,
+       "I_damage_pct": 46.0084568399825,
+       "abs_drop_px": 15.75884411884774
+      },
+      "h_test": {
+       "conditions": [
+        "shift_zeromean_unknown",
+        "drift",
+        "noise_s",
+        "shift_common_known"
+       ],
+       "worst_abs_px": 18.604010297188026,
+       "worst_damage_px": 2.8397554119979214,
+       "I_abs_pct": 1.620082817716051,
+       "I_damage_pct": 12.674487586993344,
+       "abs_drop_px": 0.30636372022189917
+      }
+     }
+    },
+    "reference": {
+     "method": "nominal_opt",
+     "eps_px": 0.3,
+     "h_opt_worst_abs_px": 50.140472833853515,
+     "h_opt_worst_damage_px": 34.48201836839226,
+     "h_test_worst_abs_px": 18.910374017409925,
+     "h_test_worst_damage_px": 3.2519195519486646,
+     "nominal_px": 15.658454465461258
+    },
+    "budget": {
+     "_note": "记录值 = 缓存未命中的真实风险评价次数（Risk.calls 增量）；候选请求次数、缓存命中次数未被记录，无法恢复。`nominal_opt` 的声明上限未生效（计数包装器不自增）。",
+     "methods": {
+      "nominal_opt": {
+       "declared_cap": 200,
+       "cap_enforced": false,
+       "used_per_fold": [
+        2831,
+        2448,
+        2877,
+        3181,
+        2054
+       ],
+       "used_mean": 2678.2,
+       "used_min": 2054,
+       "used_max": 3181,
+       "overrun_ratio_max": 15.905,
+       "early_stop_per_fold": [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "robust_greedy": {
+       "declared_cap": null,
+       "cap_enforced": null,
+       "used_per_fold": [
+        798,
+        798,
+        798,
+        798,
+        798
+       ],
+       "used_mean": 798.0,
+       "used_min": 798,
+       "used_max": 798,
+       "overrun_ratio_max": null,
+       "early_stop_per_fold": [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "robust_ls": {
+       "declared_cap": 300,
+       "cap_enforced": true,
+       "used_per_fold": [
+        300,
+        300,
+        300,
+        300,
+        300
+       ],
+       "used_mean": 300.0,
+       "used_min": 300,
+       "used_max": 300,
+       "overrun_ratio_max": 1.0,
+       "early_stop_per_fold": [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "robust_ls_uncon": {
+       "declared_cap": 300,
+       "cap_enforced": true,
+       "used_per_fold": [
+        300,
+        300,
+        300,
+        300,
+        300
+       ],
+       "used_mean": 300.0,
+       "used_min": 300,
+       "used_max": 300,
+       "overrun_ratio_max": 1.0,
+       "early_stop_per_fold": [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "random_search": {
+       "declared_cap": 300,
+       "cap_enforced": true,
+       "used_per_fold": [
+        300,
+        300,
+        300,
+        300,
+        300
+       ],
+       "used_mean": 300.0,
+       "used_min": 300,
+       "used_max": 300,
+       "overrun_ratio_max": 1.0,
+       "early_stop_per_fold": [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "iacs": {
+       "declared_cap": 300,
+       "cap_enforced": "boundary-only",
+       "used_per_fold": [
+        259,
+        450,
+        448,
+        260,
+        435
+       ],
+       "used_mean": 370.4,
+       "used_min": 259,
+       "used_max": 450,
+       "overrun_ratio_max": 1.5,
+       "probe_overhead_per_fold": [
+        29,
+        29,
+        29,
+        29,
+        29
+       ],
+       "search_used_per_fold": [
+        230,
+        421,
+        419,
+        231,
+        406
+       ],
+       "early_stop_per_fold": [
+        true,
+        false,
+        false,
+        true,
+        false
+       ]
+      }
+     }
+    },
+    "gran_attribution": {
+     "nominal_opt": {
+      "gran_mix_per_fold": [
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       }
+      ],
+      "all_region_mean": true,
+      "distinct_granularities": [
+       "region_mean"
+      ],
+      "layout_per_fold": [
+       [
+        7,
+        55,
+        58,
+        28,
+        15,
+        45,
+        57,
+        56,
+        41,
+        2,
+        10,
+        46
+       ],
+       [
+        7,
+        38,
+        55,
+        32,
+        46,
+        56,
+        6,
+        15,
+        10,
+        43,
+        45,
+        14
+       ],
+       [
+        7,
+        63,
+        55,
+        27,
+        2,
+        16,
+        14,
+        10,
+        39,
+        56,
+        8,
+        9
+       ],
+       [
+        7,
+        46,
+        69,
+        12,
+        28,
+        70,
+        3,
+        10,
+        45,
+        62,
+        36,
+        55
+       ],
+       [
+        7,
+        39,
+        33,
+        32,
+        69,
+        2,
+        15,
+        21,
+        68,
+        14,
+        58,
+        10
+       ]
+      ]
+     },
+     "robust_greedy": {
+      "gran_mix_per_fold": [
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       }
+      ],
+      "all_region_mean": true,
+      "distinct_granularities": [
+       "region_mean"
+      ],
+      "layout_per_fold": [
+       [
+        7,
+        10,
+        68,
+        46,
+        45,
+        14,
+        15,
+        2,
+        32,
+        58,
+        28,
+        25
+       ],
+       [
+        10,
+        7,
+        39,
+        33,
+        15,
+        68,
+        58,
+        43,
+        41,
+        14,
+        25,
+        28
+       ],
+       [
+        7,
+        10,
+        38,
+        14,
+        56,
+        32,
+        16,
+        2,
+        63,
+        9,
+        25,
+        35
+       ],
+       [
+        7,
+        10,
+        69,
+        45,
+        32,
+        55,
+        62,
+        2,
+        70,
+        46,
+        36,
+        35
+       ],
+       [
+        10,
+        7,
+        39,
+        15,
+        33,
+        69,
+        14,
+        32,
+        2,
+        16,
+        25,
+        22
+       ]
+      ]
+     },
+     "robust_ls": {
+      "gran_mix_per_fold": [
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       }
+      ],
+      "all_region_mean": true,
+      "distinct_granularities": [
+       "region_mean"
+      ],
+      "layout_per_fold": [
+       [
+        7,
+        55,
+        26,
+        28,
+        15,
+        45,
+        37,
+        56,
+        41,
+        2,
+        10,
+        46
+       ],
+       [
+        7,
+        38,
+        25,
+        32,
+        46,
+        56,
+        34,
+        15,
+        10,
+        43,
+        45,
+        14
+       ],
+       [
+        7,
+        63,
+        34,
+        27,
+        15,
+        16,
+        14,
+        10,
+        39,
+        56,
+        8,
+        9
+       ],
+       [
+        7,
+        46,
+        69,
+        25,
+        28,
+        70,
+        3,
+        10,
+        45,
+        62,
+        36,
+        55
+       ],
+       [
+        7,
+        39,
+        33,
+        32,
+        69,
+        28,
+        15,
+        21,
+        68,
+        14,
+        58,
+        10
+       ]
+      ]
+     },
+     "robust_ls_uncon": {
+      "gran_mix_per_fold": [
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       }
+      ],
+      "all_region_mean": true,
+      "distinct_granularities": [
+       "region_mean"
+      ],
+      "layout_per_fold": [
+       [
+        14,
+        55,
+        58,
+        28,
+        15,
+        45,
+        37,
+        56,
+        41,
+        30,
+        10,
+        46
+       ],
+       [
+        19,
+        38,
+        25,
+        32,
+        46,
+        56,
+        34,
+        15,
+        10,
+        43,
+        45,
+        14
+       ],
+       [
+        7,
+        63,
+        34,
+        27,
+        31,
+        16,
+        14,
+        35,
+        39,
+        56,
+        8,
+        9
+       ],
+       [
+        35,
+        46,
+        56,
+        12,
+        28,
+        25,
+        3,
+        10,
+        45,
+        62,
+        36,
+        55
+       ],
+       [
+        30,
+        39,
+        33,
+        32,
+        69,
+        28,
+        15,
+        21,
+        31,
+        14,
+        58,
+        10
+       ]
+      ]
+     },
+     "random_search": {
+      "gran_mix_per_fold": [
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       }
+      ],
+      "all_region_mean": true,
+      "distinct_granularities": [
+       "region_mean"
+      ],
+      "layout_per_fold": [
+       [
+        4,
+        7,
+        10,
+        11,
+        12,
+        43,
+        45,
+        46,
+        54,
+        57,
+        61,
+        68
+       ],
+       [
+        2,
+        10,
+        23,
+        27,
+        33,
+        36,
+        39,
+        43,
+        46,
+        61,
+        62,
+        70
+       ],
+       [
+        4,
+        7,
+        10,
+        11,
+        12,
+        43,
+        45,
+        46,
+        54,
+        57,
+        61,
+        68
+       ],
+       [
+        4,
+        7,
+        10,
+        36,
+        45,
+        51,
+        52,
+        61,
+        62,
+        64,
+        69,
+        70
+       ],
+       [
+        5,
+        6,
+        9,
+        16,
+        17,
+        23,
+        33,
+        43,
+        46,
+        58,
+        61,
+        69
+       ]
+      ]
+     },
+     "iacs": {
+      "gran_mix_per_fold": [
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       },
+       {
+        "region_mean": 12
+       }
+      ],
+      "all_region_mean": true,
+      "distinct_granularities": [
+       "region_mean"
+      ],
+      "layout_per_fold": [
+       [
+        7,
+        55,
+        58,
+        28,
+        15,
+        45,
+        57,
+        56,
+        41,
+        30,
+        10,
+        46
+       ],
+       [
+        7,
+        38,
+        55,
+        32,
+        46,
+        56,
+        29,
+        16,
+        10,
+        43,
+        45,
+        14
+       ],
+       [
+        7,
+        46,
+        55,
+        27,
+        19,
+        16,
+        14,
+        10,
+        39,
+        56,
+        8,
+        9
+       ],
+       [
+        7,
+        46,
+        69,
+        12,
+        28,
+        70,
+        3,
+        10,
+        45,
+        62,
+        36,
+        29
+       ],
+       [
+        7,
+        39,
+        33,
+        32,
+        69,
+        31,
+        15,
+        21,
+        16,
+        14,
+        58,
+        10
+       ]
+      ]
+     }
+    }
    }
   },
   "B5_bedpress": {
    "status": "ready",
    "source": "R77C_BEDPRESS_V2.json",
+   "derived_by": "r77c_derive.bedpress_agg / bedpress_paired",
    "meta": {
     "purpose": "在独立数据集的原生任务上复验同一方法论",
     "sample": "13 受试者 × 25 静态配置 = 325；5 折主体隔离",
     "model": "岭回归（目标尺度只由设计训练主体拟合）",
     "budget": "B=12 标量；网格 13×8=104 区（每区 2×8 px）",
-    "error_bar": "5 折均值的折间 sd",
+    "aggregation": "主口径 = 13 名主体等权（每名 1/13）。折大小 3/3/3/2/2 不等 ⇒ 折等权 ≠ 主体等权；`sd_fold` 是折间 SD，不是主体级 CI",
+    "error_bar": "C5 条形图为原生单位均值；误差棒为折间 sd",
     "claims_supported": [
-     "任务导向布局在原生任务上同样优于能量/均匀/随机（2.805 vs 3.178/3.454/3.326）",
-     "JAGO 未超固定粒度贪心（2.826 vs 2.805，CI 含 0）"
+     "任务导向布局在原生任务上同样优于能量/均匀/随机（2.809 vs 3.191/3.463/3.327，13 主体等权）",
+     "JAGO 未超固定粒度贪心（2.835 vs 2.809，配对 CI 含 0）"
     ],
     "claims_not_supported": [
      "跨数据集零样本迁移",
@@ -3889,18 +4897,39 @@
      "jago": 2.8257013002322204
     },
     "sd": {
-     "energy": 0.13868102187237355,
-     "uniform": 0.12415376063446436,
-     "random": 0.1639471837876445,
-     "greedy_fixed": 0.06161150663668524,
-     "jago": 0.09620718244118784
+     "energy": 0.13868102187237394,
+     "uniform": 0.12415376063446408,
+     "random": 0.16394718378764428,
+     "greedy_fixed": 0.06161150663668532,
+     "jago": 0.09620718244118812
     },
     "subj_equal": {
+     "energy": 3.191343424560345,
+     "uniform": 3.4634650008338417,
+     "random": 3.3271283515426253,
+     "greedy_fixed": 2.8086966088530483,
+     "jago": 2.834560617012745
+    },
+    "subj_sd": {
+     "energy": 0.28048202861140553,
+     "uniform": 0.2733619246950313,
+     "random": 0.2847620840896,
+     "greedy_fixed": 0.17251838007530815,
+     "jago": 0.17500549894194597
+    },
+    "fold_equal": {
      "energy": 3.177703858135728,
      "uniform": 3.453902013759999,
      "random": 3.325625189864726,
      "greedy_fixed": 2.8052430962767936,
-     "jago": 2.825701300232221
+     "jago": 2.8257013002322204
+    },
+    "n_subject": {
+     "energy": 13,
+     "uniform": 13,
+     "random": 13,
+     "greedy_fixed": 13,
+     "jago": 13
     },
     "paired": [
      {
@@ -4014,6 +5043,36 @@
        "12": 0.06442932940704171,
        "13": 0.0
       }
+     }
+    ],
+    "paired_check": [
+     {
+      "pair": "greedy_fixed-energy",
+      "n_subject": 13,
+      "mean": -0.3826468157072967,
+      "mean_from_subject_equal": -0.38264681570729664,
+      "matches": true
+     },
+     {
+      "pair": "greedy_fixed-uniform",
+      "n_subject": 13,
+      "mean": -0.6547683919807932,
+      "mean_from_subject_equal": -0.6547683919807934,
+      "matches": true
+     },
+     {
+      "pair": "greedy_fixed-random",
+      "n_subject": 13,
+      "mean": -0.5184317426895766,
+      "mean_from_subject_equal": -0.518431742689577,
+      "matches": true
+     },
+     {
+      "pair": "greedy_fixed-jago",
+      "n_subject": 13,
+      "mean": -0.025864008159696566,
+      "mean_from_subject_equal": -0.025864008159696805,
+      "matches": true
      }
     ],
     "budget": 12,
