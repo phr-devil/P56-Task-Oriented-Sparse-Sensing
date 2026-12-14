@@ -345,3 +345,37 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 **R77-A 只增不改数**：9 个新产物全部由新脚本生成，**没有重算并覆盖**任何冻结 JSON；
 `XDECANA72.json` 保持原样（新口径写到 `XDECANA77.json`）。权重、`p_b/protocol.py`、理论包字节、
 原缓存均未改动。
+
+---
+
+## R77-C 资产增补（2026-12-14，分支 `r77-c`）
+
+本节由 R77-C 追加，**不覆盖**以上任何 R77-A/R77-B 记录。机器可读版本见 `manifest.json` 的 `r77c` 段。
+
+| 类别 | 新增 | 说明 |
+|---|---|---|
+| 结果文档 | 1 | `R77C_RESULTS.md` |
+| 证据 JSON | 7 | `R77C_JOINT` / `R77C_TRANSFER` / `R77C_STATS` / `R77C_IACS` / `R77C_BEDPRESS` / `R77C_SHARED_POS` / `R77C_SHARED_CONV`（均在 `_evidence/r62_out/`） |
+| 代码 | 11 | `_evidence/r77c_{common,pert,fast,shared,shared_run,joint,iacs,transfer,stats,bedpress,fig}.py` |
+| 测试 | 1（12 项） | `p_b/tests/test_r77c_methods.py`；全套 **171 passed**（原 159 一字未改） |
+| 图数据 | 1 | `_release/FIGDATA77C.json`（与 `FIGDATA72/77.json` 完全隔离） |
+| 图面板 | 6 | `_release/fig77c/{C1_joint,C2_transfer,C3_equivalence,C6_joint_equiv,C4_robust,C5_bedpress}.png` |
+| 缓存 | 26 npz | `_evidence/r77c_cache/`（逐折 `feat_bank`，可复用，非交付物） |
+| 修改 | 2 | `_evidence/r77_train.py`（`Ridge(masked=True)`、`ALPHAS` 5→7 档）、`R77B_RESULTS.md`（末尾追加修正表） |
+
+### 冻结证据完整性（本轮交付前核对）
+
+| 文件 | 状态 |
+|---|---|
+| `_release/FIGDATA72.json` | **逐位未动** |
+| `_release/FIGDATA77.json` | **逐位未动** |
+| `_evidence/r62_out/R77B_*.json`（6 个） | **逐位未动** |
+| R76 标签 `v1.2-r76-delivery` = `2c7d99f6` | 未触碰 |
+| 权重文件（35 个） | 未重训、未覆盖 |
+
+### 新增资产的引用红线
+
+1. `R77C_BEDPRESS.json` 的误差是**质心坐标原始单位**，与 SLP 的 px **不可比**。
+2. `R77C_IACS.json` 的 `random_search` 行只用了 k=4（预算未填满），**不可与 k=12 方法直接比**。
+3. `R77C_SHARED_POS.json` 的 SetDecoder 是 generalist，**不得**用于"非线性优于线性"的主张。
+4. `R77C_TRANSFER.json` 取代 `R77B_GRAN_TRANSFER.json`；后者**作废**，不得再引用其任何格子。

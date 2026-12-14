@@ -2718,3 +2718,59 @@ D13 `region_energy` 维度索引错。
 - 证据文件：`_evidence/r62_out/R77B_TOPO.json` / `R77B_DECODERS.json` / `R77B_PERT.json` /
   `R77B_C3.json` / `R77B_GRAN_TRANSFER.json` / `R77B_STATS.json`；图数据 `_release/FIGDATA77.json`
   （`FIGDATA72.json` 逐位未动）。
+
+---
+
+## R77-C 增补（2026-12-14，分支 `r77-c`）
+
+本节由 R77-C 追加，不覆盖以上任何冻结内容。**唯一权威结果文档：`R77C_RESULTS.md`**。
+
+### 状态总表
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| §2.1 布局迁移去耦 | **完成** | `R77C_TRANSFER.json` |
+| §2.2 统计正确性（TOST/Holm/方差分解） | **完成** | `R77C_STATS.json` |
+| §2.3 解码器公平性（masked/共享/位置） | **完成**（含 generalist 代价caveat） | `R77C_SHARED_POS.json`、`R77C_SHARED_CONV.json` |
+| §2.4 理论与主张修正 | **完成** | `R77B_RESULTS.md` 末尾修正表 |
+| §3 粒度×布局联合优化（JAGO） | **完成**（阴性：不超固定粒度贪心） | `R77C_JOINT.json` |
+| §4 交互感知鲁棒优化（IACS） | **完成**（正向：约束鲁棒有效；阴性：交互代理无效） | `R77C_IACS.json` |
+| §5 外部验证 | **BedPress 完成**；**SLP 医院场景阻塞**（无 `site` 标签） | `R77C_BEDPRESS.json` |
+| §6 计算消耗 | ≈3.1 CPU·h，累计 ≈101/120，未增授权 | 见 `R77C_RESULTS.md` §7 |
+| §8 文档与图 | **完成** | `FIGDATA77C.json`、`fig77c/C1–C6` |
+
+### 关键数字（可直接引用）
+
+| 指标 | 值 |
+|---|---|
+| 零信息地板（重标定） | **20.20 px**（历史 27.15 作废） |
+| B=12 最优（greedy_fixed） | **15.52 ± 0.53** |
+| B=24 最优（greedy_fixed） | **14.02 ± 0.42** |
+| JAGO vs greedy_fixed | +0.136 (B=12) / +0.047 (B=24)，均 TOST 等效 |
+| 名义最优最坏损伤 | **+34.48 ± 8.07 px**（stuck：15.66→50.14） |
+| 约束内鲁棒削减 | **57–63%**（robust_ls 14.81 / iacs 12.71），0/5 违反 |
+| 放弃名义约束的削减 | **90.4%**（robust_greedy 3.31），3/5 违反 |
+| IACS 代理 ρ | 0.127 / 0.174 / 0.178 / 0.285 / 0.300（5/5 失效） |
+| 位置元数据效应 | SetDecoder +0.018(k4)/+0.012(k8)（25ep 三折同号）；**80ep 单折 −0.010（符号翻转）**；定布局 MLP 0.000 |
+| SetDecoder 收敛诊断 | 25ep fold0 `k4\|normal` 19.77 → 80ep **20.27**（更差 +0.50）⇒ 步数不是瓶颈，优化不稳定 |
+| BedPress（B=12） | greedy **2.805** vs energy 3.178 / uniform 3.454 / random 3.326 |
+| 测试 | **171 passed**（原 159 + 新增 12） |
+
+### 新增/变更文件
+
+- 新增模块：`r77c_common.py`、`r77c_pert.py`、`r77c_fast.py`、`r77c_shared.py`、
+  `r77c_shared_run.py`、`r77c_joint.py`、`r77c_iacs.py`、`r77c_transfer.py`、`r77c_stats.py`、
+  `r77c_bedpress.py`、`r77c_fig.py`
+- 修改：`r77_train.py`（`Ridge(masked=True)`、`ALPHAS` 5→7 档、`strict_alpha(masked=)`）、
+  `R77B_RESULTS.md`（末尾追加修正表，冻结内容未动）
+- 新增证据：`R77C_JOINT/TRANSFER/STATS/IACS/BEDPRESS/SHARED_POS/SHARED_CONV.json`、
+  `_release/FIGDATA77C.json`、`_release/fig77c/C1–C6.png`、`p_b/tests/test_r77c_methods.py`
+- 缓存：`_evidence/r77c_cache/`（逐折 feat_bank 26 个 npz，可复用）
+
+### 明确未做（不得在后续文档中声称已做）
+
+- 未做远端专项消融、未重跑骨链大规模重训（沿用 R77-B 冻结权重）。
+- 未做 `full` 粒度的布局搜索（B=12 下不可行，仅作边界对照）。
+- 未在 SLP 医院场景做任何评价（数据无标签）。
+- 未把 IACS 作为正式算法创新（代理失效，无性能优势）。
+- 未合并到 main（留给 R77-D）。

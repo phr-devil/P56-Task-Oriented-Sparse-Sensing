@@ -1,12 +1,13 @@
 {
  "project": "56 / P56-Task-Oriented-Sparse-Sensing",
  "manuscript_id": "NOT_ASSIGNED",
- "delivery": "R77-A scientific-correctness fixes on branch r77-a-fix (semantics/measurement/contract/statistics); R76 delivery remains the frozen baseline",
+ "delivery": "R77-C scientific-defect closure + original granularity/layout joint optimisation + external validation on branch r77-c (not merged); R76 delivery remains the frozen baseline",
  "revision": {
-  "branch": "r77-a-fix",
+  "branch": "r77-c",
   "base_tag": "v1.2-r76-delivery",
   "base_commit": "2c7d99f6e2ef204cfec7285016dfa1f0172d7580",
-  "nature": "code + statistics + protocol fixes and recomputation from existing JSON; no retraining; no change to frozen weights/theory/aggregates"
+  "parent_commit": "d66aa06e26b023a25f79dc679215536c562647fc",
+  "nature": "code + statistics + measurement-fairness fixes, recomputation from existing per-subject predictions, new joint/robust layout search, one external dataset check; no per-layout retraining, no change to frozen weights/theory/aggregates"
  },
  "scientific_baseline": {
   "algorithm": "R72",
@@ -265,7 +266,13 @@
   "R77: JAPI consumes the full 192x84 field while ridge consumes 4-12 scalars, so the R67-R72 architecture comparison is not a same-information comparison; r77_measure provides the fix but a fair retrained comparison is R77-B",
   "R77: normalization mu/sd was fit on all subjects (weak leak, |dmu|/sd <= 0.013); frozen weights must still use the global parameters",
   "R77: R72 ridge alpha was selected by CV on the full outer-train set; in nested layout selection this can include the inner held-out group (hyperparameter-level); strict selection is implemented but not run",
-  "R77: unknown-failure conditions replace readings with the fill value, so the fill value itself leaks failure (fill_leak=True); cannot be called statistically undetectable"
+  "R77: unknown-failure conditions replace readings with the fill value, so the fill value itself leaks failure (fill_leak=True); cannot be called statistically undetectable",
+  "R77-C: JAGO (joint granularity+layout search) does not beat fixed-granularity greedy (+0.136/+0.047 px, TOST-equivalent); under linear scalar cost the optimum is always all-region_mean, so the granularity dimension yields no net gain",
+  "R77-C: the interaction-aware risk proxy inside IACS fails in 5/5 folds (Spearman 0.13-0.30); constrained robust search itself helps (-57~-63% worst-case damage) but the interaction modelling adds nothing",
+  "R77-C: the shared SetDecoder is a generalist and is 1.5-3.4 px worse than layout-specialised ridge/MLP on clean data; 80 epochs is WORSE than 25 epochs (+0.50 px on fold0), so its absolute error must not be used for any capability claim - it is only used for the position/mask causal test",
+  "R77-C: position metadata enters the shared decoder (0.008-0.021 px) but the sign is NOT stable (25ep +0.008~+0.021 across 3 folds, 80ep single fold -0.010), so only 'the coordinate channel is active' can be claimed, not a direction; the fixed-layout MLP is exactly 0 by construction",
+  "R77-C: SLP hospital-scene cross-site validation was NOT done - slp_cache.npz has site==0 for all 13770 frames, so no scene label exists",
+  "R77-C: BedPress validation is a methodological check in native centroid units; it is not a pixel-error comparison with SLP"
  ],
  "policy": "Read-only by default; use actual Git SHA, cite exact evidence path/key, distinguish proof/synthetic/real-data digital perturbation/reported audit/independent reproduction. No extra prompt or Skill required.",
  "r77b": {
@@ -296,5 +303,50 @@
   ],
   "generated": "2026-12-13T23:08:50",
   "note": "FIGDATA72 逐位未改；R77-B 数字只在 FIGDATA77 与 R77B_*.json 里"
+ },
+ "r77c": {
+  "results_doc": "R77C_RESULTS.md",
+  "figdata": "_release/FIGDATA77C.json",
+  "figdir": "_release/fig77c/",
+  "panels": [
+   "C1_joint.png",
+   "C2_transfer.png",
+   "C3_equivalence.png",
+   "C6_joint_equiv.png",
+   "C4_robust.png",
+   "C5_bedpress.png"
+  ],
+  "evidence": [
+   "_evidence/r62_out/R77C_JOINT.json",
+   "_evidence/r62_out/R77C_TRANSFER.json",
+   "_evidence/r62_out/R77C_STATS.json",
+   "_evidence/r62_out/R77C_IACS.json",
+   "_evidence/r62_out/R77C_BEDPRESS.json",
+   "_evidence/r62_out/R77C_SHARED_POS.json",
+   "_evidence/r62_out/R77C_SHARED_CONV.json"
+  ],
+  "code": [
+   "_evidence/r77c_common.py",
+   "_evidence/r77c_pert.py",
+   "_evidence/r77c_fast.py",
+   "_evidence/r77c_shared.py",
+   "_evidence/r77c_shared_run.py",
+   "_evidence/r77c_joint.py",
+   "_evidence/r77c_iacs.py",
+   "_evidence/r77c_transfer.py",
+   "_evidence/r77c_stats.py",
+   "_evidence/r77c_bedpress.py",
+   "_evidence/r77c_fig.py"
+  ],
+  "tests": "p_b/tests/test_r77c_methods.py",
+  "cache": "_evidence/r77c_cache/",
+  "zero_info_px": 20.199,
+  "supersedes": {
+   "R77B_GRAN_TRANSFER.json": "selection-evaluation coupling; all transfer conclusions withdrawn",
+   "zero_info 27.15 px": "not reproducible under any of 4 definitions; operating value is 20.199 px",
+   "A1-I1 = +0.249 px (single value)": "varies with k and layout; k=4 equivalent, k>=8 detectable on randA/randB"
+  },
+  "generated": "2026-12-14T11:57:36",
+  "note": "FIGDATA72.json / FIGDATA77.json / R77B_*.json bit-identical; R77-C numbers only in FIGDATA77C.json and R77C_*.json. BedPress errors are in native centroid units and are NOT comparable to SLP px."
  }
 }

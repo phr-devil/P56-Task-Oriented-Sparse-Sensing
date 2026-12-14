@@ -898,3 +898,47 @@ N1 的实现、N2 的口径已就绪但**没有新权重**；N3 关闭；N4 未�
 - 证据文件：`_evidence/r62_out/R77B_TOPO.json` / `R77B_DECODERS.json` / `R77B_PERT.json` /
   `R77B_C3.json` / `R77B_GRAN_TRANSFER.json` / `R77B_STATS.json`；图数据 `_release/FIGDATA77.json`
   （`FIGDATA72.json` 逐位未动）。
+
+---
+
+## R77-C 增补（2026-12-14，分支 `r77-c`）
+
+本节由 R77-C 追加，不覆盖以上任何冻结内容。**唯一权威结果文档：`R77C_RESULTS.md`**。
+
+### 本轮做了什么（对应任务书 §2.1–§5）
+
+| 任务 | 产物 | 结论一句话 |
+|---|---|---|
+| §2.1 布局迁移去耦 | `r77c_transfer.py` / `R77C_TRANSFER.json` | 排序≠布局（k=12 差 4.1–4.5%），跨粒度惩罚仅 0.5–2.3% |
+| §2.2 统计正确性 | `r77c_stats.py` / `R77C_STATS.json` | TOST 后 `A1−L1`、`L0−L1` 全部等效；`A1−I1` 只在 k≥8 可检出 |
+| §2.3 解码器公平性 | `r77c_shared.py` / `r77c_shared_run.py` / `R77C_SHARED_POS.json` | 位置元数据"被用上"但收益 ≤0.05 px；masked Ridge 仅好 0.05–0.14 px |
+| §3 联合优化 | `r77c_joint.py` / `r77c_fast.py` / `R77C_JOINT.json` | JAGO 未超固定粒度贪心（+0.14/+0.05 px，等效） |
+| §4 鲁棒优化 | `r77c_iacs.py` / `R77C_IACS.json` | 约束鲁棒有实效（−57~−63%），交互代理无效（ρ 0.13–0.30） |
+| §5 外部验证 | `r77c_bedpress.py` / `R77C_BEDPRESS.json` | BedPress 复现方法论；SLP 医院场景数据阻塞 |
+| §8 文档图 | `r77c_fig.py` / `FIGDATA77C.json` / `fig77c/C1–C6` | 6 个可直接引用面板 |
+
+### 交给 R77-D 的三件事
+
+1. **合并 `r77-c` 到 main**（本轮**不**合并）。合并前确认：`_release/FIGDATA72.json`、
+   `FIGDATA77.json`、`R77B_*.json` 三类冻结证据逐位未动。
+2. **论文口径切换**：全文增益改以 **20.20 px** 为零信息地板；`27.15 px`、"岭好 6%/JAPI 好 43%"、
+   `A1−I1 = +0.249 px` 单值、`R77B_GRAN_TRANSFER.json` 迁移矩阵 **一律不得再用**。
+3. **可选的下一步（未做，需另行授权）**：
+   - 若要把 JAGO 做成"有优势的算法"，必须先构造**粒度真的划算**的场景
+     （例如单区成本非线性、或预算紧到 `region_mean` 覆盖不了关键区），当前线性成本下无解；
+   - 若要救 IACS，须换掉"单区脆弱度"探针（它测的是边际、而最坏风险由全局同时失效主导），
+     例如直接用**成对/成组扰动**做探针——但这会显著增加真实风险评估次数；
+   - SLP 医院场景需先拿到带 `site` 标签的数据版本，否则跨场景验证无法开展。
+
+### 复现命令（全部在 `_evidence/` 下）
+
+```bash
+python r77c_joint.py    --folds 0,1,2,3,4 --budgets 12,24 --max-calls 6000 --out R77C_JOINT.json
+python r77c_transfer.py --folds 0,1,2,3,4 --out R77C_TRANSFER.json
+python r77c_stats.py    --topology --joint --out R77C_STATS.json
+python r77c_iacs.py     --folds 0,1,2,3,4 --budget 12 --max-calls 300 --out R77C_IACS.json
+python r77c_bedpress.py --folds 0,1,2,3,4 --budget 12 --out R77C_BEDPRESS.json
+python r77c_shared_run.py --folds 0,1,2 --ks 4,8 --epochs 25 --threads 6 --out R77C_SHARED_POS.json
+python r77c_fig.py --render ../_release/fig77c
+python -m pytest p_b/tests -q     # 171 passed
+```

@@ -68,3 +68,33 @@ python tools/plot_paper.py --out paper_figures
 - 证据文件：`_evidence/r62_out/R77B_TOPO.json` / `R77B_DECODERS.json` / `R77B_PERT.json` /
   `R77B_C3.json` / `R77B_GRAN_TRANSFER.json` / `R77B_STATS.json`；图数据 `_release/FIGDATA77.json`
   （`FIGDATA72.json` 逐位未动）。
+
+---
+
+## R77-C 增补：6 个新面板（2026-12-14）
+
+本节由 R77-C 追加。**入口：`_evidence/r77c_fig.py --render ../_release/fig77c`**，
+图数据 `_release/FIGDATA77C.json`（与 `FIGDATA72/77.json` 完全隔离）。
+
+| 面板 | 文件 | 数据源 | 画的是什么 | 能不能直接进论文 |
+|---|---|---|---|---|
+| C1 | `fig77c/C1_joint.png` | `B1_joint` | B=12 / B=24 两栏横条：7 种布局方法的外层测试误差 + 零信息地板虚线 | ✅ 方法对比主图 |
+| C2 | `fig77c/C2_transfer.png` | `B2_transfer` | 单区排序 top-k 相对联合布局的迁移惩罚（%） | ✅ "排序≠布局"论据 |
+| C3 | `fig77c/C3_equivalence.png` | `B3_equivalence` | k=12 主体配对差森林图，点线为 ±0.30 px 裕度 | ✅ 统计严谨性 |
+| C6 | `fig77c/C6_joint_equiv.png` | `B3b_joint_equiv` | JAGO 减 6 基线的配对差森林图（负=JAGO 更好，红点=JAGO 更差） | ✅ 阴性结果的正面呈现 |
+| C4 | `fig77c/C4_robust.png` | `B4_robust` | 名义误差 vs 最坏情形误差双条（5 种鲁棒策略） | ✅ 鲁棒价值与代价 |
+| C5 | `fig77c/C5_bedpress.png` | `B5_bedpress` | BedPress 外部数据集上的方法排序（原生单位） | ✅ 跨数据集证据 |
+
+### 引用时的三条注意
+
+1. **C4 的 `random_search` 只用了 k=4**（预算未填满），其名义条 18.91 与其余 k=12 方法不可直接比，
+   图注必须写明。
+2. **C5 的纵轴是质心坐标原始单位**，与 SLP 的 px **不可比**，不得与 C1 同图混排。
+3. **C1/C2/C6 的 ± 号是 `sd_fold`**（5 折间标准差），图注不要写成标准误。
+
+### 不画的面板（明确 pending）
+
+- `full` 粒度的布局搜索：B=12 下 `full` 不可行（`k*=0`），无数据可画。
+- SLP 医院场景：数据无 `site` 标签，**不画**（不生成示意性占位图）。
+- SetDecoder 的训练曲线：只有 25/80 epoch 两个点，不足以画收敛曲线，
+  收敛诊断以表格形式写在 `R77C_RESULTS.md` §3.6。

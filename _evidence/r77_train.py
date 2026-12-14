@@ -214,33 +214,77 @@ def subject_equal_error(err, sid):
 
 # ------------------------------------------------------------------ Ridge
 class Ridge:
-    """闭式岭（截距不惩罚）。与 R72 岭同族。"""
+    """闭式岭（截距不惩罚）。与 R72 岭同族。
 
-    def __init__(self, alpha=1.0):
+    `masked=True` 时按关节有效标签单独拟合（每关节只用 `V[:, j] > 0` 的行，
+    各自标准化、各自截距）。R77-B 用的是“用训练折均值姿态补齐缺失关节再
+    联合拟合”，两种做法都合法，但补齐会让缺失关节以先验值参与其它关节的
+    系数估计；masked 版本完全不做这种跨关节信息借用，是 §2.3 要求的更严格
+    对照。两种口径在本轮都会被报告，差异本身即证据。
+    """
+
+    def __init__(self, alpha=1.0, masked=False):
         self.alpha = float(alpha)
+        self.masked = bool(masked)
 
-    def fit(self, X, Y):                     # noqa: N803
-        X = np.asarray(X, np.float64)
-        Y = np.asarray(Y, np.float64).reshape(len(X), -1)
+    # ---- 联合拟合（R77-B 口径，保留以做对照）----
+    def _fit_joint(self, X, Y):
         self.mu_ = X.mean(0)
         self.sd_ = X.std(0) + 1e-9
         Z = np.hstack([(X - self.mu_) / self.sd_, np.ones((len(X), 1))])
         A = Z.T @ Z + self.alpha * np.eye(Z.shape[1])
         A[-1, -1] -= self.alpha
         self.W_ = np.linalg.solve(A, Z.T @ Y)
+
+    def fit(self, X, Y, V=None):             # noqa: N803
+        X = np.asarray(X, np.float64)
+        Y = np.asarray(Y, np.float64).reshape(len(X), -1)
+        if not self.masked or V is None:
+            self._fit_joint(X, Y)
+            return self
+        return self._fit_masked_per_joint(X, Y, V)
+
+    def _fit_masked_per_joint(self, X, Y, V):
+        """真正的逐关节模型：每个关节保存自己的 (mu, sd, W)。"""
+        V = np.asarray(V)
+        self.jm_, self.js_, self.jW_ = [], [], []
+        for j in range(NJ):
+            m = V[:, j] > 0
+            if m.sum() < 2:
+                self.jm_.append(None)
+                self.js_.append(None)
+                self.jW_.append(None)
+                continue
+            Xj, yj = X[m], Y[m, j * 2:(j + 1) * 2]
+            mu, sd = Xj.mean(0), Xj.std(0) + 1e-9
+            Z = np.hstack([(Xj - mu) / sd, np.ones((len(Xj), 1))])
+            A = Z.T @ Z + self.alpha * np.eye(Z.shape[1])
+            A[-1, -1] -= self.alpha
+            self.jm_.append(mu)
+            self.js_.append(sd)
+            self.jW_.append(np.linalg.solve(A, Z.T @ yj))
         return self
 
     def predict(self, X):                    # noqa: N803
         X = np.asarray(X, np.float64)
+        if getattr(self, "jW_", None) is not None:
+            out = np.zeros((len(X), NJ, 2))
+            for j in range(NJ):
+                if self.jW_[j] is None:
+                    continue
+                Z = np.hstack([(X - self.jm_[j]) / self.js_[j],
+                               np.ones((len(X), 1))])
+                out[:, j] = Z @ self.jW_[j]
+            return out
         Z = np.hstack([(X - self.mu_) / self.sd_, np.ones((len(X), 1))])
         return (Z @ self.W_).reshape(len(X), NJ, 2)
 
 
-ALPHAS = (0.01, 0.1, 1.0, 10.0, 100.0)
+ALPHAS = (1e-3, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0)
 
 
 def strict_alpha(ds, tr, fold, kind, layout, alphas=ALPHAS, groups=4, inner_seed=4321,
-                 verbose=False):
+                 verbose=False, masked=False):
     """严格内层 α 选择。
 
     对每个内层折 g：只用 `itr_g` 拟合预处理、只用 `itr_g` 拟合模型、在 `ite_g` 打分。
@@ -257,7 +301,7 @@ def strict_alpha(ds, tr, fold, kind, layout, alphas=ALPHAS, groups=4, inner_seed
         pv = prior_targets(ds, itr)
         Ytr = impute_targets(ds.J[itr] / DIAG, ds.V[itr], pv)
         for a in alphas:
-            dec = Ridge(a).fit(Xtr, Ytr)
+            dec = Ridge(a, masked=masked).fit(Xtr, Ytr, ds.V[itr])
             e = frame_err_px(dec.predict(Xte), ds.J[ite], ds.V[ite])
             acc[a].append(subject_equal_error(e, ds.sid[ite])[0])
     rows = {a: float(np.mean(v)) for a, v in acc.items()}
@@ -266,7 +310,8 @@ def strict_alpha(ds, tr, fold, kind, layout, alphas=ALPHAS, groups=4, inner_seed
         for a in alphas:
             print("    alpha=%-7g inner=%.3f px" % (a, rows[a]), flush=True)
     return best, {"inner_err_px": rows, "best": best, "groups": groups,
-                  "seed": inner_seed, "policy": "strict_inner_train_only"}
+                  "seed": inner_seed, "policy": "strict_inner_train_only",
+                  "masked": bool(masked)}
 
 
 def prior_targets(ds, tr):

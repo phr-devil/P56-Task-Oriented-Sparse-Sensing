@@ -181,6 +181,15 @@ _evidence/r62_out/*
 !_evidence/r77b_c3_preds/
 !_evidence/r77b_c3_preds/*.npz
 
+# --- R77-C 交付子集（只放结果 JSON；feat_bank 缓存与模型不入库）---
+!_evidence/r62_out/R77C_JOINT.json
+!_evidence/r62_out/R77C_TRANSFER.json
+!_evidence/r62_out/R77C_STATS.json
+!_evidence/r62_out/R77C_IACS.json
+!_evidence/r62_out/R77C_BEDPRESS.json
+!_evidence/r62_out/R77C_SHARED_POS.json
+!_evidence/r62_out/R77C_SHARED_CONV.json
+
 # --- 杂项 ---
 *.log
 Thumbs.db
