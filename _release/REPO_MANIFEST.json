@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-14T12:52:30",
+ "generated": "2026-12-14T12:54:14",
  "root": ".",
  "scope": "仓库面：实际进入 git 的每个文件（不含本文件自身）",
  "counts": {
   "code": 387,
   "tests": 8,
-  "artifacts": 140,
+  "artifacts": 145,
   "docs": 151,
   "reports": 27
  },
  "by_class": {
-  "frozen": 257,
+  "frozen": 262,
   "history": 452,
   "support": 4
  },
- "total_bytes": 318089594,
+ "total_bytes": 318348718,
  "missing_on_disk": [],
  "note": "REPO_MANIFEST.json 不登记自己（内容自引用会让 sha256 永远对不上）；ASSET_MANIFEST.json 是交付面子集。",
  "code": [
@@ -3446,6 +3446,13 @@
    "sha256": "4f8597627a79edb4e4923dc47f8a9856219ed2cdb7f6d93c72c8fff8b6602ebc"
   },
   {
+   "path": "_evidence/r62_out/R77B_TOPO_SMOKE.json",
+   "class": "frozen",
+   "role": "R72 交付面",
+   "size": 57612,
+   "sha256": "91372760311732718970e1e38f75aebb6160db7b3cc667abe21642fadfa507a7"
+  },
+  {
    "path": "_evidence/r62_out/R77C3.json",
    "class": "frozen",
    "role": "R72 交付面",
@@ -3481,6 +3488,13 @@
    "sha256": "af903a97f27c259454b667fe2cf41544eefd9094b250716cc2476078d7f14ad6"
   },
   {
+   "path": "_evidence/r62_out/R77C_BEDPRESS_V2.json",
+   "class": "frozen",
+   "role": "R72 交付面",
+   "size": 29824,
+   "sha256": "44a6606e4af72c196bc29df138e4c6d76f6206dfeb02144c04ebdfbe82490afc"
+  },
+  {
    "path": "_evidence/r62_out/R77C_IACS.json",
    "class": "frozen",
    "role": "R72 交付面",
@@ -3488,11 +3502,25 @@
    "sha256": "54b2869b1d2cdf9b899081e82a4e24922fff1141d7ebd620b40290384acd47e4"
   },
   {
+   "path": "_evidence/r62_out/R77C_IACS_V2.json",
+   "class": "frozen",
+   "role": "R72 交付面",
+   "size": 97157,
+   "sha256": "3d53cd636b4ef43f4ec825845a10261fb7f266ea4a2e0a39ce24d31032bea4c6"
+  },
+  {
    "path": "_evidence/r62_out/R77C_JOINT.json",
    "class": "frozen",
    "role": "R72 交付面",
    "size": 141031,
    "sha256": "c3fb6259999e46ca639022815721c6397cea6d8308136102ad95fa871be152be"
+  },
+  {
+   "path": "_evidence/r62_out/R77C_MLP_POS.json",
+   "class": "frozen",
+   "role": "R72 交付面",
+   "size": 13499,
+   "sha256": "2cd0a8963d0fa2b3f0f82b226f49435ed6f5dc9fc997463bf35377ff14d42e4d"
   },
   {
    "path": "_evidence/r62_out/R77C_SHARED_CONV.json",
@@ -3514,6 +3542,13 @@
    "role": "R72 交付面",
    "size": 42011,
    "sha256": "2f0eb3b07608424bca5874f7cbd09ad29e68c990a957963ef0eed883ecf04eae"
+  },
+  {
+   "path": "_evidence/r62_out/R77C_STATS_V2.json",
+   "class": "frozen",
+   "role": "R72 交付面",
+   "size": 60532,
+   "sha256": "841e3484b9a076c4da838fdad6e15251474da4f3da056bdd646c925e90749f79"
   },
   {
    "path": "_evidence/r62_out/R77C_TRANSFER.json",
@@ -3787,8 +3822,8 @@
    "path": ".gitignore",
    "class": "support",
    "role": "仓库支撑文件",
-   "size": 6571,
-   "sha256": "7db09276c894bf9b3dae08273867e1178f35dd866abfd12e9b9a42194f1ccf18"
+   "size": 7071,
+   "sha256": "cf6a061918b40b08282d5b1afe3b102c0bb65036082c2d9cc970f0bf6560fc25"
   },
   {
    "path": "A0_PROTOCOL_R18_2026-11-24.md",

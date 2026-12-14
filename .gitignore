@@ -190,6 +190,15 @@ _evidence/r62_out/*
 !_evidence/r62_out/R77C_SHARED_POS.json
 !_evidence/r62_out/R77C_SHARED_CONV.json
 
+# --- R77-D 交付子集（R77-D 权威证据：约束修正 / 尺度修正 / 双族统计 / 位置诊断）---
+# R77C_*_V2.json 是 R77-D 的权威结果；R77C_*.json 保留为历史证据，两者都在库内。
+!_evidence/r62_out/R77C_IACS_V2.json
+!_evidence/r62_out/R77C_BEDPRESS_V2.json
+!_evidence/r62_out/R77C_STATS_V2.json
+!_evidence/r62_out/R77C_MLP_POS.json
+# R77-B 口径自检产物（不用于结论，但 ASSET_MANIFEST 登记，需在库内）
+!_evidence/r62_out/R77B_TOPO_SMOKE.json
+
 # --- 杂项 ---
 *.log
 Thumbs.db

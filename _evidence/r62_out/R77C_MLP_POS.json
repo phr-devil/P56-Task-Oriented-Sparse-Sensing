@@ -1,0 +1,578 @@
+{
+ "version": "r77c-mlppos-v1",
+ "note": "三个 MLP 变体区分'数值伪影'与'信息缺失'；位置效应 = err(shift_common_known) − err(shift_common_unknown)，负值=用上位置有帮助",
+ "conds": [
+  "normal",
+  "shift_common_known",
+  "shift_common_unknown"
+ ],
+ "params": {
+  "epochs": 150,
+  "seed": 0
+ },
+ "train_input_meta": {
+  "k4": {
+   "n_const_cols": 6,
+   "train_sd_min": 0.0
+  },
+  "k8": {
+   "n_const_cols": 11,
+   "train_sd_min": 0.0
+  }
+ },
+ "summary": {
+  "k4|normal|mlp_xc": {
+   "mean": 17.55858076208648,
+   "sd": 0.4368251436097795,
+   "per_fold": [
+    18.06319852233241,
+    17.203627256156242,
+    17.01178553343876,
+    17.708196164614304,
+    17.806096333890675
+   ]
+  },
+  "k4|normal|mlp_coord_raw": {
+   "mean": 17.647469933393467,
+   "sd": 0.4412806932953665,
+   "per_fold": [
+    18.25730233207906,
+    17.34383348036981,
+    17.113044350419706,
+    17.801389673849066,
+    17.721779830249687
+   ]
+  },
+  "k4|normal|mlp_coord_guard": {
+   "mean": 17.647469895816688,
+   "sd": 0.4412806451877946,
+   "per_fold": [
+    18.257302159209225,
+    17.34383353584474,
+    17.113044285110664,
+    17.80138970942449,
+    17.721779789494313
+   ]
+  },
+  "k4|shift_common_known|mlp_xc": {
+   "mean": 17.77641344306892,
+   "sd": 0.49032398877878836,
+   "per_fold": [
+    18.518443160783892,
+    17.39275684478543,
+    17.278289132212315,
+    17.791622130644974,
+    17.900955946917975
+   ]
+  },
+  "k4|shift_common_known|mlp_coord_raw": {
+   "mean": 17.83782717628292,
+   "sd": 0.5060789860847572,
+   "per_fold": [
+    18.661731736967827,
+    17.457816908629724,
+    17.389510655578395,
+    17.850987061777705,
+    17.829089518460965
+   ]
+  },
+  "k4|shift_common_known|mlp_coord_guard": {
+   "mean": 17.83782712695139,
+   "sd": 0.506078893830801,
+   "per_fold": [
+    18.661731526034377,
+    17.457816994377374,
+    17.389510614134466,
+    17.85098707746902,
+    17.829089422741692
+   ]
+  },
+  "k4|shift_common_unknown|mlp_xc": {
+   "mean": 17.77641344306892,
+   "sd": 0.49032398877878836,
+   "per_fold": [
+    18.518443160783892,
+    17.39275684478543,
+    17.278289132212315,
+    17.791622130644974,
+    17.900955946917975
+   ]
+  },
+  "k4|shift_common_unknown|mlp_coord_raw": {
+   "mean": 17.83782717628292,
+   "sd": 0.5060789860847572,
+   "per_fold": [
+    18.661731736967827,
+    17.457816908629724,
+    17.389510655578395,
+    17.850987061777705,
+    17.829089518460965
+   ]
+  },
+  "k4|shift_common_unknown|mlp_coord_guard": {
+   "mean": 17.83782712695139,
+   "sd": 0.506078893830801,
+   "per_fold": [
+    18.661731526034377,
+    17.457816994377374,
+    17.389510614134466,
+    17.85098707746902,
+    17.829089422741692
+   ]
+  },
+  "k8|normal|mlp_xc": {
+   "mean": 16.589921450338615,
+   "sd": 0.31581584543431457,
+   "per_fold": [
+    16.84494695384728,
+    16.45636140445735,
+    16.119266192332578,
+    16.894129562394905,
+    16.634903138660952
+   ]
+  },
+  "k8|normal|mlp_coord_raw": {
+   "mean": 16.578436833179715,
+   "sd": 0.3113106954198017,
+   "per_fold": [
+    16.75067433795654,
+    16.381076200770785,
+    16.148674812240504,
+    16.93014681111032,
+    16.681612003820437
+   ]
+  },
+  "k8|normal|mlp_coord_guard": {
+   "mean": 16.5784368317749,
+   "sd": 0.3113107135714476,
+   "per_fold": [
+    16.750674563053266,
+    16.381076098585687,
+    16.148674836407302,
+    16.93014677067847,
+    16.68161189014979
+   ]
+  },
+  "k8|shift_common_known|mlp_xc": {
+   "mean": 16.85940150723163,
+   "sd": 0.3653677416782184,
+   "per_fold": [
+    17.347657179345966,
+    16.729870287968488,
+    16.358616284510802,
+    17.025104850441295,
+    16.835758933891604
+   ]
+  },
+  "k8|shift_common_known|mlp_coord_raw": {
+   "mean": 16.8032255698608,
+   "sd": 0.35410109601984613,
+   "per_fold": [
+    17.22179331137572,
+    16.629747967469708,
+    16.312627158702508,
+    17.038747066385955,
+    16.813212345370104
+   ]
+  },
+  "k8|shift_common_known|mlp_coord_guard": {
+   "mean": 16.80322563120414,
+   "sd": 0.35410115377825113,
+   "per_fold": [
+    17.22179366528453,
+    16.62974789892059,
+    16.31262731353701,
+    17.038747062294398,
+    16.813212215984183
+   ]
+  },
+  "k8|shift_common_unknown|mlp_xc": {
+   "mean": 16.85940150723163,
+   "sd": 0.3653677416782184,
+   "per_fold": [
+    17.347657179345966,
+    16.729870287968488,
+    16.358616284510802,
+    17.025104850441295,
+    16.835758933891604
+   ]
+  },
+  "k8|shift_common_unknown|mlp_coord_raw": {
+   "mean": 16.8032255698608,
+   "sd": 0.35410109601984613,
+   "per_fold": [
+    17.22179331137572,
+    16.629747967469708,
+    16.312627158702508,
+    17.038747066385955,
+    16.813212345370104
+   ]
+  },
+  "k8|shift_common_unknown|mlp_coord_guard": {
+   "mean": 16.80322563120414,
+   "sd": 0.35410115377825113,
+   "per_fold": [
+    17.22179366528453,
+    16.62974789892059,
+    16.31262731353701,
+    17.038747062294398,
+    16.813212215984183
+   ]
+  }
+ },
+ "position_effect": {
+  "k4|mlp_xc": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "per_fold": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "k4|mlp_coord_raw": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "per_fold": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "k4|mlp_coord_guard": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "per_fold": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "k8|mlp_xc": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "per_fold": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "k8|mlp_coord_raw": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "per_fold": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "k8|mlp_coord_guard": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "per_fold": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "cells": [
+  {
+   "fold": 0,
+   "design_val_subjects": [
+    10,
+    13,
+    20,
+    22,
+    25,
+    37,
+    39,
+    55,
+    63,
+    73,
+    75,
+    76,
+    77,
+    80,
+    86,
+    91,
+    92,
+    93,
+    98,
+    102
+   ],
+   "rows": {
+    "k4|normal|mlp_xc": 18.06319852233241,
+    "k4|normal|mlp_coord_raw": 18.25730233207906,
+    "k4|normal|mlp_coord_guard": 18.257302159209225,
+    "k4|shift_common_known|mlp_xc": 18.518443160783892,
+    "k4|shift_common_known|mlp_coord_raw": 18.661731736967827,
+    "k4|shift_common_known|mlp_coord_guard": 18.661731526034377,
+    "k4|shift_common_unknown|mlp_xc": 18.518443160783892,
+    "k4|shift_common_unknown|mlp_coord_raw": 18.661731736967827,
+    "k4|shift_common_unknown|mlp_coord_guard": 18.661731526034377,
+    "k4|train_sd_min": 0.0,
+    "k4|n_const_cols": 6,
+    "k8|normal|mlp_xc": 16.84494695384728,
+    "k8|normal|mlp_coord_raw": 16.75067433795654,
+    "k8|normal|mlp_coord_guard": 16.750674563053266,
+    "k8|shift_common_known|mlp_xc": 17.347657179345966,
+    "k8|shift_common_known|mlp_coord_raw": 17.22179331137572,
+    "k8|shift_common_known|mlp_coord_guard": 17.22179366528453,
+    "k8|shift_common_unknown|mlp_xc": 17.347657179345966,
+    "k8|shift_common_unknown|mlp_coord_raw": 17.22179331137572,
+    "k8|shift_common_unknown|mlp_coord_guard": 17.22179366528453,
+    "k8|train_sd_min": 0.0,
+    "k8|n_const_cols": 11
+   },
+   "position_effect": {
+    "k4|mlp_xc": 0.0,
+    "k4|mlp_coord_raw": 0.0,
+    "k4|mlp_coord_guard": 0.0,
+    "k8|mlp_xc": 0.0,
+    "k8|mlp_coord_raw": 0.0,
+    "k8|mlp_coord_guard": 0.0
+   }
+  },
+  {
+   "fold": 1,
+   "design_val_subjects": [
+    11,
+    14,
+    25,
+    28,
+    31,
+    41,
+    43,
+    54,
+    64,
+    76,
+    78,
+    79,
+    80,
+    81,
+    85,
+    90,
+    91,
+    92,
+    99,
+    102
+   ],
+   "rows": {
+    "k4|normal|mlp_xc": 17.203627256156242,
+    "k4|normal|mlp_coord_raw": 17.34383348036981,
+    "k4|normal|mlp_coord_guard": 17.34383353584474,
+    "k4|shift_common_known|mlp_xc": 17.39275684478543,
+    "k4|shift_common_known|mlp_coord_raw": 17.457816908629724,
+    "k4|shift_common_known|mlp_coord_guard": 17.457816994377374,
+    "k4|shift_common_unknown|mlp_xc": 17.39275684478543,
+    "k4|shift_common_unknown|mlp_coord_raw": 17.457816908629724,
+    "k4|shift_common_unknown|mlp_coord_guard": 17.457816994377374,
+    "k4|train_sd_min": 0.0,
+    "k4|n_const_cols": 6,
+    "k8|normal|mlp_xc": 16.45636140445735,
+    "k8|normal|mlp_coord_raw": 16.381076200770785,
+    "k8|normal|mlp_coord_guard": 16.381076098585687,
+    "k8|shift_common_known|mlp_xc": 16.729870287968488,
+    "k8|shift_common_known|mlp_coord_raw": 16.629747967469708,
+    "k8|shift_common_known|mlp_coord_guard": 16.62974789892059,
+    "k8|shift_common_unknown|mlp_xc": 16.729870287968488,
+    "k8|shift_common_unknown|mlp_coord_raw": 16.629747967469708,
+    "k8|shift_common_unknown|mlp_coord_guard": 16.62974789892059,
+    "k8|train_sd_min": 0.0,
+    "k8|n_const_cols": 11
+   },
+   "position_effect": {
+    "k4|mlp_xc": 0.0,
+    "k4|mlp_coord_raw": 0.0,
+    "k4|mlp_coord_guard": 0.0,
+    "k8|mlp_xc": 0.0,
+    "k8|mlp_coord_raw": 0.0,
+    "k8|mlp_coord_guard": 0.0
+   }
+  },
+  {
+   "fold": 2,
+   "design_val_subjects": [
+    12,
+    14,
+    20,
+    23,
+    27,
+    40,
+    44,
+    54,
+    63,
+    73,
+    76,
+    77,
+    78,
+    79,
+    83,
+    87,
+    89,
+    91,
+    96,
+    101
+   ],
+   "rows": {
+    "k4|normal|mlp_xc": 17.01178553343876,
+    "k4|normal|mlp_coord_raw": 17.113044350419706,
+    "k4|normal|mlp_coord_guard": 17.113044285110664,
+    "k4|shift_common_known|mlp_xc": 17.278289132212315,
+    "k4|shift_common_known|mlp_coord_raw": 17.389510655578395,
+    "k4|shift_common_known|mlp_coord_guard": 17.389510614134466,
+    "k4|shift_common_unknown|mlp_xc": 17.278289132212315,
+    "k4|shift_common_unknown|mlp_coord_raw": 17.389510655578395,
+    "k4|shift_common_unknown|mlp_coord_guard": 17.389510614134466,
+    "k4|train_sd_min": 0.0,
+    "k4|n_const_cols": 6,
+    "k8|normal|mlp_xc": 16.119266192332578,
+    "k8|normal|mlp_coord_raw": 16.148674812240504,
+    "k8|normal|mlp_coord_guard": 16.148674836407302,
+    "k8|shift_common_known|mlp_xc": 16.358616284510802,
+    "k8|shift_common_known|mlp_coord_raw": 16.312627158702508,
+    "k8|shift_common_known|mlp_coord_guard": 16.31262731353701,
+    "k8|shift_common_unknown|mlp_xc": 16.358616284510802,
+    "k8|shift_common_unknown|mlp_coord_raw": 16.312627158702508,
+    "k8|shift_common_unknown|mlp_coord_guard": 16.31262731353701,
+    "k8|train_sd_min": 0.0,
+    "k8|n_const_cols": 11
+   },
+   "position_effect": {
+    "k4|mlp_xc": 0.0,
+    "k4|mlp_coord_raw": 0.0,
+    "k4|mlp_coord_guard": 0.0,
+    "k8|mlp_xc": 0.0,
+    "k8|mlp_coord_raw": 0.0,
+    "k8|mlp_coord_guard": 0.0
+   }
+  },
+  {
+   "fold": 3,
+   "design_val_subjects": [
+    9,
+    11,
+    19,
+    21,
+    25,
+    36,
+    40,
+    52,
+    61,
+    72,
+    74,
+    76,
+    78,
+    79,
+    87,
+    91,
+    92,
+    93,
+    99,
+    102
+   ],
+   "rows": {
+    "k4|normal|mlp_xc": 17.708196164614304,
+    "k4|normal|mlp_coord_raw": 17.801389673849066,
+    "k4|normal|mlp_coord_guard": 17.80138970942449,
+    "k4|shift_common_known|mlp_xc": 17.791622130644974,
+    "k4|shift_common_known|mlp_coord_raw": 17.850987061777705,
+    "k4|shift_common_known|mlp_coord_guard": 17.85098707746902,
+    "k4|shift_common_unknown|mlp_xc": 17.791622130644974,
+    "k4|shift_common_unknown|mlp_coord_raw": 17.850987061777705,
+    "k4|shift_common_unknown|mlp_coord_guard": 17.85098707746902,
+    "k4|train_sd_min": 0.0,
+    "k4|n_const_cols": 6,
+    "k8|normal|mlp_xc": 16.894129562394905,
+    "k8|normal|mlp_coord_raw": 16.93014681111032,
+    "k8|normal|mlp_coord_guard": 16.93014677067847,
+    "k8|shift_common_known|mlp_xc": 17.025104850441295,
+    "k8|shift_common_known|mlp_coord_raw": 17.038747066385955,
+    "k8|shift_common_known|mlp_coord_guard": 17.038747062294398,
+    "k8|shift_common_unknown|mlp_xc": 17.025104850441295,
+    "k8|shift_common_unknown|mlp_coord_raw": 17.038747066385955,
+    "k8|shift_common_unknown|mlp_coord_guard": 17.038747062294398,
+    "k8|train_sd_min": 0.0,
+    "k8|n_const_cols": 11
+   },
+   "position_effect": {
+    "k4|mlp_xc": 0.0,
+    "k4|mlp_coord_raw": 0.0,
+    "k4|mlp_coord_guard": 0.0,
+    "k8|mlp_xc": 0.0,
+    "k8|mlp_coord_raw": 0.0,
+    "k8|mlp_coord_guard": 0.0
+   }
+  },
+  {
+   "fold": 4,
+   "design_val_subjects": [
+    13,
+    16,
+    23,
+    25,
+    28,
+    38,
+    40,
+    54,
+    62,
+    74,
+    77,
+    78,
+    79,
+    80,
+    85,
+    89,
+    90,
+    93,
+    98,
+    102
+   ],
+   "rows": {
+    "k4|normal|mlp_xc": 17.806096333890675,
+    "k4|normal|mlp_coord_raw": 17.721779830249687,
+    "k4|normal|mlp_coord_guard": 17.721779789494313,
+    "k4|shift_common_known|mlp_xc": 17.900955946917975,
+    "k4|shift_common_known|mlp_coord_raw": 17.829089518460965,
+    "k4|shift_common_known|mlp_coord_guard": 17.829089422741692,
+    "k4|shift_common_unknown|mlp_xc": 17.900955946917975,
+    "k4|shift_common_unknown|mlp_coord_raw": 17.829089518460965,
+    "k4|shift_common_unknown|mlp_coord_guard": 17.829089422741692,
+    "k4|train_sd_min": 0.0,
+    "k4|n_const_cols": 6,
+    "k8|normal|mlp_xc": 16.634903138660952,
+    "k8|normal|mlp_coord_raw": 16.681612003820437,
+    "k8|normal|mlp_coord_guard": 16.68161189014979,
+    "k8|shift_common_known|mlp_xc": 16.835758933891604,
+    "k8|shift_common_known|mlp_coord_raw": 16.813212345370104,
+    "k8|shift_common_known|mlp_coord_guard": 16.813212215984183,
+    "k8|shift_common_unknown|mlp_xc": 16.835758933891604,
+    "k8|shift_common_unknown|mlp_coord_raw": 16.813212345370104,
+    "k8|shift_common_unknown|mlp_coord_guard": 16.813212215984183,
+    "k8|train_sd_min": 0.0,
+    "k8|n_const_cols": 11
+   },
+   "position_effect": {
+    "k4|mlp_xc": 0.0,
+    "k4|mlp_coord_raw": 0.0,
+    "k4|mlp_coord_guard": 0.0,
+    "k8|mlp_xc": 0.0,
+    "k8|mlp_coord_raw": 0.0,
+    "k8|mlp_coord_guard": 0.0
+   }
+  }
+ ]
+}
