@@ -1,12 +1,34 @@
 # -*- coding: utf-8 -*-
-"""R77-C · §5 外部验证：BedPress（压力垫 → 11 个压力质心）。
+"""R77-C/D · §5 外部验证：BedPress（压力垫 → 11 个压力质心）。
 
 数据
 ----
 `_data_staging/R55/bedpress_cfg.npz`（Zenodo 10.5281/zenodo.21714898, CC BY 4.0）
-325 个静态配置 = 13 受试者 × 5 床垫 × 5 试次；压力图 26×64；标签 11 个质心坐标。
-原 R55 缓存里 13000 帧是帧级抽样，帧间相关 0.996–1.0（伪重复），故这里只用
-静态配置，**每受试者 25 个独立配置**。
+325 个静态配置 = 13 受试者 × 5 床垫 × 5 试次（已核对：无重复 (sid,matt,trial)、
+无 NaN、无全零压力图、每受试者恰好 25 个配置）。压力图 26×64；标签 `C11` 是
+11 个压力质心在**垫面像素坐标**下的位置（x∈[7.36,70.43]、y∈[0.09,25.20]）。
+
+标签语义的诚实边界
+------------------
+缓存只保存了 11 个质心坐标，**没有保存质心到身体部位的映射**，因此本文只把它
+当作"11 个空间量"处理，**不主张**解剖学对应（不称"头/肩/臀/足跟"）。原数据集
+的质心定义需回原论文核对，属已知缺口。
+
+R77-D 修复（§2.2）
+-----------------
+B1  **标准化尺度泄漏**。R77-C 用 `C[:,:,0].std() / C[:,:,1].std()`（**全体
+    325 个配置，含外层测试受试者**）做目标标准化尺度。这是把测试集信息带进
+    设计侧。本版尺度只由**设计训练主体** `dtr` 拟合；`--compare-scale` 会同时
+    跑"全体尺度"作为对照，量化泄漏对原始单位误差与设计评分的影响。
+B2  **聚合口径未声明**。R77-C 只报配置等权均值。本版同时报配置等权与主体等权
+    （每受试者 25 个配置，两者接近但不等），并给主体级配对差与 CI。
+B3  **搜索器与 SLP 不一致**。R77-C 的 BedPress 版是"6 轮、单起点、候选上限 12"
+    的简化局部搜索，而 SLP 版是"3 起点 + 6 算子 + 6000 次评估"。本版对齐为
+    3 起点 + 同算子集 + 同 6000 次评估上限（该数据集单次评估 ~1 ms，成本可忽略），
+    并逐方法记录实际调用数。`realloc`（区间预算重分配）在全部解为 region_mean
+    时等价于 `swap`，故未单独实现，此处显式声明。
+B4  **不宣称跨数据集零样本迁移**。两数据集的任务、分辨率、标签空间、主体划分
+    都不同，本文只做"方法论在同一结构上的原生任务复验"。
 
 任务与 SLP 的关系
 ----------------
@@ -40,6 +62,7 @@ PER = {"point": 1, "region_mean": 1, "region_stats": 3, "sub2x2": 4}
 LOW = ("region_mean", "region_stats", "sub2x2")
 UP = {"region_mean": "region_stats", "region_stats": "sub2x2", "sub2x2": None}
 DOWN = {"sub2x2": "region_stats", "region_stats": "region_mean", "region_mean": None}
+MAX_CALLS = 6000                   # 与 SLP 版 r77c_joint 对齐
 
 
 def load():
@@ -47,6 +70,30 @@ def load():
     return (np.asarray(z["P"], np.float32), np.asarray(z["C11"], np.float32),
             np.asarray(z["sid"]).astype(int), np.asarray(z["matt"]).astype(int),
             np.asarray(z["trial"]).astype(int))
+
+
+def audit():
+    """数据有效性核查（§2.2 要求逐项核对）。"""
+    P, C, sid, matt, trial = load()
+    flat = P.reshape(len(P), -1)
+    keys = list(zip(sid.tolist(), matt.tolist(), trial.tolist()))
+    return {
+        "n_config": int(len(P)),
+        "n_subject": int(len(np.unique(sid))),
+        "n_mattress": int(len(np.unique(matt))),
+        "n_trial": int(len(np.unique(trial))),
+        "per_subject_n": {int(s): int((sid == s).sum()) for s in np.unique(sid)},
+        "n_duplicate_key": int(len(keys) - len(set(keys))),
+        "n_nan_P": int(np.isnan(P).sum()),
+        "n_nan_C": int(np.isnan(C).sum()),
+        "n_allzero_config": int((flat.max(1) <= 0).sum()),
+        "P_range": [float(P.min()), float(P.max())],
+        "C_range": {"x": [float(C[:, :, 0].min()), float(C[:, :, 0].max())],
+                    "y": [float(C[:, :, 1].min()), float(C[:, :, 1].max())]},
+        "label_semantics": ("11 个压力质心的垫面像素坐标；缓存未保存质心→身体部位映射，"
+                            "故按 11 个空间量处理，不主张解剖学对应"),
+        "unit": "垫面像素坐标（x 沿 64 列、y 沿 26 行）",
+    }
 
 
 def block(r):
@@ -95,7 +142,7 @@ def uniform_layout(k):
 
 
 class Fit:
-    """固定 α 的岭回归（目标已按训练侧标准差归一化）。"""
+    """固定 α 的岭回归（目标已按设计训练侧尺度归一化）。"""
 
     def __init__(self, alpha=1.0):
         self.a = float(alpha)
@@ -116,24 +163,25 @@ class Fit:
         return Z @ self.W
 
 
-def err_px(pred, Y, scale):
-    """pred/Y: (n,11,2) 原始单位。返回逐配置欧氏误差（原始单位）。"""
-    d = np.linalg.norm((pred - Y) * scale, axis=-1)
-    return d.mean(1)
+def err_raw(pred_raw, Y_raw):
+    """pred/Y: (n,11,2) 原始单位。返回逐配置欧氏误差（原始单位，11 质心均值）。"""
+    return np.linalg.norm(pred_raw - Y_raw, axis=-1).mean(1)
 
 
 def cost(gran):
     return int(sum(PER[g] for g in gran))
 
 
-def run_fold(fold, n_folds=5, budget=12, seed=0):
+def run_fold(fold, n_folds=5, budget=12, seed=0, scale_from="dtr", max_calls=MAX_CALLS):
+    """`scale_from="dtr"` 为修正版（尺度只由设计训练主体拟合）；
+    `scale_from="all"` 复现 R77-C 的泄漏版，仅用于量化影响。"""
     P, C, sid, _m, _t = load()
     subs = np.unique(sid)
     rng = np.random.RandomState(seed)
     perm = rng.permutation(len(subs))
     te_s = set(subs[perm[fold::n_folds]].tolist())
-    tr_m = np.array([s not in te_s for s in sid])
-    te_m = ~tr_m
+    te_m = np.array([s in te_s for s in sid])
+    tr_m = ~te_m
     tr_subs = np.unique(sid[tr_m])
     vs = np.random.RandomState(2026).permutation(len(tr_subs))
     n_val = max(1, int(round(len(tr_subs) * 0.25)))
@@ -141,11 +189,20 @@ def run_fold(fold, n_folds=5, budget=12, seed=0):
     dtr = tr_m & np.array([s not in val_s for s in sid])
     dva = tr_m & np.array([s in val_s for s in sid])
 
+    # 主体隔离断言（§2.2）
+    assert not (set(sid[dtr].tolist()) & te_s), "设计训练含外层测试主体"
+    assert not (set(sid[dva].tolist()) & te_s), "设计验证含外层测试主体"
+    assert not (set(sid[dtr].tolist()) & set(sid[dva].tolist())), "设计与验证主体重叠"
+
     x = np.log1p(P)
     mu, sd = x[dtr].mean(0), x[dtr].std(0) + 1e-9
     xn = (x - mu) / sd
-    scale = np.array([C[:, :, 0].std(), C[:, :, 1].std()])      # 归一化尺度
-    Yn = (C - C[dtr].reshape(-1, 2).mean(0)) / scale
+
+    # --- B1：目标标准化尺度只由设计训练主体拟合
+    src = C[dtr] if scale_from == "dtr" else C
+    scale = np.array([src[:, :, 0].std(), src[:, :, 1].std()])
+    cmu = C[dtr].reshape(-1, 2).mean(0)
+    Yn = (C - cmu) / scale
 
     def mk(mask):
         return xn[mask], Yn[mask].reshape(-1, 11 * 2)
@@ -153,12 +210,13 @@ def run_fold(fold, n_folds=5, budget=12, seed=0):
     Xd, Yd = mk(dtr)
     Xv, Yv = mk(dva)
     Xt, Yt = mk(te_m)
-    prior = Yn[dtr].reshape(-1, 2).mean(0)
     Yva = Yn[dva]
+    prior = np.zeros(2)
     zi = float(np.mean(np.linalg.norm(np.repeat(prior[None, None], 11, 1) - Yva,
-                                      axis=-1).mean(1)))
+                                      axis=-1).mean(1)) * np.mean(scale))
 
     cache = {}
+    calls = [0]
 
     def score(lay, gran):
         key = (tuple(lay), tuple(gran))
@@ -167,9 +225,10 @@ def run_fold(fold, n_folds=5, budget=12, seed=0):
         if cost(gran) > budget or not lay:
             cache[key] = np.inf
             return np.inf
+        calls[0] += 1
         f = Fit(1.0).fit(feats(Xd, lay, gran), Yd)
         pred = f.predict(feats(Xv, lay, gran)).reshape(len(Yva), 11, 2)
-        e = float(np.mean(err_px(pred, Yva, scale)))
+        e = float(np.mean(err_raw(pred * scale + cmu, Yva * scale + cmu)))
         cache[key] = e
         return e
 
@@ -179,7 +238,8 @@ def run_fold(fold, n_folds=5, budget=12, seed=0):
             "uniform": (uniform_layout(budget), ["region_mean"] * budget)}
     lays["random"] = (np.random.RandomState(7).choice(NRG, budget, replace=False).tolist(),
                       ["region_mean"] * budget)
-    # 固定粒度贪心
+
+    # ---- 固定粒度贪心（与 SLP 版同算子：只加区）
     lay, gran = [], []
     while len(lay) < budget:
         best = None
@@ -192,84 +252,176 @@ def run_fold(fold, n_folds=5, budget=12, seed=0):
         lay.append(best[1])
         gran.append("region_mean")
     lays["greedy_fixed"] = (lay, gran)
-    # 联合（换区 + 粒度升级/降级）
-    jl, jg, cur = list(lay), list(gran), score(lay, gran)
-    for _ in range(6):
-        best = None
-        pool = [r for r in range(NRG) if r not in jl]
-        for i in range(len(jl)):
-            for r in np.random.RandomState(11 + i).choice(pool, size=min(12, len(pool)),
-                                                          replace=False):
-                nl = list(jl)
-                nl[i] = int(r)
-                if len(set(nl)) != len(nl):
-                    continue
-                e = score(nl, jg)
-                if best is None or e < best[0]:
-                    best = (e, nl, list(jg))
-        for i, g in enumerate(jg):
-            for up in (UP[g], DOWN[g]):
-                if up is None:
-                    continue
-                ng = list(jg)
-                ng[i] = up
-                if cost(ng) > budget:
-                    continue
-                e = score(jl, ng)
-                if best is None or e < best[0]:
-                    best = (e, list(jl), ng)
-        if best is not None and best[0] < cur - 1e-9:
-            jl, jg, cur = best[1], best[2], best[0]
-        else:
-            break
-    lays["jago"] = (jl, jg)
+    c_greedy = calls[0]
+
+    # ---- JAGO（3 起点 + 5 算子 + 6000 次评估上限，与 SLP 版对齐）
+    c0 = calls[0]
+    best_overall = None
+    starts = [list(lay),
+              energy_order(xn[dtr])[:budget].tolist(),
+              uniform_layout(budget)]
+    for si, st in enumerate(starts):
+        jl, jg, cur = list(st), ["region_mean"] * len(st), score(st, ["region_mean"] * len(st))
+        improved = True
+        while improved and calls[0] - c0 < max_calls:
+            improved = False
+            best = None
+            pool = [r for r in range(NRG) if r not in jl]
+            cand_r = np.random.RandomState(11 + si).choice(
+                pool, size=min(16, len(pool)), replace=False) if pool else []
+            for i in range(len(jl)):                       # swap
+                for r in cand_r:
+                    nl = list(jl)
+                    nl[i] = int(r)
+                    if len(set(nl)) != len(nl):
+                        continue
+                    e = score(nl, jg)
+                    if best is None or e < best[0]:
+                        best = (e, nl, list(jg))
+            for i, g in enumerate(jg):                     # up / down
+                for up in (UP[g], DOWN[g]):
+                    if up is None:
+                        continue
+                    ng = list(jg)
+                    ng[i] = up
+                    if cost(ng) > budget:
+                        continue
+                    e = score(jl, ng)
+                    if best is None or e < best[0]:
+                        best = (e, list(jl), ng)
+            if best is not None and best[0] < cur - 1e-12:
+                jl, jg, cur = best[1], best[2], best[0]
+                improved = True
+        if best_overall is None or cur < best_overall[0]:
+            best_overall = (cur, jl, jg)
+    lays["jago"] = (best_overall[1], best_overall[2])
+    c_jago = calls[0] - c0
 
     rows = {}
     for name, (l, g) in lays.items():
         f = Fit(1.0).fit(feats(Xd, l, g), Yd)
-        pred = f.predict(feats(Xt, l, g)).reshape(len(Yt), 11, 2) * scale + \
-            C[dtr].reshape(-1, 2).mean(0)
-        e = err_px(pred, C[te_m], np.array([1.0, 1.0]))
-        rows[name] = {"err_px": float(np.mean(e)), "err_sd": float(np.std(e, ddof=1)),
-                      "per_subject": {int(s): float(np.mean(e[sid[te_m] == s]))
-                                      for s in sorted(te_s)},
+        pred = f.predict(feats(Xt, l, g)).reshape(len(Yt), 11, 2) * scale + cmu
+        e = err_raw(pred, C[te_m])                         # 原始单位
+        ps = {int(s): float(np.mean(e[sid[te_m] == s])) for s in sorted(te_s)}
+        rows[name] = {"err_raw_config_equal": float(np.mean(e)),
+                      "err_raw_subject_equal": float(np.mean(list(ps.values()))),
+                      "err_sd_config": float(np.std(e, ddof=1)),
+                      "per_subject": ps,
                       "design_err": float(score(l, g)),
-                      "layout": l, "gran": g, "scalars": cost(g), "k": len(l)}
+                      "layout": l, "gran": g, "scalars": cost(g), "k": len(l),
+                      "gran_mix": {gg: g.count(gg) for gg in sorted(set(g))}}
     return {"fold": fold, "n_train": int(tr_m.sum()), "n_test": int(te_m.sum()),
-            "zero_info_norm": zi, "rows": rows,
-            "test_subjects": sorted(int(s) for s in te_s)}
+            "n_dtr": int(dtr.sum()), "n_dva": int(dva.sum()),
+            "scale_from": scale_from, "scale": [float(v) for v in scale],
+            "zero_info_raw": zi, "rows": rows,
+            "test_subjects": sorted(int(s) for s in te_s),
+            "calls": {"greedy": int(c_greedy), "jago": int(c_jago),
+                      "jago_cap": int(max_calls), "total": int(calls[0])}}
+
+
+def paired(rows_list, a, b):
+    """跨折汇总后的主体级配对差（每个受试者恰好一次，13 个受试者）。"""
+    pa, pb = {}, {}
+    for c in rows_list:
+        pa.update(c["rows"][a]["per_subject"])
+        pb.update(c["rows"][b]["per_subject"])
+    common = sorted(set(pa) & set(pb))
+    d = np.array([pa[s] - pb[s] for s in common], float)
+    return {"pair": "%s-%s" % (a, b), "n_subject": len(common),
+            "mean": float(d.mean()), "sd": float(d.std(ddof=1)),
+            "se": float(d.std(ddof=1) / np.sqrt(len(d))),
+            "ci": _boot(d), "per_subject": {s: float(pa[s] - pb[s]) for s in common}}
+
+
+def _boot(d, n=10000, seed=0):
+    rng = np.random.RandomState(seed)
+    idx = rng.randint(0, len(d), size=(n, len(d)))
+    m = d[idx].mean(1)
+    return {"lo": float(np.percentile(m, 2.5)), "hi": float(np.percentile(m, 97.5)),
+            "n_boot": n, "note": "主体级 bootstrap；固定 OOF 预测，不含重训方差"}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--budget", type=int, default=12)
     ap.add_argument("--folds", type=int, default=5)
-    ap.add_argument("--out", default="R77C_BEDPRESS.json")
+    ap.add_argument("--max-calls", type=int, default=MAX_CALLS)
+    ap.add_argument("--compare-scale", action="store_true",
+                    help="同时跑泄漏版尺度（scale_from=all）以量化影响")
+    ap.add_argument("--out", default="R77C_BEDPRESS_V2.json")
     a = ap.parse_args()
-    cells = [run_fold(f, a.folds, a.budget) for f in range(a.folds)]
+
+    cells = [run_fold(f, a.folds, a.budget, 0, "dtr", a.max_calls)
+             for f in range(a.folds)]
     names = list(cells[0]["rows"])
     summ = {}
     for n in names:
-        vals = [c["rows"][n]["err_px"] for c in cells]
-        summ[n] = {"err_px": float(np.mean(vals)),
-                   "sd": float(np.std(vals, ddof=1)) if len(vals) > 1 else 0.0,
-                   "per_fold": vals,
+        v = [c["rows"][n]["err_raw_config_equal"] for c in cells]
+        vs = [c["rows"][n]["err_raw_subject_equal"] for c in cells]
+        summ[n] = {"err_raw_config_equal": float(np.mean(v)),
+                   "sd_fold": float(np.std(v, ddof=1)) if len(v) > 1 else 0.0,
+                   "per_fold": v,
+                   "err_raw_subject_equal": float(np.mean(vs)),
                    "scalars": cells[0]["rows"][n]["scalars"],
                    "k": cells[0]["rows"][n]["k"],
-                   "gran_mix": {g: cells[0]["rows"][n]["gran"].count(g)
-                                for g in set(cells[0]["rows"][n]["gran"])}}
-    CM.save_json({"version": "r77c-bedpress-v1",
-                  "task": "26x64 压力图 → 11 个压力质心（原始单位欧氏距离）",
-                  "source": "Zenodo 10.5281/zenodo.21714898 (CC BY 4.0), 325 静态配置",
-                  "grid": [NH, NW], "block_px": [RH, CW], "budget": a.budget,
-                  "note": "交叉任务不比较像素误差；只检验方法论可复现性",
-                  "zero_info_norm": float(np.mean([c["zero_info_norm"] for c in cells])),
-                  "summary": summ, "cells": cells}, a.out)
+                   "gran_mix": cells[0]["rows"][n]["gran_mix"]}
+    pairs = [paired(cells, "greedy_fixed", b)
+             for b in ("energy", "uniform", "random", "jago")]
+
+    res = {"version": "r77c-bedpress-v2",
+           "task": "26x64 压力图 → 11 个压力质心（原始单位欧氏距离）",
+           "source": "Zenodo 10.5281/zenodo.21714898 (CC BY 4.0), 325 静态配置",
+           "grid": [NH, NW], "block_px": [RH, CW], "budget": a.budget,
+           "audit": audit(),
+           "fixes": [
+               "B1 目标标准化尺度只由设计训练主体拟合（原版用了含测试受试者的全体尺度）",
+               "B2 同时报配置等权与主体等权误差，并给主体级配对差与 bootstrap CI",
+               "B3 搜索器对齐 SLP 版：3 起点 + 5 算子 + 6000 次评估上限；realloc 在全区 "
+               "region_mean 时等价于 swap，未单独实现",
+               "B4 只称原生任务方法验证，不称跨数据集零样本迁移",
+           ],
+           "note": ("交叉任务不比较像素误差；只检验方法论可复现性。"
+                    "搜索器为同一算子的独立实现，非代码共享，故称'方法一致'而非'实现相同'"),
+           "zero_info_raw": float(np.mean([c["zero_info_raw"] for c in cells])),
+           "summary": summ, "paired": pairs, "cells": cells}
+
+    if a.compare_scale:
+        alt = [run_fold(f, a.folds, a.budget, 0, "all", a.max_calls)
+               for f in range(a.folds)]
+        res["scale_leak_effect"] = {
+            "note": "scale_from=all（R77-C 口径，含外层测试受试者）vs scale_from=dtr（修正）",
+            "per_method": {n: {
+                "dtr": float(np.mean([c["rows"][n]["err_raw_config_equal"] for c in cells])),
+                "all": float(np.mean([c["rows"][n]["err_raw_config_equal"] for c in alt])),
+                "delta": float(np.mean([c["rows"][n]["err_raw_config_equal"] for c in alt])
+                               - np.mean([c["rows"][n]["err_raw_config_equal"] for c in cells])),
+                "design_delta": float(np.mean([c["rows"][n]["design_err"] for c in alt])
+                                      - np.mean([c["rows"][n]["design_err"] for c in cells])),
+            } for n in names},
+            "layout_identical": {n: bool(all(
+                cells[i]["rows"][n]["layout"] == alt[i]["rows"][n]["layout"]
+                for i in range(len(cells)))) for n in names},
+        }
+
+    CM.save_json(res, a.out)
     print("\n=== BedPress（13 受试者 5 折，主体隔离；原始单位误差）===")
+    print("  %-14s %10s %10s %10s %8s" % ("method", "config-eq", "subj-eq", "sd(fold)", "scalars"))
     for n in names:
         s = summ[n]
-        print("  %-14s %.3f ± %.3f  scalars=%d k=%d %s"
-              % (n, s["err_px"], s["sd"], s["scalars"], s["k"], s["gran_mix"]))
+        print("  %-14s %10.3f %10.3f %10.3f %8d  %s"
+              % (n, s["err_raw_config_equal"], s["err_raw_subject_equal"],
+                 s["sd_fold"], s["scalars"], s["gran_mix"]))
+    print("\n  greedy_fixed 相对基线的主体级配对差（负=更好）：")
+    for p in pairs:
+        print("    %-22s %+0.3f  95%%CI[%+0.3f,%+0.3f]  n=%d"
+              % (p["pair"], p["mean"], p["ci"]["lo"], p["ci"]["hi"], p["n_subject"]))
+    print("\n  搜索调用（fold0）:", cells[0]["calls"])
+    if a.compare_scale:
+        print("\n  尺度泄漏影响（all - dtr，原始单位）:")
+        for n, v in res["scale_leak_effect"]["per_method"].items():
+            print("    %-14s %+0.4f  (design %+0.4f)  layout_identical=%s"
+                  % (n, v["delta"], v["design_delta"],
+                     res["scale_leak_effect"]["layout_identical"][n]))
 
 
 if __name__ == "__main__":

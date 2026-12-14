@@ -82,10 +82,10 @@ def run_fold(fold, ks=(4, 8), epochs=40, seed=0, threads=6):
             Xc = PT.flat(slots, fill)
             e_r = T.frame_err_px(rdec.predict(Xc), J, V)
             err_r, _ = T.subject_equal_error(e_r, sid)
-            # MLP 也拿到位置与掩码（否则"位置无效"是架构缺省，不是权重死掉）
-            Xp = np.concatenate([Xc, slots["coord"].reshape(len(Xc), -1),
-                                 slots["mask"]], 1).astype(np.float32)
-            e_m = T.frame_err_px(mlp.predict(Xp), J, V)
+            # 定布局 MLP 只吃读数：位置列在训练集是常数，喂进去既学不到东西，
+            # 又会因 `sd+1e-9` 把坐标放大到 ~1e7 量级而数值爆炸。位置通道的
+            # 专项诊断（三变体对照）见 r77c_mlp_pos.py / R77C_MLP_POS.json。
+            e_m = T.frame_err_px(mlp.predict(Xc), J, V)
             err_m, _ = T.subject_equal_error(e_m, sid)
             rows["k%d|%s" % (k, cond)] = {
                 "setdecoder": float(err_s), "ridge": float(err_r), "mlp": float(err_m),

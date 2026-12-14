@@ -1,0 +1,7 @@
+method,nominal_px,opt_worst_abs_px,opt_worst_damage_px,test_worst_abs_px,worst_abs_drop_px,worst_rel_damage_drop_frac,design_feasible_frac_ref_nominalopt,outer_feasible_frac_ref_nominalopt,design_feasible_frac_ref_energy,outer_feasible_frac_ref_energy,mean_eval_calls
+nominal_opt,15.6585,50.1405,34.482,18.9104,0,0,1,1,1,1,2678.2
+robust_greedy,15.6984,35.9123,20.2139,18.4294,14.2281,0.413784,1,1,1,1,798
+robust_ls,15.8053,34.8724,19.0672,18.2866,15.2681,0.44704,1,1,1,1,300
+robust_ls_uncon,16.2722,28.4564,12.1842,18.8155,21.6841,0.64665,0,0,1,1,300
+random_search,16.0175,58.8147,42.7972,20.58,-8.67426,-0.241146,0,0.2,1,1,300
+iacs,15.7643,34.3816,18.6174,18.604,15.7588,0.460085,1,1,1,1,370.4

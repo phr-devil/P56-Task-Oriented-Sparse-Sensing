@@ -31,7 +31,7 @@ jobs:
       - name: 交付面 + 理论面哈希
         run: python tools/verify_release.py
 
-      - name: 协议测试（120 项）
+      - name: 协议测试（180 项）
         run: python -m pytest p_b/tests -q
 
       - name: 语法门禁
@@ -60,6 +60,83 @@ jobs:
           if got != want:
               print("SEALED 协议被改动：历史数字全部失效")
               sys.exit(1)
+          PY
+
+      - name: R77-D 交付面存在性与口径不变量
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          need = [
+              # 权威文档
+              "PAPER_RESULTS_MASTER.md", "ERRATA_INDEX.md", "R77D_RESULTS.md",
+              "R77_FIXES.md", "R77B_RESULTS.md", "R77C_RESULTS.md", "R75_ERRATA.md",
+              # R77-D 权威证据
+              "_evidence/r62_out/R77C_IACS_V2.json",
+              "_evidence/r62_out/R77C_BEDPRESS_V2.json",
+              "_evidence/r62_out/R77C_STATS_V2.json",
+              "_evidence/r62_out/R77C_MLP_POS.json",
+              # 历史证据必须仍在（不得被覆盖删除）
+              "_evidence/r62_out/R77C_IACS.json",
+              "_evidence/r62_out/R77C_BEDPRESS.json",
+              "_evidence/r62_out/R77C_STATS.json",
+              # 图与表
+              "_release/FIGDATA77C.json",
+              "_release/fig77c/C1_joint.png",
+              "_release/fig77c/C7_mlp_position.png",
+              "_release/fig77c/tables/T5_robust_design.csv",
+              "_release/fig77c/tables/T5_robust_design.tsv",
+              "_release/fig77c/tables/README_TABLES.md",
+          ]
+          miss = [p for p in need if not os.path.exists(p)]
+          print("缺失:", miss or "无")
+          if miss:
+              sys.exit(1)
+
+          # 口径不变量：约束必须真的进了搜索
+          d = json.load(open("_evidence/r62_out/R77C_IACS_V2.json", encoding="utf-8"))
+          s = d["summary"]
+          ls, un = s["robust_ls"], s["robust_ls_uncon"]
+          fd = ls["design_feasible_frac"]["nominal_opt"]
+          fu = un["design_feasible_frac"]["nominal_opt"]
+          print("robust_ls 设计侧可行 %s / 无约束对照 %s（参考=名义最优）" % (fd, fu))
+          assert fd > fu, "约束未生效：可行率与无约束对照相同"
+          assert 0.35 < ls["worst_rel_damage_drop"] < 0.55, ls["worst_rel_damage_drop"]
+
+          # 等效与可检出差异必须能同时成立（L0-L1 至少 1 格）
+          st = json.load(open("_evidence/r62_out/R77C_STATS_V2.json", encoding="utf-8"))
+          both = []
+          for fam in st["topology"]["families"].values():
+              for cid, c in fam["cells"].items():
+                  if c.get("equiv_single") and c.get("diff_sig"):
+                      both.append(cid)
+          print("等效且差异可检出的格子数 =", len(both))
+          assert both, "四象限判定未生效：不存在'等效且可检出'的格子"
+
+          # 位置通道：三变体效应必须全为 0
+          mp = json.load(open("_evidence/r62_out/R77C_MLP_POS.json", encoding="utf-8"))
+          eff = [abs(v["mean"]) for v in mp["position_effect"].values()]
+          print("位置效应最大绝对值 =", max(eff))
+          assert max(eff) < 1e-9, "位置通道诊断结果与零方差机制不符"
+          print("R77-D 不变量全部通过")
+          PY
+
+      - name: R77-D 图数据可重建（不训练、不读原始数据）
+        run: |
+          python - <<'PY'
+          import json, subprocess, sys, tempfile, os
+          before = open("_release/FIGDATA77C.json", "rb").read()
+          tmp = tempfile.mkdtemp()
+          r = subprocess.run([sys.executable, "_evidence/r77c_fig.py", "--render", tmp],
+                             capture_output=True, text=True)
+          if r.returncode != 0:
+              print(r.stdout[-3000:]); print(r.stderr[-3000:]); sys.exit(1)
+          after = open("_release/FIGDATA77C.json", "rb").read()
+          assert before == after, "FIGDATA77C.json 重绘后不一致（图数据不确定）"
+          pngs = [f for f in os.listdir(tmp) if f.endswith(".png")]
+          tabs = os.listdir(os.path.join(tmp, "tables"))
+          print("面板 %d 张 / 表格 %d 个" % (len(pngs), len(tabs)))
+          assert len(pngs) == 7, pngs
+          assert len([t for t in tabs if t.endswith((".csv", ".tsv"))]) == 18, tabs
           PY
 
       - name: 理论包引用的外部源是否存在

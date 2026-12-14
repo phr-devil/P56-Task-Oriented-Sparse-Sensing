@@ -71,30 +71,46 @@ python tools/plot_paper.py --out paper_figures
 
 ---
 
-## R77-C 增补：6 个新面板（2026-12-14）
+## R77-C/D 增补：7 个面板 + 9 组表格（R77-D 修正后）
 
-本节由 R77-C 追加。**入口：`_evidence/r77c_fig.py --render ../_release/fig77c`**，
-图数据 `_release/FIGDATA77C.json`（与 `FIGDATA72/77.json` 完全隔离）。
+本节由 R77-D 重写，**取代 R77-C 同名小节**。
+**入口：`python _evidence/r77c_fig.py --render _release/fig77c`**
+**图数据：`_release/FIGDATA77C.json`（v2，每面板带 `meta`）**
+**表格：`_release/fig77c/tables/*.csv` 与 `*.tsv`（UTF-8 无 BOM，Origin/pandas 直接读）**
 
-| 面板 | 文件 | 数据源 | 画的是什么 | 能不能直接进论文 |
+| 面板 | 科研目的 | 数据源 | 单位 / 误差棒 | 可支持的 claim |
 |---|---|---|---|---|
-| C1 | `fig77c/C1_joint.png` | `B1_joint` | B=12 / B=24 两栏横条：7 种布局方法的外层测试误差 + 零信息地板虚线 | ✅ 方法对比主图 |
-| C2 | `fig77c/C2_transfer.png` | `B2_transfer` | 单区排序 top-k 相对联合布局的迁移惩罚（%） | ✅ "排序≠布局"论据 |
-| C3 | `fig77c/C3_equivalence.png` | `B3_equivalence` | k=12 主体配对差森林图，点线为 ±0.30 px 裕度 | ✅ 统计严谨性 |
-| C6 | `fig77c/C6_joint_equiv.png` | `B3b_joint_equiv` | JAGO 减 6 基线的配对差森林图（负=JAGO 更好，红点=JAGO 更差） | ✅ 阴性结果的正面呈现 |
-| C4 | `fig77c/C4_robust.png` | `B4_robust` | 名义误差 vs 最坏情形误差双条（5 种鲁棒策略） | ✅ 鲁棒价值与代价 |
-| C5 | `fig77c/C5_bedpress.png` | `B5_bedpress` | BedPress 外部数据集上的方法排序（原生单位） | ✅ 跨数据集证据 |
+| `C1_joint.png` | 七方法 × 两预算的外层测试误差 | `R77C_JOINT.json` | px；误差棒 = 5 折 `sd_fold`；虚线 = 地板 20.20 | 任务导向布局 ≫ 能量/均匀/随机 |
+| `C2_transfer.png` | k=12 跨粒度迁移惩罚 | `R77C_TRANSFER.json` | %（相对目标自身联合布局） | 粒度错配代价小（0.5–2.3%） |
+| `C3_equivalence.png` | 拓扑/归一化森林图（k=12） | `R77C_STATS_V2.json` | px；误差棒 = 主体级 bootstrap 95% CI；点线 = ±0.30 裕度；蓝=族内等效、红=未通过 | A1−L1 等效；A1−I1 可检出；L0−L1 等效但可检出 |
+| `C6_joint_equiv.png` | JAGO vs 六基线森林图 | `R77C_STATS_V2.json` | px（负=JAGO 更好）；CI 同上 | JAGO ≫ energy/uniform/random；= greedy |
+| `C4_robust.png` | 名义 vs 最坏（六方法） | `R77C_IACS_V2.json` | px | 约束内削减 41–46%；无约束 64.7% 但 0/5 可行 |
+| `C5_bedpress.png` | BedPress 原生任务五方法 | `R77C_BEDPRESS_V2.json` | 原生质心单位；误差棒 = 5 折 sd | 方法论在独立数据集复现 |
+| `C7_mlp_position.png` | 位置通道三变体（全 0） | `R77C_MLP_POS.json` | px（known−unknown） | specialist 位置效应恒 0（机制：零梯度+weight decay） |
 
-### 引用时的三条注意
+### 表格清单（Origin 用）
 
-1. **C4 的 `random_search` 只用了 k=4**（预算未填满），其名义条 18.91 与其余 k=12 方法不可直接比，
-   图注必须写明。
-2. **C5 的纵轴是质心坐标原始单位**，与 SLP 的 px **不可比**，不得与 C1 同图混排。
-3. **C1/C2/C6 的 ± 号是 `sd_fold`**（5 折间标准差），图注不要写成标准误。
+| 表 | 行数 | 关键列 |
+|---|---|---|
+| `T1_joint_layout` | 14 | `budget_scalars, method, err_px_mean, err_px_sd_fold, scalars_used, zero_info_px` |
+| `T2_transfer_grid` | 48 | `kind_from, kind_to, k_regions, err_px_test` |
+| `T3_topology_equivalence` | 36 | `layout, pair, k_regions, mean_paired_px, ci_lo, ci_hi, p_holm_diff, p_holm_tost, equiv_single, equiv_family, claim` |
+| `T4_joint_equivalence` | 12 | `budget_scalars, rival, jago_minus_rival_px, ci_lo, ci_hi, p_holm_diff, p_holm_tost` |
+| `T5_robust_design` | 6 | `method, nominal_px, opt_worst_abs_px, opt_worst_damage_px, worst_abs_drop_px, worst_rel_damage_drop_frac, *_feasible_frac_*` |
+| `T6_bedpress` | 5 | `method, err_native_config_equal, sd_fold, err_native_subject_equal` |
+| `T7_bedpress_paired` | 4 | `pair, mean_diff_native, sd, se, ci_lo, ci_hi, n_subject` |
+| `T8_mlp_position` | 6 | `k_regions, variant, position_effect_px, sd_fold` |
+| `T9_decoders` | 36 | `k_regions, condition, decoder, err_px_mean, sd_fold` |
 
-### 不画的面板（明确 pending）
+### 不画的面板（明确缺口，不生成占位图）
 
-- `full` 粒度的布局搜索：B=12 下 `full` 不可行（`k*=0`），无数据可画。
-- SLP 医院场景：数据无 `site` 标签，**不画**（不生成示意性占位图）。
-- SetDecoder 的训练曲线：只有 25/80 epoch 两个点，不足以画收敛曲线，
-  收敛诊断以表格形式写在 `R77C_RESULTS.md` §3.6。
+- SLP 医院场景：数据无 `site` 标签（13,770 帧全 0）。
+- SetDecoder 收敛曲线：只有 25/80 epoch 两个点，不足以画曲线，以表格形式写在结果文档。
+- 任何"预测/外推"曲线：未做外推实验，不画。
+
+### 与旧图的关系
+
+`FIGDATA72.json` + R76 面板：**保留、逐位未动**。
+`FIGDATA77.json` + R77-B 面板：**保留但降级**（拓扑与粒度部分结论已被
+`R77C_STATS_V2` / `R77C_TRANSFER` 取代，引用时须加勘误注）。
+`R77B_GRAN_TRANSFER.json`：**撤回**，不得再据其作图。

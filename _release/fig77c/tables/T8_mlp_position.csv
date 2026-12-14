@@ -1,0 +1,7 @@
+k_regions,variant,position_effect_px,sd_fold
+4,mlp_coord_guard,0,0
+4,mlp_coord_raw,0,0
+4,mlp_xc,0,0
+8,mlp_coord_guard,0,0
+8,mlp_coord_raw,0,0
+8,mlp_xc,0,0

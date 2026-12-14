@@ -2721,56 +2721,52 @@ D13 `region_energy` 维度索引错。
 
 ---
 
-## R77-C 增补（2026-12-14，分支 `r77-c`）
+## R77-C/D 增补（R77-D 修正后，分支 `r77-d` → `main`）
 
-本节由 R77-C 追加，不覆盖以上任何冻结内容。**唯一权威结果文档：`R77C_RESULTS.md`**。
+本节由 R77-D 重写，**取代 R77-C 同名小节**。以上冻结状态未动。
+**权威结果总表 `PAPER_RESULTS_MASTER.md`；勘误索引 `ERRATA_INDEX.md`。**
 
-### 状态总表
+### 当前状态
 
-| 项 | 状态 | 证据 |
-|---|---|---|
-| §2.1 布局迁移去耦 | **完成** | `R77C_TRANSFER.json` |
-| §2.2 统计正确性（TOST/Holm/方差分解） | **完成** | `R77C_STATS.json` |
-| §2.3 解码器公平性（masked/共享/位置） | **完成**（含 generalist 代价caveat） | `R77C_SHARED_POS.json`、`R77C_SHARED_CONV.json` |
-| §2.4 理论与主张修正 | **完成** | `R77B_RESULTS.md` 末尾修正表 |
-| §3 粒度×布局联合优化（JAGO） | **完成**（阴性：不超固定粒度贪心） | `R77C_JOINT.json` |
-| §4 交互感知鲁棒优化（IACS） | **完成**（正向：约束鲁棒有效；阴性：交互代理无效） | `R77C_IACS.json` |
-| §5 外部验证 | **BedPress 完成**；**SLP 医院场景阻塞**（无 `site` 标签） | `R77C_BEDPRESS.json` |
-| §6 计算消耗 | ≈3.1 CPU·h，累计 ≈101/120，未增授权 | 见 `R77C_RESULTS.md` §7 |
-| §8 文档与图 | **完成** | `FIGDATA77C.json`、`fig77c/C1–C6` |
-
-### 关键数字（可直接引用）
-
-| 指标 | 值 |
+| 项 | 状态 |
 |---|---|
-| 零信息地板（重标定） | **20.20 px**（历史 27.15 作废） |
-| B=12 最优（greedy_fixed） | **15.52 ± 0.53** |
-| B=24 最优（greedy_fixed） | **14.02 ± 0.42** |
-| JAGO vs greedy_fixed | +0.136 (B=12) / +0.047 (B=24)，均 TOST 等效 |
-| 名义最优最坏损伤 | **+34.48 ± 8.07 px**（stuck：15.66→50.14） |
-| 约束内鲁棒削减 | **57–63%**（robust_ls 14.81 / iacs 12.71），0/5 违反 |
-| 放弃名义约束的削减 | **90.4%**（robust_greedy 3.31），3/5 违反 |
-| IACS 代理 ρ | 0.127 / 0.174 / 0.178 / 0.285 / 0.300（5/5 失效） |
-| 位置元数据效应 | SetDecoder +0.018(k4)/+0.012(k8)（25ep 三折同号）；**80ep 单折 −0.010（符号翻转）**；定布局 MLP 0.000 |
-| SetDecoder 收敛诊断 | 25ep fold0 `k4\|normal` 19.77 → 80ep **20.27**（更差 +0.50）⇒ 步数不是瓶颈，优化不稳定 |
-| BedPress（B=12） | greedy **2.805** vs energy 3.178 / uniform 3.454 / random 3.326 |
-| 测试 | **171 passed**（原 159 + 新增 12） |
+| 分支 | `r77-d` → 已合并 `main` |
+| 交付标签 | `v1.3-r77-delivery`（旧标签 R72/R74/R76 未移动） |
+| 冻结证据 | `FIGDATA72.json`、`FIGDATA77.json`、6 个 `R77B_*.json`、R76 标签、35 个权重 —— **逐位未动** |
+| 测试 | `p_b/tests` 全套 **180 passed** |
+| 计算 | R77-C ≈3.1 CPU·h + R77-D ≈0.55 CPU·h（IACS 重跑 0.17 h、MLP 位置诊断 0.07 h、BedPress 0.05 h、统计与绘图 <0.01 h） |
 
-### 新增/变更文件
+### R77-D 修好的四件事
 
-- 新增模块：`r77c_common.py`、`r77c_pert.py`、`r77c_fast.py`、`r77c_shared.py`、
-  `r77c_shared_run.py`、`r77c_joint.py`、`r77c_iacs.py`、`r77c_transfer.py`、`r77c_stats.py`、
-  `r77c_bedpress.py`、`r77c_fig.py`
-- 修改：`r77_train.py`（`Ridge(masked=True)`、`ALPHAS` 5→7 档、`strict_alpha(masked=)`）、
-  `R77B_RESULTS.md`（末尾追加修正表，冻结内容未动）
-- 新增证据：`R77C_JOINT/TRANSFER/STATS/IACS/BEDPRESS/SHARED_POS/SHARED_CONV.json`、
-  `_release/FIGDATA77C.json`、`_release/fig77c/C1–C6.png`、`p_b/tests/test_r77c_methods.py`
-- 缓存：`_evidence/r77c_cache/`（逐折 feat_bank 26 个 npz，可复用）
+| 缺陷 | 性质 | 修复 |
+|---|---|---|
+| 鲁棒搜索**从未执行**名义约束；`constraint_ok` 跨集合比较 | 实质科研缺陷 | 字典序目标 `(violation, worst)` 进入每一步比较；设计侧/外层各自重算 `R0_ref`；两种参考定义分列 |
+| BedPress 目标标准化尺度用了含测试受试者的全体配置 | 数据泄漏（影响 3e-9） | 尺度只由设计训练主体拟合；保留泄漏版作对照量化影响 |
+| TOST 与差异检验共用一套 Holm；两个检验都不显著时误判"可检出差异"；`variance_split` 名不符实 | 统计口径 | 双族 Holm + 四象限判定 + 单项/族内同时等效分列 + 配对差方差分解 |
+| R77-C 的 57–63% / 90% / "泄漏与 0 不可区分" / 位置效应表述 | 过强或错误主张 | 逐条写入 `ERRATA_INDEX.md`（34 条，4 种状态） |
 
-### 明确未做（不得在后续文档中声称已做）
+### 现行核心数值（一页）
 
-- 未做远端专项消融、未重跑骨链大规模重训（沿用 R77-B 冻结权重）。
-- 未做 `full` 粒度的布局搜索（B=12 下不可行，仅作边界对照）。
-- 未在 SLP 医院场景做任何评价（数据无标签）。
-- 未把 IACS 作为正式算法创新（代理失效，无性能优势）。
-- 未合并到 main（留给 R77-D）。
+```
+地板 20.20 px ｜ 裕度 0.30 px ｜ 主体等权 ｜ 102 唯一主体
+B=12: greedy 15.52  jago 15.66  energy 17.19  uniform 17.09  random 17.72
+B=24: greedy 14.02  jago 14.07  energy 15.45  uniform 15.06  random 16.19
+排序 vs 布局: region_mean k12 +4.1% ｜ region_stats k12 +4.5% ｜ point ≤0.6%
+拓扑: A1-L1 12/12 等效 (|Δ|≤0.080) ｜ A1-I1 k≥8 九格可检出 (+0.206~+0.476)
+泄漏: L0-L1 12/12 等效但 8/12 格可检出 (-0.060~-0.226)
+鲁棒: nominal_opt 最坏 50.14 (+34.48) → 约束内 34.87/34.38 (+19.07/+18.62) = 44.7%/46.0%
+      无约束 28.46 (+12.18) = 64.7% 但 0/5 可行
+BedPress: greedy 2.805 < jago 2.826 < energy 3.178 < random 3.326 < uniform 3.454
+JAGO-greedy: +0.136 / +0.047 / +0.021 —— 均等效
+IACS 代理 ρ: 0.111/0.183/0.202/0.259/0.276 —— 5/5 失效
+位置效应: specialist 0.000（5 折×2k）｜ SetDecoder +0.008~+0.021，80ep 单折 -0.010
+```
+
+### 明确"未做"的清单（不得假装已做）
+
+- 未在 SLP 医院场景做任何评价（`site` 全 0，无标签）。
+- 未做同任务跨数据集迁移（BedPress 是不同任务）。
+- 未把 JAGO / IACS 作为性能优势型创新。
+- 未做 `full` 粒度在 B=12 的布局搜索（不可行）；`full→point` 迁移未重验（已撤回）。
+- 未做 Gram 内核的近邻文献核证。
+- 未做 IACS 的逐主体误差保存（只有 5 折均值±sd，故未做主体级配对检验；结论"无优势"不受影响）。

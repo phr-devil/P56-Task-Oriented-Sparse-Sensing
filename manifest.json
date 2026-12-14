@@ -1,352 +1,450 @@
 {
- "project": "56 / P56-Task-Oriented-Sparse-Sensing",
- "manuscript_id": "NOT_ASSIGNED",
- "delivery": "R77-C scientific-defect closure + original granularity/layout joint optimisation + external validation on branch r77-c (not merged); R76 delivery remains the frozen baseline",
- "revision": {
-  "branch": "r77-c",
-  "base_tag": "v1.2-r76-delivery",
-  "base_commit": "2c7d99f6e2ef204cfec7285016dfa1f0172d7580",
-  "parent_commit": "d66aa06e26b023a25f79dc679215536c562647fc",
-  "nature": "code + statistics + measurement-fairness fixes, recomputation from existing per-subject predictions, new joint/robust layout search, one external dataset check; no per-layout retraining, no change to frozen weights/theory/aggregates"
- },
- "scientific_baseline": {
-  "algorithm": "R72",
-  "theory": "T05-C",
-  "integration": "R74",
-  "commit": "c99489969a642ae1b9078c3e34f59d7424628ad4",
-  "tag": "v1.1-r74-final"
- },
- "entry": [
-  "README.md",
-  "AGENTS.md",
-  "R77_FIXES.md",
-  "PAPER_GUIDE.md",
-  "FIGURE_GUIDE.md",
-  "R75_ERRATA.md",
-  "COAUTHOR_GUIDE.md",
-  "HANDOFF.md"
- ],
- "r77_fixes": {
-  "doc": "R77_FIXES.md",
-  "modules": {
-   "semantics": "_evidence/r77_semantics.py",
-   "preproc": "_evidence/r77_prep.py",
-   "measure": "_evidence/r77_measure.py",
-   "contract": "_evidence/r77_contract.py",
-   "stats": "_evidence/r77_stats.py",
-   "models": "_evidence/r77_models.py",
-   "bench": "_evidence/r77_bench.py",
-   "c3": "_evidence/r77_c3.py",
-   "recheck": "_evidence/r77_recheck.py",
-   "topology_check": "_evidence/r77_topo_check.py"
+  "project": "56 / P56-Task-Oriented-Sparse-Sensing",
+  "manuscript_id": "NOT_ASSIGNED",
+  "delivery": "R77-D final scientific-defect closure + paper material revision + formal delivery on main (tag v1.3-r77-delivery); R77-A/B/C/D merged; frozen R72/R77-B/R77-C evidence, theory originals and weights bit-identical; superseded claims recorded in ERRATA_INDEX.md, never silently overwritten",
+  "revision": {
+    "branch": "main",
+    "delivery_tag": "v1.3-r77-delivery",
+    "base_tag": "v1.2-r76-delivery",
+    "base_commit": "2c7d99f6e2ef204cfec7285016dfa1f0172d7580",
+    "parent_commit": "c5f332b68a30a86c20a367bf1c0d92dfb0af9106",
+    "nature": "six substantive defect fixes (robust nominal constraint not enforced; cross-split constraint check; BedPress target-scale leakage; statistics claim logic + un-paired variance + single Holm; position-channel diagnosis; paper/claim/figure revision), recomputation from existing per-subject predictions and Gram cache; no JAPI retraining, no full ablation, no change to frozen weights/theory/aggregates"
   },
-  "artifacts": [
-   "_evidence/r62_out/R77SEM.json",
-   "_evidence/r62_out/R77TOPO.json",
-   "_evidence/r62_out/R77PREP.json",
-   "_evidence/r62_out/R77MEAS.json",
-   "_evidence/r62_out/R77CONTRACT.json",
-   "_evidence/r62_out/R77C3.json",
-   "_evidence/r62_out/R77RECHECK.json",
-   "_evidence/r62_out/R77BENCH.json",
-   "_evidence/r62_out/XDECANA77.json",
-   "_release/PAPER_TABLE77.json"
+  "scientific_baseline": {
+    "algorithm": "R72",
+    "theory": "T05-C",
+    "integration": "R74",
+    "commit": "c99489969a642ae1b9078c3e34f59d7424628ad4",
+    "tag": "v1.1-r74-final"
+  },
+  "entry": [
+    "README.md",
+    "AGENTS.md",
+    "R77_FIXES.md",
+    "PAPER_GUIDE.md",
+    "FIGURE_GUIDE.md",
+    "R75_ERRATA.md",
+    "COAUTHOR_GUIDE.md",
+    "HANDOFF.md"
   ],
-  "closed_in_this_revision": [
-   "D1 joint-name semantics: single source r77_semantics.py (14 official names, legacy names kept only for reproduction)",
-   "D3 DISTAL mislabeled as ankles+wrists: DISTAL_TRUE=[0,5,6,11]; legacy table kept as-is",
-   "D4 percentage-point denominator: ppdiff = 100*(a-b)/R_nominal; old definition kept as *_relpct",
-   "D5 pair guard `if z and f_` -> `if f_ and p_` (sample size unchanged 198-200)",
-   "D6 fold-internal preprocessing interface r77_prep.py (version r77-prep-v1), P1-P8 leakage audit",
-   "D9 perturbation contract: 9 conditions x 9 explicit state fields (r77_contract.py)",
-   "D10 fill-leak flag for unknown failures (explicitly unknown != statistically undetectable)",
-   "D11 MDD separated from significance in r77_stats.py (power only)",
-   "D12 C3 decomposition identity implemented + shape diagnostics (residual <=8.1e-19)",
-   "D13 R60 hard ceiling recomputed: 42.2% (5%) / 49.0% (50%) confirmed on official ankles+wrists; N3 closed",
-   "D15 legacy GRAND non-parent-of-parent (joints 2/4/13) preserved verbatim and locked by test"
-  ],
-  "open_in_this_revision": [
-   "D2 anatomical topology implemented but has no weights (needs R77-B retraining)",
-   "D7 strict inner alpha selection implemented but not executed (R77-B)",
-   "D8 multi-granularity framework + smoke benchmark only; full fair-comparison matrix is R77-B",
-   "N1/N2 (bone-chain retrain, true-distal specialist) and N4 (left/right chirality) still not done"
-  ]
- },
- "errata": {
-  "file": "R75_ERRATA.md",
-  "scope": "14-channel joint labels only; arrays, weights and aggregate numbers unchanged",
-  "official_order": [
-   "R_Ankle",
-   "R_Knee",
-   "R_Hip",
-   "L_Hip",
-   "L_Knee",
-   "L_Ankle",
-   "R_Wrist",
-   "R_Elbow",
-   "R_Shoulder",
-   "L_Shoulder",
-   "L_Elbow",
-   "L_Wrist",
-   "Thorax",
-   "Head"
-  ],
-  "mapping": "_evidence/r62_out/R75MAP.json[cache.channels]",
-  "retracted_claims": [
-   "R67 dataset-label inconsistency (misdiagnosis)",
-   "motion-chain prior benefit narrative",
-   "T4 bone-direction explanation"
-  ],
-  "unverified": [
-   "N1 correct-bone-chain retraining",
-   "N2 true-distal retraining",
-   "N3 R60 hard-ceiling recomputation",
-   "N4 left/right chirality check"
-  ]
- },
- "theory": {
-  "latest_boundary": "theory/THEORY_HANDOFF.md",
-  "claims": "theory/THEORY_CLAIMS.md",
-  "proofs": "theory/THEORY_MASTER.md",
-  "references": "theory/REFERENCES_INDEX.md",
-  "assets": "theory/ASSET_MANIFEST.json"
- },
- "algorithm": {
-  "overview": "PROJECT_OVERVIEW.md",
-  "master": "ALGORITHM_MASTER.md",
-  "implementation": [
-   "_evidence/r63_japi3.py",
-   "_evidence/r77_semantics.py",
-   "_evidence/r77_prep.py",
-   "_evidence/r77_measure.py",
-   "_evidence/r77_contract.py",
-   "_evidence/r66_oof2.py",
-   "_evidence/r67_sel.py",
-   "_evidence/r71_lib.py",
-   "_evidence/r71_design.py",
-   "_evidence/r72_xdec.py",
-   "_evidence/r70_sig.py",
-   "_evidence/r72_restat.py"
-  ]
- },
- "results": {
-  "index": "VERIFIED_DATA_MASTER.md",
-  "boundary": "LIMITATIONS_AND_FAILURES.md",
-  "artifacts": [
-   "_evidence/r62_out/FINAL67.json",
-   "_evidence/r62_out/KSTAR66.json",
-   "_evidence/r62_out/PERTANA71.json",
-   "_evidence/r62_out/ALG71.json",
-   "_evidence/r62_out/ALG71F.json",
-   "_evidence/r62_out/RESTAT72.json",
-   "_evidence/r62_out/DESIGN71.json",
-   "_evidence/r62_out/XDECANA72.json",
-   "_evidence/r62_out/XDECANA77.json",
-   "_evidence/r62_out/AUDIT72.json",
-   "_release/PAPER_TABLE77.json"
-  ],
-  "reports": [
-   "_evidence/R71_RESULTS_2026-12-02.md",
-   "_evidence/R72_RESULTS_2026-12-03.md"
-  ],
-  "recovered_evidence": {
-   "note": "R76: R66-R70 raw artifacts that already existed locally but were blocked by .gitignore, hence registered as missing in R74/R75. Single-dataset, single-model readings: cite at exploratory/report level, not as verified general laws.",
-   "items": [
-    {
-     "path": "_evidence/r62_out/MECH66.json",
-     "role": "mechanism diagnosis",
-     "script": "_evidence/r66_mech.py"
+  "r77_fixes": {
+    "doc": "R77_FIXES.md",
+    "modules": {
+      "semantics": "_evidence/r77_semantics.py",
+      "preproc": "_evidence/r77_prep.py",
+      "measure": "_evidence/r77_measure.py",
+      "contract": "_evidence/r77_contract.py",
+      "stats": "_evidence/r77_stats.py",
+      "models": "_evidence/r77_models.py",
+      "bench": "_evidence/r77_bench.py",
+      "c3": "_evidence/r77_c3.py",
+      "recheck": "_evidence/r77_recheck.py",
+      "topology_check": "_evidence/r77_topo_check.py"
     },
-    {
-     "path": "_evidence/r62_out/MEAS67.json",
-     "role": "measurement reliability (noise/shift/failure)",
-     "script": "_evidence/r67_meas.py"
+    "artifacts": [
+      "_evidence/r62_out/R77SEM.json",
+      "_evidence/r62_out/R77TOPO.json",
+      "_evidence/r62_out/R77PREP.json",
+      "_evidence/r62_out/R77MEAS.json",
+      "_evidence/r62_out/R77CONTRACT.json",
+      "_evidence/r62_out/R77C3.json",
+      "_evidence/r62_out/R77RECHECK.json",
+      "_evidence/r62_out/R77BENCH.json",
+      "_evidence/r62_out/XDECANA77.json",
+      "_release/PAPER_TABLE77.json"
+    ],
+    "closed_in_this_revision": [
+      "D1 joint-name semantics: single source r77_semantics.py (14 official names, legacy names kept only for reproduction)",
+      "D3 DISTAL mislabeled as ankles+wrists: DISTAL_TRUE=[0,5,6,11]; legacy table kept as-is",
+      "D4 percentage-point denominator: ppdiff = 100*(a-b)/R_nominal; old definition kept as *_relpct",
+      "D5 pair guard `if z and f_` -> `if f_ and p_` (sample size unchanged 198-200)",
+      "D6 fold-internal preprocessing interface r77_prep.py (version r77-prep-v1), P1-P8 leakage audit",
+      "D9 perturbation contract: 9 conditions x 9 explicit state fields (r77_contract.py)",
+      "D10 fill-leak flag for unknown failures (explicitly unknown != statistically undetectable)",
+      "D11 MDD separated from significance in r77_stats.py (power only)",
+      "D12 C3 decomposition identity implemented + shape diagnostics (residual <=8.1e-19)",
+      "D13 R60 hard ceiling recomputed: 42.2% (5%) / 49.0% (50%) confirmed on official ankles+wrists; N3 closed",
+      "D15 legacy GRAND non-parent-of-parent (joints 2/4/13) preserved verbatim and locked by test"
+    ],
+    "open_in_this_revision": [
+      "D2 anatomical topology implemented but has no weights (needs R77-B retraining)",
+      "D7 strict inner alpha selection implemented but not executed (R77-B)",
+      "D8 multi-granularity framework + smoke benchmark only; full fair-comparison matrix is R77-B",
+      "N1/N2 (bone-chain retrain, true-distal specialist) and N4 (left/right chirality) still not done"
+    ]
+  },
+  "errata": {
+    "file": "R75_ERRATA.md",
+    "scope": "14-channel joint labels only; arrays, weights and aggregate numbers unchanged",
+    "official_order": [
+      "R_Ankle",
+      "R_Knee",
+      "R_Hip",
+      "L_Hip",
+      "L_Knee",
+      "L_Ankle",
+      "R_Wrist",
+      "R_Elbow",
+      "R_Shoulder",
+      "L_Shoulder",
+      "L_Elbow",
+      "L_Wrist",
+      "Thorax",
+      "Head"
+    ],
+    "mapping": "_evidence/r62_out/R75MAP.json[cache.channels]",
+    "retracted_claims": [
+      "R67 dataset-label inconsistency (misdiagnosis)",
+      "motion-chain prior benefit narrative",
+      "T4 bone-direction explanation"
+    ],
+    "unverified": [
+      "N1 correct-bone-chain retraining",
+      "N2 true-distal retraining",
+      "N3 R60 hard-ceiling recomputation",
+      "N4 left/right chirality check"
+    ]
+  },
+  "theory": {
+    "latest_boundary": "theory/THEORY_HANDOFF.md",
+    "claims": "theory/THEORY_CLAIMS.md",
+    "proofs": "theory/THEORY_MASTER.md",
+    "references": "theory/REFERENCES_INDEX.md",
+    "assets": "theory/ASSET_MANIFEST.json"
+  },
+  "algorithm": {
+    "overview": "PROJECT_OVERVIEW.md",
+    "master": "ALGORITHM_MASTER.md",
+    "implementation": [
+      "_evidence/r63_japi3.py",
+      "_evidence/r77_semantics.py",
+      "_evidence/r77_prep.py",
+      "_evidence/r77_measure.py",
+      "_evidence/r77_contract.py",
+      "_evidence/r66_oof2.py",
+      "_evidence/r67_sel.py",
+      "_evidence/r71_lib.py",
+      "_evidence/r71_design.py",
+      "_evidence/r72_xdec.py",
+      "_evidence/r70_sig.py",
+      "_evidence/r72_restat.py"
+    ]
+  },
+  "results": {
+    "index": "VERIFIED_DATA_MASTER.md",
+    "boundary": "LIMITATIONS_AND_FAILURES.md",
+    "artifacts": [
+      "_evidence/r62_out/FINAL67.json",
+      "_evidence/r62_out/KSTAR66.json",
+      "_evidence/r62_out/PERTANA71.json",
+      "_evidence/r62_out/ALG71.json",
+      "_evidence/r62_out/ALG71F.json",
+      "_evidence/r62_out/RESTAT72.json",
+      "_evidence/r62_out/DESIGN71.json",
+      "_evidence/r62_out/XDECANA72.json",
+      "_evidence/r62_out/XDECANA77.json",
+      "_evidence/r62_out/AUDIT72.json",
+      "_release/PAPER_TABLE77.json"
+    ],
+    "reports": [
+      "_evidence/R71_RESULTS_2026-12-02.md",
+      "_evidence/R72_RESULTS_2026-12-03.md"
+    ],
+    "recovered_evidence": {
+      "note": "R76: R66-R70 raw artifacts that already existed locally but were blocked by .gitignore, hence registered as missing in R74/R75. Single-dataset, single-model readings: cite at exploratory/report level, not as verified general laws.",
+      "items": [
+        {
+          "path": "_evidence/r62_out/MECH66.json",
+          "role": "mechanism diagnosis",
+          "script": "_evidence/r66_mech.py"
+        },
+        {
+          "path": "_evidence/r62_out/MEAS67.json",
+          "role": "measurement reliability (noise/shift/failure)",
+          "script": "_evidence/r67_meas.py"
+        },
+        {
+          "path": "_evidence/r62_out/ADD69.json",
+          "role": "additivity A/B/C decomposition",
+          "script": "_evidence/r69_add.py"
+        },
+        {
+          "path": "_evidence/r62_out/REG69_f0.json",
+          "role": "per-fold region->joint affinity",
+          "script": "_evidence/r69_regions.py"
+        },
+        {
+          "path": "_evidence/r62_out/REG69_f1.json",
+          "role": "per-fold region->joint affinity",
+          "script": "_evidence/r69_regions.py"
+        },
+        {
+          "path": "_evidence/r62_out/REG69_f2.json",
+          "role": "per-fold region->joint affinity",
+          "script": "_evidence/r69_regions.py"
+        },
+        {
+          "path": "_evidence/r62_out/REG69_f3.json",
+          "role": "per-fold region->joint affinity",
+          "script": "_evidence/r69_regions.py"
+        },
+        {
+          "path": "_evidence/r62_out/REG69_f4.json",
+          "role": "per-fold region->joint affinity",
+          "script": "_evidence/r69_regions.py"
+        },
+        {
+          "path": "_evidence/r62_out/REP69.json",
+          "role": "reproducibility / noise floor",
+          "script": "_evidence/r69_rep.py"
+        },
+        {
+          "path": "_evidence/r62_out/CTXANA70.json",
+          "role": "context analysis; machine source of F8",
+          "script": "_evidence/r70_ctx.py"
+        }
+      ]
     },
-    {
-     "path": "_evidence/r62_out/ADD69.json",
-     "role": "additivity A/B/C decomposition",
-     "script": "_evidence/r69_add.py"
-    },
-    {
-     "path": "_evidence/r62_out/REG69_f0.json",
-     "role": "per-fold region->joint affinity",
-     "script": "_evidence/r69_regions.py"
-    },
-    {
-     "path": "_evidence/r62_out/REG69_f1.json",
-     "role": "per-fold region->joint affinity",
-     "script": "_evidence/r69_regions.py"
-    },
-    {
-     "path": "_evidence/r62_out/REG69_f2.json",
-     "role": "per-fold region->joint affinity",
-     "script": "_evidence/r69_regions.py"
-    },
-    {
-     "path": "_evidence/r62_out/REG69_f3.json",
-     "role": "per-fold region->joint affinity",
-     "script": "_evidence/r69_regions.py"
-    },
-    {
-     "path": "_evidence/r62_out/REG69_f4.json",
-     "role": "per-fold region->joint affinity",
-     "script": "_evidence/r69_regions.py"
-    },
-    {
-     "path": "_evidence/r62_out/REP69.json",
-     "role": "reproducibility / noise floor",
-     "script": "_evidence/r69_rep.py"
-    },
-    {
-     "path": "_evidence/r62_out/CTXANA70.json",
-     "role": "context analysis; machine source of F8",
-     "script": "_evidence/r70_ctx.py"
+    "interpretation": "PAPER_GUIDE.md §4 and FIGURE_GUIDE.md §2 resolve identified conflicts without rewriting frozen evidence"
+  },
+  "figures": {
+    "guide": "FIGURE_GUIDE.md",
+    "data": "_release/FIGDATA72.json",
+    "extra_data": [
+      "_evidence/r62_out/FINAL67.json",
+      "_evidence/r62_out/XDECANA72.json"
+    ],
+    "plot": "tools/plot_paper.py",
+    "command": "python tools/plot_paper.py --out paper_figures",
+    "requires_original_data": false,
+    "panels": 17,
+    "theory_panels": [
+      "TC1_equal_nominal",
+      "TC2_context_reversal"
+    ],
+    "outputs": [
+      "SVG",
+      "PNG",
+      "CSV"
+    ],
+    "output_files": 51,
+    "r77c_v2": {
+      "guide": "FIGURE_GUIDE.md",
+      "data": "_release/FIGDATA77C.json",
+      "version": "figdata77c-v2",
+      "plot": "_evidence/r77c_fig.py",
+      "command": "python _evidence/r77c_fig.py --render _release/fig77c",
+      "panels": 7,
+      "tables": 9,
+      "table_formats": [
+        "csv",
+        "tsv"
+      ],
+      "requires_original_data": false
     }
-   ]
   },
-  "interpretation": "PAPER_GUIDE.md §4 and FIGURE_GUIDE.md §2 resolve identified conflicts without rewriting frozen evidence"
- },
- "figures": {
-  "guide": "FIGURE_GUIDE.md",
-  "data": "_release/FIGDATA72.json",
-  "extra_data": [
-   "_evidence/r62_out/FINAL67.json",
-   "_evidence/r62_out/XDECANA72.json"
-  ],
-  "plot": "tools/plot_paper.py",
-  "command": "python tools/plot_paper.py --out paper_figures",
-  "requires_original_data": false,
-  "panels": 17,
-  "theory_panels": [
-   "TC1_equal_nominal",
-   "TC2_context_reversal"
-  ],
-  "outputs": [
-   "SVG",
-   "PNG",
-   "CSV"
-  ],
-  "output_files": 51
- },
- "reproduction": {
-  "guide": "REPRODUCIBILITY.md",
-  "environment": "_release/ENV.json",
-  "requirements": "requirements.txt",
-  "data_guide": "_data_staging/README.md",
-  "preprocess": "_data_staging/tools/r32_slp_cache.py",
-  "splits": "_release/DATA_SPLITS.json",
-  "models": "_release/MODEL_INDEX.json",
-  "runbook": "_release/RUNBOOK.sh",
-  "verify": "tools/verify_release.py",
-  "asset_manifest": "_release/ASSET_MANIFEST.json",
-  "repo_manifest": "_release/REPO_MANIFEST.json"
- },
- "continuation": {
-  "handoff": "HANDOFF.md",
-  "knowledge": "KNOWLEDGE.md",
-  "state": "STATE.md",
-  "archive": "ARCHIVE_INDEX.md",
-  "theory_next": "theory/THEORY_HANDOFF.md"
- },
- "external_dependencies": [
-  "Authorized private GitHub access",
-  "SLP v2022 raw data/cache under source license only for full reproduction, not writing/redrawing",
-  "Matplotlib and NumPy for plotting; environment in requirements/ENV"
- ],
- "known_gaps": [
-  "Single SLP dataset",
-  "Digital rather than physical disturbance",
-  "Weak ridge cross-decoder controls",
-  "Output decomposition and shape assumptions unvalidated on real JAPI",
-  "Prior literature not full-text priority-verified",
-  "The 14-channel labels in R55-R74 used a wrong anatomical order; R75_ERRATA.md maps them (arrays, weights and aggregate numbers unchanged)",
-  "The JAPI ORDER/PARENT connectivity is a fixed-index table written on array positions, not an anatomical topology; only 6 of 13 edges are anatomically adjacent; legacy GRAND is not parent-of-parent at joints 2/4/13 and is preserved on purpose",
-  "Per-joint errors come from the energy-order layout (14-joint mean 15.17/12.81 px at k=4/12), not the main table plain values (14.92/12.24 px)",
-  "Ablation weights (93 files) are not registered, so ablation tables cannot be reproduced from the repo alone",
-  "R77: JAPI consumes the full 192x84 field while ridge consumes 4-12 scalars, so the R67-R72 architecture comparison is not a same-information comparison; r77_measure provides the fix but a fair retrained comparison is R77-B",
-  "R77: normalization mu/sd was fit on all subjects (weak leak, |dmu|/sd <= 0.013); frozen weights must still use the global parameters",
-  "R77: R72 ridge alpha was selected by CV on the full outer-train set; in nested layout selection this can include the inner held-out group (hyperparameter-level); strict selection is implemented but not run",
-  "R77: unknown-failure conditions replace readings with the fill value, so the fill value itself leaks failure (fill_leak=True); cannot be called statistically undetectable",
-  "R77-C: JAGO (joint granularity+layout search) does not beat fixed-granularity greedy (+0.136/+0.047 px, TOST-equivalent); under linear scalar cost the optimum is always all-region_mean, so the granularity dimension yields no net gain",
-  "R77-C: the interaction-aware risk proxy inside IACS fails in 5/5 folds (Spearman 0.13-0.30); constrained robust search itself helps (-57~-63% worst-case damage) but the interaction modelling adds nothing",
-  "R77-C: the shared SetDecoder is a generalist and is 1.5-3.4 px worse than layout-specialised ridge/MLP on clean data; 80 epochs is WORSE than 25 epochs (+0.50 px on fold0), so its absolute error must not be used for any capability claim - it is only used for the position/mask causal test",
-  "R77-C: position metadata enters the shared decoder (0.008-0.021 px) but the sign is NOT stable (25ep +0.008~+0.021 across 3 folds, 80ep single fold -0.010), so only 'the coordinate channel is active' can be claimed, not a direction; the fixed-layout MLP is exactly 0 by construction",
-  "R77-C: SLP hospital-scene cross-site validation was NOT done - slp_cache.npz has site==0 for all 13770 frames, so no scene label exists",
-  "R77-C: BedPress validation is a methodological check in native centroid units; it is not a pixel-error comparison with SLP"
- ],
- "policy": "Read-only by default; use actual Git SHA, cite exact evidence path/key, distinguish proof/synthetic/real-data digital perturbation/reported audit/independent reproduction. No extra prompt or Skill required.",
- "r77b": {
-  "results_doc": "R77B_RESULTS.md",
-  "figdata": "_release/FIGDATA77.json",
-  "figdir": "_release/fig77/",
-  "evidence": [
-   "_evidence/r62_out/R77B_TOPO.json",
-   "_evidence/r62_out/R77B_DECODERS.json",
-   "_evidence/r62_out/R77B_PERT.json",
-   "_evidence/r62_out/R77B_C3.json",
-   "_evidence/r62_out/R77B_GRAN_TRANSFER.json",
-   "_evidence/r62_out/R77B_STATS.json"
-  ],
-  "code": [
-   "_evidence/r77_contract.py",
-   "_evidence/r77_measure.py",
-   "_evidence/r77_train.py",
-   "_evidence/r77_c3.py",
-   "_evidence/r77_fig.py",
-   "_evidence/r77b_train.py",
-   "_evidence/r77b_eval.py",
-   "_evidence/r77b_dec.py",
-   "_evidence/r77b_pert.py",
-   "_evidence/r77b_theory.py",
-   "_evidence/r77b_gran_transfer.py",
-   "_evidence/r77b_stats.py"
-  ],
-  "generated": "2026-12-13T23:08:50",
-  "note": "FIGDATA72 逐位未改；R77-B 数字只在 FIGDATA77 与 R77B_*.json 里"
- },
- "r77c": {
-  "results_doc": "R77C_RESULTS.md",
-  "figdata": "_release/FIGDATA77C.json",
-  "figdir": "_release/fig77c/",
-  "panels": [
-   "C1_joint.png",
-   "C2_transfer.png",
-   "C3_equivalence.png",
-   "C6_joint_equiv.png",
-   "C4_robust.png",
-   "C5_bedpress.png"
-  ],
-  "evidence": [
-   "_evidence/r62_out/R77C_JOINT.json",
-   "_evidence/r62_out/R77C_TRANSFER.json",
-   "_evidence/r62_out/R77C_STATS.json",
-   "_evidence/r62_out/R77C_IACS.json",
-   "_evidence/r62_out/R77C_BEDPRESS.json",
-   "_evidence/r62_out/R77C_SHARED_POS.json",
-   "_evidence/r62_out/R77C_SHARED_CONV.json"
-  ],
-  "code": [
-   "_evidence/r77c_common.py",
-   "_evidence/r77c_pert.py",
-   "_evidence/r77c_fast.py",
-   "_evidence/r77c_shared.py",
-   "_evidence/r77c_shared_run.py",
-   "_evidence/r77c_joint.py",
-   "_evidence/r77c_iacs.py",
-   "_evidence/r77c_transfer.py",
-   "_evidence/r77c_stats.py",
-   "_evidence/r77c_bedpress.py",
-   "_evidence/r77c_fig.py"
-  ],
-  "tests": "p_b/tests/test_r77c_methods.py",
-  "cache": "_evidence/r77c_cache/",
-  "zero_info_px": 20.199,
-  "supersedes": {
-   "R77B_GRAN_TRANSFER.json": "selection-evaluation coupling; all transfer conclusions withdrawn",
-   "zero_info 27.15 px": "not reproducible under any of 4 definitions; operating value is 20.199 px",
-   "A1-I1 = +0.249 px (single value)": "varies with k and layout; k=4 equivalent, k>=8 detectable on randA/randB"
+  "reproduction": {
+    "guide": "REPRODUCIBILITY.md",
+    "environment": "_release/ENV.json",
+    "requirements": "requirements.txt",
+    "data_guide": "_data_staging/README.md",
+    "preprocess": "_data_staging/tools/r32_slp_cache.py",
+    "splits": "_release/DATA_SPLITS.json",
+    "models": "_release/MODEL_INDEX.json",
+    "runbook": "_release/RUNBOOK.sh",
+    "verify": "tools/verify_release.py",
+    "asset_manifest": "_release/ASSET_MANIFEST.json",
+    "repo_manifest": "_release/REPO_MANIFEST.json"
   },
-  "generated": "2026-12-14T11:57:36",
-  "note": "FIGDATA72.json / FIGDATA77.json / R77B_*.json bit-identical; R77-C numbers only in FIGDATA77C.json and R77C_*.json. BedPress errors are in native centroid units and are NOT comparable to SLP px."
- }
+  "continuation": {
+    "handoff": "HANDOFF.md",
+    "knowledge": "KNOWLEDGE.md",
+    "state": "STATE.md",
+    "archive": "ARCHIVE_INDEX.md",
+    "theory_next": "theory/THEORY_HANDOFF.md"
+  },
+  "external_dependencies": [
+    "Authorized private GitHub access",
+    "SLP v2022 raw data/cache under source license only for full reproduction, not writing/redrawing",
+    "Matplotlib and NumPy for plotting; environment in requirements/ENV"
+  ],
+  "known_gaps": [
+    "Single SLP dataset",
+    "Digital rather than physical disturbance",
+    "Weak ridge cross-decoder controls",
+    "Output decomposition and shape assumptions unvalidated on real JAPI",
+    "Prior literature not full-text priority-verified",
+    "The 14-channel labels in R55-R74 used a wrong anatomical order; R75_ERRATA.md maps them (arrays, weights and aggregate numbers unchanged)",
+    "The JAPI ORDER/PARENT connectivity is a fixed-index table written on array positions, not an anatomical topology; only 6 of 13 edges are anatomically adjacent; legacy GRAND is not parent-of-parent at joints 2/4/13 and is preserved on purpose",
+    "Per-joint errors come from the energy-order layout (14-joint mean 15.17/12.81 px at k=4/12), not the main table plain values (14.92/12.24 px)",
+    "Ablation weights (93 files) are not registered, so ablation tables cannot be reproduced from the repo alone",
+    "R77: JAPI consumes the full 192x84 field while ridge consumes 4-12 scalars, so the R67-R72 architecture comparison is not a same-information comparison; r77_measure provides the fix but a fair retrained comparison is R77-B",
+    "R77: normalization mu/sd was fit on all subjects (weak leak, |dmu|/sd <= 0.013); frozen weights must still use the global parameters",
+    "R77: R72 ridge alpha was selected by CV on the full outer-train set; in nested layout selection this can include the inner held-out group (hyperparameter-level); strict selection is implemented but not run",
+    "R77: unknown-failure conditions replace readings with the fill value, so the fill value itself leaks failure (fill_leak=True); cannot be called statistically undetectable",
+    "R77-C: JAGO (joint granularity+layout search) does not beat fixed-granularity greedy (+0.136/+0.047 px, TOST-equivalent); under linear scalar cost the optimum is always all-region_mean, so the granularity dimension yields no net gain",
+    "R77-C: the interaction-aware risk proxy inside IACS fails in 5/5 folds (Spearman 0.13-0.30); constrained robust search itself helps (-57~-63% worst-case damage) but the interaction modelling adds nothing",
+    "R77-C: the shared SetDecoder is a generalist and is 1.5-3.4 px worse than layout-specialised ridge/MLP on clean data; 80 epochs is WORSE than 25 epochs (+0.50 px on fold0), so its absolute error must not be used for any capability claim - it is only used for the position/mask causal test",
+    "R77-C: position metadata enters the shared decoder (0.008-0.021 px) but the sign is NOT stable (25ep +0.008~+0.021 across 3 folds, 80ep single fold -0.010), so only 'the coordinate channel is active' can be claimed, not a direction; the fixed-layout MLP is exactly 0 by construction",
+    "R77-C: SLP hospital-scene cross-site validation was NOT done - slp_cache.npz has site==0 for all 13770 frames, so no scene label exists",
+    "R77-C: BedPress validation is a methodological check in native centroid units; it is not a pixel-error comparison with SLP"
+  ],
+  "policy": "Read-only by default; use actual Git SHA, cite exact evidence path/key, distinguish proof/synthetic/real-data digital perturbation/reported audit/independent reproduction. No extra prompt or Skill required.",
+  "r77b": {
+    "results_doc": "R77B_RESULTS.md",
+    "figdata": "_release/FIGDATA77.json",
+    "figdir": "_release/fig77/",
+    "evidence": [
+      "_evidence/r62_out/R77B_TOPO.json",
+      "_evidence/r62_out/R77B_DECODERS.json",
+      "_evidence/r62_out/R77B_PERT.json",
+      "_evidence/r62_out/R77B_C3.json",
+      "_evidence/r62_out/R77B_GRAN_TRANSFER.json",
+      "_evidence/r62_out/R77B_STATS.json"
+    ],
+    "code": [
+      "_evidence/r77_contract.py",
+      "_evidence/r77_measure.py",
+      "_evidence/r77_train.py",
+      "_evidence/r77_c3.py",
+      "_evidence/r77_fig.py",
+      "_evidence/r77b_train.py",
+      "_evidence/r77b_eval.py",
+      "_evidence/r77b_dec.py",
+      "_evidence/r77b_pert.py",
+      "_evidence/r77b_theory.py",
+      "_evidence/r77b_gran_transfer.py",
+      "_evidence/r77b_stats.py"
+    ],
+    "generated": "2026-12-13T23:08:50",
+    "note": "FIGDATA72 逐位未改；R77-B 数字只在 FIGDATA77 与 R77B_*.json 里"
+  },
+  "r77c": {
+    "results_doc": "R77C_RESULTS.md",
+    "figdata": "_release/FIGDATA77C.json",
+    "figdir": "_release/fig77c/",
+    "panels": [
+      "C1_joint.png",
+      "C2_transfer.png",
+      "C3_equivalence.png",
+      "C6_joint_equiv.png",
+      "C4_robust.png",
+      "C5_bedpress.png"
+    ],
+    "evidence": [
+      "_evidence/r62_out/R77C_JOINT.json",
+      "_evidence/r62_out/R77C_TRANSFER.json",
+      "_evidence/r62_out/R77C_STATS.json",
+      "_evidence/r62_out/R77C_IACS.json",
+      "_evidence/r62_out/R77C_BEDPRESS.json",
+      "_evidence/r62_out/R77C_SHARED_POS.json",
+      "_evidence/r62_out/R77C_SHARED_CONV.json"
+    ],
+    "code": [
+      "_evidence/r77c_common.py",
+      "_evidence/r77c_pert.py",
+      "_evidence/r77c_fast.py",
+      "_evidence/r77c_shared.py",
+      "_evidence/r77c_shared_run.py",
+      "_evidence/r77c_joint.py",
+      "_evidence/r77c_iacs.py",
+      "_evidence/r77c_transfer.py",
+      "_evidence/r77c_stats.py",
+      "_evidence/r77c_bedpress.py",
+      "_evidence/r77c_fig.py"
+    ],
+    "tests": "p_b/tests/test_r77c_methods.py",
+    "cache": "_evidence/r77c_cache/",
+    "zero_info_px": 20.199,
+    "supersedes": {
+      "R77B_GRAN_TRANSFER.json": "selection-evaluation coupling; all transfer conclusions withdrawn",
+      "zero_info 27.15 px": "not reproducible under any of 4 definitions; operating value is 20.199 px",
+      "A1-I1 = +0.249 px (single value)": "varies with k and layout; k=4 equivalent, k>=8 detectable on randA/randB"
+    },
+    "generated": "2026-12-14T11:57:36",
+    "note": "FIGDATA72.json / FIGDATA77.json / R77B_*.json bit-identical; R77-C numbers only in FIGDATA77C.json and R77C_*.json. BedPress errors are in native centroid units and are NOT comparable to SLP px."
+  },
+  "r77d": {
+    "results_doc": "R77D_RESULTS.md",
+    "authoritative_tables": [
+      "PAPER_RESULTS_MASTER.md",
+      "ERRATA_INDEX.md"
+    ],
+    "figdata": "_release/FIGDATA77C.json",
+    "figdata_version": "figdata77c-v2",
+    "figdir": "_release/fig77c/",
+    "panels": [
+      "C1_joint.png",
+      "C2_transfer.png",
+      "C3_equivalence.png",
+      "C6_joint_equiv.png",
+      "C4_robust.png",
+      "C5_bedpress.png",
+      "C7_mlp_position.png"
+    ],
+    "tables": "_release/fig77c/tables/",
+    "table_files": [
+      "T1_joint_layout",
+      "T2_transfer_grid",
+      "T3_topology_equivalence",
+      "T4_joint_equivalence",
+      "T5_robust_design",
+      "T6_bedpress",
+      "T7_bedpress_paired",
+      "T8_mlp_position",
+      "T9_decoders"
+    ],
+    "table_formats": [
+      "csv",
+      "tsv"
+    ],
+    "evidence": [
+      "_evidence/r62_out/R77C_IACS_V2.json",
+      "_evidence/r62_out/R77C_BEDPRESS_V2.json",
+      "_evidence/r62_out/R77C_STATS_V2.json",
+      "_evidence/r62_out/R77C_MLP_POS.json"
+    ],
+    "code": [
+      "_evidence/r77c_iacs.py",
+      "_evidence/r77c_bedpress.py",
+      "_evidence/r77c_stats.py",
+      "_evidence/r77c_mlp_pos.py",
+      "_evidence/r77c_fig.py",
+      "_evidence/r77c_shared_run.py"
+    ],
+    "tests": "p_b/tests/test_r77c_methods.py",
+    "n_tests": 21,
+    "errata_entries": 36,
+    "supersedes": {
+      "robust worst-case reduction 57-63%": "WITHDRAWN: constraint never executed in R77-C search; corrected 41.4/44.7/46.0%",
+      "robust worst-case reduction 90%": "WITHDRAWN: not reproducible; originated from degenerate k<B layouts",
+      "0/5 constraint violations as strict guarantee": "SUPERSEDED: empirical ratio, reference definition must be declared",
+      "L0-L1 'indistinguishable from 0'": "SUPERSEDED: 12/12 equivalent but 8/12 also detectably different (-0.060..-0.226 px)",
+      "L1-L0 = +0.129 px (single value)": "SUPERSEDED: per-cell +0.060/+0.109/+0.154/+0.226, monotone in k",
+      "R72 'robust rearrangement line closed' as domain-level claim": "SCOPE-LIMITED: only within fixed 12-zone/swap-only protocol; constrained joint layout x granularity search yields 41-46% worst-case reduction at +0.04..+0.15 px nominal",
+      "nomopt Pareto optimal on all perturbation axes": "SCOPE-LIMITED: within R71's 34-candidate set only",
+      "IACS interaction-aware robust optimisation as contribution": "WITHDRAWN: additive proxy Spearman 0.111-0.276, no advantage over constrained local search",
+      "JAGO as performance-advantage innovation": "WITHDRAWN: +0.136 px (B=12) / +0.047 px (B=24) vs fixed-granularity greedy, both equivalent",
+      "BedPress zero-shot cross-dataset transfer": "SCOPE-LIMITED: native-task method validation on an independent dataset only",
+      "hospital vs home scene difference": "WITHDRAWN: slp_cache.npz site field is 0 for all 13,770 frames"
+    },
+    "key_numbers": {
+      "zero_info_floor_px": 20.199,
+      "nominal_opt_worst_abs_px": 50.14,
+      "robust_ls_worst_abs_px": 34.87,
+      "robust_ls_rel_damage_drop": 0.447,
+      "robust_ls_nominal_cost_px": 0.15,
+      "robust_ls_uncon_rel_damage_drop": 0.647,
+      "robust_ls_uncon_feasible": "0/5 design, 0/5 outer",
+      "bedpress_greedy_fixed": 2.805,
+      "bedpress_energy": 3.178,
+      "bedpress_paired_greedy_minus_energy": [
+        -0.383,
+        -0.528,
+        -0.257
+      ]
+    },
+    "generated": "2026-12-14T12:49:08",
+    "note": "R77C_IACS.json / R77C_BEDPRESS.json / R77C_STATS.json / R77B_*.json / FIGDATA72.json / FIGDATA77.json are bit-identical and NOT overwritten; R77-D writes only *_V2.json and R77C_MLP_POS.json. BedPress errors are in native centroid units and are NOT comparable to SLP px."
+  }
 }

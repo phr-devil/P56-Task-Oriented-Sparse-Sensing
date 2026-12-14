@@ -348,34 +348,58 @@ cd _evidence && python -u r72_audit.py     # 126 项逐条重算
 
 ---
 
-## R77-C 资产增补（2026-12-14，分支 `r77-c`）
+## R77-C/D 资产增补（R77-D 修正后，`main` 已合并，标签 `v1.3-r77-delivery`）
 
-本节由 R77-C 追加，**不覆盖**以上任何 R77-A/R77-B 记录。机器可读版本见 `manifest.json` 的 `r77c` 段。
+本节由 R77-D 重写，**取代 R77-C 同名小节**。**权威结果总表 `PAPER_RESULTS_MASTER.md`。**
 
-| 类别 | 新增 | 说明 |
+### 新增证据（`_evidence/r62_out/`）
+
+| 文件 | 内容 | 备注 |
 |---|---|---|
-| 结果文档 | 1 | `R77C_RESULTS.md` |
-| 证据 JSON | 7 | `R77C_JOINT` / `R77C_TRANSFER` / `R77C_STATS` / `R77C_IACS` / `R77C_BEDPRESS` / `R77C_SHARED_POS` / `R77C_SHARED_CONV`（均在 `_evidence/r62_out/`） |
-| 代码 | 11 | `_evidence/r77c_{common,pert,fast,shared,shared_run,joint,iacs,transfer,stats,bedpress,fig}.py` |
-| 测试 | 1（12 项） | `p_b/tests/test_r77c_methods.py`；全套 **171 passed**（原 159 一字未改） |
-| 图数据 | 1 | `_release/FIGDATA77C.json`（与 `FIGDATA72/77.json` 完全隔离） |
-| 图面板 | 6 | `_release/fig77c/{C1_joint,C2_transfer,C3_equivalence,C6_joint_equiv,C4_robust,C5_bedpress}.png` |
-| 缓存 | 26 npz | `_evidence/r77c_cache/`（逐折 `feat_bank`，可复用，非交付物） |
-| 修改 | 2 | `_evidence/r77_train.py`（`Ridge(masked=True)`、`ALPHAS` 5→7 档）、`R77B_RESULTS.md`（末尾追加修正表） |
+| `R77C_JOINT.json` | 七方法 × B=12/24 联合优化 | 未变 |
+| `R77C_TRANSFER.json` | 单区价值 / 贪心 / 联合搜索三口径 + 迁移矩阵 | 未变 |
+| `R77C_STATS_V2.json` | 双族 Holm + 四象限判定 + 配对差方差分解 | **新增**（取代 `R77C_STATS.json` 的口径） |
+| `R77C_IACS_V2.json` | 约束真正进入搜索后的鲁棒优化（6 方法） | **新增**（`R77C_IACS.json` 保留为历史证据，其 57–63%/90% 作废） |
+| `R77C_BEDPRESS_V2.json` | 尺度只由设计训练主体拟合的外部验证 + 主体级配对 | **新增**（`R77C_BEDPRESS.json` 保留） |
+| `R77C_MLP_POS.json` | 位置通道三变体诊断 | **新增** |
+| `R77C_SHARED_POS.json` / `R77C_SHARED_CONV.json` | SetDecoder vs specialist / 收敛诊断 | 未变 |
 
-### 冻结证据完整性（本轮交付前核对）
+### 新增代码（`_evidence/`）
 
-| 文件 | 状态 |
+`r77c_common.py`、`r77c_fast.py`、`r77c_pert.py`、`r77c_shared.py`、`r77c_shared_run.py`、
+`r77c_joint.py`、`r77c_iacs.py`（R77-D 重写）、`r77c_transfer.py`、`r77c_stats.py`（R77-D 重写）、
+`r77c_bedpress.py`（R77-D 重写）、`r77c_mlp_pos.py`（新增）、`r77c_fig.py`（R77-D 重写）。
+
+### 新增发布资产（`_release/`）
+
+| 资产 | 内容 |
 |---|---|
-| `_release/FIGDATA72.json` | **逐位未动** |
-| `_release/FIGDATA77.json` | **逐位未动** |
-| `_evidence/r62_out/R77B_*.json`（6 个） | **逐位未动** |
-| R76 标签 `v1.2-r76-delivery` = `2c7d99f6` | 未触碰 |
-| 权重文件（35 个） | 未重训、未覆盖 |
+| `FIGDATA77C.json` | v2，7 个面板 + 每个面板的 `meta`（目的/来源/字段/单位/误差棒/样本/主张边界） |
+| `fig77c/C1–C7.png` | 7 个面板 |
+| `fig77c/tables/T1–T9.{csv,tsv}` | 9 组 Origin 可读表格（同内容、两种分隔符） |
+| `fig77c/tables/README_TABLES.md` | 表格说明与单位纪律 |
 
-### 新增资产的引用红线
+### 新增文档
 
-1. `R77C_BEDPRESS.json` 的误差是**质心坐标原始单位**，与 SLP 的 px **不可比**。
-2. `R77C_IACS.json` 的 `random_search` 行只用了 k=4（预算未填满），**不可与 k=12 方法直接比**。
+`PAPER_RESULTS_MASTER.md`（最终权威结果总表）、`ERRATA_INDEX.md`（**36 条**勘误索引，
+含 E-35/E-36 两条对 R72 时代总括性表述的收窄）、`R77D_RESULTS.md`（本轮修复记录）。
+
+**文档层优先级（R77-D 起）**：`PAPER_RESULTS_MASTER.md` + `ERRATA_INDEX.md`
+> `_release/FIGDATA77C.json`（v2）> `_release/PAPER_TABLE77.json` > `VERIFIED_DATA_MASTER.md`
+> > 各轮 `_evidence/R*_RESULTS_*.md`（历史，字节未改）> 其他行文表述。
+
+### 测试
+
+`p_b/tests/test_r77c_methods.py` 从 12 项扩到 **21 项**（新增约束执行、四象限判定、
+配对差方差分解、BedPress 审计、岭的尺度不变性等不变量）；全套 **180 passed**。
+
+### 引用陷阱（必须遵守）
+
+1. `R77C_IACS.json`（旧）的 57–63% / 90% **作废**，引用鲁棒削减一律用 `R77C_IACS_V2.json`。
+2. `R77C_IACS_V2.json` 的 `robust_ls_uncon` 是**无约束对照**（0/5 可行），不可当作候选算法。
 3. `R77C_SHARED_POS.json` 的 SetDecoder 是 generalist，**不得**用于"非线性优于线性"的主张。
-4. `R77C_TRANSFER.json` 取代 `R77B_GRAN_TRANSFER.json`；后者**作废**，不得再引用其任何格子。
+4. `R77C_TRANSFER.json` 取代 `R77B_GRAN_TRANSFER.json`；后者**作废**。
+5. `R77C_BEDPRESS_V2.json` 的误差是**原生质心单位**，不得与 SLP 的 px 相比或相减。
+6. `R77C_MLP_POS.json` 的 20 epoch 爆炸值（5.99×10⁴ px）是**短训练数值陷阱**，不是模型能力。
+7. **E-35/E-36**：R72 的"鲁棒重排整线已关闭""`nomopt` 全部 Pareto 最优"**只在其 34 候选、固定 12 区协议内成立**，
+   不得作为领域级结论；R77-D 的约束内联合搜索在同一指标上给出 41.4%–46.0% 削减。

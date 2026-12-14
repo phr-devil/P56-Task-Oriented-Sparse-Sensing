@@ -163,6 +163,11 @@ CODE_GROUPS = [
                         "r77_train.py", "r77_fig.py",
                         "r77b_train.py", "r77b_eval.py", "r77b_dec.py", "r77b_pert.py",
                         "r77b_theory.py", "r77b_gran_transfer.py", "r77b_stats.py"]),
+    ("R77-C/D 联合优化、鲁棒、统计、外部验证", [
+        "r77c_common.py", "r77c_fast.py", "r77c_pert.py", "r77c_shared.py",
+        "r77c_shared_run.py", "r77c_joint.py", "r77c_transfer.py",
+        "r77c_iacs.py", "r77c_stats.py", "r77c_bedpress.py",
+        "r77c_mlp_pos.py", "r77c_fig.py"]),
 ]
 ART = [
     ("E69_f%d.json", "候选池 + 两端标称/共模（R69，5 折）"),
@@ -213,6 +218,19 @@ ART = [
     ("REG69_f%d.json", "R69 逐折区域→关节亲和与参考集"),
     ("REP69.json", "R69 重复性：τ/λ/k 与噪声地板"),
     ("CTXANA70.json", "R70 上下文分析：次可加曲线、单区统计、残差（F8 机器源）"),
+    # ---- R77-C（历史证据，字节未改）----
+    ("R77C_JOINT.json", "R77-C 七方法 × B=12/24 联合优化（历史）"),
+    ("R77C_TRANSFER.json", "R77-C 单区价值/贪心/联合搜索 + 迁移矩阵（历史）"),
+    ("R77C_STATS.json", "R77-C 统计（历史，口径已被 R77C_STATS_V2 取代）"),
+    ("R77C_IACS.json", "R77-C 鲁棒优化（历史，其 57–63%/90% 已撤回）"),
+    ("R77C_BEDPRESS.json", "R77-C 外部验证（历史，尺度泄漏已修正）"),
+    ("R77C_SHARED_POS.json", "R77-C SetDecoder 位置通道（历史）"),
+    ("R77C_SHARED_CONV.json", "R77-C 共享解码器收敛诊断（历史）"),
+    # ---- R77-D（本轮权威证据）----
+    ("R77C_IACS_V2.json", "R77-D 约束真正进入搜索后的鲁棒优化（6 方法，权威）"),
+    ("R77C_BEDPRESS_V2.json", "R77-D 尺度只由设计训练主体拟合的外部验证（权威）"),
+    ("R77C_STATS_V2.json", "R77-D 双族 Holm + 四象限判定 + 配对差方差（权威）"),
+    ("R77C_MLP_POS.json", "R77-D 位置通道三变体诊断（权威）"),
 ]
 
 
@@ -300,11 +318,27 @@ def manifest():
                 role = ("理论包 T05-C（原始包，SHA256SUMS 内）"
                         if r not in ("README.md",) else "理论包入口（本仓库撰写）")
                 art.append(entry(p, role))
+    # R77-D 发布面：版本化图数据 + 面板 + Origin 可读表格
+    rel77c = os.path.join(REL, "FIGDATA77C.json")
+    if os.path.exists(rel77c):
+        art.append(entry(rel77c, "R77-D 版本化图数据（v2，每面板带 meta）"))
+    figdir = os.path.join(REL, "fig77c")
+    if os.path.isdir(figdir):
+        for fn in sorted(os.listdir(figdir)):
+            if fn.lower().endswith(".png"):
+                art.append(entry(os.path.join(figdir, fn), "R77-D 面板 PNG"))
+        tabs = os.path.join(figdir, "tables")
+        if os.path.isdir(tabs):
+            for fn in sorted(os.listdir(tabs)):
+                art.append(entry(os.path.join(tabs, fn),
+                                 "R77-D Origin 可读表格（CSV/TSV）"))
     docs = []
     for nm in ("PROJECT_OVERVIEW.md", "ALGORITHM_MASTER.md", "VERIFIED_DATA_MASTER.md",
                "REPRODUCIBILITY.md", "LIMITATIONS_AND_FAILURES.md", "ASSET_MANIFEST.md",
                "HANDOFF.md", "KNOWLEDGE.md", "STATE.md", "R75_ERRATA.md",
                "PAPER_GUIDE.md", "FIGURE_GUIDE.md", "R77_FIXES.md",
+               "PAPER_RESULTS_MASTER.md", "ERRATA_INDEX.md",
+               "R77B_RESULTS.md", "R77C_RESULTS.md", "R77D_RESULTS.md",
                "README.md", "AGENTS.md", "ARCHIVE_INDEX.md", "COAUTHOR_GUIDE.md",
                os.path.join("theory", "README.md"),
                os.path.join("_data_staging", "README.md"),

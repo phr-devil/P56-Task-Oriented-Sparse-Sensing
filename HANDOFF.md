@@ -693,8 +693,11 @@ JAPI-V3-I + 严格嵌套 OOF 选点 + 逆向设计工具 **已冻结**；鲁棒�
   ⇒ "布局脆弱性"是解码器相关量。证据：`XDECANA72.json[q2_transfer]`。
 - **#61｜126 项针对性终审全过**：候选池=设计侧 top-34（与测试侧顶部仅重合 21–31/34）、扰动语义逐条正确、
   `se_re` 40 条可重算、成本 = **6,174 实际前向**（非 6,220）。证据：`AUDIT72.json`。
-- **#62｜零信息地板 27.15 px**：常数均值姿态、同口径 5 折。这是解读任何"鲁棒性"数字的前提——
-  线性解码器只比它好 **6%**，JAPI 好 **43%**。证据：`XDECANA72.json[zero_info_baseline_px]`。
+- **#62｜零信息地板 20.20 px**（R77-C 重标定；原 27.15 px 不可复现、已作废）：常数均值姿态、
+  5 折主体等权（19.93/20.11/20.80/20.67/19.49）。这是解读任何"鲁棒性"数字的前提。
+  **同协议**增益：岭 region_mean k=4 17.46 px（13.6%）、k=12 16.15 px（20.0%）；JAPI 15.36 px（24.0%）。
+  R72 的 25.49 px 属 xdec 五特征口径，**不可与 20.20 相减**；旧文"岭好 6%、JAPI 好 43%"作废。
+  证据：`R77C_JOINT.json[zero_info_px]`、`R77C_TRANSFER.json`、`R77C_STATS_V2.json`。
 
 ### 11.3 §4.2 新增"已否证/已撤回"
 
@@ -901,44 +904,51 @@ N1 的实现、N2 的口径已就绪但**没有新权重**；N3 关闭；N4 未�
 
 ---
 
-## R77-C 增补（2026-12-14，分支 `r77-c`）
+## R77-C/D 增补（R77-D 修正后，分支 `r77-d` → `main`）
 
-本节由 R77-C 追加，不覆盖以上任何冻结内容。**唯一权威结果文档：`R77C_RESULTS.md`**。
+本节由 R77-D 重写，**取代 R77-C 的同名小节**（R77-C 的 5 处数值已撤回，
+见 `ERRATA_INDEX.md` E-01/E-06/E-08/E-09/E-17）。以上冻结内容一律未动。
 
-### 本轮做了什么（对应任务书 §2.1–§5）
+**权威结果总表：`PAPER_RESULTS_MASTER.md`** ｜ **勘误索引：`ERRATA_INDEX.md`**
+｜ **图数据：`_release/FIGDATA77C.json` + `_release/fig77c/tables/*.csv|tsv`**
+
+### 本轮做了什么
 
 | 任务 | 产物 | 结论一句话 |
 |---|---|---|
-| §2.1 布局迁移去耦 | `r77c_transfer.py` / `R77C_TRANSFER.json` | 排序≠布局（k=12 差 4.1–4.5%），跨粒度惩罚仅 0.5–2.3% |
-| §2.2 统计正确性 | `r77c_stats.py` / `R77C_STATS.json` | TOST 后 `A1−L1`、`L0−L1` 全部等效；`A1−I1` 只在 k≥8 可检出 |
-| §2.3 解码器公平性 | `r77c_shared.py` / `r77c_shared_run.py` / `R77C_SHARED_POS.json` | 位置元数据"被用上"但收益 ≤0.05 px；masked Ridge 仅好 0.05–0.14 px |
-| §3 联合优化 | `r77c_joint.py` / `r77c_fast.py` / `R77C_JOINT.json` | JAGO 未超固定粒度贪心（+0.14/+0.05 px，等效） |
-| §4 鲁棒优化 | `r77c_iacs.py` / `R77C_IACS.json` | 约束鲁棒有实效（−57~−63%），交互代理无效（ρ 0.13–0.30） |
-| §5 外部验证 | `r77c_bedpress.py` / `R77C_BEDPRESS.json` | BedPress 复现方法论；SLP 医院场景数据阻塞 |
-| §8 文档图 | `r77c_fig.py` / `FIGDATA77C.json` / `fig77c/C1–C6` | 6 个可直接引用面板 |
+| §2.1 鲁棒约束修复 | `r77c_iacs.py` / `R77C_IACS_V2.json` | 约束此前**从未进入搜索**；修正后削减 **41.4–46.0%**（非 57–63%），0/5 违反 |
+| §2.2 BedPress 尺度泄漏 | `r77c_bedpress.py` / `R77C_BEDPRESS_V2.json` | 尺度改由设计训练主体拟合；实测影响 3e-9（岭对目标整体缩放精确不变） |
+| §2.3 统计口径 | `r77c_stats.py` / `R77C_STATS_V2.json` | 双族 Holm + 四象限判定 + 配对差方差分解；`L0−L1` 由"无影响"改为"等效但可检出" |
+| §2.4 主张收窄 | `ERRATA_INDEX.md` | 34 条表述逐条定级（SUPERSEDED / WITHDRAWN / SCOPE-LIMITED / RENAMED） |
+| §2.3 位置通道诊断 | `r77c_mlp_pos.py` / `R77C_MLP_POS.json` | 定布局 specialist 位置效应 **5 折 × 2k 全为 0.000**，机制是零梯度 + weight decay |
+| §4 图表与表格 | `r77c_fig.py` / `FIGDATA77C.json` / `fig77c/` | 7 个面板 + 9 组 Origin 可读 CSV/TSV，每面板带主张边界 |
 
-### 交给 R77-D 的三件事
+### 与 R77-C 的四处关键差异（必须知道）
 
-1. **合并 `r77-c` 到 main**（本轮**不**合并）。合并前确认：`_release/FIGDATA72.json`、
-   `FIGDATA77.json`、`R77B_*.json` 三类冻结证据逐位未动。
-2. **论文口径切换**：全文增益改以 **20.20 px** 为零信息地板；`27.15 px`、"岭好 6%/JAPI 好 43%"、
-   `A1−I1 = +0.249 px` 单值、`R77B_GRAN_TRANSFER.json` 迁移矩阵 **一律不得再用**。
-3. **可选的下一步（未做，需另行授权）**：
-   - 若要把 JAGO 做成"有优势的算法"，必须先构造**粒度真的划算**的场景
-     （例如单区成本非线性、或预算紧到 `region_mean` 覆盖不了关键区），当前线性成本下无解；
-   - 若要救 IACS，须换掉"单区脆弱度"探针（它测的是边际、而最坏风险由全局同时失效主导），
-     例如直接用**成对/成组扰动**做探针——但这会显著增加真实风险评估次数；
-   - SLP 医院场景需先拿到带 `site` 标签的数据版本，否则跨场景验证无法开展。
+| 项 | R77-C | R77-D（现行） |
+|---|---|---|
+| 约束内最坏损伤削减 | 57–63%（**未真正执行约束**） | **41.4% / 44.7% / 46.0%**（greedy / ls / iacs），设计侧与外层均 5/5 可行 |
+| 放弃约束的收益 | "可削 90%" | **64.7%**，但设计侧与外层 **0/5** 可行（90% 不可复现，源自 `k<B` 退化布局） |
+| 全局归一化泄漏 | "12/12 等效，与 0 不可区分" | 12/12 **等效**，但 **8/12 格差异也显著**：L0 低 0.060–0.226 px |
+| 位置效应 | "0.008–0.021 px，符号不稳" | specialist **恒 0.000**（机制已查清）；SetDecoder +0.008~+0.021 但 80ep 单折 −0.010 |
 
 ### 复现命令（全部在 `_evidence/` 下）
 
 ```bash
-python r77c_joint.py    --folds 0,1,2,3,4 --budgets 12,24 --max-calls 6000 --out R77C_JOINT.json
-python r77c_transfer.py --folds 0,1,2,3,4 --out R77C_TRANSFER.json
-python r77c_stats.py    --topology --joint --out R77C_STATS.json
-python r77c_iacs.py     --folds 0,1,2,3,4 --budget 12 --max-calls 300 --out R77C_IACS.json
-python r77c_bedpress.py --folds 0,1,2,3,4 --budget 12 --out R77C_BEDPRESS.json
+python r77c_joint.py     --folds 0,1,2,3,4 --budgets 12,24 --max-calls 6000 --out R77C_JOINT.json
+python r77c_transfer.py  --folds 0,1,2,3,4 --out R77C_TRANSFER.json
+python r77c_stats.py     --out R77C_STATS_V2.json
+python r77c_iacs.py      --folds 0,1,2,3,4 --budget 12 --max-calls 300 --out R77C_IACS_V2.json
+python r77c_bedpress.py  --folds 5 --budget 12 --max-calls 6000 --compare-scale --out R77C_BEDPRESS_V2.json
 python r77c_shared_run.py --folds 0,1,2 --ks 4,8 --epochs 25 --threads 6 --out R77C_SHARED_POS.json
-python r77c_fig.py --render ../_release/fig77c
-python -m pytest p_b/tests -q     # 171 passed
+python r77c_mlp_pos.py   --folds 0,1,2,3,4 --ks 4,8 --epochs 150 --out R77C_MLP_POS.json
+python r77c_fig.py       --render ../_release/fig77c
+python -m pytest p_b/tests -q      # 180 passed
 ```
+
+### 留给后续（需另行授权，本轮不做）
+
+1. **同任务跨数据集迁移**：SLP 医院场景需带 `site` 标签的数据版本（当前 13,770 帧全为 0）。
+2. **JAGO 若要成为优势算法**：必须先构造"粒度真的划算"的成本结构（非线性单区成本 / 紧预算），线性标量成本下无解。
+3. **IACS 若要救活**：须换成对/成组扰动探针（单区边际探针无法预测全局同时失效），代价是真实评估次数上升。
+4. **Gram 内核的文献核证**：需确认近邻工作是否已提出同一"共享多预算精确评估器"，未核证前不得主张原创。

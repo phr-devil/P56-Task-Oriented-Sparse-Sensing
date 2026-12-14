@@ -326,3 +326,61 @@ python -u r72_audit.py     # 内含 126 项逐条重算
 - **权重**：由上述数据训练，随仓库提供用于复现；再分发请同时遵守数据许可。
 - 引用时请指明 **R72 冻结版本**与 `_release/ASSET_MANIFEST.json` 的 `generated` 时间戳。
   引用 R77-A 的修复/接口时，另注明分支 `r77-a-fix` 与相应 commit。
+
+---
+
+## 12. R77-D 复现入口（2026-12-20，标签 `v1.3-r77-delivery`）
+
+R77-A/B/C/D 的修复与复算**全部可离线重跑**，只复用 Gram 内核、逐主体结果与已训练权重，
+**不需要重训 JAPI、不需要 GPU、不下载新数据**。总耗时约 **1.5 CPU·h**（IACS 592 s + MLP 位置 239 s + 其余 <200 s）。
+
+### 12.1 一键顺序（每条都可单独跑）
+
+```bash
+cd /d/workbuddy-work/56
+
+# (0) 门禁：先确认测试全绿（约 40 s）
+python -m pytest p_b/tests -q
+# 期望 180 passed
+
+# (1) §2.1 鲁棒约束修复：字典序约束进入搜索 + 参考同集合重算（592 s）
+python _evidence/r77c_iacs.py --folds 0,1,2,3,4 --budget 12 --max-calls 300 \
+  --out _evidence/r62_out/R77C_IACS_V2.json
+
+# (2) §2.2 BedPress 标准化泄漏修复 + 尺度对照（约 60 s）
+python _evidence/r77c_bedpress.py --folds 5 --budget 12 --max-calls 6000 \
+  --compare-scale --out _evidence/r62_out/R77C_BEDPRESS_V2.json
+
+# (3) §2.3 统计口径：双族 Holm + 四象限判定 + 配对差方差（约 20 s，零训练）
+python _evidence/r77c_stats.py --out _evidence/r62_out/R77C_STATS_V2.json
+
+# (4) §2.3 位置通道专项诊断：三变体 × 5 折 × k=4/8（239 s）
+python _evidence/r77c_mlp_pos.py --folds 0,1,2,3,4 --ks 4,8 --epochs 150 \
+  --out _evidence/r62_out/R77C_MLP_POS.json
+
+# (5) §4 图表与 Origin 数据（约 10 s；写 _release/FIGDATA77C.json + fig77c/C1–C7.png + fig77c/tables/T1–T9.{csv,tsv}）
+python _evidence/r77c_fig.py --render _release/fig77c
+```
+
+### 12.2 关键校验点（数字对不上时按序查）
+
+| 检查 | 期望值 | 查什么 |
+|---|---|---|
+| 约束是否真的进了搜索 | `robust_ls` 与 `robust_ls_uncon` 的 `design_feasible` 必须不同（5/5 vs 0/5） | 若两者相同 ⇒ 约束未生效 |
+| 参考是否同集合重算 | `R0_d_nominal` ∈ [14.34,15.37]、`R0_o_nominal` ∈ [15.17,16.22] | 若外层用到设计侧值 ⇒ 跨集合比较 |
+| 调用预算 | 每方法 `calls.used ≤ calls.cap`，且 `iacs` 的 `probe_calls` 单列 | 若 `used` 超出 ⇒ 记账错位 |
+| 等效与差异可否并存 | `R77C_STATS_V2.json` 中必须存在 `equiv_single=True` 且 `diff_sig=True` 的格子（`L0−L1` 8/12 格） | 若没有 ⇒ 判定逻辑退回旧版 |
+| 配对差方差 | `sd_fold_of_paired_diff` ≠ 两模型误差折均值的 SD；`A1−I1` 的 `sd_seed` 必须为 `null` | 若为数值 ⇒ 用了非配对口径 |
+| BedPress 尺度 | `layout_identical=True`、最大绝对偏差 ≈3e-9 | 若偏差大 ⇒ 标准化仍泄漏 |
+| 位置通道 | 三变体位置效应全 `0.000`；`train_sd_min=0.0`、`n_const_cols>0` | 若非 0 ⇒ 坐标列有方差，机制不同 |
+
+### 12.3 冻结资产不变性（R77-D 未触碰）
+
+`_evidence/r62_out/` 下 R72/R77-B/R77-C 的**历史 JSON 全部保留原样**，R77-D 只新增 `*_V2.json` 与 `R77C_MLP_POS.json`。
+`theory/` 字节未改。`p_b/` 除 `tests/test_r77c_methods.py` 追加 9 项外未改。
+`_release/FIGDATA72.json`、`FIGDATA77.json` 未改；`FIGDATA77C.json` 升级到 `version="figdata77c-v2"`。
+
+### 12.4 新增依赖
+
+无。`r77c_mlp_pos.py` 复用 `_evidence/r77c_shared_run.py` 的 `T.MLP`，只用 numpy + 既有 torch 权重路径；
+绘图只用 matplotlib（与 R72 的 `tools/plot_paper.py` 一致）。
