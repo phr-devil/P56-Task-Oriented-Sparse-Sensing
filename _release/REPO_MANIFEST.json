@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T13:00:33",
+ "generated": "2026-12-14T13:01:31",
  "root": ".",
  "scope": "仓库面：实际进入 git 的每个文件（不含本文件自身）",
  "counts": {
@@ -14,7 +14,7 @@
   "history": 452,
   "support": 4
  },
- "total_bytes": 318357578,
+ "total_bytes": 318357768,
  "missing_on_disk": [],
  "note": "REPO_MANIFEST.json 不登记自己（内容自引用会让 sha256 永远对不上）；ASSET_MANIFEST.json 是交付面子集。",
  "code": [
@@ -4193,8 +4193,8 @@
    "path": "R77D_RESULTS.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 21925,
-   "sha256": "ae1ca43825670a4543c5452ad14c53dcbdb450b2b99187ca506e3bd11458cf05"
+   "size": 22115,
+   "sha256": "6f6ea561787b3abae63a0013f9ff64921c2e19b90a99e73ddd23753919f530b6"
   },
   {
    "path": "R77_FIXES.md",
@@ -4404,7 +4404,7 @@
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
    "size": 54531,
-   "sha256": "72f983a9342e0d84706390527b3a30d15ea628ab6fac26afdffcffe0fef220c5"
+   "sha256": "366195351c54e95c2a3e7c8e7342fe1c8c1d9aa0a5c596148e05f17ca99f1e40"
   },
   {
    "path": "_release/DATA_SPLITS.json",

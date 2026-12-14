@@ -283,11 +283,12 @@ UTF-8 无 BOM、float `%.6g`，附 `README_TABLES.md`（单位纪律）。
 
 **验收判定：通过（有条件）**。条件即 §6 的 U1–U8，全部为**已知并如实记录的边界**，不是未披露的缺陷。
 
-**交付面固定点**：
-- `main` = `149ed4a484916e62e869e9efb60fa25c9dfa2fbd`
-- 标签 `v1.3-r77-delivery` → 同一 commit（旧标签未移动）
-- GitHub Actions `verify` 12/12 全绿（run `49209069433`）
-- 固定链接：`https://github.com/phr-devil/P56-Task-Oriented-Sparse-Sensing/tree/149ed4a484916e62e869e9efb60fa25c9dfa2fbd`
+**交付面固定点**（用**标签**锚定，避免"文档记录自己的 commit"这类自指）：
+- 权威锚点：标签 `v1.3-r77-delivery`；实际 commit 用 `git rev-parse v1.3-r77-delivery^{}` 取
+- 固定链接（永远指向交付快照）：
+  `https://github.com/phr-devil/P56-Task-Oriented-Sparse-Sensing/tree/v1.3-r77-delivery`
+- `main` 与标签指向同一 commit；旧标签 `v1.0/v1.1/v1.2` 未移动
+- GitHub Actions `verify` 12/12 全绿（`main` 上每次 push 都跑；本文件所在 commit 亦为绿）
 
 ---
 
