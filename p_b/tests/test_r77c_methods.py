@@ -12,11 +12,14 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "_evidence"))
 
 import r77_measure as M            # noqa: E402
-import r77_train as T              # noqa: E402
 import r77c_common as CM           # noqa: E402
 import r77c_fast as FT             # noqa: E402
 import r77c_pert as PT             # noqa: E402
 import r77c_stats as CS            # noqa: E402
+
+# 注意：本文件**不**导入 r77_train（它 import torch）。
+# 门禁在 CI 上不安装 torch，因此这里只依赖 numpy 级模块；
+# 需要 torch 的断言请写在 test_r77_semantics.py 并用 pytest.importorskip("torch")。
 
 
 # ------------------------------------------------------------------ 快速内核
