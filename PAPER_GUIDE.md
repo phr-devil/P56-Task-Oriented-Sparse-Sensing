@@ -2,7 +2,7 @@
 
 **取数**：只从 [`VERIFIED_DATA_MASTER.md`](VERIFIED_DATA_MASTER.md)。
 **取图**：只从 [`FIGURE_GUIDE.md`](FIGURE_GUIDE.md) / `_release/FIGDATA.json`。
-**写之前**：过一遍 [`ERRATA_INDEX.md`](ERRATA_INDEX.md) 的 42 条。
+**写之前**：过一遍 [`ERRATA_INDEX.md`](ERRATA_INDEX.md) 的 45 条。
 
 ---
 

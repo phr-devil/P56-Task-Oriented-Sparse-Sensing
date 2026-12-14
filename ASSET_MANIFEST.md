@@ -25,22 +25,22 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 
 | 文件 | 字节 | sha256（前 16） |
 |---|---|---|
-| `AGENTS.md` | 6339 | `49cbd2d1f29db399` |
-| `ALGORITHM_MASTER.md` | 18666 | `3e1852d115f6c444` |
+| `AGENTS.md` | 6467 | `613258233d4431e0` |
+| `ALGORITHM_MASTER.md` | 20083 | `2678b2aee9222c10` |
 | `ARCHIVE_INDEX.md` | 3782 | `38724a2af96df9de` |
 | `COAUTHOR_GUIDE.md` | 4886 | `fcf6c7d20d532793` |
-| `ERRATA_INDEX.md` | 22257 | `1dd7585d2f3f03bb` |
+| `ERRATA_INDEX.md` | 24640 | `e920ddd1527db85c` |
 | `FIGURE_GUIDE.md` | 7933 | `8260c731cdb7b58d` |
 | `HANDOFF.md` | 5404 | `65bdf80afa4a50db` |
-| `KNOWLEDGE.md` | 11186 | `25163e33e88f5dd9` |
-| `LIMITATIONS_AND_FAILURES.md` | 14055 | `76167d7c075fdb6e` |
-| `PAPER_GUIDE.md` | 7026 | `2a4e328d2f3d17aa` |
-| `PROJECT_OVERVIEW.md` | 7912 | `ef3622e4a885dace` |
-| `README.md` | 9620 | `46565f2f5de4b81d` |
+| `KNOWLEDGE.md` | 11460 | `4a0f125e378968eb` |
+| `LIMITATIONS_AND_FAILURES.md` | 16021 | `dcfdecb571644264` |
+| `PAPER_GUIDE.md` | 7026 | `4560d8affd226828` |
+| `PROJECT_OVERVIEW.md` | 8724 | `cd9305ccdaf329bf` |
+| `README.md` | 10313 | `58ccd46d8a1f88ab` |
 | `REPRODUCIBILITY.md` | 10096 | `9950b43bf535e272` |
-| `STATE.md` | 4577 | `545b23758b0d4dfb` |
+| `STATE.md` | 4953 | `57bbbebac8c7c7a0` |
 | `TASKSPEC_v1.md` | 42486 | `f7e2b131fcd56a9d` |
-| `VERIFIED_DATA_MASTER.md` | 26835 | `10769dfe4c55c38d` |
+| `VERIFIED_DATA_MASTER.md` | 28276 | `e7999ca53e4f685d` |
 | `_data_staging/README.md` | 5743 | `9970a79fafbae4cb` |
 | `_data_staging/tools/README.md` | 3461 | `379dc2f42ccf37fb` |
 | `manifest.json` | 9065 | `a60c678fb8bd68ae` |
@@ -150,7 +150,7 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | `_evidence/r62_out/XDEC72_rich.json` | 交叉解码器（线性，均值/最大/标准差）全部读数 | 31775572 | `e0abb41e92de22c1` |
 | `_evidence/r62_out/XDECANA72.json` | 交叉解码器分析（R72） | 251778 | `6e126a4efd1b88cf` |
 | `_evidence/r62_out/XDECANA77.json` | 交叉解码器分析（R77-A 修正 pp 分母；不覆盖 XDECANA72） | 254641 | `7600b50548aea271` |
-| `_release/FIGDATA.json` | 唯一图数据入口（paper 17 面板 + r77 7 面板，由 build_figdata.py 生成） | 137338 | `c21cf8e053beffe0` |
+| `_release/FIGDATA.json` | 唯一图数据入口（paper 17 面板 + r77 7 面板，由 build_figdata.py 生成） | 137680 | `92bcb48be610d123` |
 | `_release/FIGDATA77C.json` | R77 面板图数据派生快照（与 FIGDATA.json.r77 同源；不是入口） | 72666 | `3d0e59ef4e58dd41` |
 | `_release/figures/C1_joint.png` | 交付图快照 C1_joint.png（.png） | 52107 | `9931339d3e99ab69` |
 | `_release/figures/C1_joint.svg` | 交付图快照 C1_joint.svg（.svg） | 27149 | `8127cf0ebb811a0a` |

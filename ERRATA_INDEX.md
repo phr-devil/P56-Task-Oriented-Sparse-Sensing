@@ -3,7 +3,7 @@
 **作用**：登记历史上出现过、但已被**取代、撤回、收窄或更名**的科研表述，指明原文出处、当前状态、
 取代者与证据文件。历史报告与冻结 JSON **一律保留不改**；本索引是"哪句话现在还算数"的唯一入口。
 
-**适用版本**：`main`（唯一正式版本，2026-12-15）。**条目数**：42 条（E-01 ~ E-42），另有阴性结果 N-01 ~ N-10。
+**适用版本**：`main`（唯一正式版本，2026-12-15）。**条目数**：45 条（E-01 ~ E-45），另有阴性结果 N-01 ~ N-10。
 **数字权威表**：`VERIFIED_DATA_MASTER.md`。**图数据入口**：`_release/FIGDATA.json`。
 **原文出处**：R77 之前的轮次报告已移入 `_archive/history/`，仍可按文件名检索，但**不在现行证据链上**。
 
@@ -62,7 +62,7 @@
 
 | ID | 原表述 | 原文出处 | 状态 | 取代者 | 证据 |
 |---|---|---|---|---|---|
-| E-17 | "位置元数据是**死权重**（定布局 MLP 效应 0.000）" | `_archive/history/R77B_RESULTS.md` | `SUPERSEDED` | 机制已查清（三变体对照，5 折 × k=4/8）：位置列在训练集**零方差** ⇒ 梯度恒为 0 ⇒ 权重只受 weight decay 驱动、衰减到 0 ⇒ 位置效应在**全部 5 折 × 2 个 k 上恒为 0.000**。喂不喂坐标、加不加 `sd` 保护都一样（`mlp_xc` / `mlp_coord_raw` / `mlp_coord_guard` 名义误差 17.56/17.65/17.65，k=4）。**附带发现**：`sd+1e-9` 会在训练**早期**把坐标列放大到 ~3×10⁷，20 epoch 时误差达 **5.99×10⁴ px**；150 epoch 后 Adam 把该权重压回 0，爆炸消失 ⇒ 这是一个只在短训练下出现的数值陷阱，复现时必须注意 | `R77C_MLP_POS.json`、`p_b/tests/test_r77c_methods.py` |
+| E-17 | "位置元数据是**死权重**（定布局 MLP 效应 0.000）" | `_archive/history/R77B_RESULTS.md` | `SUPERSEDED` | 机制定位到**梯度层**（三变体对照，5 折 × k=4/8）：坐标列在训练输入上**零方差** ⇒ 经该列的数据梯度为 0 ⇒ 权重不被数据更新 ⇒ 位置效应在**全部 5 折 × 2 个 k 上恒为 0.000**。（不主张"weight decay 必然使权重归零"：本轮没有逐参数轨迹，只观察到该配置下效应恒 0。）喂不喂坐标、加不加 `sd` 保护都一样（`mlp_xc` / `mlp_coord_raw` / `mlp_coord_guard` 名义误差 17.56/17.65/17.65，k=4）。**附带发现**：`sd+1e-9` 会在训练**早期**把坐标列放大到 ~3×10⁷，20 epoch 时误差达 **5.99×10⁴ px**；150 epoch 后该权重实测回到 0，爆炸消失（观测，不推广为必然） ⇒ 这是一个只在短训练下出现的数值陷阱，复现时必须注意 | `R77C_MLP_POS.json`、`p_b/tests/test_r77c_methods.py` |
 | E-18 | "位置编码**有效/无效**"（任一方向） | `PAPER_GUIDE.md` | `SCOPE-LIMITED` | 只能说：多布局 SetDecoder 的坐标/掩码通道**是活跃的**（+0.008~+0.021 px，3 折同号），但 80 epoch 单折为 **−0.010**，**符号不稳定**，且幅度比位移本身损伤小一个数量级 ⇒ 不是可用的损伤补偿通道。specialist 结构上无法检验这一点 | `R77C_SHARED_POS.json`、`R77C_SHARED_CONV.json` |
 | E-19 | "非线性（SetDecoder）优于线性" | 无（预防性） | `WITHDRAWN`（未主张过，明确禁止） | SetDecoder 是 generalist：clean 上比 specialist 差 **1.5–2.1 px**，且 80 epoch 比 25 epoch **更差 +0.50 px** ⇒ 其绝对误差不得用于任何能力结论 | `R77C_SHARED_POS.json` |
 | E-20 | 把 SetDecoder 的**鲁棒性差异**单独归因于"多布局训练" | `_archive/history/R77C_RESULTS.md §5` | `SCOPE-LIMITED` | 三者同时存在**架构**（Transformer vs MLP vs 线性）、**训练分布**（随机布局/粒度 vs 单布局）与**名义能力**（差 1.5–2.1 px）差异，无法单独归因。只能写"多布局 generalist 的损伤敏感度更低"，不得写"因为多布局训练所以更鲁棒" | 同上 |
@@ -74,7 +74,7 @@
 | E-21 | BedPress 目标标准化尺度用**全体 325 配置**（含外层测试受试者） | `r77c_bedpress.py` R77-C 版 | `SUPERSEDED` | 尺度只由**设计训练主体**拟合。实测影响 **≈3×10⁻⁹**（精确重参数化不变：单一 α 的岭对目标整体缩放不变），故 R77-C 数值不变，但协议必须修正 | `R77C_BEDPRESS_V2.json[scale_leak_effect]`、`p_b/tests/test_r77c_methods.py::test_ridge_raw_prediction_is_target_scale_invariant` |
 | E-22 | "跨数据集验证 / 零样本迁移" | `_archive/history/R77C_RESULTS.md §5` | `SCOPE-LIMITED` | 只能称"在独立数据集**原生任务**上的方法论复验"。任务、分辨率（26×64 vs 192×84）、标签空间（11 质心 vs 14 关节）、主体划分全不同，**不可比像素误差** | `R77C_BEDPRESS_V2.json` |
 | E-23 | "SLP 医院场景交叉验证" | 任务书 §5 期望 | `WITHDRAWN`（阻塞） | `slp_cache.npz` 的 `site` 在 13,770 帧 / 102 主体上**全为 0**，无场景标签，未做任何替代性伪验证 | `VERIFIED_DATA_MASTER.md §2` |
-| E-24 | BedPress `C11` = "头/肩/臀/足跟"等解剖部位 | 无（预防性） | `SCOPE-LIMITED` | 缓存只存 11 个质心坐标，**未存质心→身体部位映射** ⇒ 按"11 个空间量"处理，不主张解剖学对应 | `R77C_BEDPRESS_V2.json[audit]` |
+| E-24 | BedPress `C11` = "头/肩/臀/足跟"等解剖部位 | 无（预防性） | `SCOPE-LIMITED` | `C11` 直接取自源包 `label/centroid` 字段（11 个**压力场派生**质心，垫面像素坐标）⇒ 同模态标签，**不是**独立解剖关节真值；缓存亦未存质心→身体部位映射 ⇒ 按"11 个空间量"处理，不主张解剖学对应 | `R77C_BEDPRESS_V2.json[audit]` |
 
 ## 7. 统计口径
 
@@ -113,6 +113,20 @@
 > 这 6 条由 **R77-Final-Patch** 收口：全部为**口径/表述收窄**，没有一条改动算法、重训权重或重跑搜索。
 > 冻结证据 JSON（`R77C_*_V2.json`、`R77C_JOINT.json`）**逐字节未动**；修正只发生在派生层
 > （`_evidence/r77c_derive.py`）与文书层。
+
+---
+
+## 8c. 最终文字收口（2026-12-15，无数据变更）
+
+| ID | 原表述 | 原文出处 | 状态 | 取代者 | 证据 |
+|---|---|---|---|---|---|
+| E-43 | "候选只需解 **51×51** 子矩阵"、"增广 Gram **577×577**"、"无内核需 **~10³ 倍**" | `ALGORITHM_MASTER.md §3`、`VERIFIED_DATA_MASTER.md §7`、`PROJECT_OVERVIEW.md §3`、`_evidence/r77c_fast.py` 注释 | `SUPERSEDED` | 实际维度：648 特征列（72 × 1/3/4/1）⇒ 增广 Gram **649×649**；单候选只解 **(m+1)×(m+1)**（12 区 `region_mean` ⇒ 13×13），`m` 随候选变，**不存在固定 51×51**。649² 是**元素数**、不是每次求解的计算量。删除未实测的加速比，只保留实测 `max\|Δ\|=4.5e-8` 与 ≈40 µs | `r77c_fast.py: D=648`、`selftest` |
+| E-44 | "`B` 个标量预算"被读成"`B` 个传感器 / 与硬件能耗对应" | `README.md §1`、`PROJECT_OVERVIEW.md §1` 的"硬件假设" | `SCOPE-LIMITED` | `B` 是**标量输出个数**预算，**不等于**实体传感器数量、底层采样点数（`samples`，一个 `region_mean` 走 224 px）或硬件能耗。算子作用在**标准化对数场**上 ⇒ `region_mean` 是 log 域均值，**不是**物理平均压力（未换算 kPa） | `r77_measure.py` 三本账、`VERIFIED_DATA_MASTER.md §3` |
+| E-45 | 主体级 95% CI / TOST 被当作"总体泛化区间 / 重训后仍成立" | `PAPER_GUIDE.md`、`COAUTHOR_GUIDE.md`、`REPRODUCIBILITY.md` 的统计段 | `SCOPE-LIMITED` | 全部外层区间是**条件推断**：条件于固定权重、固定折划分、固定 2,000 帧/折；**不覆盖**重训、模型/超参选择、训练折重叠。`0.30 px` 是**度量等效裕度**，**不是临床阈值**。可写上界："在固定模型与固定划分下，主体级条件差异为 X [lo, hi]" | `LIMITATIONS_AND_FAILURES.md` L8 / L18 |
+
+> E-43/E-44/E-45 均为**表述纠正**：没有重算、没有重绘数值、没有改协议或权重。
+> `FIGDATA.json` 仅 `B5_bedpress.meta` 增加 `label` 字段与两条 `claims_not_supported`，24 个面板的
+> 数值与字节未变。
 
 ---
 
