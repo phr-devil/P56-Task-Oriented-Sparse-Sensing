@@ -122,8 +122,10 @@ def test_describe_is_json_serialisable():
 
 
 def test_japi_wrapper_exposes_three_modes_without_weights():
-    import r63_japi3 as J3
+    # importorskip 必须在 import r63_japi3 之前：后者在模块级 import torch，
+    # 而 CI 门禁按设计不安装 torch。
     torch = pytest.importorskip("torch")
+    import r63_japi3 as J3
     nets = {}
     for m in ("legacy", "anatomical", "independent"):
         net = J3.JAPI(w=8, ablate="ionly", rgrid=3, topo=m)
@@ -145,7 +147,7 @@ def test_japi_wrapper_exposes_three_modes_without_weights():
 
 
 def test_independent_mode_ignores_parent_table():
-    import torch
+    torch = pytest.importorskip("torch")
     import r63_japi3 as J3
     net = J3.JAPI(w=8, ablate="ionly", rgrid=3, topo="independent")
     net.refine = False

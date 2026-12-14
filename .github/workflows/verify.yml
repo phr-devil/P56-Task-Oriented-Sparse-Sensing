@@ -31,8 +31,8 @@ jobs:
       - name: 交付面 + 理论面哈希
         run: python tools/verify_release.py
 
-      - name: 协议测试（180 项）
-        run: python -m pytest p_b/tests -q
+      - name: 协议测试（p_b/tests 全套；本环境不装 torch，3 项 torch 依赖断言跳过）
+        run: python -m pytest p_b/tests -q -rs
 
       - name: 语法门禁
         run: python -m py_compile _evidence/r7*.py tools/*.py

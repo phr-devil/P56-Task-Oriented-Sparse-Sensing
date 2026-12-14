@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T12:55:28",
+ "generated": "2026-12-14T12:57:11",
  "root": ".",
  "counts": {
   "code": 69,
@@ -324,8 +324,8 @@
   {
    "path": "_evidence/r77c_joint.py",
    "role": "R77-C/D 联合优化、鲁棒、统计、外部验证",
-   "size": 16177,
-   "sha256": "6b5cf6fcbafe58f5fed2b305813504a2b866e4568b77ca15894f3cf11ce3d50f"
+   "size": 16790,
+   "sha256": "3d225a4a4c780d7eca51a87027c9c141c4464414700e22c466530d908414eab4"
   },
   {
    "path": "_evidence/r77c_transfer.py",
@@ -336,8 +336,8 @@
   {
    "path": "_evidence/r77c_iacs.py",
    "role": "R77-C/D 联合优化、鲁棒、统计、外部验证",
-   "size": 26326,
-   "sha256": "ef34baed7ea6a011d9bf98adfc4d5ab8efe882e3530c09192616528709db4fad"
+   "size": 27049,
+   "sha256": "47ce29b892822c04cea7d91436e4dab72966e5f025ba483038d0c8be13b42b05"
   },
   {
    "path": "_evidence/r77c_stats.py",
@@ -464,14 +464,14 @@
   {
    "path": "p_b/tests/test_r77_semantics.py",
    "role": "门禁测试",
-   "size": 6261,
-   "sha256": "32e288991d21bbed2faeb2664ae8bc71f5fdceccb5e0f32c6b808df3db8e5213"
+   "size": 6588,
+   "sha256": "bec9364907e1252bac94284b74cccd92ca3545576b56ed083269ff4a3592c4c0"
   },
   {
    "path": "p_b/tests/test_r77c_methods.py",
    "role": "门禁测试",
-   "size": 10638,
-   "sha256": "97d79b032375977d7418bc3cb2ec29db44734cf94508e0c07563cfd06a0b833d"
+   "size": 11136,
+   "sha256": "0c3bad177d4a20e8e9bde006b222f075a00fa18bafc8760a32fd343bd6d09b92"
   }
  ],
  "artifacts": [

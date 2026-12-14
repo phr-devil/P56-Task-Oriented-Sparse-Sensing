@@ -24,7 +24,12 @@ import r77c_stats as CS            # noqa: E402
 
 # ------------------------------------------------------------------ 快速内核
 def test_gram_kernel_matches_masked_ridge():
-    """列子集 Gram 解必须与 masked Ridge 逐位等价（1e-6 内）。"""
+    """列子集 Gram 解必须与 masked Ridge 逐位等价（1e-6 内）。
+
+    参照实现 `r77_train.Ridge` 依赖 torch；CI 门禁不安装 torch，故此处跳过
+    （本地全量环境下该断言必跑，是 Gram 内核精确性的唯一硬校验）。
+    """
+    pytest.importorskip("torch")
     assert FT.selftest(0) < 1e-6
 
 

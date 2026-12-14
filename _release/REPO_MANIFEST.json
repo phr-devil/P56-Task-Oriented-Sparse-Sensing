@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T12:55:29",
+ "generated": "2026-12-14T12:57:12",
  "root": ".",
  "scope": "仓库面：实际进入 git 的每个文件（不含本文件自身）",
  "counts": {
@@ -14,7 +14,7 @@
   "history": 452,
   "support": 4
  },
- "total_bytes": 318348912,
+ "total_bytes": 318351143,
  "missing_on_disk": [],
  "note": "REPO_MANIFEST.json 不登记自己（内容自引用会让 sha256 永远对不上）；ASSET_MANIFEST.json 是交付面子集。",
  "code": [
@@ -2514,15 +2514,15 @@
    "path": "_evidence/r77c_iacs.py",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 26326,
-   "sha256": "ef34baed7ea6a011d9bf98adfc4d5ab8efe882e3530c09192616528709db4fad"
+   "size": 27049,
+   "sha256": "47ce29b892822c04cea7d91436e4dab72966e5f025ba483038d0c8be13b42b05"
   },
   {
    "path": "_evidence/r77c_joint.py",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 16177,
-   "sha256": "6b5cf6fcbafe58f5fed2b305813504a2b866e4568b77ca15894f3cf11ce3d50f"
+   "size": 16790,
+   "sha256": "3d225a4a4c780d7eca51a87027c9c141c4464414700e22c466530d908414eab4"
   },
   {
    "path": "_evidence/r77c_mlp_pos.py",
@@ -2775,15 +2775,15 @@
    "path": "p_b/tests/test_r77_semantics.py",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 6261,
-   "sha256": "32e288991d21bbed2faeb2664ae8bc71f5fdceccb5e0f32c6b808df3db8e5213"
+   "size": 6588,
+   "sha256": "bec9364907e1252bac94284b74cccd92ca3545576b56ed083269ff4a3592c4c0"
   },
   {
    "path": "p_b/tests/test_r77c_methods.py",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 10638,
-   "sha256": "97d79b032375977d7418bc3cb2ec29db44734cf94508e0c07563cfd06a0b833d"
+   "size": 11136,
+   "sha256": "0c3bad177d4a20e8e9bde006b222f075a00fa18bafc8760a32fd343bd6d09b92"
   }
  ],
  "artifacts": [
@@ -3815,8 +3815,8 @@
    "path": ".github/workflows/verify.yml",
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
-   "size": 7106,
-   "sha256": "2c470f10d2523b740214f4ec343ae164f92e0e0b067ec82408e7afe2ce5949d4"
+   "size": 7176,
+   "sha256": "25bfa88a691642c5227209e9aea010f1d66dfe41b4165c06d5387361ffae46a3"
   },
   {
    "path": ".gitignore",
@@ -4404,7 +4404,7 @@
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
    "size": 54531,
-   "sha256": "512394026c095b9ad1167b6aaa76a7ec56bca6286f936182016b5c419d3b5dde"
+   "sha256": "76d483cdf5ba8bb5904a8ed69d8bfd411fab65584c9107998104a00674fc595c"
   },
   {
    "path": "_release/DATA_SPLITS.json",

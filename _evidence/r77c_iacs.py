@@ -62,7 +62,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import r77_measure as M            # noqa: E402
-import r77_train as T              # noqa: E402
 import r77c_common as CM           # noqa: E402
 import r77c_fast as FT             # noqa: E402
 import r77c_pert as PT             # noqa: E402
@@ -99,6 +98,7 @@ class Risk:
             self.cache[key] = None
             return None
         self.calls += 1
+        import r77_train as T          # 延迟导入：本模块的搜索/判定部分不依赖 torch
         ix = FT.col_index(key[0], key[1])
         per = {}
         for cond, Za in self.zas.items():
@@ -319,6 +319,7 @@ def run_fold(fold, budget=12, seed=0, max_calls=300):
     btr = CM.bank_arrays(CM.feat_bank(ds, dtr, prep_d, CM.GRAN, "r77c_d_f%d" % fold))
     bva = CM.bank_arrays(CM.feat_bank(ds, dva, prep_d, CM.GRAN, "r77c_v_f%d" % fold))
     Ytr = CM.targets(ds, dtr, CM.prior_of(ds, dtr))
+    import r77_train as T              # 延迟导入：只有完整实验路径需要 torch
     alpha, _ = T.strict_alpha(ds, dtr, fold, "region_mean", CM.energy_layout(prep_d, 8),
                               masked=True)
     gm_d = FT.GramModel(FT.wide(btr), Ytr, ds.V[dtr], alpha=alpha)

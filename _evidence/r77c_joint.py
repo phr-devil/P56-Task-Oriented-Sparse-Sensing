@@ -38,7 +38,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import r77_measure as M            # noqa: E402
-import r77_train as T              # noqa: E402
 import r77c_common as CM           # noqa: E402
 import r77c_fast as FT             # noqa: E402
 
@@ -71,6 +70,7 @@ class Problem:
             self.cache[key] = (np.inf, c)
             return self.cache[key]
         self.calls += 1
+        import r77_train as T          # 延迟导入：搜索/评分路径不依赖 torch
         ix = FT.col_index(key[0], key[1])
         pred = self.gm.predict(self.Zva, ix)
         e = T.frame_err_px(pred, self.Jva, self.Vva)
@@ -296,6 +296,7 @@ def run_fold(fold, budgets, seed=0, max_calls=1200, n_rand=5):
     bva = CM.bank_arrays(CM.feat_bank(ds, dva, prep_d, CM.GRAN, "r77c_v_f%d" % fold))
     Ytr = CM.targets(ds, dtr, CM.prior_of(ds, dtr))
     lay8 = CM.energy_layout(prep_d, 8)
+    import r77_train as T              # 延迟导入：只有完整实验路径需要 torch
     alpha, atab = T.strict_alpha(ds, dtr, fold, "region_mean", lay8, masked=True)
 
     gm_d = FT.GramModel(FT.wide(btr), Ytr, ds.V[dtr], alpha=alpha)
@@ -310,6 +311,7 @@ def run_fold(fold, budgets, seed=0, max_calls=1200, n_rand=5):
     zi = CM.zero_info_error(ds, tr, te)[0]
 
     def outer_eval(lay, gran):
+        import r77_train as T          # 延迟导入
         ix = FT.col_index(lay, gran)
         pred = gm_o.predict(Zte, ix)
         e = T.frame_err_px(pred, ds.J[te], ds.V[te])
