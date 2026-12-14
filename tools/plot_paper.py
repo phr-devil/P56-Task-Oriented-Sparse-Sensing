@@ -1,26 +1,45 @@
 #!/usr/bin/env python
-"""R75: redraw frozen P56 evidence, never run experiments. Outputs SVG/PNG/CSV."""
+# -*- coding: utf-8 -*-
+"""plot_paper.py — P56 唯一绘图入口（只重绘冻结证据，不跑实验、不训练）。
+
+默认读取 `_release/FIGDATA.json`（由 `tools/build_figdata.py` 从冻结证据生成），
+一次产出全部 24 个面板：
+
+  paper 段（17 个）: G0a G0b G1 F1 F2 F3 F4 F5 F6 F6b F7a F7b F7c F8 F9 TC1 TC2
+  r77   段（7 个）:  C1 C2 C3 C6 C4 C5 C7   + tables/T1–T9（csv + tsv）
+
+每个面板同时写 SVG（矢量，投稿用）、PNG（300 dpi）与同名 CSV（列名即字段名）。
+不要再传 `_release/FIGDATA72.json` / `FIGDATA77C.json`：它们是上游冻结源，不是入口。
+"""
 from pathlib import Path
 import argparse
 import csv
 import json
 import math
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
 def load(path):
-    with (ROOT / path).open(encoding="utf-8") as f:
+    p = Path(path)
+    if not p.is_absolute():
+        p = ROOT / p
+    with p.open(encoding="utf-8") as f:
         return json.load(f)
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=Path, default=Path("paper_figures"))
+    ap.add_argument("--data", type=Path, default=Path("_release/FIGDATA.json"),
+                    help="图数据文件（默认 _release/FIGDATA.json）")
     args = ap.parse_args()
     out = args.out.resolve()
     # Avoid overwriting frozen evidence; generated figures live in a dedicated directory.
     protected = [ROOT / p for p in ("_release", "_evidence", "theory", "p_b", "_data_staging", "tools")]
-    if out == ROOT or any(out == p or p in out.parents for p in protected):
-        ap.error("Choose a dedicated output directory outside frozen assets")
+    # 交付图快照目录是唯一允许写进 _release 的位置（其余冻结资产一律不改写）
+    snapshot = ROOT / "_release" / "figures"
+    if out != snapshot and (out == ROOT or any(out == p or p in out.parents for p in protected)):
+        ap.error("Choose a dedicated output directory outside frozen assets（交付快照用 _release/figures）")
     out.mkdir(parents=True, exist_ok=True)
     import matplotlib
     matplotlib.use("Agg")
@@ -28,7 +47,11 @@ def main():
     import numpy as np
     plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
                          "svg.fonttype": "none", "pdf.fonttype": 42})
-    f = load("_release/FIGDATA72.json")
+    data = load(args.data)
+    if "paper" not in data or "r77" not in data:
+        raise SystemExit("%s 不是合并图数据（缺 paper/r77 段）；请改用 _release/FIGDATA.json"
+                         % args.data)
+    f = data["paper"]
     final = load("_evidence/r62_out/FINAL67.json")
     xd = load("_evidence/r62_out/XDECANA72.json")
     # 理论反例是可复核的合成构造（不是床垫实测）；图源是 T02/T03 的证据 JSON。
@@ -145,6 +168,11 @@ def main():
     ax.set_title("Synthetic C2: single-region ordering reverses inside a layout");ax.legend()
     save("TC2_context_reversal",fig,["component","isolated","in_layout"],
          [(c,a,b) for c,a,b in zip(comp,cr["isolated"],cr["in_layout"])])
+    # --- r77 段：C1–C7 + tables/T1–T9（同一份数据，不再重读证据文件） ---
+    sys.path.insert(0, str(ROOT / "_evidence"))
+    import r77c_fig
+    r77c_fig.render_panels(data["r77"], str(out), write_data=False, tables=True)
+
     print("Wrote SVG, PNG and source CSV files to", out)
 
 if __name__ == "__main__":

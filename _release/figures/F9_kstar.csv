@@ -1,0 +1,46 @@
+fold,epsilon_px,k,status
+0,18.0,2,reached
+0,16.0,4,reached
+0,15.0,5,reached
+0,14.0,8,reached
+0,13.0,12,reached
+0,12.0,20,reached
+0,11.0,36,reached
+0,10.0,48,reached
+0,9.5,,not reached
+1,18.0,1,reached
+1,16.0,2,reached
+1,15.0,4,reached
+1,14.0,6,reached
+1,13.0,10,reached
+1,12.0,20,reached
+1,11.0,36,reached
+1,10.0,48,reached
+1,9.5,,not reached
+2,18.0,2,reached
+2,16.0,4,reached
+2,15.0,5,reached
+2,14.0,6,reached
+2,13.0,12,reached
+2,12.0,20,reached
+2,11.0,36,reached
+2,10.0,48,reached
+2,9.5,72,reached
+3,18.0,2,reached
+3,16.0,4,reached
+3,15.0,5,reached
+3,14.0,10,reached
+3,13.0,12,reached
+3,12.0,20,reached
+3,11.0,36,reached
+3,10.0,48,reached
+3,9.5,,not reached
+4,18.0,1,reached
+4,16.0,2,reached
+4,15.0,3,reached
+4,14.0,5,reached
+4,13.0,12,reached
+4,12.0,16,reached
+4,11.0,24,reached
+4,10.0,48,reached
+4,9.5,72,reached

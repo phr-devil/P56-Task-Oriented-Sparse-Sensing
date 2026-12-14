@@ -1,7 +1,7 @@
 name: verify
 
-# 交付面 + 理论面 + SEALED 协议的门禁。任何 push / PR 都会跑，失败即红。
-# 只安装轻量校验/绘图依赖，不安装 torch，不下载数据或运行科学实验。
+# 交付面 + 理论面 + SEALED 协议 + 单一版本一致性的门禁。任何 push / PR 都会跑，失败即红。
+# 只安装轻量校验/绘图依赖，不安装 torch，不下载数据、不运行科学实验。
 
 on:
   push:
@@ -31,23 +31,64 @@ jobs:
       - name: 交付面 + 理论面哈希
         run: python tools/verify_release.py
 
-      - name: 协议测试（p_b/tests 全套；本环境不装 torch，3 项 torch 依赖断言跳过）
+      - name: 协议测试（p_b/tests 全套；本环境不装 torch，torch 依赖断言跳过）
         run: python -m pytest p_b/tests -q -rs
 
       - name: 语法门禁
         run: python -m py_compile _evidence/r7*.py tools/*.py
 
+      - name: 单一版本：根目录只保留一套现行文档
+        run: |
+          python - <<'PY'
+          import os, sys
+          expect = {
+              "README.md", "AGENTS.md", "PROJECT_OVERVIEW.md", "ALGORITHM_MASTER.md",
+              "VERIFIED_DATA_MASTER.md", "LIMITATIONS_AND_FAILURES.md",
+              "REPRODUCIBILITY.md", "PAPER_GUIDE.md", "FIGURE_GUIDE.md",
+              "COAUTHOR_GUIDE.md", "HANDOFF.md", "KNOWLEDGE.md", "STATE.md",
+              "ASSET_MANIFEST.md", "ERRATA_INDEX.md", "ARCHIVE_INDEX.md",
+              "TASKSPEC_v1.md",
+          }
+          got = {f for f in os.listdir(".") if f.endswith(".md")}
+          extra, missing = sorted(got - expect), sorted(expect - got)
+          print("根目录 md 数 = %d / 多余 = %s / 缺失 = %s" % (len(got), extra or "无", missing or "无"))
+          if extra or missing:
+              sys.exit("根目录文档集与单一定稿不一致（禁止出现多版本说明）")
+
+          banned = ("PAPER_RESULTS_MASTER.md", "R77D_RESULTS.md", "R77_FIXES.md",
+                    "R77B_RESULTS.md", "R77C_RESULTS.md", "R75_ERRATA.md")
+          hits = []
+          for f in sorted(expect):
+              txt = open(f, encoding="utf-8").read()
+              for b in banned:
+                  # 允许以 _archive/history/ 前缀引用（仅作溯源指针），不允许当作现行文档
+                  if b in txt.replace("_archive/history/" + b, ""):
+                      hits.append((f, b))
+          print("悬空引用 =", hits or "无")
+          if hits:
+              sys.exit("现行文档仍指向已下移的历史轮次报告：%s" % hits[:3])
+          print("单一版本检查通过")
+          PY
+
       - name: 冻结图源重绘（不读数据，不训练）
         run: |
+          python tools/build_figdata.py --check
           python tools/plot_paper.py --out "$RUNNER_TEMP/p56_figures"
           python - <<'PY'
-          import os
+          import os, sys
           from pathlib import Path
           p = Path(os.environ["RUNNER_TEMP"]) / "p56_figures"
-          for ext in ("svg", "png", "csv"):
-              files = list(p.glob("*." + ext))
-              assert len(files) == 17 and all(x.stat().st_size > 0 for x in files), (ext, len(files))
-          print("17 figure panels, 51 nonempty outputs")
+          n_svg = len(list(p.glob("*.svg")))
+          n_png = len(list(p.glob("*.png")))
+          n_csv = len(list(p.glob("*.csv")))
+          tabs = list((p / "tables").glob("*.csv")) + list((p / "tables").glob("*.tsv"))
+          print("svg %d / png %d / csv %d / tables %d" % (n_svg, n_png, n_csv, len(tabs)))
+          assert n_svg == 24 and n_png == 24 and n_csv == 17, (n_svg, n_png, n_csv)
+          assert len(tabs) == 18, len(tabs)
+          assert all((p / (n + ext)).stat().st_size > 0
+                     for n in ("C1_joint", "C4_robust", "C7_mlp_position")
+                     for ext in (".png", ".svg"))
+          print("24 面板 + 18 表格，非空")
           PY
 
       - name: SEALED 协议未改动
@@ -62,37 +103,26 @@ jobs:
               sys.exit(1)
           PY
 
-      - name: R77-D 交付面存在性与口径不变量
+      - name: 图数据与证据一致（可重建）
         run: |
           python - <<'PY'
-          import json, os, sys
-          need = [
-              # 权威文档
-              "PAPER_RESULTS_MASTER.md", "ERRATA_INDEX.md", "R77D_RESULTS.md",
-              "R77_FIXES.md", "R77B_RESULTS.md", "R77C_RESULTS.md", "R75_ERRATA.md",
-              # R77-D 权威证据
-              "_evidence/r62_out/R77C_IACS_V2.json",
-              "_evidence/r62_out/R77C_BEDPRESS_V2.json",
-              "_evidence/r62_out/R77C_STATS_V2.json",
-              "_evidence/r62_out/R77C_MLP_POS.json",
-              # 历史证据必须仍在（不得被覆盖删除）
-              "_evidence/r62_out/R77C_IACS.json",
-              "_evidence/r62_out/R77C_BEDPRESS.json",
-              "_evidence/r62_out/R77C_STATS.json",
-              # 图与表
-              "_release/FIGDATA77C.json",
-              "_release/fig77c/C1_joint.png",
-              "_release/fig77c/C7_mlp_position.png",
-              "_release/fig77c/tables/T5_robust_design.csv",
-              "_release/fig77c/tables/T5_robust_design.tsv",
-              "_release/fig77c/tables/README_TABLES.md",
-          ]
-          miss = [p for p in need if not os.path.exists(p)]
-          print("缺失:", miss or "无")
-          if miss:
-              sys.exit(1)
+          import json, subprocess, sys
+          before = open("_release/FIGDATA.json", "rb").read()
+          r = subprocess.run([sys.executable, "tools/build_figdata.py", "--check"],
+                             capture_output=True, text=True)
+          print((r.stdout or r.stderr).strip())
+          if r.returncode != 0:
+              sys.exit("FIGDATA.json 与证据不一致（请重跑 tools/build_figdata.py）")
+          d = json.loads(before)
+          assert d["version"] == "figdata-final-1", d["version"]
+          assert len(d["paper"]) >= 10 and len(d["r77"]) >= 7
+          print("paper 面板 %d / r77 面板 %d" % (len(d["paper"]), len(d["r77"])))
+          PY
 
-          # 口径不变量：约束必须真的进了搜索
+      - name: 口径不变量（约束进搜索 / 等效与可检出并存 / 位置零效应）
+        run: |
+          python - <<'PY'
+          import json, sys
           d = json.load(open("_evidence/r62_out/R77C_IACS_V2.json", encoding="utf-8"))
           s = d["summary"]
           ls, un = s["robust_ls"], s["robust_ls_uncon"]
@@ -102,41 +132,18 @@ jobs:
           assert fd > fu, "约束未生效：可行率与无约束对照相同"
           assert 0.35 < ls["worst_rel_damage_drop"] < 0.55, ls["worst_rel_damage_drop"]
 
-          # 等效与可检出差异必须能同时成立（L0-L1 至少 1 格）
           st = json.load(open("_evidence/r62_out/R77C_STATS_V2.json", encoding="utf-8"))
-          both = []
-          for fam in st["topology"]["families"].values():
-              for cid, c in fam["cells"].items():
-                  if c.get("equiv_single") and c.get("diff_sig"):
-                      both.append(cid)
+          both = [cid for fam in st["topology"]["families"].values()
+                  for cid, c in fam["cells"].items()
+                  if c.get("equiv_single") and c.get("diff_sig")]
           print("等效且差异可检出的格子数 =", len(both))
           assert both, "四象限判定未生效：不存在'等效且可检出'的格子"
 
-          # 位置通道：三变体效应必须全为 0
           mp = json.load(open("_evidence/r62_out/R77C_MLP_POS.json", encoding="utf-8"))
           eff = [abs(v["mean"]) for v in mp["position_effect"].values()]
           print("位置效应最大绝对值 =", max(eff))
           assert max(eff) < 1e-9, "位置通道诊断结果与零方差机制不符"
-          print("R77-D 不变量全部通过")
-          PY
-
-      - name: R77-D 图数据可重建（不训练、不读原始数据）
-        run: |
-          python - <<'PY'
-          import json, subprocess, sys, tempfile, os
-          before = open("_release/FIGDATA77C.json", "rb").read()
-          tmp = tempfile.mkdtemp()
-          r = subprocess.run([sys.executable, "_evidence/r77c_fig.py", "--render", tmp],
-                             capture_output=True, text=True)
-          if r.returncode != 0:
-              print(r.stdout[-3000:]); print(r.stderr[-3000:]); sys.exit(1)
-          after = open("_release/FIGDATA77C.json", "rb").read()
-          assert before == after, "FIGDATA77C.json 重绘后不一致（图数据不确定）"
-          pngs = [f for f in os.listdir(tmp) if f.endswith(".png")]
-          tabs = os.listdir(os.path.join(tmp, "tables"))
-          print("面板 %d 张 / 表格 %d 个" % (len(pngs), len(tabs)))
-          assert len(pngs) == 7, pngs
-          assert len([t for t in tabs if t.endswith((".csv", ".tsv"))]) == 18, tabs
+          print("口径不变量全部通过")
           PY
 
       - name: 理论包引用的外部源是否存在
@@ -152,6 +159,7 @@ jobs:
               "_evidence/r62_out/KSTAR66.json",
               "_evidence/r62_out/XDECANA72.json",
               "_release/DATA_SPLITS.json",
+              "_release/FIGDATA.json",
               "_release/FIGDATA72.json",
               "_evidence/r62_out/MECH66.json",
               "_evidence/r62_out/MEAS67.json",

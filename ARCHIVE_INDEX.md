@@ -1,89 +1,68 @@
-# ARCHIVE_INDEX — 根目录历史档案导航（R12–R20）
+# ARCHIVE_INDEX｜历史档案导航
 
-**这些文件属于早期"稀疏触觉手套"路线（`H6A-GLOVE`，725 sensel 阵列），不是当前主线。**
-R55 起主线切换到"卧床压力 → 14 关节"，R63 后算法冻结。早期文件**不在任何现行数字的证据链上**，
-保留它们的原因有两个：① 协议（TASKSPEC / G4 / G 系列门禁）的演进痕迹；② 立项与转向的决策记录。
+`_archive/history/` 存放**已退出正式交付**的文档：早期路线的协议演进、轮次报告、被取代的规划。
+它们**不在现行证据链上**，只用于科研溯源（"当时为什么这么判"）。
 
-**规则**：文件**原路径不动**（历史引用、轮次报告里的相对路径都指着这里），本页只做导航，不搬移、不改名。
-
----
-
-## 1. 协议与签署（谁是谁的前身）
-
-| 文件 | 是什么 | 现行状态 |
-|---|---|---|
-| `TASKSPEC_v1.md` | 早期路线唯一冻结协议（v1.5），`DESIGN_ONLY / NOT_RUN` | **该路线的终态协议**；对 R55+ 主线**不适用** |
-| `DRAFT_TASKSPEC_v0.json` | v0 草稿（机器可读） | 已被 `TASKSPEC_v1.md` 取代 |
-| `G4_PROTOCOL_REVIEW_v1.3.md` | 协议审查 v1.2→v1.3 | **已被 v1.4 取代**（文件头自己写着） |
-| `G4_PROTOCOL_REVIEW_v1.4.md` | 协议审查 v1.4 | **已作废**（R8），现行是 v1.5 |
-| `G4_PROTOCOL_REVIEW_v1.5.md` | 协议审查 v1.5 | **该链的现行件**（仅对早期路线） |
-| `G4_SIGNING_PACKAGE_v1.5_2026-11-23.md` | v1.5 完整待签件说明 | 历史签署包 |
-| `PROTOCOL_CONFIRMATION_REQUEST_v1.3.md` | 请作者裁决 O1/O2/O3 | **已闭合**（R6 已裁决） |
-| `PROTOCOL_CONFIRMATION_REQUEST_v1.4.md` | v1.3 冻结签署请求 | **已作废**（哈希对应 v1.3，协议已升 v1.4） |
-| `PROTOCOL_CONFIRMATION_REQUEST_v1.5.md` | v1.4 冻结签署请求 | **已作废，勿签**（R8） |
-| `PROTOCOL_CONFIRMATION_REQUEST_v1.6.md` | v1.5 冻结签署请求 | 该链最后一个签署请求 |
-
-> 读这条链的正确姿势：**从 v1.6 往回读**，每一份都在头部写了自己是否作废、被谁取代。不要从 v1.3 顺着读，会读到已撤回的定义（尤其 CVaR 与零质量语义）。
-
-## 2. 门禁、豁免与扩权
-
-| 文件 | 是什么 | 现行状态 |
-|---|---|---|
-| `G2_ADMISSION_CHECK_2026-11-23.md` | 宿主准入核验（R5） | 历史记录 |
-| `G2_WAIVER_PROPOSAL_2026-11-23.md` | 受限豁免提案 | **`NOT_EFFECTIVE`**（从未生效） |
-| `G5_EXPANSION_R14_2026-11-24.md` | 扩权记录（R14） | 明确声明"不是协议变更" |
-| `G5_EXPANSION_R18_2026-11-24.md` | A0 判别实验包的扩权请求 | **`PENDING_AUTHOR`**，未批准即未执行 |
-
-## 3. 战略评审序列（H8，R12–R20）
-
-`H8_*` 是一条连续的"要不要升级/换方向"的评审链，**每轮都是评审，不是实验**：
-
-| 文件 | 该轮在问什么 |
-|---|---|
-| `H8_CANDIDATE_R12` | 首轮真实结果引出的战略升级候选 |
-| `H8_REVIEW_R13` | 创新机会审查（只读 + 设计） |
-| `H8_REVIEW_R14` | E1/E2/E3 执行结果与创新差额判定 |
-| `H8_REVIEW_R15` | 战略机会审查 |
-| `H8_REVIEW_R16` | 个体自适应稀疏触觉感知 |
-| `H8_REVIEW_R17` | AATS 创新差额与 A1–A4 判别设计 |
-| `H8_REVIEW_R18` | 先验 vs 测量：判别结果、执行阻断 |
-| `H8_REVIEW_R19` | A0 执行后的战略判定 |
-| `H8_REVIEW_R20` | **触发一次战略升级决策**（该链终点） |
-| `H8_ASSESSMENT_2026-11-23.md` | "区域覆盖之外是否存在可信的可恢复性规律"评估备忘录 |
-
-## 4. 实验设计与形式规范（全部"设计未执行"）
-
-| 文件 | 是什么 | 状态 |
-|---|---|---|
-| `A0_PROTOCOL_R18_2026-11-24.md` | A0 最小判别协议 | `DESIGN_ONLY_NO_RUN` |
-| `A1A4_DESIGN_R17_2026-11-24.md` | A1–A4 最小判别实验设计 | 仅 A1/A2/A4 做过描述性试算 |
-| `AATS_SPEC_R17_2026-11-24.md` | AATS 形式规范（定义 + 命题 + 标定） | 无拟合、无新 Run |
-| `E7_DESIGN_R15_2026-11-24.md` | E7 最小判别实验设计稿 | `DESIGN_ONLY_NO_RUN` |
-| `E7_DESIGN_R16_2026-11-24.md` | E7 **终稿**设计 | `DESIGN_ONLY_NO_RUN`（以 R16 为准） |
-| `PB_S0_EXECUTION_PLAN_2026-11-23.md` | P-B 首轮 CPU DEV 执行计划 | `PLANNED_NOT_RUN` |
-
-## 5. 结果与更正
-
-| 文件 | 是什么 | 备注 |
-|---|---|---|
-| `R19_RESULTS_2026-11-24.md` | A0 执行结果（G18-1/2/5） | 早期路线唯一的真实执行结果 |
-| `R20_RESULTS_2026-11-24.md` | 测量时间错位、预算二维面、跨库延迟律 | 同上 |
-| `CORRECTION_R18_INDEXING_2026-11-24.md` | **索引映射缺陷与 R17 结论撤回** | 受影响数字已全部重算；引用 R17 前必读 |
-| `DRAFT_P0_PREP_20261123.md` | 第 1 轮只读报告 | 头部自带警告：两处已被 R2 更正 |
-| `DATASET_SCAN_R16_2026-11-24.md` | 第二数据库筛选（公开检索，未下载） | `SCAN_ONLY_NO_DOWNLOAD` |
-| `PAPER_BLUEPRINT.md` | 手套路线的论文内容规划 | `PLANNING_ONLY`，**与当前主线无关** |
-| `RESEARCH_RECORD.md` | 早期 append-only 科学判断记录 | `STATE.md` 只是它的索引 |
+**规则**：`_archive/` 只读；不得从那里取数字或引用其结论。
+现行结论见 [`VERIFIED_DATA_MASTER.md`](VERIFIED_DATA_MASTER.md)，撤回台账见 [`ERRATA_INDEX.md`](ERRATA_INDEX.md)。
 
 ---
 
-## 6. 什么时候需要翻这里
+## 1. 为什么会有这个目录
 
-| 你的问题 | 看哪 |
+项目历史上每个研发轮次都写了自己的报告（R12…R77），导致同一指标出现多个数值、多个"最新入口"。
+正式交付要求**一个版本、一套数字**，因此把轮次文档整体下移，根目录只留一套现行文档。
+`git log` 与历史标签（`v1.0`–`v1.4`）是第二重溯源，**不依赖这些文件**。
+
+---
+
+## 2. 早期路线（H6A-GLOVE，725 sensel 触觉阵列）
+
+| 文件组 | 内容 |
 |---|---|
-| 早期协议到底冻结了哪一版？ | `TASKSPEC_v1.md` + `G4_PROTOCOL_REVIEW_v1.5.md` |
-| 为什么有这么多"作废"的签署请求？ | §1 表最后四行，每份头部都写了作废原因 |
-| 早期路线做过什么真实实验？ | `R19_RESULTS`、`R20_RESULTS`（其余都是设计） |
-| 为什么后来换到卧床压力？ | 决策记在 `STATE.md` 的 R55 段与 `_evidence/R55_EVIDENCE_README.md`；本目录只存早期终态 |
-| 这些文件的数字能引用吗？ | **不能**。现行数字只认 `VERIFIED_DATA_MASTER.md` |
+| `H8_CANDIDATE_R12` … `H8_REVIEW_R20`（9 份） | 可行性评审与每轮的否证记录 |
+| `A0_PROTOCOL_R18`、`A1A4_DESIGN_R17`、`AATS_SPEC_R17` | 协议与设计规格 |
+| `E7_DESIGN_R15/R16` | 采样设计 |
+| `G2_*`、`G4_*`、`G5_*`、`PB_S0_*`、`PROTOCOL_CONFIRMATION_REQUEST_*` | 门禁、签署包、扩展 |
+| `DATASET_SCAN_R16`、`CORRECTION_R18_INDEXING`、`R19/R20_RESULTS` | 数据扫描与轮次结果 |
+| `DRAFT_P0_PREP_20261123`、`DRAFT_TASKSPEC_v0.json` | 立项草稿（v0 的 `x_t ∈ R^361` 表示有误，已被 v1 取代） |
+| `PAPER_BLUEPRINT.md` | 早期论文规划（与现行 SLP 主线无关） |
+| `RESEARCH_RECORD.md` | 早期 append-only 研究日志 |
 
-> 现行主线（R55+）的任何结论都**不依赖**本页列出的文件。若你只关心"现在什么是真的"，直接读 `README.md` §5 的阅读顺序，不必进这个目录。
+> 主线在 R55 切换到"卧床压力 → 14 关节"。上述文件与现行数字**没有关系**。
+> 唯一仍生效的是根目录的 `TASKSPEC_v1.md`——它是 `p_b/` **SEALED 协议**的任务规格，
+> 哈希被 `p_b/preflight.py` 与 `p_b/tests/test_gates.py` 校验，**因此留在根目录**。
+
+---
+
+## 3. 交付期轮次报告（R75–R77）
+
+| 文件 | 内容 | 现状 |
+|---|---|---|
+| `_archive/history/R75_ERRATA.md` | 14 通道关节标签错标（语义勘误，数值未变） | 结论已并入 `ALGORITHM_MASTER.md §1.5` |
+| `_archive/history/R77_FIXES.md` | R77-A 的代码/统计/协议修复清单 | 已并入 `LIMITATIONS_AND_FAILURES.md §6` 与 `KNOWLEDGE.md` |
+| `_archive/history/R77B_RESULTS.md` | 拓扑/粒度/解码器/扰动 | 结论被 `R77C_STATS_V2.json` 取代（见 `ERRATA_INDEX` E-04/E-16） |
+| `_archive/history/R77C_RESULTS.md` | 联合优化与外部验证 | 含 57–63%/90% 等**已撤回**数字（E-08/E-09） |
+| `_archive/history/R77D_RESULTS.md` | 六个缺陷的修复记录 | 结论已并入现行文档；旧日期（2026-12-20）作废 |
+
+> 这五份是撤回台账（`ERRATA_INDEX.md`）里"原文出处"一列的指向对象。
+> 保留它们是为了让"某句话曾经怎么写、为什么被撤回"可核查，**不是为了给出现行数字**。
+
+---
+
+## 4. 不要做的事
+
+1. 不从 `_archive/` 复制任何数字到论文或新文档。
+2. 不修改 `_archive/` 里的文件（要更正就写进 `ERRATA_INDEX.md`）。
+3. 不因为某个文件在 `_archive/` 里就以为它"不重要"——撤回理由本身是科研成果的一部分。
+4. 不把 `_archive/` 的路径当作证据路径引用；证据路径一律是 `_evidence/r62_out/*.json`。
+
+---
+
+## 5. 想找某个历史文件
+
+```bash
+git log --diff-filter=D --name-only -- '*H8_REVIEW_R15*'   # 何时被移动
+git show v1.3-r77-delivery:_archive/history/R77C_RESULTS.md | head -20   # 取归档文件（标签中已在归档路径）
+ls _archive/history | grep R77                              # 归档现状
+```

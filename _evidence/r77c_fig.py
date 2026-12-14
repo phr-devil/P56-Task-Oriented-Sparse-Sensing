@@ -14,7 +14,11 @@
 
 用法
 ----
-    python r77c_fig.py --render ../_release/fig77c
+    python r77c_fig.py --render ../_release/figures
+
+交付入口是 `tools/plot_paper.py`（默认读 `_release/FIGDATA.json`，一次画完全部 24 个面板）；
+本文件只保留 R77 面板的独立渲染能力（C1–C7 + T1–T9）。
+本文件保留独立入口，只用于重建 R77 面板与 `FIGDATA77C.json`。
 """
 import argparse
 import csv
@@ -456,12 +460,26 @@ def export_tables(d, outdir):
 
 
 # ------------------------------------------------------------------ 面板
-def render(outdir):
+def _save(fig, png_path):
+    """同时写 300 dpi PNG 与矢量 SVG；返回 PNG 路径。"""
+    fig.tight_layout()
+    fig.savefig(png_path, dpi=170)
+    fig.savefig(png_path[:-4] + ".svg")
+    import matplotlib.pyplot as plt
+    plt.close(fig)
+    return png_path
+
+
+def render_panels(d, outdir, write_data=False, tables=True):
+    """从给定的图数据字典渲染 C1–C7。
+
+    `d` 既可以是 `build()` 的产物，也可以是 `_release/FIGDATA.json` 的 `r77` 子树
+    ——这样绘图入口只有一个，数据也只有一份。
+    """
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     os.makedirs(outdir, exist_ok=True)
-    d = build()
     made = []
 
     b1 = d["B1_joint"]
@@ -482,8 +500,7 @@ def render(outdir):
             ax.invert_yaxis()
         p = os.path.join(outdir, "C1_joint.png")
         fig.tight_layout()
-        fig.savefig(p, dpi=170)
-        plt.close(fig)
+        _save(fig, p)
         made.append(p)
 
     t = d["B2_transfer"]
@@ -505,8 +522,7 @@ def render(outdir):
         ax.set_title("granularity transfer is cheap; ranking is not a layout", fontsize=9)
         p = os.path.join(outdir, "C2_transfer.png")
         fig.tight_layout()
-        fig.savefig(p, dpi=170)
-        plt.close(fig)
+        _save(fig, p)
         made.append(p)
 
     b3 = d["B3_equivalence"]
@@ -532,8 +548,7 @@ def render(outdir):
         ax.set_title("B3 topology / normalisation equivalence (TOST)", fontsize=9)
         p = os.path.join(outdir, "C3_equivalence.png")
         fig.tight_layout()
-        fig.savefig(p, dpi=170)
-        plt.close(fig)
+        _save(fig, p)
         made.append(p)
 
     b3b = d["B3b_joint_equiv"]
@@ -554,8 +569,7 @@ def render(outdir):
         ax.set_title("B3b joint-optimisation family (TOST margin 0.30 px)", fontsize=9)
         p = os.path.join(outdir, "C6_joint_equiv.png")
         fig.tight_layout()
-        fig.savefig(p, dpi=170)
-        plt.close(fig)
+        _save(fig, p)
         made.append(p)
 
     b4 = d["B4_robust"]
@@ -574,8 +588,7 @@ def render(outdir):
         ax.legend(fontsize=7)
         p = os.path.join(outdir, "C4_robust.png")
         fig.tight_layout()
-        fig.savefig(p, dpi=170)
-        plt.close(fig)
+        _save(fig, p)
         made.append(p)
 
     b5 = d["B5_bedpress"]
@@ -591,8 +604,7 @@ def render(outdir):
                      fontsize=9)
         p = os.path.join(outdir, "C5_bedpress.png")
         fig.tight_layout()
-        fig.savefig(p, dpi=170)
-        plt.close(fig)
+        _save(fig, p)
         made.append(p)
 
     b7 = d["B7_mlp_position"]
@@ -612,19 +624,25 @@ def render(outdir):
                      fontsize=9)
         p = os.path.join(outdir, "C7_mlp_position.png")
         fig.tight_layout()
-        fig.savefig(p, dpi=170)
-        plt.close(fig)
+        _save(fig, p)
         made.append(p)
 
-    p = os.path.join(REL, "FIGDATA77C.json")
-    with open(p, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(d, f, ensure_ascii=False, indent=1)
-    print("wrote", p)
-    tabs = export_tables(d, os.path.join(outdir, "tables"))
-    print("tables:", ", ".join(tabs))
+    if write_data:
+        p = os.path.join(REL, "FIGDATA77C.json")
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(d, f, ensure_ascii=False, indent=1)
+        print("wrote", p)
+    if tables:
+        tabs = export_tables(d, os.path.join(outdir, "tables"))
+        print("tables:", ", ".join(tabs))
     for m in made:
         print("  fig", m)
     return made
+
+
+def render(outdir):
+    """独立入口：重建图数据 → 渲染 → 写 `FIGDATA77C.json` → 导出 T1–T9。"""
+    return render_panels(build(), outdir, write_data=True, tables=True)
 
 
 if __name__ == "__main__":

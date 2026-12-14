@@ -192,22 +192,22 @@ ART = [
     ("FINAL67.json", "R67 唯一权威数字源"),
     ("R75MAP.json", "R75 14 通道映射 + 溯源 + 两种校验机制"),
     ("XDECANA77.json", "交叉解码器分析（R77-A 修正 pp 分母；不覆盖 XDECANA72）"),
-    ("R77SEM.json", "R77-A 语义源自检：14 官方名 + 三模式拓扑 + 边分类"),
-    ("R77TOPO.json", "R77-A Legacy 前向逐位等价 + 独立模式不变性"),
-    ("R77PREP.json", "R77-A 折内预处理与 P1–P8 泄漏审计"),
-    ("R77MEAS.json", "R77-A 五测量算子 + 三比较口径成本表"),
-    ("R77CONTRACT.json", "R77-A 九扰动条件 + 状态分离 + 信息隔离"),
-    ("R77RECHECK.json", "R77-A 已有数据复算：R60 硬上限、逐关节份额、A1–A9"),
-    ("R77C3.json", "R77-A C3 代数分解 + 形状条件诊断"),
-    ("R77BENCH.json", "R77-A 多粒度 × 多解码器小规模真实前向"),
-    ("R77B_TOPO.json", "R77-B 拓扑 × 归一化受控训练矩阵（L0/L1/A1/I1）"),
-    ("R77B_TOPO_SMOKE.json", "R77-B 拓扑评估单折冒烟（口径自检用，不用于结论）"),
-    ("R77B_DECODERS.json", "R77-B 多粒度 × 多解码器（C-R/C-S 双口径 + 主体配对）"),
-    ("R77B_GRAN_TRANSFER.json", "R77-B 布局迁移：单区价值排序跨粒度一致性"),
-    ("R77B_PERT.json", "R77-B 12 扰动条件（契约合法观测 + 两解码器同读数）"),
-    ("R77B_C3.json", "R77-B C3 欧氏/平方双口径 + 形状诊断（真实模型）"),
-    ("R77B_STATS.json", "R77-B 统一统计：预定义族 + Holm + 预设容差判等效"),
-    ("R77B_CHECKS.json", "R77-B 口径自检汇总（见 §1 各表）"),
+    ("R77SEM.json", "语义源自检：14 官方名 + 三模式拓扑 + 边分类"),
+    ("R77TOPO.json", "Legacy 前向逐位等价 + 独立模式不变性"),
+    ("R77PREP.json", "折内预处理与 P1–P8 泄漏审计"),
+    ("R77MEAS.json", "五测量算子 + 三比较口径成本表"),
+    ("R77CONTRACT.json", "九扰动条件 + 状态分离 + 信息隔离"),
+    ("R77RECHECK.json", "已有数据复算：R60 硬上限、逐关节份额、A1–A9"),
+    ("R77C3.json", "C3 代数分解 + 形状条件诊断"),
+    ("R77BENCH.json", "多粒度 × 多解码器小规模真实前向"),
+    ("R77B_TOPO.json", "拓扑 × 归一化受控训练矩阵（L0/L1/A1/I1）"),
+    ("R77B_TOPO_SMOKE.json", "拓扑评估单折冒烟（口径自检用，不用于结论）"),
+    ("R77B_DECODERS.json", "多粒度 × 多解码器（C-R/C-S 双口径 + 主体配对）"),
+    ("R77B_GRAN_TRANSFER.json", "布局迁移：单区价值排序跨粒度一致性"),
+    ("R77B_PERT.json", "12 扰动条件（契约合法观测 + 两解码器同读数）"),
+    ("R77B_C3.json", "C3 欧氏/平方双口径 + 形状诊断（真实模型）"),
+    ("R77B_STATS.json", "统一统计：预定义族 + Holm + 预设容差判等效"),
+    ("R77B_CHECKS.json", "口径自检汇总（见 §1 各表）"),
     ("JOINT67.json", "R75 引用的逐关节误差（旧名序，映射见 R75MAP）"),
     ("VALUE65_f0.json", "R75 引用的逐关节价值集中度"),
     ("REGION67.json", "R75 引用的区域→关节亲和（含旧 caveat 原文）"),
@@ -219,18 +219,18 @@ ART = [
     ("REP69.json", "R69 重复性：τ/λ/k 与噪声地板"),
     ("CTXANA70.json", "R70 上下文分析：次可加曲线、单区统计、残差（F8 机器源）"),
     # ---- R77-C（历史证据，字节未改）----
-    ("R77C_JOINT.json", "R77-C 七方法 × B=12/24 联合优化（历史）"),
-    ("R77C_TRANSFER.json", "R77-C 单区价值/贪心/联合搜索 + 迁移矩阵（历史）"),
-    ("R77C_STATS.json", "R77-C 统计（历史，口径已被 R77C_STATS_V2 取代）"),
-    ("R77C_IACS.json", "R77-C 鲁棒优化（历史，其 57–63%/90% 已撤回）"),
-    ("R77C_BEDPRESS.json", "R77-C 外部验证（历史，尺度泄漏已修正）"),
-    ("R77C_SHARED_POS.json", "R77-C SetDecoder 位置通道（历史）"),
-    ("R77C_SHARED_CONV.json", "R77-C 共享解码器收敛诊断（历史）"),
+    ("R77C_JOINT.json", "七方法 × B=12/24 联合优化（历史）"),
+    ("R77C_TRANSFER.json", "单区价值/贪心/联合搜索 + 迁移矩阵（历史）"),
+    ("R77C_STATS.json", "统计（历史；口径已被 STATS_V2 取代）"),
+    ("R77C_IACS.json", "鲁棒优化（历史；其 57–63%/90% 已撤回，不得引用）"),
+    ("R77C_BEDPRESS.json", "外部验证（历史，尺度泄漏已修正）"),
+    ("R77C_SHARED_POS.json", "SetDecoder 位置通道（历史）"),
+    ("R77C_SHARED_CONV.json", "共享解码器收敛诊断（历史）"),
     # ---- R77-D（本轮权威证据）----
-    ("R77C_IACS_V2.json", "R77-D 约束真正进入搜索后的鲁棒优化（6 方法，权威）"),
-    ("R77C_BEDPRESS_V2.json", "R77-D 尺度只由设计训练主体拟合的外部验证（权威）"),
-    ("R77C_STATS_V2.json", "R77-D 双族 Holm + 四象限判定 + 配对差方差（权威）"),
-    ("R77C_MLP_POS.json", "R77-D 位置通道三变体诊断（权威）"),
+    ("R77C_IACS_V2.json", "约束真正进入搜索后的鲁棒优化（6 方法，权威）"),
+    ("R77C_BEDPRESS_V2.json", "尺度只由设计训练主体拟合的外部验证（权威）"),
+    ("R77C_STATS_V2.json", "双族 Holm + 四象限判定 + 配对差方差（权威）"),
+    ("R77C_MLP_POS.json", "位置通道三变体诊断（权威）"),
 ]
 
 
@@ -276,6 +276,86 @@ def _py_deps(seed):
     return extra
 
 
+
+def _write_asset_md(code, tests, art, docs, path, counts):
+    """由清单内容生成人读版 ASSET_MANIFEST.md（逐文件 sha256 仍在 JSON 里）。"""
+    ts = time.strftime("%Y-%m-%d")
+    L = []
+    A = L.append
+    A("# ASSET MANIFEST｜交付资产清单")
+    A("")
+    A("> 本文件由 `_evidence/r72_pack.py` **自动生成**，请勿手改（改了会被下一次生成覆盖）。")
+    A("> 机器可读版：`_release/ASSET_MANIFEST.json`（逐文件 sha256）。冲突时以 JSON 为准。")
+    A("> 仓库面（每个入仓文件，含历史档案）：`_release/REPO_MANIFEST.json`，由 `tools/build_manifest.py` 生成。")
+    A("")
+    A("**生成日期**：%s　**版本**：`main`（唯一正式版本）" % ts)
+    A("")
+    A("| 分组 | 数量 | 含义 |")
+    A("|---|---|---|")
+    A("| code | %d | 结果脚本与工具（`_evidence/`、`p_b/`、`tools/`） |" % counts["code"])
+    A("| tests | %d | 协议测试（`p_b/tests/`） |" % counts["tests"])
+    A("| artifacts | %d | 交付产物（`_release/`：图数据、面板、表格、权重索引、划分） |" % counts["artifacts"])
+    A("| docs | %d | 交付文档（根目录 + 数据/理论 README） |" % counts["docs"])
+    A("| reports | 见 REPO_MANIFEST | 轮次证据报告（`_evidence/R*_RESULTS_*.md`） |")
+    A("")
+    A("## 校验")
+    A("")
+    A("```bash")
+    A("python tools/verify_release.py          # 交付面 + 仓库面 + 未登记文件")
+    A("python tools/verify_release.py --data   # 追加数据缓存 sha256")
+    A("```")
+    A("")
+    A("## 交付文档")
+    A("")
+    A("| 文件 | 字节 | sha256（前 16） |")
+    A("|---|---|---|")
+    for e in sorted(docs, key=lambda x: x["path"]):
+        A("| `%s` | %d | `%s` |" % (e["path"].replace("\\", "/"), e["size"], e["sha256"][:16]))
+    A("")
+    A("## 代码")
+    A("")
+    A("| 组 | 文件 |")
+    A("|---|---|")
+    groups = {}
+    for e in code:
+        r = e["path"].replace("\\", "/")
+        if r.startswith("tools/"):
+            g = "工具"
+        elif r.startswith("p_b/"):
+            g = "协议/模型"
+        else:
+            g = "证据脚本"
+        groups.setdefault(g, []).append(os.path.basename(r))
+    for g in ("协议/模型", "证据脚本", "工具"):
+        if g in groups:
+            A("| %s | %s |" % (g, ", ".join("`%s`" % x for x in sorted(groups[g]))))
+    A("")
+    A("## 测试")
+    A("")
+    A("| 文件 | 字节 | sha256（前 16） |")
+    A("|---|---|---|")
+    for e in sorted(tests, key=lambda x: x["path"]):
+        A("| `%s` | %d | `%s` |" % (e["path"].replace("\\", "/"), e["size"], e["sha256"][:16]))
+    A("")
+    A("## 交付产物")
+    A("")
+    A("| 文件 | 角色 | 字节 | sha256（前 16） |")
+    A("|---|---|---|---|")
+    for e in sorted(art, key=lambda x: x["path"]):
+        A("| `%s` | %s | %d | `%s` |" % (e["path"].replace("\\", "/"), e["role"],
+                                          e["size"], e["sha256"][:16]))
+    A("")
+    A("## 不在此清单里的东西")
+    A("")
+    A("- **历史档案** `_archive/history/`：只在 `REPO_MANIFEST.json` 里，`class=history`，不参与现行交付。")
+    A("- **原始数据** `_data_staging/**/*.npz`：许可限制，不入库。")
+    A("- **消融权重**（93 个）：只用于复现消融，不属于冻结交付集。")
+    A("")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(L))
+    return path
+
+
 def manifest():
     code = []
     for grp, files in CODE_GROUPS:
@@ -287,9 +367,13 @@ def manifest():
         code.append(entry(p, "依赖库（被上述脚本 import，R73 补齐）"))
     proto = os.path.join(ROOT, "p_b", "protocol.py")
     code.append(entry(proto, "冻结协议（sha256 不可变）"))
-    tools_py = os.path.join(ROOT, "tools", "verify_release.py")
-    if os.path.exists(tools_py):
-        code.append(entry(tools_py, "交付校验工具"))
+    for nm, role in (("verify_release.py", "交付校验工具"),
+                     ("build_manifest.py", "仓库面清单生成"),
+                     ("build_figdata.py", "唯一图数据生成（FIGDATA.json）"),
+                     ("plot_paper.py", "唯一绘图入口（24 面板 + 表格）")):
+        tp = os.path.join(ROOT, "tools", nm)
+        if os.path.exists(tp):
+            code.append(entry(tp, role))
     prep = os.path.join(ROOT, "_data_staging", "tools", "r32_slp_cache.py")
     if os.path.exists(prep):
         code.append(entry(prep, "SLP 预处理（R74 从项目55逐字节恢复，缺口 D1）"))
@@ -318,34 +402,47 @@ def manifest():
                 role = ("理论包 T05-C（原始包，SHA256SUMS 内）"
                         if r not in ("README.md",) else "理论包入口（本仓库撰写）")
                 art.append(entry(p, role))
-    # R77-D 发布面：版本化图数据 + 面板 + Origin 可读表格
+    # 发布面：唯一图数据入口 + 版本化图数据 + 面板 + Origin 可读表格
+    relfin = os.path.join(REL, "FIGDATA.json")
+    if os.path.exists(relfin):
+        art.append(entry(relfin, "唯一图数据入口（paper 17 面板 + r77 7 面板，由 build_figdata.py 生成）"))
     rel77c = os.path.join(REL, "FIGDATA77C.json")
     if os.path.exists(rel77c):
-        art.append(entry(rel77c, "R77-D 版本化图数据（v2，每面板带 meta）"))
-    figdir = os.path.join(REL, "fig77c")
+        art.append(entry(rel77c, "R77 面板图数据（上游冻结源，每面板带 meta）"))
+    figdir = os.path.join(REL, "figures")
     if os.path.isdir(figdir):
         for fn in sorted(os.listdir(figdir)):
-            if fn.lower().endswith(".png"):
-                art.append(entry(os.path.join(figdir, fn), "R77-D 面板 PNG"))
+            low = fn.lower()
+            role = (".svg" if low.endswith(".svg") else
+                    ".png" if low.endswith(".png") else
+                    ".csv" if low.endswith(".csv") else None)
+            if role:
+                art.append(entry(os.path.join(figdir, fn),
+                                 "交付图快照 %s（%s）" % (fn, role)))
         tabs = os.path.join(figdir, "tables")
         if os.path.isdir(tabs):
             for fn in sorted(os.listdir(tabs)):
                 art.append(entry(os.path.join(tabs, fn),
-                                 "R77-D Origin 可读表格（CSV/TSV）"))
+                                 "Origin 可读表格（CSV/TSV）"))
     docs = []
-    for nm in ("PROJECT_OVERVIEW.md", "ALGORITHM_MASTER.md", "VERIFIED_DATA_MASTER.md",
-               "REPRODUCIBILITY.md", "LIMITATIONS_AND_FAILURES.md", "ASSET_MANIFEST.md",
-               "HANDOFF.md", "KNOWLEDGE.md", "STATE.md", "R75_ERRATA.md",
-               "PAPER_GUIDE.md", "FIGURE_GUIDE.md", "R77_FIXES.md",
-               "PAPER_RESULTS_MASTER.md", "ERRATA_INDEX.md",
-               "R77B_RESULTS.md", "R77C_RESULTS.md", "R77D_RESULTS.md",
-               "README.md", "AGENTS.md", "ARCHIVE_INDEX.md", "COAUTHOR_GUIDE.md",
+    for nm in ("README.md", "AGENTS.md", "PROJECT_OVERVIEW.md", "ALGORITHM_MASTER.md",
+               "VERIFIED_DATA_MASTER.md", "LIMITATIONS_AND_FAILURES.md",
+               "REPRODUCIBILITY.md", "PAPER_GUIDE.md", "FIGURE_GUIDE.md",
+               "COAUTHOR_GUIDE.md", "HANDOFF.md", "KNOWLEDGE.md", "STATE.md",
+               "ERRATA_INDEX.md", "ARCHIVE_INDEX.md", "TASKSPEC_v1.md", "manifest.json",
                os.path.join("theory", "README.md"),
                os.path.join("_data_staging", "README.md"),
                os.path.join("_data_staging", "tools", "README.md")):
         p = os.path.join(ROOT, nm)
         if os.path.exists(p):
             docs.append(entry(p, "交付文档"))
+    # ASSET_MANIFEST.md 在 JSON 之前生成，生成后再登记（避免自引用旧哈希）
+    md_path = os.path.join(ROOT, "ASSET_MANIFEST.md")
+    _write_asset_md(code, tests, art, docs, md_path,
+                    {"code": len(code), "tests": len(tests), "artifacts": len(art),
+                     "docs": len(docs) + 1, "reports": None})
+    if os.path.exists(md_path):
+        docs.append(entry(md_path, "资产清单（本文件，由 r72_pack.py 生成）"))
     res = []
     for p in sorted(os.listdir(HERE)):
         if p.startswith("R") and "_RESULTS_2026-" in p and p.endswith(".md"):

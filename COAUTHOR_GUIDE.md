@@ -1,158 +1,99 @@
-# COAUTHOR_GUIDE — 合作作者访问与接续研发说明
+# COAUTHOR_GUIDE｜合作作者使用说明
 
-**R75 写作入口**：先读 [PAPER_GUIDE.md](PAPER_GUIDE.md)、[FIGURE_GUIDE.md](FIGURE_GUIDE.md)、[manifest.json](manifest.json)。仅凭本仓库即可准备图表和论文草稿；默认使用冻结汇总结果，不需另收 MD 或原始 SLP。引用边界及数字冲突处理以 PAPER_GUIDE/FIGURE_GUIDE 为准。可运行 `python tools/plot_paper.py --out paper_figures`。校验计数以当前两份机器清单为准，下面的 R74 数量是历史快照。
-
-> 面向**人**。给 AI 的协议在 `AGENTS.md`。
-> 读完这份你应当能：拿到仓库、在 15 分钟内判断"这个项目可信到什么程度"、
-> 在 90 分钟内读完主线、知道从哪里接着做、以及哪些事别做。
+**你只需要仓库地址**：<https://github.com/phr-devil/P56-Task-Oriented-Sparse-Sensing>
+不需要历史对话、不需要额外上传材料、不需要判断"哪个版本是最新的"——`main` 就是唯一正式版本。
 
 ---
 
-## 1. 访问
+## 1. 前三十分钟怎么读
 
-仓库：`https://github.com/phr-devil/P56-Task-Oriented-Sparse-Sensing`（**private**）
+| 顺序 | 读什么 | 得到什么 |
+|---|---|---|
+| 1 | `README.md` §1–§2 | 问题是什么、五条站得住的结论 |
+| 2 | `PROJECT_OVERVIEW.md` §1–§3 | 形式化定义、为什么不是普通特征选择、方法骨架 |
+| 3 | `VERIFIED_DATA_MASTER.md` §1 + §10 | 口径 + 三档判定（哪些能写、哪些不能写） |
+| 4 | `PAPER_GUIDE.md` §2–§4 | 章节顺序 + 主张→证据映射 |
+| 5 | `FIGURE_GUIDE.md` §2 | 24 个面板分别支持什么 |
 
-| 步骤 | 操作 |
+之后按角色深入：写算法读 `ALGORITHM_MASTER.md`，跑数读 `REPRODUCIBILITY.md`，
+找边界读 `LIMITATIONS_AND_FAILURES.md`。
+
+---
+
+## 2. 你可以直接引用的（不需要再核）
+
+| 结论 | 数值 | 出处 |
+|---|---|---|
+| 零信息地板 | **20.20 px** | `FINAL67.json`；`VERIFIED_DATA_MASTER` §1 |
+| 等效裕度 | **0.30 px**（预先固定） | `R77C_STATS_V2.json: DEFINITIONS` |
+| 布局对比（B=12） | 15.52 vs 17.19 / 17.09 / 17.72 | `R77C_JOINT.json` |
+| 布局对比（B=24） | 14.02 vs 15.45 / 15.06 / 16.19 | 同上 |
+| 排序 ≠ 布局 | +4.1%（`region_mean` k=12）/ +4.5%（`region_stats`） | `R77C_TRANSFER.json` |
+| 鲁棒（约束内） | 50.14 → 34.87（−44.7%），名义 +0.15，5/5 可行 | `R77C_IACS_V2.json` |
+| 鲁棒（无约束对照） | −64.7%，但 0/5 可行 | 同上 |
+| Gram 内核 | 偏差 4.5e-8，单候选 ≈40 µs | `r77c_fast.selftest` |
+| BedPress | 2.805 vs 3.178 / 3.454 / 3.326（原生单位） | `R77C_BEDPRESS_V2.json` |
+
+---
+
+## 3. 你必须自己核的（三处最容易写错）
+
+1. **单位**：SLP 是 px，BedPress 是原生质心单位。任何"BedPress 误差 2.8 px"都是错的。
+2. **两种参考**：鲁棒结论的"可行"依赖参考布局（名义最优 vs 能量序），差约 1.5 px，会翻转判定。
+3. **两种下降**：绝对下降（px）与相对损伤下降（比例）不能互替，也不能相加。
+
+---
+
+## 4. 分工建议
+
+| 角色 | 建议负责 | 依赖文档 |
+|---|---|---|
+| 主笔 | §1 §2 §6 | `PROJECT_OVERVIEW`、`VERIFIED_DATA_MASTER` §1、`LIMITATIONS` §2 |
+| 方法作者 | §3 §4.5 | `ALGORITHM_MASTER` §1–§5、§7 |
+| 实验作者 | §4.1–§4.4 | `REPRODUCIBILITY`、`R77C_*_V2.json` |
+| 外部验证 | §4.6 | `R77C_BEDPRESS_V2.json`、BedPress 原始许可 |
+| 图表 | 全部图 | `FIGURE_GUIDE`、`tools/plot_paper.py` |
+| 统计审读 | §2.5 §4 | `ALGORITHM_MASTER` §7、`ERRATA_INDEX` |
+
+---
+
+## 5. 你能改什么、不能改什么
+
+**可以改**：任何 Markdown 的行文、图表文字、章节结构；新增分析（需附证据文件与测试）。
+**不可以改**：
+
+| 冻结项 | 原因 |
 |---|---|
-| 1 | 把你的 GitHub 账号发给维护者，被加入 **Collaborators（Read 权限即可）** |
-| 2 | `git clone https://github.com/phr-devil/P56-Task-Oriented-Sparse-Sensing.git` |
-| 3 | `cd P56-Task-Oriented-Sparse-Sensing && git log -1 --format='%H %ci'` —— **把 SHA 记进你的复现日志** |
-| 4 | `python tools/verify_release.py` —— 期望 `171/171` + `596/596` + `theory 27/27` |
+| `p_b/protocol.py` | SEALED，CI 锁 sha256；改 = 全部历史数字失效 |
+| `_release/MODEL_INDEX.json` 里的权重 | 30 个权威权重，重训即换实验 |
+| `_evidence/r62_out/*.json` | 已发布证据；新增写 `*_V2.json`，不覆盖 |
+| `theory/` | T05-C 冻结包，27 项 SHA256SUMS |
+| `_archive/` | 历史档案，只读 |
 
-**两个标签**：
-
-- `v1.0-r72-frozen` —— 主线算法冻结（R72）
-- `v1.1-r74-final` —— 主副线合并交付（当前）
-
-要长期跟随时请基于 `v1.1-r74-final` 开分支，不要直接改 `main`。
-
-> **R75 勘误在分支 `r75-errata` 上**（基线 `v1.1-r74-final`），**未合并、未打标签**。
-> 它只改文档与新增校验脚本，不改权重/协议/数据。要不要并进 `main` 由维护者决定；
-> 在你读任何逐关节结论前，先读 `R75_ERRATA.md`。
+要改上述任一项，正确流程：新分支 → 全量重算 → 更新 `VERIFIED_DATA_MASTER` 与 `ERRATA_INDEX`
+→ CI 全绿 → 合并。**不允许只改一处**。
 
 ---
 
-## 2. 15 分钟：判断可信度
+## 6. 引用与致谢格式
 
-```bash
-python tools/verify_release.py       # 交付面哈希
-pytest p_b/tests -q                  # 120 项协议测试，期望全绿
-cd theory && sha256sum -c SHA256SUMS.txt && cd ..   # 理论包 27 条
+```
+P56 Task-Oriented Sparse Sensing (2026). GitHub:
+https://github.com/phr-devil/P56-Task-Oriented-Sparse-Sensing
+结果引自 _evidence/r62_out/<file>.json（<字段>）。
 ```
 
-三条都过 ⇒ 你手上的字节和冻结时一致。**但这只证明"没被改动"，不证明"结论正确"** ——
-结论的正确性看 `LIMITATIONS_AND_FAILURES.md` 与 `theory/THEORY_HANDOFF.md` §3 的成立条件。
-
-然后读 `README.md` §1（三条结论）与 §2（四档状态）。**不要**从这里开始读 `STATE.md`。
+数据来源必须单独致谢：SLP 受压卧床数据集（按其原始许可）、
+BedPress（Zenodo `10.5281/zenodo.21714898`，CC BY 4.0）。
 
 ---
 
-## 3. 90 分钟：主线读完
+## 7. 审读清单（提交前逐项打勾）
 
-| 分钟 | 文件 | 你会得到 |
-|---|---|---|
-| 0–15 | `PROJECT_OVERVIEW.md` §0–§2 | 任务、数据、为什么做稀疏读出 |
-| 15–35 | `VERIFIED_DATA_MASTER.md` §2–§7 | 12 条可引用结论 + 每条的证据路径 |
-| 35–60 | `ALGORITHM_MASTER.md` §2–§4 | JAPI-V3-I 结构、严格嵌套 OOF、扰动原语 |
-| 60–80 | `LIMITATIONS_AND_FAILURES.md` §1–§4 | 6 条探索性、9 项退役、1 条撤回、5 个研究缺口 |
-| 80–90 | `REPRODUCIBILITY.md` §6 | 8 个关键数字怎么重算 |
-
----
-
-## 4. 理论线（另一条，不要混读）
-
-| 顺序 | 文件 | 说明 |
-|---|---|---|
-| 1 | `theory/README.md` | 合入说明 + **外部源映射表**（包内说"未包含"的主线报告，仓库里都有） |
-| 2 | `theory/THEORY_HANDOFF.md` | **最新实证口径**（覆盖 `THEORY_CLAIMS.md` 早期的保守表述） |
-| 3 | `theory/THEORY_CLAIMS.md` §3、§6 | 保留哪三条、删哪些主张 |
-| 4 | `theory/THEORY_MASTER.md` | C1/C2/C3 的命题、条件、证明 |
-
-理论侧等级是 **T / N / R / S / H**，与主线的"有效/探索/退役/撤回"**不可互换**。
-`THEORY_HANDOFF.md` §3 的表格里，每行都有"成立条件"和"明确缺口"两列 —— 引用前必须读这两列。
-
----
-
-## 5. 跑起来
-
-**没有数据**（5 分钟，验证交付完整性）：
-
-```bash
-pip install -r requirements.txt
-python tools/verify_release.py
-pytest p_b/tests -q
-python -m py_compile _evidence/r7*.py
-```
-
-**有数据**（30 分钟，复现 8 个关键数字）：
-
-```bash
-# 1) 从原始 SLP v2022 重建缓存（脚本已入仓，R74 补齐）
-mkdir -p /tmp/slp_rebuild/analysis
-cp _data_staging/tools/r32_slp_cache.py /tmp/slp_rebuild/analysis/
-#    改脚本第 22 行的 SLP 路径，然后
-cd /tmp/slp_rebuild && python -u analysis/r32_slp_cache.py
-#    产物 runs/r32/slp_cache.npz → 放到 _data_staging/R55/
-
-# 2) 校验并复现
-cd <REPO> && python tools/verify_release.py --data
-bash _release/RUNBOOK.sh
-```
-
-> **哈希会不一样是正常的**：`np.savez_compressed` 的字节依赖 NumPy/zlib 版本。
-> 判断"是不是同一份数据"要**逐数组比对**，不要只看 npz 的 sha256（详见 `_data_staging/tools/README.md` §4）。
-
----
-
-## 6. 接续研发：四条路
-
-| 优先级 | 方向 | 起点 | 为什么值得做 |
-|---|---|---|---|
-| 1 | ~~**第二数据集**（D2）~~ | **R77-C 部分关闭**：BedPress 原生任务复验已完成；SLP 医院场景因 `site` 全 0 无标签仍阻塞。剩余缺口是**同任务**跨数据集迁移 | 现已能支撑"方法论可复现"，不能支撑"零样本迁移" |
-| 2 | **强交叉解码器**（D3） | `_evidence/r72_xdec.py`（岭的五个特征口径） | 现有岭比零信息好约 9%（按 20.20 px 地板），X1/X2 的最终裁决差这一步 |
-| 3 | **C3.1 输出分解闭环**（T1） | `theory/THEORY_MASTER.md` §4.1 + 现有冻结权重 | 理论侧唯一"差一步能落地"的缺口 |
-| 4 | **方法学短文** | `VERIFIED_DATA_MASTER.md` §11 E9 + `theory/` C1/C2 | E9 的修订前后差值（不可唯一归因） + X1/X2 的 15/15 反向，与任务无关，最可能被引用 |
-
-**开新分支的约定**：`git switch -c <topic>`，改完跑一遍 §2 的三条校验再提 PR。
-若改动了交付 `.md`，更新当前 ASSET_MANIFEST 对应条目，先 git add，再运行 `python tools/build_manifest.py`，最后重新 git add 清单，
-否则哈希校验会红。
-
----
-
-## 7. 不要做
-
-- 不要改 `p_b/`（SEALED，`protocol.py` sha256 `14678def…` 一改，历史数字全部失效）。
-- 不要重训 JAPI、不要重启鲁棒重排（ECR / plainrob / rob6 / rob12 / DiffRob 已退役）。
-- 不要在 `theory/` 里直接跑包内脚本（会覆盖 `*_EVIDENCE.json`）；要跑先整目录复制出去。
-- 不要编辑 `theory/` 里包的原始字节（`SHA256SUMS.txt` 会失效）；修订请新增文件并在 `theory/README.md` 记差异。
-- 不要上传 SLP 原始数据或缓存（第三方非商业科研许可，不能再分发）。
-- 不要引用 `ARCHIVE_INDEX.md` 里标"已作废"的早期协议。
-
----
-
-## 8. 引用边界（写论文前必看）
-
-| 能写 | 怎么写 | 不能写 |
-|---|---|---|
-| 12 条有效结论 | "在所测协议下观察到差值（+a ~ +b px，5 折，受试者隔离）" | 去掉折数/受试者隔离，说成"普适" |
-| 6 条探索性 | "**在 JAPI 上**，X 比 Y 严重 4.6 倍" | "数据表明 X 比 Y 严重" |
-| 1 条撤回 | 不要引用；要提就写"R71 报过 +0.232，R72 按 m=12 撤回" | 直接引用 +0.232 |
-| 理论 C1–C3 | "在……条件下，名义风险不能唯一确定扰动风险（T+N）" | "我们证明了鲁棒性不可预测" |
-| E6（外部基线） | "在已测协议与候选池内，nomopt 优于 6 个启发式（+0.11~+2.53 px，15/15）" | "nomopt 全局最优" |
-| 逐关节结论 | 先查 `R75_ERRATA.md` §2 映射表，用官方名（`R_Wrist`/`L_Ankle`/`Head`…） | 直接抄 R55–R74 轮次报告里的 `LShin`/`LHand`/`?` 等旧名 |
-| 远端瓶颈 | "**双踝+双腕** 4 关节在 k=12 占 48.1% 总误差" | "踝+腕占 49%"（那是 R60 的口径，且索引集是肘/肘/腕/胸） |
-| 运动链 | "带**逐关节链式传递**（自拟树，7/13 边解剖相邻）；`nochain` −1.46% 在噪声内" | "用了人体运动链先验并因此获益" |
-
----
-
-## 9. 还缺什么（交接时请一并知道）
-
-| 编号 | 缺口 | 影响 |
-|---|---|---|
-| D2 | 只有 SLP 一个数据集 | 无外部效度 |
-| D3 | 无强交叉解码器 | X1/X2 裁决未完成 |
-| T1–T3 | 理论侧三处未闭环（输出分解、锐界形状约束、全文优先权） | 理论只能作为"条件性命题"引用 |
-| — | 27 份轮次报告是中文、未统一格式 | 机器解析困难 |
-| E1–E4 | R75 挂起的 4 项（正确骨链重训、远端专项重训、R60 硬上限重算、左右手性核证） | 逐关节"机制"类主张暂时只能写成"带链式传递" |
-
-完整清单：`LIMITATIONS_AND_FAILURES.md` §9、`AGENTS.md` §9、`HANDOFF.md` §12。
+- [ ] 每个数字在 `VERIFIED_DATA_MASTER.md` 有同值
+- [ ] 每张图可用 `python tools/plot_paper.py` 重建
+- [ ] 没有 `AGENTS.md` §4 的十类句子
+- [ ] 等效/未检出/证据不足三者用词正确
+- [ ] limitation 段包含单数据集、模拟扰动、经验约束、无同任务第二数据集
+- [ ] 阴性结果（JAGO/IACS/位置/拓扑）写成"方法边界"而不是"未来工作"
+- [ ] 单位在表头与坐标轴都写明
