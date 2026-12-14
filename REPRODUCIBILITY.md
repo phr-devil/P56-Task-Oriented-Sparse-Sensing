@@ -380,7 +380,17 @@ python _evidence/r77c_fig.py --render _release/fig77c
 `theory/` 字节未改。`p_b/` 除 `tests/test_r77c_methods.py` 追加 9 项外未改。
 `_release/FIGDATA72.json`、`FIGDATA77.json` 未改；`FIGDATA77C.json` 升级到 `version="figdata77c-v2"`。
 
-### 12.4 新增依赖
+### 12.4 依赖（含"哪些能省"）
 
-无。`r77c_mlp_pos.py` 复用 `_evidence/r77c_shared_run.py` 的 `T.MLP`，只用 numpy + 既有 torch 权重路径；
-绘图只用 matplotlib（与 R72 的 `tools/plot_paper.py` 一致）。
+| 依赖 | 是否必需 | 说明 |
+|---|---|---|
+| numpy | **必需** | 全部复算 |
+| torch | 仅 (4) MLP 位置诊断需要 | `r77c_iacs.py` / `r77c_joint.py` 已把 `import r77_train` 下沉到函数内，导入与搜索路径不拉 torch |
+| scipy | 可选 | `r77c_stats.tost` 优先用 t 分布（权威口径，`dist="t"`）；缺失时退回正态近似并标注 `dist="normal"` |
+| matplotlib | 仅 (5) 绘图需要 | 与 R72 的 `tools/plot_paper.py` 一致 |
+| SLP 缓存 `_data_staging/R55/slp_cache.npz` | (1)(3)(4) 需要 | 按许可**不入库**；缺失时相关测试 `pytest.skip` |
+| BedPress 配置 `_data_staging/R55/bedpress_cfg.npz` | (2) 需要 | 同上 |
+
+**GitHub Actions 的实际环境**：只装 numpy / pytest / h5py / matplotlib ⇒ 测试为
+**175 passed / 5 skipped**（3 项 torch 断言 + 2 项数据断言跳过），无失败。
+**本地全量环境**：**180 passed**。

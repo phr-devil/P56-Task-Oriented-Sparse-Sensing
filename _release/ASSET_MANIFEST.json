@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T12:59:02",
+ "generated": "2026-12-14T13:00:32",
  "root": ".",
  "counts": {
   "code": 69,
@@ -1302,8 +1302,8 @@
   {
    "path": "REPRODUCIBILITY.md",
    "role": "交付文档",
-   "size": 18843,
-   "sha256": "443c33df7afd5dd219045cde4f080712c2f623a841af343fbf70c9fc1eac5353"
+   "size": 19973,
+   "sha256": "8fc563f60139d82a5da0d616b43de433124e3bb2a2890e7e7eb91a881418ae16"
   },
   {
    "path": "LIMITATIONS_AND_FAILURES.md",
@@ -1386,8 +1386,8 @@
   {
    "path": "R77D_RESULTS.md",
    "role": "交付文档",
-   "size": 18976,
-   "sha256": "ffbface3befb5ca02b291887cc35c103536f36df6ffab8bc8cd01a5c7fdcf3d9"
+   "size": 21925,
+   "sha256": "ae1ca43825670a4543c5452ad14c53dcbdb450b2b99187ca506e3bd11458cf05"
   },
   {
    "path": "README.md",

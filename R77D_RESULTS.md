@@ -222,14 +222,42 @@ UTF-8 无 BOM、float `%.6g`，附 `README_TABLES.md`（单位纪律）。
 | 项 | 结果 |
 |---|---|
 | `p_b/tests/test_r77c_methods.py` | **21 passed**（12 → 21，新增 9 项不变量） |
-| `p_b/tests` 全套 | **180 passed** |
+| `p_b/tests` 全套（本地，有 torch/scipy/数据） | **180 passed** |
+| `p_b/tests` 全套（GitHub Actions，无 torch、无 scipy、无数据） | **175 passed / 5 skipped**，无失败 |
+| GitHub Actions `verify` | **12/12 步全绿**（run `49209069433`） |
+| `tools/verify_release.py` | 交付面 **263/263**、仓库面 **718/718**、未登记 **0**、theory **27/27** |
+| SEALED `p_b/protocol.py` | sha256 `14678def…dec3c2`，**未变** |
 | 冻结权重 | 未改（无重训） |
 | `theory/` | 字节未改 |
 | `_evidence/r62_out/R77C_*.json`（旧） | 字节未改（只新增 `*_V2.json`） |
 | `_evidence/r62_out/R77B_*.json` | 字节未改 |
 | `_release/FIGDATA72.json`、`FIGDATA77.json` | 字节未改 |
-| `p_b/`（除 tests 追加） | 未改 |
-| 旧标签 `v1.1` / `v1.2-r76-delivery` | **未移动** |
+| `p_b/`（除 tests 追加/修正） | 未改 |
+| 旧标签 `v1.0-r72-frozen` / `v1.1-r74-final` / `v1.2-r76-delivery` | **未移动**（peeled commit 分别为 `760517e` / `c9948996` / `2c7d99f`） |
+
+### 5.1 交付验证阶段新发现并修复的 4 个问题（如实记录）
+
+这些问题不是科学缺陷，但都会让"陌生合作者只凭 URL 复现"失败，因此必须在交付前修掉：
+
+| # | 问题 | 为什么本地复现不出 | 修复 |
+|---|---|---|---|
+| P1 | `R77C_IACS_V2.json` 等 4 个 R77-D 权威证据**未入仓**（被 `_evidence/r62_out/*` 忽略规则挡住） | Windows 文件系统大小写不敏感 + 文件本地存在，`os.path.exists` 恒真 | `.gitignore` 补 R77-D 白名单；5 个文件入库 |
+| P2 | `R77B_TOPO_SMOKE.json` 磁盘实际名是 `R77B_TOPO_smoke.json`，与清单登记名大小写不符 | 同上（Windows 上两者等价） | 重命名为登记名；对两份清单做了大小写一致性自检（0 处不符） |
+| P3 | `test_r77c_methods.py` 顶层 `import r77_train`（→ `torch`），而 CI 按设计不装 torch ⇒ collection 阶段 ImportError，**一条测试都跑不起来** | 本地装了 torch | 删死导入；`r77c_iacs.py`/`r77c_joint.py` 的 `import r77_train` 下沉到函数内 |
+| P4 | `test_r77_semantics.py` 把 `import r63_japi3`（模块级 import torch）写在 `importorskip` **之前**；`r77c_stats.tost` 硬依赖 scipy；2 个测试硬依赖不入库的数据文件 | 本地 torch/scipy/数据全都有 | `importorskip` 提前；`tost` 加正态近似回退并写 `dist="t"|"normal"` 自证；数据断言前加 `pytest.skip` |
+
+**P3/P4 的连带确认**：加入 `dist` 字段后重跑 `r77c_stats.py`，`R77C_STATS_V2.json` 的
+**全部数值逐位不变**（除新增字段外 JSON 完全相同）⇒ 正式数字未受影响，只是证据自带了分布标记。
+
+### 5.2 远端核验（`gh api` / `git ls-remote`）
+
+| 项 | 值 |
+|---|---|
+| `refs/heads/main` | `149ed4a484916e62e869e9efb60fa25c9dfa2fbd` |
+| `refs/tags/v1.3-r77-delivery`（peeled） | `149ed4a484916e62e869e9efb60fa25c9dfa2fbd` |
+| 远端 `PAPER_RESULTS_MASTER.md` | 16,997 B ✓ |
+| 远端 `ERRATA_INDEX.md` | 17,792 B ✓ |
+| 远端 `_evidence/r62_out/R77C_IACS_V2.json` | 97,157 B ✓ |
 
 ---
 
@@ -254,6 +282,12 @@ UTF-8 无 BOM、float `%.6g`，附 `README_TABLES.md`（单位纪律）。
 单次真实恢复尝试未消耗（无失败需恢复）。
 
 **验收判定：通过（有条件）**。条件即 §6 的 U1–U8，全部为**已知并如实记录的边界**，不是未披露的缺陷。
+
+**交付面固定点**：
+- `main` = `149ed4a484916e62e869e9efb60fa25c9dfa2fbd`
+- 标签 `v1.3-r77-delivery` → 同一 commit（旧标签未移动）
+- GitHub Actions `verify` 12/12 全绿（run `49209069433`）
+- 固定链接：`https://github.com/phr-devil/P56-Task-Oriented-Sparse-Sensing/tree/149ed4a484916e62e869e9efb60fa25c9dfa2fbd`
 
 ---
 
