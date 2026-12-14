@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T12:57:12",
+ "generated": "2026-12-14T12:59:03",
  "root": ".",
  "scope": "仓库面：实际进入 git 的每个文件（不含本文件自身）",
  "counts": {
@@ -14,7 +14,7 @@
   "history": 452,
   "support": 4
  },
- "total_bytes": 318351143,
+ "total_bytes": 318353499,
  "missing_on_disk": [],
  "note": "REPO_MANIFEST.json 不登记自己（内容自引用会让 sha256 永远对不上）；ASSET_MANIFEST.json 是交付面子集。",
  "code": [
@@ -2556,8 +2556,8 @@
    "path": "_evidence/r77c_stats.py",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 19384,
-   "sha256": "debe73bf8739013265267f81de7d2925e9a6cca3a9c5a07b4f6ff3d9c8fbbef0"
+   "size": 20042,
+   "sha256": "a990aefaeffaaaf7573aa29ddcd8de1a52faf41ebf578908e4683e00d19e5e1c"
   },
   {
    "path": "_evidence/r77c_transfer.py",
@@ -2782,8 +2782,8 @@
    "path": "p_b/tests/test_r77c_methods.py",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 11136,
-   "sha256": "0c3bad177d4a20e8e9bde006b222f075a00fa18bafc8760a32fd343bd6d09b92"
+   "size": 11874,
+   "sha256": "4879cb64fb2585206681103d52efec0aeccb75b7aa258878e24bdb87d9e20614"
   }
  ],
  "artifacts": [
@@ -3547,8 +3547,8 @@
    "path": "_evidence/r62_out/R77C_STATS_V2.json",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 60532,
-   "sha256": "841e3484b9a076c4da838fdad6e15251474da4f3da056bdd646c925e90749f79"
+   "size": 61492,
+   "sha256": "6f322d696e983cb3d5471612e5a82f608d01f9d9c4f81d5cad490b72636d922c"
   },
   {
    "path": "_evidence/r62_out/R77C_TRANSFER.json",
@@ -4404,7 +4404,7 @@
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
    "size": 54531,
-   "sha256": "76d483cdf5ba8bb5904a8ed69d8bfd411fab65584c9107998104a00674fc595c"
+   "sha256": "4fa34c5fadd10c565cc0307d21ad3bc4a6a85381ca62c18c97827345f561ee94"
   },
   {
    "path": "_release/DATA_SPLITS.json",

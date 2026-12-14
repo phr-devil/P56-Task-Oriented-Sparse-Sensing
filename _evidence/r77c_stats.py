@@ -75,24 +75,38 @@ DEFINITIONS = {
 
 
 def tost(diffs, margin=MARGIN, alpha=ALPHA):
-    """双单侧检验。H0: diff <= -margin 或 diff >= +margin。"""
+    """双单侧检验。H0: diff <= -margin 或 diff >= +margin。
+
+    scipy 可用时用 t 分布（权威口径）；不可用时退回正态近似并在结果里标注
+    `dist="normal"`（与 `r77_stats.tost` 的既有约定一致）。CI 门禁不装 scipy，
+    因此这条回退是必需的；正式结果（`R77C_STATS_V2.json`）在装有 scipy 的
+    环境下产生，`dist` 字段为 `"t"`。
+    """
     d = np.asarray(diffs, float)
     d = d[np.isfinite(d)]
     n = len(d)
     if n < 3:
         return {"p_tost": None, "equiv": False, "n": n, "note": "n<3，不足以判等效"}
-    from scipy import stats as ss
     se = d.std(ddof=1) / np.sqrt(n)
     if se <= 0:
         se = 1e-12
     t_lo = (d.mean() - (-margin)) / se        # H0: mu <= -margin
     t_hi = (d.mean() - margin) / se           # H0: mu >= +margin
-    p_lo = 1.0 - ss.t.cdf(t_lo, n - 1)        # 拒绝"太小"
-    p_hi = ss.t.cdf(t_hi, n - 1)              # 拒绝"太大"
+    try:
+        from scipy import stats as ss
+        p_lo = 1.0 - ss.t.cdf(t_lo, n - 1)    # 拒绝"太小"
+        p_hi = ss.t.cdf(t_hi, n - 1)          # 拒绝"太大"
+        dist = "t"
+    except ImportError:                        # 无 scipy：正态近似
+        from math import erf, sqrt
+        _cdf = lambda z: 0.5 * (1.0 + erf(z / sqrt(2.0)))   # noqa: E731
+        p_lo = 1.0 - _cdf(t_lo)
+        p_hi = _cdf(t_hi)
+        dist = "normal"
     p_tost = max(p_lo, p_hi)
     return {"p_tost": float(p_tost), "p_lower": float(p_lo), "p_upper": float(p_hi),
             "equiv": bool(p_tost < alpha), "n": n, "margin": margin,
-            "mean": float(d.mean()), "se": float(se)}
+            "mean": float(d.mean()), "se": float(se), "dist": dist}
 
 
 def collapse(cells, pair, k, layout_name=None):

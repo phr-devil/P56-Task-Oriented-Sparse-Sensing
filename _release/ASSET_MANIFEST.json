@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T12:57:11",
+ "generated": "2026-12-14T12:59:02",
  "root": ".",
  "counts": {
   "code": 69,
@@ -342,8 +342,8 @@
   {
    "path": "_evidence/r77c_stats.py",
    "role": "R77-C/D 联合优化、鲁棒、统计、外部验证",
-   "size": 19384,
-   "sha256": "debe73bf8739013265267f81de7d2925e9a6cca3a9c5a07b4f6ff3d9c8fbbef0"
+   "size": 20042,
+   "sha256": "a990aefaeffaaaf7573aa29ddcd8de1a52faf41ebf578908e4683e00d19e5e1c"
   },
   {
    "path": "_evidence/r77c_bedpress.py",
@@ -470,8 +470,8 @@
   {
    "path": "p_b/tests/test_r77c_methods.py",
    "role": "门禁测试",
-   "size": 11136,
-   "sha256": "0c3bad177d4a20e8e9bde006b222f075a00fa18bafc8760a32fd343bd6d09b92"
+   "size": 11874,
+   "sha256": "4879cb64fb2585206681103d52efec0aeccb75b7aa258878e24bdb87d9e20614"
   }
  ],
  "artifacts": [
@@ -934,8 +934,8 @@
   {
    "path": "_evidence/r62_out/R77C_STATS_V2.json",
    "role": "R77-D 双族 Holm + 四象限判定 + 配对差方差（权威）",
-   "size": 60532,
-   "sha256": "841e3484b9a076c4da838fdad6e15251474da4f3da056bdd646c925e90749f79"
+   "size": 61492,
+   "sha256": "6f322d696e983cb3d5471612e5a82f608d01f9d9c4f81d5cad490b72636d922c"
   },
   {
    "path": "_evidence/r62_out/R77C_MLP_POS.json",

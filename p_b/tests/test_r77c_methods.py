@@ -110,7 +110,23 @@ def test_point_support_is_one_pixel():
 
 
 # ------------------------------------------------------------------ 主体隔离
+def _require_slp():
+    """SLP 缓存按许可不入库（CI 上不存在）⇒ 数据依赖的断言在此环境跳过。"""
+    import os
+    root = os.path.join(os.path.dirname(__file__), "..", "..")
+    if not os.path.exists(os.path.join(root, "_data_staging", "R55", "slp_cache.npz")):
+        pytest.skip("SLP 缓存未就位（许可限制，不入库）；本断言需本地数据")
+
+
+def _require_bedpress():
+    import os
+    root = os.path.join(os.path.dirname(__file__), "..", "..")
+    if not os.path.exists(os.path.join(root, "_data_staging", "R55", "bedpress_cfg.npz")):
+        pytest.skip("BedPress 配置未就位（不入库）；本断言需本地数据")
+
+
 def test_design_split_never_leaks_test_subjects():
+    _require_slp()
     ds = CM.dataset()
     tr, te = CM.outer(ds, 0)
     dtr, dva, val_s, fit_s = CM.design_split(ds, tr, 0.25, 2026)
@@ -249,6 +265,7 @@ def test_variance_split_uses_paired_difference_not_level():
 
 # ------------------------------------------------------------------ R77-D §2.2 BedPress
 def test_bedpress_audit_is_consistent():
+    _require_bedpress()
     import r77c_bedpress as BP
     a = BP.audit()
     assert a["n_config"] == 325 and a["n_subject"] == 13
