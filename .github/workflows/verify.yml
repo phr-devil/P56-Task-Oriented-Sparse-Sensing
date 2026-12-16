@@ -143,9 +143,9 @@ jobs:
           oc = cov["outer_test_subject_coverage"]
           assert oc["n_unique_test_subjects_across_folds"] == 102
           assert oc["every_subject_tested_exactly_once"] is True
-          for d in cov["design_split"]:
-              assert d["overlap_test_design_train"] == 0 and d["overlap_test_design_val"] == 0
-              assert d["overlap_design_train_val"] == 0
+          for _ds in cov["design_split"]:
+              assert _ds["overlap_test_design_train"] == 0 and _ds["overlap_test_design_val"] == 0
+              assert _ds["overlap_design_train_val"] == 0
           for name, e in cov["experiments"].items():
               if name.startswith("R77C"):
                   assert e["uses_2000_frame_cap"] is False, name

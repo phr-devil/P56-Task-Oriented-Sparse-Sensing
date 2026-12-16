@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T16:38:55",
+ "generated": "2026-12-16T16:40:28",
  "root": ".",
  "scope": "仓库面：实际进入 git 的每个文件（不含本文件自身）",
  "counts": {
@@ -14,7 +14,7 @@
   "history": 450,
   "support": 4
  },
- "total_bytes": 320575201,
+ "total_bytes": 320575209,
  "missing_on_disk": [],
  "note": "REPO_MANIFEST.json 不登记自己（内容自引用会让 sha256 永远对不上）；ASSET_MANIFEST.json 是交付面子集。",
  "code": [
@@ -3871,8 +3871,8 @@
    "path": ".github/workflows/verify.yml",
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
-   "size": 12473,
-   "sha256": "22c45622c844f3da0728d387aeb6f74ed2ec3629b16014191ce4e1dabaeffff8"
+   "size": 12481,
+   "sha256": "ff1f340823c8e74c25cf417812a91c88f5d743921cfd2ccb63bed09c5f01902f"
   },
   {
    "path": ".gitignore",
