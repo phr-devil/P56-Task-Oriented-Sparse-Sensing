@@ -9,16 +9,17 @@
 项目**已交付**，`main` 是唯一正式版本。科学结论、算法、证据、图表、复现入口全部就位。
 没有正在进行的实验，没有待合并的分支，没有未跑完的长任务。
 
-**先跑这四条**（约 2 分钟，不需要 GPU、不需要原始数据）：
+**先跑这五条**（约 2 分钟，不需要 GPU、不需要原始数据）：
 
 ```bash
 python tools/verify_release.py
 python -m pytest p_b/tests -q
+python _evidence/r77c_derive.py --check
 python tools/build_figdata.py --check
 python tools/plot_paper.py --out /tmp/fig && ls /tmp/fig | grep -c png   # 24
 ```
 
-四条全绿 ⇒ 你手上的是完整一致的交付面；任何一条红 ⇒ 先修环境，再谈科研。
+五条全绿 ⇒ 你手上的是完整一致的交付面；任何一条红 ⇒ 先修环境，再谈科研。
 
 ---
 
@@ -44,7 +45,7 @@ python tools/plot_paper.py --out /tmp/fig && ls /tmp/fig | grep -c png   # 24
 | U2 | SLP 无场景标签 | 需原始数据集的场景字段；当前**阻塞** | 大（数据侧） |
 | U4 | 约束满足无定理 | 需要可行域的概率刻画（当前只能报经验比例） | 大（理论） |
 | U7 | C3.3 锐界太松（2.4–11 倍） | 收紧条件界或给实例化版本 | 大（理论） |
-| U8 | 评估侧 2,000 帧 / 内层 60 人 | 扩评估帧或改内层规模 ⇒ **必须重算全部数字** | 大 |
+| U8 | 历史 R69–R75 链：评估侧 2,000 帧 / 内层 60–62 人（现行 R77-C/D 已是完整外层折，无此内层链） | 若扩折/重训或改内层规模 ⇒ **必须重算全部数字**；剩余功效缺口为每折仅 20–21 名测试主体 | 大 |
 
 **没有一项属于"现有结论错了"**，它们都是适用范围与强度的边界。
 
@@ -109,4 +110,7 @@ python tools/plot_paper.py --out /tmp/fig && ls /tmp/fig | grep -c png   # 24
       以及这如何限制"联合粒度无收益"的表述范围
 - [ ] 能指出 U1 与 U5 的区别（数据缺口 vs 机制缺口）
 - [ ] 知道 `FIGDATA.json` 是入口、`FIGDATA72/77` 是上游冻结源、`FIGDATA77C` 是派生快照
-- [ ] 知道 `_evidence/r77c_derive.py` 是派生统计的唯一入口（`--check` 会校验 5 条恒等式）
+- [ ] 知道 `_evidence/r77c_derive.py` 是派生统计的唯一入口（`--check` 会校验全部恒等式）
+- [ ] 知道固定布局复算、主体级条件 CI 与有限敏感性在 `R77C_CONFIRM.json`（T10/T11），
+      覆盖与主体隔离在 `R77C_COVERAGE.json`；随机缺测/复合故障 15 个新实例中 12 个方向反转，
+      `stuck=0.0` 仅 3/5 折改善——这些是敏感性边界，不得写成实体故障保证

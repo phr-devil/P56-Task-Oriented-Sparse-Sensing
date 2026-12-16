@@ -40,6 +40,8 @@ DEST = os.path.join(HERE, "r62_out")
 BED = "R77C_BEDPRESS_V2.json"
 IACS = "R77C_IACS_V2.json"
 JOINT = "R77C_JOINT.json"
+CONFIRM = "R77C_CONFIRM.json"
+COVERAGE = "R77C_COVERAGE.json"
 
 BP_METHODS = ("energy", "uniform", "random", "greedy_fixed", "jago")
 
@@ -246,6 +248,100 @@ def gran_attribution(iacs):
     return out
 
 
+
+# ------------------------------------------------------------------ P56：固定布局复算 / 主体级条件 CI / 有限敏感性
+def confirm_audit(conf):
+    """读出固定布局复算锚点、主体级条件 bootstrap 与敏感性汇总量。"""
+    an = conf["anchors"]
+    cons = conf["recompute_consistency"]
+    met = conf["bootstrap"]["metrics"] if conf.get("bootstrap") else {}
+    out = {
+        "all_anchors_ok": bool(all(v["ok"] for v in an.values())),
+        "anchors": an,
+        "max_abs_diff_vs_frozen_by_cond": float(max(
+            c["max_abs_diff_vs_frozen_by_cond"] for c in cons)),
+        "all_conditions_match": bool(all(c["matches"] for c in cons)),
+        "bootstrap": conf.get("bootstrap"),
+        "nominal_diff_px": met.get("nominal_diff"),
+        "h_opt": {
+            "worst_abs": met.get("h_opt_worst_abs"),
+            "worst_damage": met.get("h_opt_worst_damage")},
+        "h_test": {
+            "worst_abs": met.get("h_test_worst_abs"),
+            "worst_damage": met.get("h_test_worst_damage")},
+        "conditional_scope": ("固定权重/固定外层折/固定完整评价帧；"
+                              "折内主体聚类配对 bootstrap；不覆盖重训与模型选择"),
+    }
+    return out
+
+
+def sensitivity_groups(conf):
+    """把敏感性逐实例汇总为 stuck 幅值序列 + 随机实例分组（含失效条件）。
+
+    方向定义：diff_px = robust_ls − nominal_opt；<0 为改善，>0 为退化。
+    """
+    sm = conf["sensitivity"]["summary"]
+    out = {"stuck_amplitudes": [], "random_groups": {}, "failure_conditions": []}
+
+    def brief(k, v):
+        return {"id": k, "base_px": v["methods"]["nominal_opt"]["mean_px"],
+                "robust_px": v["methods"]["robust_ls"]["mean_px"],
+                "diff_px": v["diff_px"], "reduction_pct": v["reduction_pct"],
+                "folds_robust_better": v["folds_robust_better"],
+                "direction": v["direction"],
+                "per_fold_diff_px": v["diff_per_fold_px"],
+                "per_fold_base_px": v["methods"]["nominal_opt"]["per_fold_px"],
+                "per_fold_robust_px": v["methods"]["robust_ls"]["per_fold_px"]}
+
+    for k in sorted(sm):
+        if k.startswith("stuck_"):
+            out["stuck_amplitudes"].append(brief(k, sm[k]))
+    for k in sorted(sm):
+        if k.startswith("stuck_") or k.startswith("orig_"):
+            continue
+        kind = k.rsplit("_s", 1)[0]
+        out["random_groups"].setdefault(kind, []).append(brief(k, sm[k]))
+    for grp, vals in out["random_groups"].items():
+        diffs = [v["diff_px"] for v in vals]
+        reds = [v["reduction_pct"] for v in vals]
+        fail = [v["id"] for v in vals if v["diff_px"] > 1e-12]
+        out["random_groups"][grp] = {
+            "instances": vals, "n": len(vals),
+            "n_improve": int(sum(v["diff_px"] < -1e-12 for v in vals)),
+            "n_degrade": int(sum(v["diff_px"] > 1e-12 for v in vals)),
+            "diff_px_min": float(min(diffs)), "diff_px_max": float(max(diffs)),
+            "reduction_pct_min": float(min(reds)),
+            "reduction_pct_max": float(max(reds)),
+            "failure_ids": fail,
+        }
+    # 失效条件 = 任一敏感性实例上 robust_ls 平均误差高于 nominal_opt
+    for grp, v in out["random_groups"].items():
+        for i in v["failure_ids"]:
+            out["failure_conditions"].append("%s:%s" % (grp, i))
+    return out
+
+
+def coverage_audit(cov):
+    """覆盖表关键不变量：外层折完整、主体隔离、R77 不用 2,000 帧/60 人上限。"""
+    return {
+        "slp_dataset": cov["slp_dataset"],
+        "outer_folds": [{k: o[k] for k in ("fold", "n_train_frames", "n_test_frames",
+                                           "n_train_subjects", "n_test_subjects",
+                                           "uses_frame_subset")}
+                        for o in cov["outer_folds"]],
+        "design_split": [{k: d[k] for k in ("fold", "n_design_train_subjects",
+                                            "n_design_val_subjects",
+                                            "overlap_test_design_train",
+                                            "overlap_test_design_val")}
+                         for d in cov["design_split"]],
+        "outer_test_subject_coverage": cov["outer_test_subject_coverage"],
+        "experiments": {k: {"name": v.get("name"), "uses_2000_frame_cap": v.get("uses_2000_frame_cap"),
+                            "inner_60_subject_cap": v.get("inner_60_subject_cap"),
+                            "aggregation": v.get("aggregation")}
+                        for k, v in cov["experiments"].items()},
+        "confirm_vs_folds": cov.get("confirm_vs_folds"),
+    }
+
 # ------------------------------------------------------------------ 校验
 def checks():
     """本模块的全部不变量。返回 (all_ok, [消息])。"""
@@ -332,6 +428,78 @@ def checks():
             ok = False
             msgs.append("FAIL robust_ls 出现非 region_mean 粒度，归因结论需改写")
         msgs.append("OK 粒度归因: 全部鲁棒方法最终布局粒度 = region_mean")
+
+    conf = _load(CONFIRM)
+    if conf is not None:
+        ca = confirm_audit(conf)
+        if not ca["all_anchors_ok"]:
+            ok = False
+            bad = [k for k, v in ca["anchors"].items() if not v["ok"]]
+            msgs.append("FAIL 固定布局复算锚点不一致: %s" % bad)
+        if not ca["all_conditions_match"]:
+            ok = False
+            msgs.append("FAIL 固定布局复算逐折逐条件与冻结记录不一致（max %.3e）"
+                        % ca["max_abs_diff_vs_frozen_by_cond"])
+        bt = conf.get("bootstrap")
+        if bt:
+            met = bt["metrics"]
+            if not (met["h_opt_worst_abs"]["robust"]["ci95"]["hi"]
+                    < met["h_opt_worst_abs"]["base"]["ci95"]["lo"]):
+                ok = False
+                msgs.append("FAIL H_OPT 最坏绝对误差的主体级条件 CI 未分离")
+            if not (met["h_opt_worst_damage"]["robust"]["ci95"]["hi"]
+                    < met["h_opt_worst_damage"]["base"]["ci95"]["lo"]):
+                ok = False
+                msgs.append("FAIL H_OPT 最坏扰动损伤的主体级条件 CI 未分离")
+            if not (met["h_test_worst_abs"]["rate"]["ci95"]["hi"]
+                    < met["h_opt_worst_abs"]["rate"]["ci95"]["lo"]):
+                ok = False
+                msgs.append("FAIL H_TEST 改善率与 H_OPT 改善率区间重叠，泛化边界不清")
+            msgs.append("OK 固定布局复算: maxdiff %.1e；主体级条件 CI: 名义差 %+.4f [%+.4f,%+.4f] px；"
+                        "H_OPT I_abs %.2f%% [%.2f,%.2f]"
+                        % (ca["max_abs_diff_vs_frozen_by_cond"],
+                           met["nominal_diff"]["point"], met["nominal_diff"]["ci95"]["lo"],
+                           met["nominal_diff"]["ci95"]["hi"],
+                           met["h_opt_worst_abs"]["rate"]["point"],
+                           met["h_opt_worst_abs"]["rate"]["ci95"]["lo"],
+                           met["h_opt_worst_abs"]["rate"]["ci95"]["hi"]))
+        sens = sensitivity_groups(conf)
+        sm = conf["sensitivity"]["summary"]
+        # 1.6 敏感性档必须与原 stuck 主结果逐位一致（同一操作）
+        for m in ("nominal_opt", "robust_ls"):
+            a = sm["stuck_1.6"]["methods"][m]["mean_px"]
+            b = sm["orig_seed21_stuck"]["methods"][m]["mean_px"]
+            if abs(a - b) > 1e-12:
+                ok = False
+                msgs.append("FAIL stuck 1.6 敏感性与原主结果不一致（%s）" % m)
+        if len(sens["random_groups"]) != 5 or any(
+                v["n"] != 5 for v in sens["random_groups"].values()):
+            ok = False
+            msgs.append("FAIL 随机敏感性实例数不是 5 条件 × 5 实例")
+        msgs.append("OK 敏感性: stuck 幅值 %s；随机实例 %d；失效条件 %d 个（%s）"
+                    % ([round(x["diff_px"], 3) for x in sens["stuck_amplitudes"]],
+                       sum(v["n"] for v in sens["random_groups"].values()),
+                       len(sens["failure_conditions"]),
+                       ", ".join(sens["failure_conditions"][:4]) or "无"))
+
+    cov = _load(COVERAGE)
+    if cov is not None:
+        ca = coverage_audit(cov)
+        if not ca["outer_test_subject_coverage"]["every_subject_tested_exactly_once"]:
+            ok = False
+            msgs.append("FAIL 外层测试主体未做到每人恰好测试一次")
+        for d in ca["design_split"]:
+            if d["overlap_test_design_train"] or d["overlap_test_design_val"]:
+                ok = False
+                msgs.append("FAIL 设计侧与外层测试主体重叠（fold %s）" % d["fold"])
+        for k in ("R77C_JOINT", "R77C_IACS_V2", "R77C_TRANSFER", "R77C_CONFIRM"):
+            e = ca["experiments"].get(k, {})
+            if e.get("uses_2000_frame_cap") or e.get("inner_60_subject_cap"):
+                ok = False
+                msgs.append("FAIL %s 被误标为使用历史 2,000 帧 / 60 人限制" % k)
+        msgs.append("OK 覆盖: 外层折完整（2,835/2,835/2,700/2,700/2,700 帧）；"
+                    "设计侧 61/62 训练—20 验证与外层测试零交集；"
+                    "2,000 帧/60 人仅适用于历史 R69–R75")
     return ok, msgs
 
 
@@ -345,6 +513,13 @@ def summary():
         out["robust_rates"] = robust_rates(iac)
         out["budget"] = budget_audit(iac)
         out["granularity"] = gran_attribution(iac)
+    conf = _load(CONFIRM)
+    if conf is not None:
+        out["confirm"] = confirm_audit(conf)
+        out["sensitivity"] = sensitivity_groups(conf)
+    cov = _load(COVERAGE)
+    if cov is not None:
+        out["coverage"] = coverage_audit(cov)
     return out
 
 

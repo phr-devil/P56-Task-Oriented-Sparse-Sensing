@@ -3,7 +3,7 @@
 **作用**：登记历史上出现过、但已被**取代、撤回、收窄或更名**的科研表述，指明原文出处、当前状态、
 取代者与证据文件。历史报告与冻结 JSON **一律保留不改**；本索引是"哪句话现在还算数"的唯一入口。
 
-**适用版本**：`main`（唯一正式版本，2026-12-15）。**条目数**：45 条（E-01 ~ E-45），另有阴性结果 N-01 ~ N-10。
+**适用版本**：`main`（唯一正式版本，2026-12-16）。**条目数**：49 条（E-01 ~ E-49），另有阴性结果 N-01 ~ N-10。
 **数字权威表**：`VERIFIED_DATA_MASTER.md`。**图数据入口**：`_release/FIGDATA.json`。
 **原文出处**：R77 之前的轮次报告已移入 `_archive/history/`，仍可按文件名检索，但**不在现行证据链上**。
 
@@ -127,6 +127,21 @@
 > E-43/E-44/E-45 均为**表述纠正**：没有重算、没有重绘数值、没有改协议或权重。
 > `FIGDATA.json` 仅 `B5_bedpress.meta` 增加 `label` 字段与两条 `claims_not_supported`，24 个面板的
 > 数值与字节未变。
+
+---
+
+## 8d. 投稿前最终定向审核（2026-12-16，四处明确文档错误 + 证据补强）
+
+| ID | 原表述 | 原文出处 | 状态 | 取代者 | 证据 |
+|---|---|---|---|---|---|
+| E-46 | "在线性标量成本下每区 1 读数最省，最优解**恒为**全 `region_mean`" | `VERIFIED_DATA_MASTER.md` N-01 行、`PROJECT_OVERVIEW.md` §3、`ALGORITHM_MASTER.md` §5 | `SCOPE-LIMITED` | 只能写"在所实施的受限搜索空间（满预算 `region_mean` 起点、升粒度须先释放标量、邻域以换区为主、只接受严格改进）内，最终布局均选 `region_mean`（6 方法 × 5 折）"，**不能**推出全局最优 | `R77C_CONFIRM.json`、`r77c_derive.gran_attribution` |
+| E-47 | 鲁棒收益归因于"布局与粒度联合优化" / "联合（布局×粒度）搜索" | `LIMITATIONS_AND_FAILURES.md` X3、`README.md` 已知边界、`PAPER_GUIDE.md`、`ALGORITHM_MASTER.md` §5 | `WITHDRAWN` | 归因改为**固定粒度（`region_mean`）下的名义精度约束鲁棒布局优化**；粒度维度本身无净增益 | `R77C_CONFIRM.json:folds[*].layouts`、`r77c_derive.gran_attribution` |
+| E-48 | "BedPress 五折 3/3/3/2/2，折等权会被大折主导" | `REPRODUCIBILITY.md` §9 第 9 条 | `SUPERSEDED` | 方向写反：折等权均值（每折算主体均值再对 5 折等权）让**小折中的单个主体获得更高权重**（大折主体被多除一次），故折等权 ≠ 主体等权；主体等权须跨折池化每人 1/13 | `r77c_derive.bedpress_agg`、`R77C_BEDPRESS_V2.json` |
+| E-49 | "评估侧 2,000 帧、内层 60 人"被推广到全部实验 | `README.md` §7、`LIMITATIONS_AND_FAILURES.md` L6/L7/U8、`PAPER_GUIDE.md`、`HANDOFF.md` U8、`KNOWLEDGE.md` K23 | `SCOPE-LIMITED` | 该限制**仅适用于历史 R69–R75 冻结 JAPI 链**（每折 2,000 帧 spread 子集仍覆盖全部测试主体；内层 4 组训练 60–62 人，非恒 60）。现行 R77-C/D 使用完整外层测试折（2,835/2,835/2,700/2,700/2,700 帧；21/21/20/20/20 主体）与设计侧 25% 主体划分（61/61/62/62/62 训练、20 验证，与外层测试零交集），无 60 人内层限制 | `R77C_COVERAGE.json`、`r55_data.py::folds`、`r77c_common.py::outer` |
+
+> 以上四条为**表述纠正**，未改算法、权重、协议或冻结证据字节。同日新增证据（不改旧结论）：
+> 固定布局复算逐位一致（max|Δ|=0）；`figdata-final-3`；C4 增加主体聚类条件 95% CI 误差棒；
+> T5 尾部扩 CI 列，新增 T10（有限敏感性）与 T11（确认统计）。
 
 ---
 

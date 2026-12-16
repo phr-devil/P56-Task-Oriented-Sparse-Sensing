@@ -87,11 +87,11 @@ jobs:
           tabs = list((p / "tables").glob("*.csv")) + list((p / "tables").glob("*.tsv"))
           print("svg %d / png %d / csv %d / tables %d" % (n_svg, n_png, n_csv, len(tabs)))
           assert n_svg == 24 and n_png == 24 and n_csv == 17, (n_svg, n_png, n_csv)
-          assert len(tabs) == 18, len(tabs)
+          assert len(tabs) == 22, len(tabs)
           assert all((p / (n + ext)).stat().st_size > 0
                      for n in ("C1_joint", "C4_robust", "C7_mlp_position")
                      for ext in (".png", ".svg"))
-          print("24 面板 + 18 表格，非空")
+          print("24 面板 + 11 组表格（22 个 csv/tsv），非空")
           PY
 
       - name: SEALED 协议未改动
@@ -117,9 +117,40 @@ jobs:
           if r.returncode != 0:
               sys.exit("FIGDATA.json 与证据不一致（请重跑 tools/build_figdata.py）")
           d = json.loads(before)
-          assert d["version"] == "figdata-final-2", d["version"]
+          assert d["version"] == "figdata-final-3", d["version"]
           assert len(d["paper"]) >= 10 and len(d["r77"]) >= 7
-          print("paper 面板 %d / r77 面板 %d" % (len(d["paper"]), len(d["r77"])))
+          b4 = d["r77"]["B4_robust"]
+          assert "confirm" in b4["data"] and "sensitivity" in b4["data"]
+          conf = json.load(open("_evidence/r62_out/R77C_CONFIRM.json", encoding="utf-8"))
+          assert all(r["max_abs_diff_vs_frozen_by_cond"] == 0.0
+                     for r in conf["recompute_consistency"]), "固定布局复算不一致"
+          assert all(a["ok"] for a in conf["anchors"].values()), "锚点不一致"
+          bm = conf["bootstrap"]["metrics"]
+          assert bm["nominal_diff"]["ci95"]["lo"] > 0, "名义代价 CI 应不含 0"
+          for _k in ("h_opt_worst_abs", "h_opt_worst_damage"):
+              assert bm[_k]["robust"]["ci95"]["hi"] < bm[_k]["base"]["ci95"]["lo"], _k
+          for _k in ("h_opt_worst_abs", "h_opt_worst_damage", "h_test_worst_abs", "h_test_worst_damage"):
+              assert bm[_k]["diff"]["ci95"]["hi"] < 0, _k
+          ssum = conf["sensitivity"]["summary"]
+          assert abs(ssum["stuck_1.6"]["diff_px"] + 15.268052) < 1e-5
+          assert ssum["stuck_0.0"]["folds_robust_better"] == 3
+          for amp in ("stuck_0.8", "stuck_1.6", "stuck_2.4"):
+              assert ssum[amp]["folds_robust_better"] == 5
+          cov = json.load(open("_evidence/r62_out/R77C_COVERAGE.json", encoding="utf-8"))
+          slp = cov["slp_dataset"]
+          assert slp["n_frames"] == 13770 and slp["n_subjects"] == 102
+          assert slp["unique_record_keys_sid_cov_frm"] == 13770 and slp["duplicate_record_keys"] == 0
+          oc = cov["outer_test_subject_coverage"]
+          assert oc["n_unique_test_subjects_across_folds"] == 102
+          assert oc["every_subject_tested_exactly_once"] is True
+          for d in cov["design_split"]:
+              assert d["overlap_test_design_train"] == 0 and d["overlap_test_design_val"] == 0
+              assert d["overlap_design_train_val"] == 0
+          for name, e in cov["experiments"].items():
+              if name.startswith("R77C"):
+                  assert e["uses_2000_frame_cap"] is False, name
+          assert cov["experiments"]["historical_R69_R75"]["uses_2000_frame_cap"] is True
+          print("paper 面板 %d / r77 面板 %d；确认/覆盖不变量通过" % (len(d["paper"]), len(d["r77"])))
           PY
 
       - name: 口径不变量（约束进搜索 / 等效与可检出并存 / 位置零效应 / 两率两组 / 预算 / 归因）

@@ -196,6 +196,9 @@ _evidence/r62_out/*
 !_evidence/r62_out/R77C_BEDPRESS_V2.json
 !_evidence/r62_out/R77C_STATS_V2.json
 !_evidence/r62_out/R77C_MLP_POS.json
+# R77 投稿前最终定向审核：固定布局复算/主体级条件 CI/有限敏感性/覆盖核查（2026-12-16）
+!_evidence/r62_out/R77C_CONFIRM.json
+!_evidence/r62_out/R77C_COVERAGE.json
 # R77-B 口径自检产物（不用于结论，但 ASSET_MANIFEST 登记，需在库内）
 !_evidence/r62_out/R77B_TOPO_SMOKE.json
 

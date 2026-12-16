@@ -226,33 +226,44 @@ def build():
         rates = DV.robust_rates(i)
         bud = DV.budget_audit(i)
         gran = DV.gran_attribution(i)
+        conf = DV._load(DV.CONFIRM)
+        ca = DV.confirm_audit(conf) if conf else None
+        sens = DV.sensitivity_groups(conf) if conf else None
+        meta = {
+            "purpose": "名义约束下的鲁棒布局设计：约束代价与最坏风险（含固定布局主体级条件 CI 与有限敏感性）",
+            "sample": "设计侧=外层训练折内 25% 主体验证（20 人）；外层=完整测试折主体（21/21/20/20/20 人，2,835/2,835/2,700/2,700/2,700 帧，未截取 2,000 帧）",
+            "model": "逐关节 masked Ridge（干净训练，扰动仅作用于部署；α=100 固定）",
+            "budget": ("B=12 标量；ε=0.30 px。**评价调用并不等量**："
+                       "声明上限 200/300，记录用量 200–3181，"
+                       "见 data.budget（不得作等计算预算比较）"),
+            "error_bar": ("C4 的 H_OPT/H_TEST 最坏绝对柱对 nominal_opt 与 robust_ls 叠加"
+                          "主体级条件 95% CI（折内主体聚类配对 bootstrap，10,000 次；"
+                          "条件于固定权重/折划分/完整测试帧）；其余柱与表仍可用 5 折 sd"),
+            "definition_note": ("I_abs 与 I_damage 分母不同"
+                                "（W_ref≈50 px vs D_ref≈34 px），"
+                                "不可互相代替；主体级区间是条件区间，不覆盖重训或模型选择"),
+            "claims_supported": [
+                "名义最优在 stuck 下最坏误差 50.14 px（远差于零信息地板 20.20）",
+                "H_OPT 内最坏绝对误差降低 28.4%–31.4%（robust_greedy/ls/iacs）；robust_ls−nominal_opt = −15.27 px，主体级条件 95% CI [−15.53, −15.00]",
+                "H_OPT 内最坏扰动损伤降低 41.4%–46.0%，名义代价 +0.04~+0.15 px；robust_ls 名义代价 +0.147 px（主体级条件 95% CI [+0.047, +0.241]）",
+                "H_TEST 上同一批布局的改善小得多（绝对 0.5%–3.3%、损伤 12.7%–23.7%；robust_ls I_abs 3.30% [2.52, 4.12]、I_damage 23.70% [20.41, 27.08]）",
+                "放弃名义约束可到损伤 −64.7%，但设计侧与外层 0/5 可行",
+                "固定布局复算与冻结主结果逐折逐条件逐位一致；stuck 幅值 0.8/1.6/2.4 下 robust_ls 5/5 折更优（均值降低 19.2%/30.45%/34.45%）",
+                "新增随机实例上噪声档方向稳定（noise_s/noise_l 5/5 实例改善），但随机缺测与复合故障 15 个实例中 12 个方向反转（幅度 +0.119~+0.255 px）"],
+            "claims_not_supported": [
+                "交互代理有效（ρ=0.11–0.28，5/5 折退回真实评估）",
+                "44.7% 是最坏绝对误差的降低率（那是损伤降低率）",
+                "57–63% 是满足约束时的削减率（那是无约束档）",
+                "方法间在同等计算预算下比较（记录用量差一个量级）",
+                "鲁棒收益来自布局×粒度的联合优化（最终布局全是 region_mean）",
+                "H_TEST 的改善可当作未知扰动分布的泛化率",
+                "鲁棒收益可无条件推广到任意扰动实例（stuck=0 时仅 +1.19%、3/5 折；随机缺测/复合故障新实例可反向）",
+                "名义代价为零（主体级条件 CI 不含 0）"],
+        }
         d["B4_robust"] = {"status": "ready",
-                          "source": "R77C_IACS_V2.json",
-                          "derived_by": "r77c_derive.robust_rates / budget_audit",
-                          "meta": {
-                              "purpose": "名义约束下的鲁棒布局设计：约束代价与最坏风险",
-                              "sample": "设计侧=25% 验证主体；外层=测试主体（5 折）",
-                              "model": "逐关节 masked Ridge（干净训练，扰动仅作用于部署）",
-                              "budget": ("B=12 标量；ε=0.30 px。**评价调用并不等量**："
-                                         "声明上限 200/300，记录用量 200–3181，"
-                                         "见 data.budget（不得作等计算预算比较）"),
-                              "error_bar": "5 折均值的折间 sd（不是主体级 CI）",
-                              "definition_note": ("I_abs 与 I_damage 分母不同"
-                                                  "（W_ref≈50 px vs D_ref≈34 px），"
-                                                  "不可互相代替"),
-                              "claims_supported": [
-                                  "名义最优在 stuck 下最坏误差 50.14 px（远差于零信息地板 20.20）",
-                                  "H_OPT 内最坏绝对误差降低 28.4%–31.4%（robust_greedy/ls/iacs）",
-                                  "H_OPT 内最坏扰动损伤降低 41.4%–46.0%，名义代价 +0.04~+0.15 px",
-                                  "H_TEST 上同一批布局的改善小得多（绝对 0.5%–3.3%、损伤 12.7%–23.7%）",
-                                  "放弃名义约束可到损伤 −64.7%，但设计侧与外层 0/5 可行"],
-                              "claims_not_supported": [
-                                  "交互代理有效（ρ=0.11–0.28，5/5 折退回真实评估）",
-                                  "44.7% 是最坏绝对误差的降低率（那是损伤降低率）",
-                                  "57–63% 是满足约束时的削减率（那是无约束档）",
-                                  "方法间在同等计算预算下比较（记录用量差一个量级）",
-                                  "鲁棒收益来自布局×粒度的联合优化（最终布局全是 region_mean）",
-                                  "H_TEST 的改善可当作未知扰动分布的泛化率"]},
+                          "source": "R77C_IACS_V2.json + R77C_CONFIRM.json",
+                          "derived_by": "r77c_derive.robust_rates / budget_audit / confirm_audit / sensitivity_groups",
+                          "meta": meta,
                           "data": {
                               "methods": [m for m in ROB_ORDER if m in sm],
                               "nominal_px": {m: sm[m]["nominal_px"]["mean"] for m in sm},
@@ -278,7 +289,10 @@ def build():
                               "rates": {m: rates[m] for m in rates if not m.startswith("_")},
                               "reference": rates["_ref"],
                               "budget": bud,
-                              "gran_attribution": gran}}
+                              "gran_attribution": gran,
+                              # --- P56：固定布局复算、主体级条件 CI、有限敏感性
+                              "confirm": ca,
+                              "sensitivity": sens}}
     else:
         d["B4_robust"] = {"status": "pending"}
 
@@ -452,10 +466,16 @@ def export_tables(d, outdir):
         rows = []
         rates = b4["data"].get("rates", {})
         bud = b4["data"].get("budget", {}).get("methods", {})
+        met = (((b4["data"].get("confirm") or {}).get("bootstrap") or {}).get("metrics") or {})
+
+        def ci2(key, side, stat):
+            return met.get(key, {}).get(side, {}).get("ci95", {}).get(stat)
+
         for m in b4["data"]["methods"]:
             r = rates.get(m, {})
             h, t = r.get("h_opt", {}), r.get("h_test", {})
             bb = bud.get(m, {})
+            is_ls = (m == "robust_ls")
             rows.append([m, b4["data"]["nominal_px"][m], b4["data"]["opt_worst_abs"][m],
                          b4["data"]["opt_worst_damage"][m],
                          b4["data"]["test_worst_abs"][m],
@@ -472,7 +492,18 @@ def export_tables(d, outdir):
                          t.get("worst_abs_px"), t.get("worst_damage_px"),
                          t.get("I_abs_pct"), t.get("I_damage_pct"),
                          bb.get("declared_cap"), bb.get("used_min"), bb.get("used_max"),
-                         bb.get("cap_enforced")])
+                         bb.get("cap_enforced"),
+                         # --- P56：robust_ls−nominal_opt 主体级条件 95% CI（仅 robust_ls 行）
+                         met.get("nominal_diff", {}).get("ci95", {}).get("lo") if is_ls else None,
+                         met.get("nominal_diff", {}).get("ci95", {}).get("hi") if is_ls else None,
+                         ci2("h_opt_worst_abs", "rate", "lo") if is_ls else None,
+                         ci2("h_opt_worst_abs", "rate", "hi") if is_ls else None,
+                         ci2("h_opt_worst_damage", "rate", "lo") if is_ls else None,
+                         ci2("h_opt_worst_damage", "rate", "hi") if is_ls else None,
+                         ci2("h_test_worst_abs", "rate", "lo") if is_ls else None,
+                         ci2("h_test_worst_abs", "rate", "hi") if is_ls else None,
+                         ci2("h_test_worst_damage", "rate", "lo") if is_ls else None,
+                         ci2("h_test_worst_damage", "rate", "hi") if is_ls else None])
         _w(outdir, "T5_robust_design",
            ["method", "nominal_px", "opt_worst_abs_px", "opt_worst_damage_px",
             "test_worst_abs_px", "worst_abs_drop_px", "worst_rel_damage_drop_frac",
@@ -482,9 +513,65 @@ def export_tables(d, outdir):
             "h_opt_I_abs_pct", "h_opt_I_damage_pct", "delta_nominal_px",
             "h_test_worst_abs_px", "h_test_worst_damage_px",
             "h_test_I_abs_pct", "h_test_I_damage_pct",
-            "declared_eval_cap", "eval_calls_min", "eval_calls_max", "cap_enforced"],
+            "declared_eval_cap", "eval_calls_min", "eval_calls_max", "cap_enforced",
+            "nominal_diff_ci95_lo_px", "nominal_diff_ci95_hi_px",
+            "h_opt_I_abs_ci95_lo_pct", "h_opt_I_abs_ci95_hi_pct",
+            "h_opt_I_damage_ci95_lo_pct", "h_opt_I_damage_ci95_hi_pct",
+            "h_test_I_abs_ci95_lo_pct", "h_test_I_abs_ci95_hi_pct",
+            "h_test_I_damage_ci95_lo_pct", "h_test_I_damage_ci95_hi_pct"],
            rows)
         made.append("T5_robust_design")
+
+        # --- P56 补充表：主体级条件 CI（逐指标） + 有限扰动敏感性（逐实例/逐折）
+        conf0 = b4["data"].get("confirm") or {}
+        met0 = ((conf0.get("bootstrap") or {}).get("metrics") or {})
+        rows = []
+        if met0:
+            nd = met0.get("nominal_diff", {})
+            rows.append(["nominal_diff", "robust_ls - nominal_opt",
+                         nd.get("point"), (nd.get("ci95") or {}).get("lo"),
+                         (nd.get("ci95") or {}).get("hi"), "px"])
+            for key, unit in (("h_opt_worst_abs", "px"), ("h_opt_worst_damage", "px"),
+                              ("h_test_worst_abs", "px"), ("h_test_worst_damage", "px")):
+                v = met0.get(key, {})
+                for side in ("base", "robust", "diff"):
+                    rows.append(["%s.%s" % (key, side),
+                                 "nominal_opt" if side == "base" else
+                                 ("robust_ls" if side == "robust" else "robust_ls - nominal_opt"),
+                                 v.get(side, {}).get("point"),
+                                 (v.get(side, {}).get("ci95") or {}).get("lo"),
+                                 (v.get(side, {}).get("ci95") or {}).get("hi"), unit])
+                rows.append(["%s.rate" % key, "100*(1-robust/base)",
+                             v.get("rate", {}).get("point"),
+                             (v.get("rate", {}).get("ci95") or {}).get("lo"),
+                             (v.get("rate", {}).get("ci95") or {}).get("hi"), "%"])
+        _w(outdir, "T11_robust_confirm_ci",
+           ["metric", "contrast", "point", "ci95_lo", "ci95_hi", "unit"], rows)
+        made.append("T11_robust_confirm_ci")
+
+        sens0 = b4["data"].get("sensitivity") or {}
+        rows = []
+        items = [("stuck", x) for x in sens0.get("stuck_amplitudes", [])]
+        for grp, g in sorted((sens0.get("random_groups") or {}).items()):
+            for x in g["instances"]:
+                items.append((grp, x))
+        for tag, v in items:
+            # per-fold dict keys are fold ids "0".."4"
+            folds = [str(f) for f in range(5)]
+            row = [v["id"], tag, float(v["id"].split("_")[-1]) if tag == "stuck" else v["id"],
+                   v["base_px"], v["robust_px"], v["diff_px"], v["reduction_pct"],
+                   v["folds_robust_better"], v["direction"]]
+            row += [v.get("per_fold_base_px", {}).get(f) for f in folds]
+            row += [v.get("per_fold_robust_px", {}).get(f) for f in folds]
+            row += [v.get("per_fold_diff_px", {}).get(f) for f in folds]
+            rows.append(row)
+        hdr = ["instance_id", "kind", "setting_or_amplitude",
+               "nominal_opt_px", "robust_ls_px", "diff_px", "reduction_pct",
+               "folds_robust_better", "direction"]
+        for pre in ("nominal_opt", "robust_ls", "diff"):
+            hdr += ["%s_f%d" % (pre, f) for f in range(5)]
+        _w(outdir, "T10_robust_sensitivity", hdr, rows)
+        made.append("T10_robust_sensitivity")
 
     b5 = d["B5_bedpress"]
     if b5["status"] == "ready":
@@ -667,19 +754,44 @@ def render_panels(d, outdir, write_data=False, tables=True):
     if b4["status"] == "ready":
         ms = b4["data"]["methods"]
         x = np.arange(len(ms))
-        fig, ax = plt.subplots(figsize=(7.0, 3.6))
+        fig, ax = plt.subplots(figsize=(7.2, 3.8))
         ax.bar(x - 0.27, [b4["data"]["nominal_px"][m] for m in ms], 0.27,
                label="nominal R0 (clean)")
         ax.bar(x, [b4["data"]["opt_worst_abs"][m] for m in ms], 0.27,
                label="H_OPT worst abs (5 optimised conditions)")
         ax.bar(x + 0.27, [b4["data"]["test_worst_abs"][m] for m in ms], 0.27,
                label="H_TEST worst abs (4 non-optimised conditions)")
+        # P56：仅对 nominal_opt / robust_ls 的 H_OPT、H_TEST 最坏绝对柱加
+        # 主体级条件 95% CI（折内主体聚类配对 bootstrap）
+        met = (((b4["data"].get("confirm") or {}).get("bootstrap") or {}).get("metrics") or {})
+        for off, key, vals_key in ((0.0, "h_opt_worst_abs", "opt_worst_abs"),
+                                   (0.27, "h_test_worst_abs", "test_worst_abs")):
+            xs, vs, elo, ehi = [], [], [], []
+            for i, m in enumerate(ms):
+                if m not in ("nominal_opt", "robust_ls"):
+                    continue
+                side = "base" if m == "nominal_opt" else "robust"
+                ci = met.get(key, {}).get(side, {}).get("ci95")
+                if not ci:
+                    continue
+                v = b4["data"][vals_key][m]
+                xs.append(i + off); vs.append(v)
+                elo.append(max(0.0, v - ci["lo"])); ehi.append(max(0.0, ci["hi"] - v))
+            if xs:
+                ax.errorbar(xs, vs, yerr=[elo, ehi], fmt="none", ecolor="black",
+                            elinewidth=1.0, capsize=2.5, zorder=5,
+                            label=("subject-clustered 95% conditional CI"
+                                   if off == 0.0 else None))
         ax.set_xticks(x)
         ax.set_xticklabels(ms, rotation=18, fontsize=7)
         ax.set_ylabel("px")
         ax.set_title("B4 constrained robust design (B=12, eps=0.30 px); "
                      "I_abs and I_damage are different denominators", fontsize=8)
-        ax.legend(fontsize=6.5)
+        ax.legend(fontsize=5.8)
+        ax.text(0.0, -0.26, "error bars: subject-clustered 95% conditional CI "
+                "(10,000 paired bootstraps; fixed weights/folds/full test frames); "
+                "only nominal_opt & robust_ls",
+                transform=ax.transAxes, fontsize=6.0, color="0.35", va="top")
         p = os.path.join(outdir, "C4_robust.png")
         fig.tight_layout()
         _save(fig, p)

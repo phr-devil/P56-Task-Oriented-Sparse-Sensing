@@ -1,0 +1,18 @@
+metric	contrast	point	ci95_lo	ci95_hi	unit
+nominal_diff	robust_ls - nominal_opt	0.146805	0.0472888	0.240673	px
+h_opt_worst_abs.base	nominal_opt	50.1405	49.5693	50.7178	px
+h_opt_worst_abs.robust	robust_ls	34.8724	34.3578	35.3991	px
+h_opt_worst_abs.diff	robust_ls - nominal_opt	-15.2681	-15.5308	-14.9968	px
+h_opt_worst_abs.rate	100*(1-robust/base)	30.4506	29.9498	30.9402	%
+h_opt_worst_damage.base	nominal_opt	34.482	33.8105	35.1586	px
+h_opt_worst_damage.robust	robust_ls	19.0672	18.4849	19.641	px
+h_opt_worst_damage.diff	robust_ls - nominal_opt	-15.4149	-15.6841	-15.1402	px
+h_opt_worst_damage.rate	100*(1-robust/base)	44.704	43.9012	45.5454	%
+h_test_worst_abs.base	nominal_opt	18.9104	18.532	19.3109	px
+h_test_worst_abs.robust	robust_ls	18.2866	17.9248	18.6766	px
+h_test_worst_abs.diff	robust_ls - nominal_opt	-0.623809	-0.7834	-0.474601	px
+h_test_worst_abs.rate	100*(1-robust/base)	3.29877	2.51796	4.11881	%
+h_test_worst_damage.base	nominal_opt	3.25192	3.08347	3.42383	px
+h_test_worst_damage.robust	robust_ls	2.48131	2.3603	2.60947	px
+h_test_worst_damage.diff	robust_ls - nominal_opt	-0.770614	-0.907591	-0.643836	px
+h_test_worst_damage.rate	100*(1-robust/base)	23.6972	20.4099	27.0843	%

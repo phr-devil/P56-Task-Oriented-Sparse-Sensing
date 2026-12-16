@@ -7,9 +7,9 @@ python tools/build_figdata.py                 # 生成 _release/FIGDATA.json（�
 python tools/plot_paper.py --out paper_figures
 ```
 
-产出：**24 个面板** × `{png, svg}` + 17 个面板 CSV + `tables/T1–T9.{csv,tsv}`（UTF-8 无 BOM，
+产出：**24 个面板** × `{png, svg}` + 17 个面板 CSV + `tables/T1–T11.{csv,tsv}`（UTF-8 无 BOM，
 Origin / Excel / pandas 直接读）。**不要**直接读 `FIGDATA72.json` / `FIGDATA77C.json`
-——它们是上游冻结源，不是入口。
+——它们是上游冻结源/派生快照，不是入口。
 
 ---
 
@@ -17,12 +17,14 @@ Origin / Excel / pandas 直接读）。**不要**直接读 `FIGDATA72.json` / `F
 
 | 层 | 文件 | 角色 |
 |---|---|---|
-| 入口 | `_release/FIGDATA.json` | 唯一图数据；`version="figdata-final-2"`；`paper` 段 17 面板、`r77` 段 7 面板 + 派生块（`rates`/`budget`/`gran_attribution`） |
+| 入口 | `_release/FIGDATA.json` | 唯一图数据；`version="figdata-final-3"`；`paper` 段 17 面板、`r77` 段 7 面板 + 派生块（`rates`/`budget`/`gran_attribution`；`B4_robust` 另含 `confirm` 与 `sensitivity`） |
 | 上游 | `_release/FIGDATA72.json` | 冻结源（R72 口径，逐位未动），由 `build_figdata.py` 原样并入 `paper` 段 |
 | 派生 | `_release/FIGDATA77C.json` | `r77c_fig.render()` 写出的快照，与 `FIGDATA.json.r77` 同源；**不是**入口 |
-| 派生统计 | `_evidence/r77c_derive.py` | 主体等权 / 两率两组 / 预算 / 粒度归因；`--check` 校验恒等式 |
+| 派生统计 | `_evidence/r77c_derive.py` | 主体等权 / 两率两组 / 预算 / 粒度归因 / 确认、敏感性、覆盖摘要；`--check` 校验恒等式 |
+| 确认/敏感性证据 | `_evidence/r62_out/R77C_CONFIRM.json` | 固定布局复算、逐主体误差、逐折 slack、条件 CI、有限敏感性 |
+| 覆盖核查 | `_evidence/r62_out/R77C_COVERAGE.json` | 外层折/设计侧/历史链覆盖与主体隔离 |
 | 证据 | `_evidence/r62_out/*.json` | 数字的机器源 |
-| 表格 | `_release/figures/tables/T1–T9.{csv,tsv}` | R77 面板的逐行数据 |
+| 表格 | `_release/figures/tables/T1–T11.{csv,tsv}` | R77 面板与新增确认/敏感性表的逐行数据 |
 
 每个 `r77` 面板带 `meta`：`purpose` / `sample` / `model` / `budget` / `error_bar` /
 `claims_supported` / `claims_not_supported`。**画新图前先读 `meta`**。
@@ -66,7 +68,7 @@ BedPress 一律**原生质心单位**。两者**不可**画在同一坐标轴、
 | `C2_transfer` | 跨粒度迁移惩罚（k=12） | % | 无 | 迁移代价 ≤2.3% | 正文 §4.2 |
 | `C3_equivalence` | 拓扑/归一化森林（族内等效着色） | px | 主体级 95% CI | A1−L1 等效；A1−I1 可检出 | 正文 §4.4 |
 | `C6_joint_equiv` | JAGO vs 六基线森林 | px | 主体级 95% CI | JAGO 无净增益 | 正文 §4.3 / 补充 |
-| `C4_robust` | 名义 / H_OPT 最坏绝对 / H_TEST 最坏绝对（6 方法 × 3 组柱） | px | 无 | 绝对 −28~−31%、损伤 −41~−46%（H_OPT）；H_TEST 仅 −3.3%/−23.7% | 正文 §4.3 |
+| `C4_robust` | 名义 / H_OPT 最坏绝对 / H_TEST 最坏绝对（6 方法 × 3 组柱） | px | **仅 `nominal_opt`/`robust_ls` 的 H_OPT/H_TEST 最坏绝对柱叠加主体级条件 95% CI**；其他柱无误差棒 | 绝对 −28~−31%、损伤 −41~−46%（H_OPT）；H_TEST 仅 −3.3%/−23.7%；新增 CI 与敏感性仅作有界/条件陈述 | 正文 §4.3 |
 | `C5_bedpress` | BedPress 5 方法（13 主体等权） | **原生单位** | 折间 SD（非主体 CI） | 排序复现 | 正文 §4.6 |
 | `C7_mlp_position` | 位置通道三变体效应 | px | 无 | 全 0（无信号） | **补充材料** |
 
@@ -75,12 +77,18 @@ BedPress 一律**原生质心单位**。两者**不可**画在同一坐标轴、
 必须在图注写明，否则会被误读为"最好的方法"。图中不画百分数——两个改善率分母不同，
 画在同一根轴上会诱导错误比较。
 
+**C4 本次更新**：保留 24 面板结构与 6 方法 × 3 组柱，仅对 `nominal_opt` 与 `robust_ls` 的
+`h_opt_worst_abs` / `h_test_worst_abs` 柱叠加**主体级条件 95% CI 误差棒**（10,000 次配对主体
+聚类 bootstrap，条件于固定权重/折划分/完整测试帧；见 `meta.error_bar` 与脚注）。
+改善率 CI 与逐折 slack 在 `T5` 新增列与 `T11_robust_confirm_ci`；敏感性在 `T10_robust_sensitivity`。
+`C5` 仅图注说明（折间 SD 非主体 CI），数据与图像不变；`C1/C2/C3/C6/C7` 数值与图像不受影响。
+
 **C5 读法**：柱高为 **13 名受试者等权**的原生单位误差；误差棒是**折间 SD**，不是主体级 CI
 （5 折的测试主体数为 3/3/3/2/2，不能给出有意义的主体级区间宽度）。主体级配对差见 T7。
 
 ---
 
-## 3. 表格清单（T1–T9）
+## 3. 表格清单（T1–T11）
 
 | 表 | 内容 | 关键列 |
 |---|---|---|
@@ -88,11 +96,13 @@ BedPress 一律**原生质心单位**。两者**不可**画在同一坐标轴、
 | `T2_transfer_grid` | 粒度 × k × (value/joint) | `granularity, k_regions, sel, err_px` |
 | `T3_topology_equivalence` | 拓扑/归一化 12 格/族 | `compare, k_regions, layout, mean_px, ci_lo, ci_hi, p_holm_diff, p_holm_tost, claim` |
 | `T4_joint_equivalence` | JAGO 六组配对 | 同上 |
-| `T5_robust_design` | 六方法名义/最坏/可行/调用 + 两率两组 + 预算 | 旧列保留；新增 `h_opt_I_abs_pct, h_opt_I_damage_pct, delta_nominal_px, h_test_*, declared_eval_cap, eval_calls_min/max, cap_enforced` |
+| `T5_robust_design` | 六方法名义/最坏/可行/调用 + 两率两组 + 预算 + **条件 CI 尾列** | 旧列保留；新增 `h_opt_I_abs_pct, h_opt_I_damage_pct, delta_nominal_px, h_test_*, declared_eval_cap, eval_calls_min/max, cap_enforced`；投稿前新增 10 个 `*_ci95_lo/hi` 列（仅 `robust_ls` 行有值） |
 | `T6_bedpress` | 五方法原生单位 | `err_native_config_equal, sd_fold, err_native_subject_equal, n_subject, sd_subject` |
 | `T7_bedpress_paired` | 主体级配对（n=13） | `pair, mean_diff_native, ci_lo, ci_hi, mean_diff_from_subject_equal, matches_subject_equal` |
 | `T8_mlp_position` | 位置通道三变体 × k | `variant, k_regions, position_effect_px` |
 | `T9_decoders` | 交叉解码器 | `k_regions, condition, decoder, err_px_mean` |
+| `T10_robust_sensitivity`（新） | 固定布局有限敏感性：4 `stuck` 幅值 + 25 随机实例 | `instance_id, kind, setting_or_amplitude, nominal_opt_px, robust_ls_px, diff_px, reduction_pct, folds_robust_better, direction` + 逐折 `nominal_opt_f0..4, robust_ls_f0..4, diff_f0..4` |
+| `T11_robust_confirm_ci`（新） | 固定布局复算后的五类指标主体级条件 CI | `metric, contrast, point, ci95_lo, ci95_hi, unit`（18 行） |
 
 CSV 与 TSV 内容相同（分隔符不同），UTF-8 无 BOM，数值 6 位有效数字，空串表示不适用。
 
@@ -115,7 +125,19 @@ CSV 与 TSV 内容相同（分隔符不同），UTF-8 无 BOM，数值 6 位有�
 python tools/build_figdata.py --check   # FIGDATA.json 与证据一致
 python tools/plot_paper.py --out /tmp/fig
 ls /tmp/fig | grep -c '\.png'           # 期望 24
-ls /tmp/fig/tables | wc -l              # 期望 19（18 表格 + README）
+ls /tmp/fig/tables | wc -l              # 期望 23（11 表 × {csv,tsv} + README_TABLES）
 ```
 
 CI 在每次 push 上跑同样两条，并额外断言面板/表格计数与 `FIGDATA.json` 字节不变。
+
+---
+
+## 6. 合作作者图件更新清单
+
+| 类别 | 图 | 动作 |
+|---|---|---|
+| **需要重绘/更新成品图** | `C4_robust`（png/svg） | 使用本次生成的 `_release/figures/C4_robust.{png,svg}`；误差棒仅叠加在 `nominal_opt`/`robust_ls` 的 H_OPT/H_TEST 最坏绝对柱；脚注注明"subject-clustered 95% conditional CI；仅两方法"；同时更新图注、`T5`/`T11` 引用 |
+| **只需改图注/元信息** | `C5_bedpress` | 图与数据不变；图注明确误差棒=折间 SD、非主体级 CI；主体级配对见 T7 |
+| **不受影响（仅确认数据重建一致）** | `C1_joint`、`C2_transfer`、`C3_equivalence`、`C6_joint_equiv`、`C7_mlp_position`、`G0a/G0b/G1/F1–F9/TC1/TC2` | 数值与图像未变；`FIGDATA.json` 仅 `version` 与 `r77.B4_robust` 的 confirm/sensitivity/meta 更新 |
+| **新增表格** | `T10_robust_sensitivity`、`T11_robust_confirm_ci`；`T5_robust_design` 尾部 10 个 CI 列 | 同步到论文补充表/正文引用；不要改旧列名或 ID |
+| **文字/数据入口** | `_release/FIGDATA.json`（`figdata-final-3`）、`VERIFIED_DATA_MASTER.md` §8.6–8.8/§15 | 合作作者只从这些入口取数 |

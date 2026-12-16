@@ -3,9 +3,9 @@
   "manuscript_id": "NOT_ASSIGNED",
   "version": {
     "tag": "v1.5-r77-final-patch",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "branch": "main",
-    "note": "main 是唯一正式版本。v1.0-r72-frozen / v1.1-r74-final / v1.2-r76-delivery / v1.3-r77-delivery / v1.4-r77-final 均为历史快照，不代表最新内容。R77-Final-Patch 只修正统计口径与科学归因，未改动算法、权重或搜索。"
+    "note": "main 是唯一正式版本。v1.0-r72-frozen / v1.1-r74-final / v1.2-r76-delivery / v1.3-r77-delivery / v1.4-r77-final 均为历史快照，不代表最新内容。R77-Final-Patch 只修正统计口径与科学归因，未改动算法、权重或搜索。 2026-12-16 投稿前定向审核补充固定布局复算、主体级条件 CI、有限敏感性与覆盖核查；同样未改算法、权重或协议。"
   },
   "delivery": "任务导向稀疏压力测量的单一定稿：问题定义、算法实现、真实结果、统计口径、论文材料、图表数据与复现入口统一为一套。",
   "entry": [
@@ -30,18 +30,18 @@
     "numbers": {
       "file": "VERIFIED_DATA_MASTER.md",
       "rule": "每个数字带证据文件与字段；与行文冲突时以 _evidence/r62_out/*.json 为准",
-      "derived": "_evidence/r77c_derive.py（主体等权 / 两率两组 / 预算审计 / 粒度归因；--check 校验恒等式）"
+      "derived": "_evidence/r77c_derive.py（主体等权 / 两率两组 / 预算审计 / 粒度归因 / 确认 CI / 敏感性 / 覆盖；--check 校验恒等式）"
     },
     "figures": {
       "data": "_release/FIGDATA.json",
-      "version": "figdata-final-2",
+      "version": "figdata-final-3",
       "builder": "tools/build_figdata.py",
       "plot": "tools/plot_paper.py",
       "command": "python tools/build_figdata.py && python tools/plot_paper.py --out paper_figures",
       "panels": 24,
-      "tables": 9,
+      "tables": 11,
       "requires_original_data": false,
-      "derived_stats": "_evidence/r77c_derive.py"
+      "derived_stats": "_evidence/r77c_derive.py、_evidence/r77c_confirm.py、_evidence/r77c_coverage.py"
     },
     "evidence": "_evidence/r62_out/",
     "protocol": "p_b/protocol.py",
@@ -96,7 +96,114 @@
         "I_damage_pct": 23.6972
       },
       "constrained_feasible": "5/5 design, 5/5 outer",
-      "unconstrained_feasible": "0/5 design, 0/5 outer"
+      "unconstrained_feasible": "0/5 design, 0/5 outer",
+      "conditional_ci95": {
+        "method": "paired subject-clustered bootstrap within outer folds, 10,000 resamples, seed 20261215; conditional on fixed weights/folds/full test folds",
+        "nominal_diff_px": {
+          "point": 0.146805,
+          "lo": 0.047289,
+          "hi": 0.240673
+        },
+        "h_opt_worst_abs": {
+          "base": 50.140473,
+          "base_ci": [
+            49.569,
+            50.718
+          ],
+          "robust": 34.872421,
+          "robust_ci": [
+            34.358,
+            35.399
+          ],
+          "diff_px": -15.268052,
+          "diff_ci": [
+            -15.531,
+            -14.997
+          ],
+          "I_abs_pct": 30.4506,
+          "I_abs_ci": [
+            29.95,
+            30.94
+          ]
+        },
+        "h_opt_worst_damage": {
+          "base": 34.482018,
+          "base_ci": [
+            33.81,
+            35.159
+          ],
+          "robust": 19.067162,
+          "robust_ci": [
+            18.485,
+            19.641
+          ],
+          "diff_px": -15.414857,
+          "diff_ci": [
+            -15.684,
+            -15.14
+          ],
+          "I_damage_pct": 44.704,
+          "I_damage_ci": [
+            43.9,
+            45.55
+          ]
+        },
+        "h_test_worst_abs": {
+          "base": 18.910374,
+          "base_ci": [
+            18.532,
+            19.311
+          ],
+          "robust": 18.286565,
+          "robust_ci": [
+            17.925,
+            18.677
+          ],
+          "diff_px": -0.623809,
+          "diff_ci": [
+            -0.783,
+            -0.475
+          ],
+          "I_abs_pct": 3.2988,
+          "I_abs_ci": [
+            2.52,
+            4.12
+          ]
+        },
+        "h_test_worst_damage": {
+          "base": 3.25192,
+          "base_ci": [
+            3.083,
+            3.424
+          ],
+          "robust": 2.481306,
+          "robust_ci": [
+            2.36,
+            2.609
+          ],
+          "diff_px": -0.770614,
+          "diff_ci": [
+            -0.908,
+            -0.644
+          ],
+          "I_damage_pct": 23.6972,
+          "I_damage_ci": [
+            20.41,
+            27.08
+          ]
+        }
+      },
+      "fixed_layout_recompute": {
+        "max_abs_diff_vs_frozen": 0.0,
+        "folds": 5,
+        "methods": [
+          "nominal_opt",
+          "robust_ls"
+        ],
+        "conditions": 10,
+        "anchors_all_ok": true,
+        "evidence": "_evidence/r62_out/R77C_CONFIRM.json"
+      }
     },
     "gram_kernel": {
       "max_abs_deviation": 4.5e-08,
@@ -173,7 +280,101 @@
         ]
       }
     },
-    "robust_final_layout_granularity": "all 6 methods × 5 folds = region_mean (12/12 scalars)"
+    "robust_final_layout_granularity": "all 6 methods × 5 folds = region_mean (12/12 scalars)",
+    "robust_sensitivity": {
+      "note": "仅固定布局数字扰动敏感性；不是标定实体故障强度，也不参与选择/训练/调参",
+      "stuck_amplitudes_px_log_readout": {
+        "0.0": {
+          "diff_px": -0.2479,
+          "folds_robust_better": "3/5"
+        },
+        "0.8": {
+          "diff_px": -6.016,
+          "reduction_pct": -19.2,
+          "folds_robust_better": "5/5"
+        },
+        "1.6": {
+          "diff_px": -15.268,
+          "reduction_pct": -30.45,
+          "folds_robust_better": "5/5"
+        },
+        "2.4": {
+          "diff_px": -24.398,
+          "reduction_pct": -34.45,
+          "folds_robust_better": "5/5"
+        }
+      },
+      "random_instance_groups": {
+        "noise_s": {
+          "n": 5,
+          "n_improve": 5,
+          "n_degrade": 0
+        },
+        "noise_l": {
+          "n": 5,
+          "n_improve": 5,
+          "n_degrade": 0
+        },
+        "loss_known": {
+          "n": 5,
+          "n_improve": 1,
+          "n_degrade": 4
+        },
+        "loss_unknown": {
+          "n": 5,
+          "n_improve": 1,
+          "n_degrade": 4
+        },
+        "multi_fail": {
+          "n": 5,
+          "n_improve": 1,
+          "n_degrade": 4
+        }
+      },
+      "failure_condition_instances": 12,
+      "evidence": "_evidence/r62_out/R77C_CONFIRM.json"
+    },
+    "data_coverage": {
+      "evidence": "_evidence/r62_out/R77C_COVERAGE.json",
+      "slp_records": 13770,
+      "slp_subjects": 102,
+      "unique_keys": 13770,
+      "duplicate_keys": 0,
+      "outer_test_frames": [
+        2835,
+        2835,
+        2700,
+        2700,
+        2700
+      ],
+      "outer_test_subjects": [
+        21,
+        21,
+        20,
+        20,
+        20
+      ],
+      "outer_test_subject_slots_unique": 102,
+      "outer_test_subject_slots_total": 102,
+      "design_train_subjects": [
+        61,
+        61,
+        62,
+        62,
+        62
+      ],
+      "design_val_subjects": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "design_overlap_with_outer_test": 0,
+      "historical_chain": "R69-R75 only: 2000-frame spread evaluation subset per fold (all test subjects covered); inner groups 60-62 train subjects (not exactly 60)",
+      "current_chain_uses_2000_frame_cap": false,
+      "current_chain_uses_60_subject_inner_cap": false
+    }
   },
   "method_components": {
     "decoder": "JAPI-V3-I（区域 token + 掩码注意力 + 逐关节链式 + 闭式收缩；≈9.27e5 参数）",
@@ -185,7 +386,9 @@
     "perturbation": "_evidence/r77c_pert.py（12 条件）",
     "statistics": "_evidence/r77c_stats.py（TOST + 双族 Holm + 四象限）",
     "bedpress": "_evidence/r77c_bedpress.py（原生任务复验）",
-    "position_diag": "_evidence/r77c_mlp_pos.py（位置通道三变体）"
+    "position_diag": "_evidence/r77c_mlp_pos.py（位置通道三变体）",
+    "confirm": "_evidence/r77c_confirm.py（固定布局复算 + 主体聚类 bootstrap + 有限敏感性）",
+    "coverage": "_evidence/r77c_coverage.py（覆盖与主体隔离核查）"
   },
   "reproduction": {
     "guide": "REPRODUCIBILITY.md",
@@ -227,8 +430,9 @@
     "鲁棒布局作用机制无直接证据，只能作解释性假设",
     "Gram 内核为经典方法组合，理论原创性未做近邻文献核证",
     "C3.3 尖锐区间界只在 k=4–12 采样范围内成立",
-    "评估侧 2,000 帧、内层 60 人，统计功效受限",
+    "历史 R69–R75 链为评估侧每折 2,000 帧、内层 60–62 人；现行 R77-C/D 为完整外层折（2,835/2,835/2,700/2,700/2,700）与设计侧 25% 主体划分，无 60 人内层链；剩余功效缺口是每折仅 20–21 名测试主体",
     "鲁棒收益只在 H_OPT 的 5 个已优化扰动上大；H_TEST 仅 3.3%/23.7%，且 H_TEST 扰动历史上被考察过",
+    "名义代价 +0.147 px 的 95% 条件 CI [+0.047,+0.241] 不含 0；stuck=0.0 仅 3/5 折改善；随机缺测/复合故障 15 个新实例中 12 个方向反转；敏感性仅数字模拟、非实体故障标定",
     "评价调用不等量（nominal_opt 上限未生效）；无法声称搜索效率优势或等计算预算比较"
   ],
   "policy": "只读优先；引用必须给证据路径与字段；区分证明/实验/解释；被撤回表述不得以任何形式复活；不跨数据集比误差；不改 SEALED 协议与冻结权重。",

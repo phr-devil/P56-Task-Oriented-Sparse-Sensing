@@ -10,6 +10,8 @@
 | `T3_topology_equivalence.csv` | 见 `_release/FIGDATA.json` → `r77` 段对应面板 `meta` | — | — |
 | `T4_joint_equivalence.csv` | 见 `_release/FIGDATA.json` → `r77` 段对应面板 `meta` | — | — |
 | `T5_robust_design.csv` | 见 `_release/FIGDATA.json` → `r77` 段对应面板 `meta` | — | — |
+| `T11_robust_confirm_ci.csv` | 见 `_release/FIGDATA.json` → `r77` 段对应面板 `meta` | — | — |
+| `T10_robust_sensitivity.csv` | 见 `_release/FIGDATA.json` → `r77` 段对应面板 `meta` | — | — |
 | `T6_bedpress.csv` | 见 `_release/FIGDATA.json` → `r77` 段对应面板 `meta` | — | — |
 | `T7_bedpress_paired.csv` | 见 `_release/FIGDATA.json` → `r77` 段对应面板 `meta` | — | — |
 | `T8_mlp_position.csv` | 见 `_release/FIGDATA.json` → `r77` 段对应面板 `meta` | — | — |

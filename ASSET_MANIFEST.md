@@ -4,13 +4,13 @@
 > 机器可读版：`_release/ASSET_MANIFEST.json`（逐文件 sha256）。冲突时以 JSON 为准。
 > 仓库面（每个入仓文件，含历史档案）：`_release/REPO_MANIFEST.json`，由 `tools/build_manifest.py` 生成。
 
-**生成日期**：2026-12-15　**版本**：`main`（唯一正式版本）
+**生成日期**：2026-12-16　**版本**：`main`（唯一正式版本）
 
 | 分组 | 数量 | 含义 |
 |---|---|---|
-| code | 73 | 结果脚本与工具（`_evidence/`、`p_b/`、`tools/`） |
-| tests | 9 | 协议测试（`p_b/tests/`） |
-| artifacts | 193 | 交付产物（`_release/`：图数据、面板、表格、权重索引、划分） |
+| code | 75 | 结果脚本与工具（`_evidence/`、`p_b/`、`tools/`） |
+| tests | 10 | 协议测试（`p_b/tests/`） |
+| artifacts | 199 | 交付产物（`_release/`：图数据、面板、表格、权重索引、划分） |
 | docs | 21 | 交付文档（根目录 + 数据/理论 README） |
 | reports | 见 REPO_MANIFEST | 轮次证据报告（`_evidence/R*_RESULTS_*.md`） |
 
@@ -25,25 +25,25 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 
 | 文件 | 字节 | sha256（前 16） |
 |---|---|---|
-| `AGENTS.md` | 6467 | `613258233d4431e0` |
-| `ALGORITHM_MASTER.md` | 20083 | `2678b2aee9222c10` |
+| `AGENTS.md` | 7851 | `5730d4685d923785` |
+| `ALGORITHM_MASTER.md` | 22638 | `7a376045a6ae33a8` |
 | `ARCHIVE_INDEX.md` | 3782 | `38724a2af96df9de` |
-| `COAUTHOR_GUIDE.md` | 4886 | `fcf6c7d20d532793` |
-| `ERRATA_INDEX.md` | 24640 | `e920ddd1527db85c` |
-| `FIGURE_GUIDE.md` | 7933 | `8260c731cdb7b58d` |
-| `HANDOFF.md` | 5404 | `65bdf80afa4a50db` |
-| `KNOWLEDGE.md` | 11460 | `4a0f125e378968eb` |
-| `LIMITATIONS_AND_FAILURES.md` | 16021 | `dcfdecb571644264` |
-| `PAPER_GUIDE.md` | 7026 | `4560d8affd226828` |
-| `PROJECT_OVERVIEW.md` | 8724 | `cd9305ccdaf329bf` |
-| `README.md` | 10313 | `58ccd46d8a1f88ab` |
-| `REPRODUCIBILITY.md` | 10096 | `9950b43bf535e272` |
-| `STATE.md` | 4953 | `57bbbebac8c7c7a0` |
+| `COAUTHOR_GUIDE.md` | 6235 | `84c2d46ed9f09bb4` |
+| `ERRATA_INDEX.md` | 27187 | `da4a2bfc82529b2e` |
+| `FIGURE_GUIDE.md` | 10802 | `bc045c58c446521f` |
+| `HANDOFF.md` | 5923 | `1076f3c85c1c5486` |
+| `KNOWLEDGE.md` | 11736 | `5202caf70b0240cd` |
+| `LIMITATIONS_AND_FAILURES.md` | 19917 | `1b8423cf86047f20` |
+| `PAPER_GUIDE.md` | 9310 | `4b97e2f1209baa7f` |
+| `PROJECT_OVERVIEW.md` | 10591 | `ac5f04816aeae817` |
+| `README.md` | 12170 | `9c84891404cf0e89` |
+| `REPRODUCIBILITY.md` | 13826 | `5deb294508e599e7` |
+| `STATE.md` | 6264 | `27cf488bf8da240d` |
 | `TASKSPEC_v1.md` | 42486 | `f7e2b131fcd56a9d` |
-| `VERIFIED_DATA_MASTER.md` | 28276 | `e7999ca53e4f685d` |
+| `VERIFIED_DATA_MASTER.md` | 44029 | `8ea258460f06ca9a` |
 | `_data_staging/README.md` | 5743 | `9970a79fafbae4cb` |
 | `_data_staging/tools/README.md` | 3461 | `379dc2f42ccf37fb` |
-| `manifest.json` | 9065 | `a60c678fb8bd68ae` |
+| `manifest.json` | 14756 | `2340683406c15bb9` |
 | `theory/README.md` | 6668 | `ebd18bf29b2ef05e` |
 
 ## 代码
@@ -51,7 +51,7 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | 组 | 文件 |
 |---|---|
 | 协议/模型 | `protocol.py` |
-| 证据脚本 | `r32_slp_cache.py`, `r55_data.py`, `r55_models.py`, `r55_sparse.py`, `r56_lib.py`, `r63_audit.py`, `r63_flip.py`, `r63_japi3.py`, `r63_layout.py`, `r65_layout.py`, `r65_oof.py`, `r66_oof2.py`, `r67_final.py`, `r67_sel.py`, `r68_lib.py`, `r68_pool.py`, `r68_valid.py`, `r69_eval.py`, `r69_lib.py`, `r70_lib.py`, `r70_sig.py`, `r71_alg.py`, `r71_alg4.py`, `r71_design.py`, `r71_fail.py`, `r71_final.py`, `r71_ledger.py`, `r71_lib.py`, `r71_pert.py`, `r71_pert_ana.py`, `r71_stat.py`, `r72_audit.py`, `r72_pack.py`, `r72_restat.py`, `r72_xdec.py`, `r72_xdec_ana.py`, `r75_errata.py`, `r75_fixed.py`, `r77_bench.py`, `r77_c3.py`, `r77_contract.py`, `r77_fig.py`, `r77_measure.py`, `r77_models.py`, `r77_prep.py`, `r77_semantics.py`, `r77_stats.py`, `r77_train.py`, `r77b_dec.py`, `r77b_eval.py`, `r77b_gran_transfer.py`, `r77b_pert.py`, `r77b_stats.py`, `r77b_theory.py`, `r77b_train.py`, `r77c_bedpress.py`, `r77c_common.py`, `r77c_derive.py`, `r77c_fast.py`, `r77c_fig.py`, `r77c_iacs.py`, `r77c_joint.py`, `r77c_mlp_pos.py`, `r77c_pert.py`, `r77c_shared.py`, `r77c_shared_run.py`, `r77c_stats.py`, `r77c_transfer.py` |
+| 证据脚本 | `r32_slp_cache.py`, `r55_data.py`, `r55_models.py`, `r55_sparse.py`, `r56_lib.py`, `r63_audit.py`, `r63_flip.py`, `r63_japi3.py`, `r63_layout.py`, `r65_layout.py`, `r65_oof.py`, `r66_oof2.py`, `r67_final.py`, `r67_sel.py`, `r68_lib.py`, `r68_pool.py`, `r68_valid.py`, `r69_eval.py`, `r69_lib.py`, `r70_lib.py`, `r70_sig.py`, `r71_alg.py`, `r71_alg4.py`, `r71_design.py`, `r71_fail.py`, `r71_final.py`, `r71_ledger.py`, `r71_lib.py`, `r71_pert.py`, `r71_pert_ana.py`, `r71_stat.py`, `r72_audit.py`, `r72_pack.py`, `r72_restat.py`, `r72_xdec.py`, `r72_xdec_ana.py`, `r75_errata.py`, `r75_fixed.py`, `r77_bench.py`, `r77_c3.py`, `r77_contract.py`, `r77_fig.py`, `r77_measure.py`, `r77_models.py`, `r77_prep.py`, `r77_semantics.py`, `r77_stats.py`, `r77_train.py`, `r77b_dec.py`, `r77b_eval.py`, `r77b_gran_transfer.py`, `r77b_pert.py`, `r77b_stats.py`, `r77b_theory.py`, `r77b_train.py`, `r77c_bedpress.py`, `r77c_common.py`, `r77c_confirm.py`, `r77c_coverage.py`, `r77c_derive.py`, `r77c_fast.py`, `r77c_fig.py`, `r77c_iacs.py`, `r77c_joint.py`, `r77c_mlp_pos.py`, `r77c_pert.py`, `r77c_shared.py`, `r77c_shared_run.py`, `r77c_stats.py`, `r77c_transfer.py` |
 | 工具 | `build_figdata.py`, `build_manifest.py`, `plot_paper.py`, `verify_release.py` |
 
 ## 测试
@@ -65,6 +65,7 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | `p_b/tests/test_protocol.py` | 20538 | `ff7fdddf48f36a6a` |
 | `p_b/tests/test_r77_methods.py` | 12699 | `d1f91450730276a3` |
 | `p_b/tests/test_r77_semantics.py` | 6588 | `bec9364907e1252b` |
+| `p_b/tests/test_r77c_confirm.py` | 6006 | `20bb2c834f334566` |
 | `p_b/tests/test_r77c_derive.py` | 5862 | `77a6e7d8adc915a0` |
 | `p_b/tests/test_r77c_methods.py` | 11874 | `4879cb64fb258520` |
 
@@ -117,6 +118,8 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | `_evidence/r62_out/R77CONTRACT.json` | 九扰动条件 + 状态分离 + 信息隔离 | 6384 | `c25be0c591abda11` |
 | `_evidence/r62_out/R77C_BEDPRESS.json` | 外部验证（历史，尺度泄漏已修正） | 19995 | `af903a97f27c2594` |
 | `_evidence/r62_out/R77C_BEDPRESS_V2.json` | 尺度只由设计训练主体拟合的外部验证（权威） | 29824 | `44a6606e4af72c19` |
+| `_evidence/r62_out/R77C_CONFIRM.json` | 固定布局复算、逐折名义 slack、主体级条件 CI、有限扰动敏感性（投稿前定向审核） | 361515 | `cdc16061e3ab7bc5` |
+| `_evidence/r62_out/R77C_COVERAGE.json` | 数据覆盖与主体隔离核查（外层完整折 / 设计侧 / 历史 R69–R75 链 / BedPress） | 16141 | `8c34684c6b498ab0` |
 | `_evidence/r62_out/R77C_IACS.json` | 鲁棒优化（历史；其 57–63%/90% 已撤回，不得引用） | 39895 | `54b2869b1d2cdf9b` |
 | `_evidence/r62_out/R77C_IACS_V2.json` | 约束真正进入搜索后的鲁棒优化（6 方法，权威） | 97157 | `3d53cd636b4ef43f` |
 | `_evidence/r62_out/R77C_JOINT.json` | 七方法 × B=12/24 联合优化（历史） | 141031 | `c3fb6259999e46ca` |
@@ -150,7 +153,7 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | `_evidence/r62_out/XDEC72_rich.json` | 交叉解码器（线性，均值/最大/标准差）全部读数 | 31775572 | `e0abb41e92de22c1` |
 | `_evidence/r62_out/XDECANA72.json` | 交叉解码器分析（R72） | 251778 | `6e126a4efd1b88cf` |
 | `_evidence/r62_out/XDECANA77.json` | 交叉解码器分析（R77-A 修正 pp 分母；不覆盖 XDECANA72） | 254641 | `7600b50548aea271` |
-| `_release/FIGDATA.json` | 唯一图数据入口（paper 17 面板 + r77 7 面板，由 build_figdata.py 生成） | 137680 | `92bcb48be610d123` |
+| `_release/FIGDATA.json` | 唯一图数据入口（paper 17 面板 + r77 7 面板，由 build_figdata.py 生成） | 177493 | `19f75735f24a11ab` |
 | `_release/FIGDATA77C.json` | R77 面板图数据派生快照（与 FIGDATA.json.r77 同源；不是入口） | 72666 | `3d0e59ef4e58dd41` |
 | `_release/figures/C1_joint.png` | 交付图快照 C1_joint.png（.png） | 52107 | `9931339d3e99ab69` |
 | `_release/figures/C1_joint.svg` | 交付图快照 C1_joint.svg（.svg） | 27149 | `8127cf0ebb811a0a` |
@@ -158,8 +161,8 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | `_release/figures/C2_transfer.svg` | 交付图快照 C2_transfer.svg（.svg） | 17881 | `51b5098671861eed` |
 | `_release/figures/C3_equivalence.png` | 交付图快照 C3_equivalence.png（.png） | 48030 | `95af51ff02a22697` |
 | `_release/figures/C3_equivalence.svg` | 交付图快照 C3_equivalence.svg（.svg） | 15505 | `438a9173c42bd2fc` |
-| `_release/figures/C4_robust.png` | 交付图快照 C4_robust.png（.png） | 42100 | `e04843dc3d52ce9a` |
-| `_release/figures/C4_robust.svg` | 交付图快照 C4_robust.svg（.svg） | 15301 | `4a529271543b44db` |
+| `_release/figures/C4_robust.png` | 交付图快照 C4_robust.png（.png） | 54209 | `949395ce9b9d2089` |
+| `_release/figures/C4_robust.svg` | 交付图快照 C4_robust.svg（.svg） | 18694 | `c9cd1c4c7a15b9d9` |
 | `_release/figures/C5_bedpress.png` | 交付图快照 C5_bedpress.png（.png） | 34097 | `87c8cb2bed862bb1` |
 | `_release/figures/C5_bedpress.svg` | 交付图快照 C5_bedpress.svg（.svg） | 11971 | `1442221f883c65a2` |
 | `_release/figures/C6_joint_equiv.png` | 交付图快照 C6_joint_equiv.png（.png） | 57266 | `7e585d00cc6d915f` |
@@ -217,7 +220,11 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | `_release/figures/TC2_context_reversal.csv` | 交付图快照 TC2_context_reversal.csv（.csv） | 96 | `a5bc024c6e685369` |
 | `_release/figures/TC2_context_reversal.png` | 交付图快照 TC2_context_reversal.png（.png） | 79871 | `296cdf8944d4192e` |
 | `_release/figures/TC2_context_reversal.svg` | 交付图快照 TC2_context_reversal.svg（.svg） | 12453 | `576f49916b255f56` |
-| `_release/figures/tables/README_TABLES.md` | Origin 可读表格（CSV/TSV） | 1330 | `bda22c74e0e86a50` |
+| `_release/figures/tables/README_TABLES.md` | Origin 可读表格（CSV/TSV） | 1545 | `2205e7e5ad498e97` |
+| `_release/figures/tables/T10_robust_sensitivity.csv` | Origin 可读表格（CSV/TSV） | 6445 | `fa1d2533683b1b19` |
+| `_release/figures/tables/T10_robust_sensitivity.tsv` | Origin 可读表格（CSV/TSV） | 6445 | `406de025aed635bd` |
+| `_release/figures/tables/T11_robust_confirm_ci.csv` | Origin 可读表格（CSV/TSV） | 1190 | `c24a22bec8d4ca3e` |
+| `_release/figures/tables/T11_robust_confirm_ci.tsv` | Origin 可读表格（CSV/TSV） | 1190 | `cd0369c160d3d688` |
 | `_release/figures/tables/T1_joint_layout.csv` | Origin 可读表格（CSV/TSV） | 877 | `8b7a12e485c6dd97` |
 | `_release/figures/tables/T1_joint_layout.tsv` | Origin 可读表格（CSV/TSV） | 877 | `33432751c1e6db44` |
 | `_release/figures/tables/T2_transfer_grid.csv` | Origin 可读表格（CSV/TSV） | 1442 | `3490913592a2d6fa` |
@@ -226,8 +233,8 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | `_release/figures/tables/T3_topology_equivalence.tsv` | Origin 可读表格（CSV/TSV） | 5465 | `9dcaf8452349aeb5` |
 | `_release/figures/tables/T4_joint_equivalence.csv` | Origin 可读表格（CSV/TSV） | 1482 | `2c5df79a97c85cd7` |
 | `_release/figures/tables/T4_joint_equivalence.tsv` | Origin 可读表格（CSV/TSV） | 1482 | `7df02c5d2044f26f` |
-| `_release/figures/tables/T5_robust_design.csv` | Origin 可读表格（CSV/TSV） | 1304 | `8bebf285d18ab13d` |
-| `_release/figures/tables/T5_robust_design.tsv` | Origin 可读表格（CSV/TSV） | 1304 | `9a701282dcee4eea` |
+| `_release/figures/tables/T5_robust_design.csv` | Origin 可读表格（CSV/TSV） | 1693 | `80e05f473181c928` |
+| `_release/figures/tables/T5_robust_design.tsv` | Origin 可读表格（CSV/TSV） | 1693 | `ec0bc67f3d0ffb13` |
 | `_release/figures/tables/T6_bedpress.csv` | Origin 可读表格（CSV/TSV） | 338 | `2d991ba5440b45f2` |
 | `_release/figures/tables/T6_bedpress.tsv` | Origin 可读表格（CSV/TSV） | 338 | `93387ab600e316f8` |
 | `_release/figures/tables/T7_bedpress_paired.csv` | Origin 可读表格（CSV/TSV） | 438 | `76f750c0d5a76040` |

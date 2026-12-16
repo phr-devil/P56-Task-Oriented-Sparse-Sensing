@@ -167,7 +167,8 @@ CODE_GROUPS = [
         "r77c_common.py", "r77c_fast.py", "r77c_pert.py", "r77c_shared.py",
         "r77c_shared_run.py", "r77c_joint.py", "r77c_transfer.py",
         "r77c_iacs.py", "r77c_stats.py", "r77c_bedpress.py",
-        "r77c_mlp_pos.py", "r77c_fig.py"]),
+        "r77c_mlp_pos.py", "r77c_fig.py", "r77c_derive.py",
+        "r77c_confirm.py", "r77c_coverage.py"]),
 ]
 ART = [
     ("E69_f%d.json", "候选池 + 两端标称/共模（R69，5 折）"),
@@ -231,6 +232,8 @@ ART = [
     ("R77C_BEDPRESS_V2.json", "尺度只由设计训练主体拟合的外部验证（权威）"),
     ("R77C_STATS_V2.json", "双族 Holm + 四象限判定 + 配对差方差（权威）"),
     ("R77C_MLP_POS.json", "位置通道三变体诊断（权威）"),
+    ("R77C_CONFIRM.json", "固定布局复算、逐折名义 slack、主体级条件 CI、有限扰动敏感性（投稿前定向审核）"),
+    ("R77C_COVERAGE.json", "数据覆盖与主体隔离核查（外层完整折 / 设计侧 / 历史 R69–R75 链 / BedPress）"),
 ]
 
 

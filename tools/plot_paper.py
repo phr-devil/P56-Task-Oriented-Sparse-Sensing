@@ -6,7 +6,7 @@
 一次产出全部 24 个面板：
 
   paper 段（17 个）: G0a G0b G1 F1 F2 F3 F4 F5 F6 F6b F7a F7b F7c F8 F9 TC1 TC2
-  r77   段（7 个）:  C1 C2 C3 C6 C4 C5 C7   + tables/T1–T9（csv + tsv）
+  r77   段（7 个）:  C1 C2 C3 C6 C4 C5 C7   + tables/T1–T11（csv + tsv）
 
 每个面板同时写 SVG（矢量，投稿用）、PNG（300 dpi）与同名 CSV（列名即字段名）。
 不要再传 `_release/FIGDATA72.json` / `FIGDATA77C.json`：它们是上游冻结源，不是入口。

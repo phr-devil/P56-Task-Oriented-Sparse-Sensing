@@ -240,7 +240,7 @@ def region_plan(cond, seed=0, frac_lost=0.25, scale=1.0, nreg=None):
 
 
 def build_bank(xn, cond, seed=0, scale=1.0, fill=0.0, plan=None,
-               grans=("region_mean", "region_stats", "sub2x2")):
+               grans=("region_mean", "region_stats", "sub2x2"), stuck_value=1.6):
     """按区扰动后生成 (n, 72*per) 的**整库**（列 = 区优先）。
 
     返回 (banks {gran: X}, mask_known (n,72), plan)。`mask_known=0` 表示
@@ -281,10 +281,11 @@ def build_bank(xn, cond, seed=0, scale=1.0, fill=0.0, plan=None,
             for r in range(M.NRG):
                 banks[g][:, r * per:(r + 1) * per] += plan["bias"][r]
     elif cond == "stuck":
+        # 仅敏感性验证给 stuck_value 参数；默认 1.6 与冻结主结果逐位一致。
         for g in grans:
             per = M.PER_READOUT[g]
             banks[g][:] = np.where(mask_known[:, :, None].repeat(per, 2).reshape(n, -1) > 0,
-                                   np.float32(1.6), banks[g])
+                                   np.float32(stuck_value), banks[g])
     return banks, mask_known, plan
 
 
