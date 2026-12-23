@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-16T16:38:46",
+ "generated": "2026-12-23T23:14:03",
  "root": ".",
  "counts": {
   "code": 75,
   "tests": 10,
-  "artifacts": 199,
+  "artifacts": 200,
   "docs": 21,
   "reports": 27
  },
@@ -1178,6 +1178,12 @@
    "sha256": "c923e4d1e806777639bfe1d84529fa2cfabb36f90d7f59d440104ab1d0f4926b"
   },
   {
+   "path": "_release/P56_Paper_Figure_Data.xlsx",
+   "role": "论文绘图数据 Excel（21 个分图 Sheet，Origin 可直接复制）",
+   "size": 31357,
+   "sha256": "d605632c423a132f3d6b00bc1479b05d10dcc98d8d73a0f5299d129b566b09b1"
+  },
+  {
    "path": "_release/FIGDATA.json",
    "role": "唯一图数据入口（paper 17 面板 + r77 7 面板，由 build_figdata.py 生成）",
    "size": 177493,
@@ -1722,8 +1728,8 @@
   {
    "path": "README.md",
    "role": "交付文档",
-   "size": 12170,
-   "sha256": "9c84891404cf0e89f445171c02d69c368f2ce663dccba9895aae734ed6048c2f"
+   "size": 12377,
+   "sha256": "34f030815f0829c485db9cb154e9b7d7252830148f0d12b434b6f2dea182f655"
   },
   {
    "path": "AGENTS.md",

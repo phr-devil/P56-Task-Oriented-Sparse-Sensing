@@ -70,6 +70,7 @@ python tools/plot_paper.py --out paper_figures
 | `p_b/` | **SEALED 协议**：数据划分、指标、扰动契约；`protocol.py` 哈希被 CI 锁死 |
 | `_evidence/` | 全部结果脚本与证据 JSON；`r62_out/*.json` 是数字的机器源 |
 | `_release/` | 交付面：`FIGDATA.json`（唯一图数据）、`ASSET_MANIFEST.json`、`MODEL_INDEX.json`、`figures/` |
+| [`_release/P56_Paper_Figure_Data.xlsx`](_release/P56_Paper_Figure_Data.xlsx) | **论文绘图数据 Excel**：每幅数据类分图一个 Sheet，英文表头 + 数值，可直接复制到 Origin 绘图 |
 | `theory/` | T05-C 理论包（C1–C3 命题、反例与证明），27 项 SHA256SUMS |
 | `tools/` | `plot_paper.py`（唯一绘图入口）、`build_figdata.py`、`verify_release.py`、`build_manifest.py` |
 | `_archive/` | 历史轮次文档（R12–R20 早期路线、R75 勘误、R77-A/B/C/D 轮次报告）。**不参与现行交付** |

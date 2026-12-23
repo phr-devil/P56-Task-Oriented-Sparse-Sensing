@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-16T16:40:28",
+ "generated": "2026-12-23T23:14:06",
  "root": ".",
  "scope": "仓库面：实际进入 git 的每个文件（不含本文件自身）",
  "counts": {
   "code": 391,
   "tests": 10,
   "artifacts": 147,
-  "docs": 210,
+  "docs": 211,
   "reports": 27
  },
  "by_class": {
-  "frozen": 331,
+  "frozen": 332,
   "history": 450,
   "support": 4
  },
- "total_bytes": 320575209,
+ "total_bytes": 320607024,
  "missing_on_disk": [],
  "note": "REPO_MANIFEST.json 不登记自己（内容自引用会让 sha256 永远对不上）；ASSET_MANIFEST.json 是交付面子集。",
  "code": [
@@ -3976,8 +3976,8 @@
    "path": "README.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 12170,
-   "sha256": "9c84891404cf0e89f445171c02d69c368f2ce663dccba9895aae734ed6048c2f"
+   "size": 12377,
+   "sha256": "34f030815f0829c485db9cb154e9b7d7252830148f0d12b434b6f2dea182f655"
   },
   {
    "path": "REPRODUCIBILITY.md",
@@ -4452,8 +4452,8 @@
    "path": "_release/ASSET_MANIFEST.json",
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
-   "size": 69953,
-   "sha256": "25ce2f5f449500a3abc16fbabfe5f21d23740309e912c2f6fcc2c450feb5898d"
+   "size": 70204,
+   "sha256": "0c6573700d82b187e366af733e42aaca57d1ae167588d1205ab78e6e069a1cbd"
   },
   {
    "path": "_release/DATA_SPLITS.json",
@@ -4503,6 +4503,13 @@
    "role": "历史证据（探索/退役/失败）",
    "size": 9000,
    "sha256": "44966b1279c4e02036641bdef40bdc7d1f8a84757f45ea99a0dabafb971cdc3d"
+  },
+  {
+   "path": "_release/P56_Paper_Figure_Data.xlsx",
+   "class": "frozen",
+   "role": "R72 交付面",
+   "size": 31357,
+   "sha256": "d605632c423a132f3d6b00bc1479b05d10dcc98d8d73a0f5299d129b566b09b1"
   },
   {
    "path": "_release/PAPER_TABLE77.json",
