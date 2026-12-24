@@ -40,7 +40,7 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | `REPRODUCIBILITY.md` | 13826 | `5deb294508e599e7` |
 | `STATE.md` | 6264 | `27cf488bf8da240d` |
 | `TASKSPEC_v1.md` | 42486 | `f7e2b131fcd56a9d` |
-| `VERIFIED_DATA_MASTER.md` | 44862 | `406d09c39d484cc1` |
+| `VERIFIED_DATA_MASTER.md` | 45469 | `049c09b60b82543f` |
 | `_data_staging/README.md` | 5743 | `9970a79fafbae4cb` |
 | `_data_staging/tools/README.md` | 3461 | `379dc2f42ccf37fb` |
 | `manifest.json` | 14756 | `2340683406c15bb9` |

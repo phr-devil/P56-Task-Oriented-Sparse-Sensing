@@ -1765,7 +1765,7 @@
    "path": "ASSET_MANIFEST.md",
    "role": "资产清单（本文件，由 r72_pack.py 生成）",
    "size": 28485,
-   "sha256": "533d6b20acd696d9414dda3fb0a621071c18c140141e27e8843cccc403136a8d"
+   "sha256": "c0293641f658d9a95c5d54b9503549bda3184ea747bbfcd66923e6288c4bbb69"
   },
   {
    "path": "COAUTHOR_GUIDE.md",
@@ -1842,8 +1842,8 @@
   {
    "path": "VERIFIED_DATA_MASTER.md",
    "role": "交付文档",
-   "size": 44862,
-   "sha256": "406d09c39d484cc1a3ae1990986f17c56f2af51620968c8eb19e938afea8e91f"
+   "size": 45469,
+   "sha256": "049c09b60b82543faa547ea840b88f474030318e10c048fed8680443e398e8cd"
   },
   {
    "path": "_data_staging/README.md",

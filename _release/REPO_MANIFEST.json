@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T16:59:38",
+ "generated": "2026-12-24T17:00:27",
  "root": ".",
  "scope": "仓库面：实际进入 git 的每个文件（不含本文件自身）",
  "counts": {
@@ -14,7 +14,7 @@
   "history": 450,
   "support": 4
  },
- "total_bytes": 320633652,
+ "total_bytes": 320636296,
  "missing_on_disk": [],
  "note": "REPO_MANIFEST.json 不登记自己（内容自引用会让 sha256 永远对不上）；ASSET_MANIFEST.json 是交付面子集。",
  "code": [
@@ -3928,7 +3928,7 @@
    "class": "frozen",
    "role": "R72 交付面",
    "size": 28485,
-   "sha256": "533d6b20acd696d9414dda3fb0a621071c18c140141e27e8843cccc403136a8d"
+   "sha256": "c0293641f658d9a95c5d54b9503549bda3184ea747bbfcd66923e6288c4bbb69"
   },
   {
    "path": "COAUTHOR_GUIDE.md",
@@ -4025,8 +4025,8 @@
    "path": "VERIFIED_DATA_MASTER.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 44862,
-   "sha256": "406d09c39d484cc1a3ae1990986f17c56f2af51620968c8eb19e938afea8e91f"
+   "size": 45469,
+   "sha256": "049c09b60b82543faa547ea840b88f474030318e10c048fed8680443e398e8cd"
   },
   {
    "path": "_archive/history/A0_PROTOCOL_R18_2026-11-24.md",
@@ -4473,8 +4473,8 @@
    "path": "_release/ASSET_MANIFEST.json",
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
-   "size": 68926,
-   "sha256": "1947492c29715b823d536ff999d757fcc313948dcc1db7b8200db2f391cb62eb"
+   "size": 70963,
+   "sha256": "4af27e11a37afb5f20886c8f44fd6a70486b1c0a3c61aa0d6cbec20a8fad85cb"
   },
   {
    "path": "_release/DATA_SPLITS.json",
