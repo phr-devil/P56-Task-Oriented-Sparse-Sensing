@@ -21,6 +21,7 @@ Origin / Excel / pandas 直接读）。**不要**直接读 `FIGDATA72.json` / `F
 | 上游 | `_release/FIGDATA72.json` | 冻结源（R72 口径，逐位未动），由 `build_figdata.py` 原样并入 `paper` 段 |
 | 派生 | `_release/FIGDATA77C.json` | `r77c_fig.render()` 写出的快照，与 `FIGDATA.json.r77` 同源；**不是**入口 |
 | 派生统计 | `_evidence/r77c_derive.py` | 主体等权 / 两率两组 / 预算 / 粒度归因 / 确认、敏感性、覆盖摘要；`--check` 校验恒等式 |
+| 预算曲线统一口径 | `_evidence/r62_out/R67_SUBJEQ.json` | 由 `_evidence/r67_subjeq.py` 从 XEVAL66/67 逐帧 `frame_err` 重建：102 名受试者等权；Fig3b/Fig3d 与 G0a/G0b 共用（`FINAL67.table.*.err_px` 是关节等权 5 折均值，不得与配对差直接相减） |
 | 确认/敏感性证据 | `_evidence/r62_out/R77C_CONFIRM.json` | 固定布局复算、逐主体误差、逐折 slack、条件 CI、有限敏感性 |
 | 覆盖核查 | `_evidence/r62_out/R77C_COVERAGE.json` | 外层折/设计侧/历史链覆盖与主体隔离 |
 | 证据 | `_evidence/r62_out/*.json` | 数字的机器源 |
@@ -40,8 +41,8 @@ BedPress 一律**原生质心单位**。两者**不可**画在同一坐标轴、
 
 | ID | 内容 | 单位 | 误差棒 | 主要主张 | 位置 |
 |---|---|---|---|---|---|
-| `G0a_budget` | k → 平均关节误差（plain） | px | 无（单条曲线） | 误差随 k 单调下降 | 正文 |
-| `G0b_paired_delta` | 每 k 的 energy − 任务导向选点 | px | 95% CI | 任务导向在每个 k 都不差 | 正文 |
+| `G0a_budget` | k → 平均关节误差（plain，主体等权 frame_err） | px | 无（单条曲线） | 误差随 k 单调下降 | 正文 |
+| `G0b_paired_delta` | 每 k 的 energy − 任务导向选点（同 102 主体配对，主体等权） | px | 95% 主体级配对 bootstrap CI（非重训方差） | 9 个预算点中 7 个 CI 不含 0；k=2/5/6 跨零（k=5 点估计为负），不得写"所有预算显著" | 正文 |
 | `G1_external` | 6 个外部基线 − `nomopt`（k × 方法热图） | px | 无 | 几何基线全面更差 | 正文 |
 | `F1_magnitude` | 4 类扰动的相对误差变化 | %Δ vs 标称 | SD（n=30 布局-折记录） | 扰动类别量级差异 | 正文 |
 | `F2_scatter` | whole vs failure 逐布局散点 | %Δ | 无 | 两族风险相关性（ρ 存于数据） | 正文/补充 |
@@ -59,6 +60,12 @@ BedPress 一律**原生质心单位**。两者**不可**画在同一坐标轴、
 | `TC2_context_reversal` | 合成反例：单区排序在布局内反转 | 损伤贡献 | 无 | C2 存在性 | 正文（理论） |
 
 > `TC1`/`TC2` 是**合成构造**，不是床垫实测；图注必须写明，数据来自 `theory/*/EVIDENCE.json`。
+
+**G0a/G0b 口径（2026-12-24 统一）**：两图共用 `_evidence/r62_out/R67_SUBJEQ.json`——先按受试者取
+逐帧 `frame_err` 均值，再对 102 名受试者等权（21/21/20/20/20 折拼接）。因此
+`mean(energy) − mean(plain) = 主体级配对差均值` 逐 k 成立（同一批主体、同一评估帧）。
+`FINAL67.json:table[k].*.err_px` 为关节等权 5 折均值，`delta_px`/`ci` 为主体等权配对差；
+两者不可混用。`G0b` 的 k=2/5/6 区间跨零，写作只能报点估计+区间，不得宣称全部预算显著。
 
 ### 2.2 r77 段（7 个）
 
@@ -116,6 +123,8 @@ CSV 与 TSV 内容相同（分隔符不同），UTF-8 无 BOM，数值 6 位有�
 4. **森林图必须标"是否族内等效"**（C3 用颜色区分：蓝=族内等效，红=未通过）。
 5. **不得手工改数**：任何数值修正都改上游证据或 `build_figdata.py`，不直接编辑图。
 6. **不改别人的成品图**：合作作者已完成的图保留，只在数据层面提供可重建入口。
+7. **预算曲线与配对差用同一主体等权口径**：G0a/G0b/Fig3b/Fig3d 均读 `R67_SUBJEQ.json`；不得拿
+   `FINAL67.table.*.err_px`（关节等权 5 折均值）与 `delta_px` 直接相减或混画。
 
 ---
 
@@ -137,7 +146,8 @@ CI 在每次 push 上跑同样两条，并额外断言面板/表格计数与 `FI
 | 类别 | 图 | 动作 |
 |---|---|---|
 | **需要重绘/更新成品图** | `C4_robust`（png/svg） | 使用本次生成的 `_release/figures/C4_robust.{png,svg}`；误差棒仅叠加在 `nominal_opt`/`robust_ls` 的 H_OPT/H_TEST 最坏绝对柱；脚注注明"subject-clustered 95% conditional CI；仅两方法"；同时更新图注、`T5`/`T11` 引用 |
-| **只需改图注/元信息** | `C5_bedpress` | 图与数据不变；图注明确误差棒=折间 SD、非主体级 CI；主体级配对见 T7 |
-| **不受影响（仅确认数据重建一致）** | `C1_joint`、`C2_transfer`、`C3_equivalence`、`C6_joint_equiv`、`C7_mlp_position`、`G0a/G0b/G1/F1–F9/TC1/TC2` | 数值与图像未变；`FIGDATA.json` 仅 `version` 与 `r77.B4_robust` 的 confirm/sensitivity/meta 更新 |
+| **需要更新图数据/重绘（2026-12-24）** | `G0a_budget`（csv/png/svg） | 主体等权 `frame_err` 统一口径（与 `G0b` 同源 `R67_SUBJEQ.json`）；使用 `_release/figures/G0a_budget.{csv,png,svg}`；`G0b_paired_delta` 数值/图像未变，但图注需说明只有 7/9 个预算点 CI 不含 0（k=2/5/6 跨零） |
+| **只需改图注/元信息** | `C5_bedpress`、`G0b_paired_delta` | 图与数据不变；`C5` 明确误差棒=折间 SD、非主体级 CI；`G0b` 明确主体级配对 CI 与跨零预算点 |
+| **不受影响（仅确认数据重建一致）** | `C1_joint`、`C2_transfer`、`C3_equivalence`、`C6_joint_equiv`、`C7_mlp_position`、`G1/F1–F9/TC1/TC2` | 数值与图像未变；`FIGDATA.json` 仅 `version` 与 `r77.B4_robust` 的 confirm/sensitivity/meta 更新 |
 | **新增表格** | `T10_robust_sensitivity`、`T11_robust_confirm_ci`；`T5_robust_design` 尾部 10 个 CI 列 | 同步到论文补充表/正文引用；不要改旧列名或 ID |
 | **文字/数据入口** | `_release/FIGDATA.json`（`figdata-final-3`）、`VERIFIED_DATA_MASTER.md` §8.6–8.8/§15 | 合作作者只从这些入口取数 |

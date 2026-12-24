@@ -159,15 +159,28 @@
 - `L0−L1` 的 8 个格子**同时**满足"族内等效"与"差异显著" ⇒ 存在"可检出但小于裕度"的系统性偏差。
 - `L0−L1` 曾被写成"与 0 不可区分"——那是把"等效"误当"无差异"，已撤回。
 
-### 6.4 粒度在固定预算下的排序
+### 6.4 粒度在固定预算下的排序（描述性）
 
-同 12 标量：`region_mean(12 区)` < `sub2x2(3 区)` < `region_stats(4 区)` ≪ `point(12 点)`；
+B=12 个标量、同一 masked Ridge、5 折均值（`R77B_DECODERS.json` + `R77B_DEC_SUB2X2_K3.json`；
+`point` k=12 的缺失折 f1 已于 2026-12-24 按原脚本/同数据划分/同 α 策略补算，见
+`_evidence/r62_out/R77B_DEC_POINT_K12_F1.json`（缓存 `_evidence/r77b_dec_cache/point_k12_f1.json` 的入库副本）：
+
+`region_mean(12 区, 17.3871 ± 0.5100)` < `region_stats(4 区, 18.2314 ± 0.6087)`
+< `sub2x2(3 区, 18.4446 ± 0.7013)` ≪ `point(12 点, 18.7703 ± 0.4808)`（px，5 折均值 ± 折间 SD）；
 `full` 在 B=12 不可行。
+
+**只作描述性排序**：以上为 5 折均值排序，未对粒度两两差异做显著性检验；不得写成
+"统计显著优于"，也不得宣称 `region_mean` 全局最优（见 L22）。
+**数据完整性**：k=24 各算子（含 `point`）当前仅有折 0（`n_folds=1`），未用于 Fig4a 或任何论文
+结论，仅登记为不完整，不外推、不补算。
+**更正记录（2026-12-24）**：原稿误写 `sub2x2 < region_stats`，与冻结数据相反；现按
+`region_stats(18.231) < sub2x2(18.445)` 更正（排序只变这一点，数值未改）。
 
 **可写**：拓扑先验的收益**依赖布局与预算**，量级（≤0.48 px）远小于布局选择（≥1.5 px）。
 **不可写**：解剖结构先验无效；泄漏完全无影响。
 
-证据：`_evidence/r62_out/R77C_STATS_V2.json`、`R77B_TOPO_SM.json`。
+证据：`_evidence/r62_out/R77B_DECODERS.json`、`R77B_DEC_SUB2X2_K3.json`、
+`_evidence/r62_out/R77B_DEC_POINT_K12_F1.json`（缓存 `_evidence/r77b_dec_cache/point_k12_f1.json` 的入库副本）、`R77B_TOPO_SM.json`。
 
 ---
 
@@ -505,7 +518,7 @@ H_OPT 的绝对改善率区间（29.95–30.94%）与 H_TEST（2.52–4.12%）�
 | `_release/FIGDATA.json` | **唯一图数据**：`paper` 段（17 面板）+ `r77` 段（7 面板，每个带 `meta`，`B4_robust` 含 `confirm`/`sensitivity` 派生块）；`version="figdata-final-3"` | `python tools/build_figdata.py`（确定性） |
 | `_evidence/r77c_derive.py` | **唯一派生统计**：BedPress 主体等权、两种改善率 × 两组扰动、预算审计、粒度归因、确认/敏感性/覆盖摘要；`--check` 校验恒等式 | 只读冻结 JSON，不重训不重搜索 |
 | `paper_figures/` | 24 × {png, svg} + 17 面板 CSV + `tables/T1–T11.{csv,tsv}` | `python tools/plot_paper.py --out paper_figures` |
-| `_release/figures/` | 已交付的 C1–C7 PNG/SVG 与 `tables/T1–T11` 表格快照（C4 重绘；其余面板数据/绘图未变） | 同上（可重建） |
+| `_release/figures/` | 已交付的 C1–C7、G0a/G0b 等 PNG/SVG 与 `tables/T1–T11` 表格快照（`G0a_budget` 已统一为主体等权 frame_err 并重绘；其余数值未变） | 同上（可重建） |
 
 **T5 / T6 / T7 / T1 与新增表格在投稿前审核中同步**（旧列全部保留，语义未变）：
 
@@ -526,6 +539,7 @@ H_OPT 的绝对改善率区间（29.95–30.94%）与 H_TEST（2.52–4.12%）�
 | 主题 | 文件 |
 |---|---|
 | 主表、k\*、逐关节 | `_evidence/r62_out/FINAL67.json`、`KSTAR66.json` |
+| 预算曲线 / 配对差主体等权统一口径 | `_evidence/r62_out/R67_SUBJEQ.json`（脚本：`r67_subjeq.py`；`FINAL67.table.*.err_px` 是关节等权 5 折均值，勿与 `delta_px` 直接相减） |
 | 同成本竞争 / 失效轴 | `ALG71.json`、`ALG71F.json`、`RESTAT72.json` |
 | 交叉解码器 | `XDECANA72.json` |
 | 上下文 / 次可加 | `CTXANA70.json`、`ADD69.json`、`REP69.json` |

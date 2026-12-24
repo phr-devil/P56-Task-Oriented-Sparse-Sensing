@@ -56,6 +56,7 @@ def main():
                          % args.data)
     f = data["paper"]
     final = load("_evidence/r62_out/FINAL67.json")
+    subjeq = load("_evidence/r62_out/R67_SUBJEQ.json")
     xd = load("_evidence/r62_out/XDECANA72.json")
     # 理论反例是可复核的合成构造（不是床垫实测）；图源是 T02/T03 的证据 JSON。
     t02 = load("theory/56_sub_T02/T02_EVIDENCE.json")
@@ -86,16 +87,23 @@ def main():
         ax.axhline(0, color="0.4", lw=.7); ax.set_ylabel(ylabel)
         ax.set_xticks(p, labels, rotation=35, ha="right"); ax.legend()
         save(name, fig, ["label", *series], ([l,*[v[i]*scale for v in series.values()]] for i,l in enumerate(labels)))
-    ks=final["ks"]; rows=[final["table"][str(k)]["plain"] for k in ks]
-    fig, ax=plt.subplots(); ax.plot(ks,[r["err_px"] for r in rows],"o-")
-    ax.set(xlabel="Readout regions k",ylabel="Mean joint error (px)")
-    save("G0a_budget",fig,["k","err_px"],zip(ks,[r["err_px"] for r in rows]))
+    # G0a/G0b: unified subject-equal frame_err (R67_SUBJEQ.json) with paired delta identity.
+    ks=subjeq["ks"]; rows=[subjeq["rows"][str(k)] for k in ks]
+    assert ks == final["ks"]
+    for k, r in zip(ks, rows):
+        p_ = r["paired_energy_minus_plain"]
+        f_ = final["table"][str(k)]["plain"]
+        assert abs((r["mean_px"]["energy"] - r["mean_px"]["plain"]) - p_["delta_px"]) < 1e-12
+        assert abs(p_["delta_px"] - f_["delta_px"]) < 1e-12
+    fig, ax=plt.subplots(); ax.plot(ks,[r["mean_px"]["plain"] for r in rows],"o-")
+    ax.set(xlabel="Readout regions k",ylabel="Mean joint error (px, subject-equal)")
+    save("G0a_budget",fig,["k","err_px"],zip(ks,[r["mean_px"]["plain"] for r in rows]))
     fig,ax=plt.subplots()
-    good=[(k,r) for k,r in zip(ks,rows) if r.get("delta_px") is not None and r.get("ci") is not None]
+    good=[(k,r["paired_energy_minus_plain"]) for k,r in zip(ks,rows)]
     for k,r in good:
-        ax.plot(k,r["delta_px"],"o",color="C0"); ax.vlines(k,*r["ci"],color="C0")
+        ax.plot(k,r["delta_px"],"o",color="C0"); ax.vlines(k,*r["ci95"],color="C0")
     ax.axhline(0,color="0.4");ax.set(xlabel="Readout regions k",ylabel="Energy minus task selection (px)")
-    save("G0b_paired_delta",fig,["k","delta_px","ci_lo","ci_hi"],((k,r["delta_px"],*r["ci"]) for k,r in good))
+    save("G0b_paired_delta",fig,["k","delta_px","ci_lo","ci_hi"],((k,r["delta_px"],*r["ci95"]) for k,r in good))
     q=xd["q4_external"]; cols=["energy","grid","fps","rand","qr","kmeans"]
     heat("G1_external",list(q),cols,[[q[k].get(c,float("nan")) for c in cols] for k in q],"Baseline minus nomopt (px)")
     d=f["F1_class_magnitude"]

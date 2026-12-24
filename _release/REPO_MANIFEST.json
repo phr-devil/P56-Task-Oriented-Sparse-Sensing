@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-23T23:29:50",
+ "generated": "2026-12-24T16:59:38",
  "root": ".",
  "scope": "仓库面：实际进入 git 的每个文件（不含本文件自身）",
  "counts": {
-  "code": 391,
+  "code": 392,
   "tests": 10,
-  "artifacts": 147,
+  "artifacts": 149,
   "docs": 211,
   "reports": 27
  },
  "by_class": {
-  "frozen": 332,
+  "frozen": 335,
   "history": 450,
   "support": 4
  },
- "total_bytes": 320607573,
+ "total_bytes": 320633652,
  "missing_on_disk": [],
  "note": "REPO_MANIFEST.json 不登记自己（内容自引用会让 sha256 永远对不上）；ASSET_MANIFEST.json 是交付面子集。",
  "code": [
@@ -1916,6 +1916,13 @@
    "sha256": "2e6c6299ae556fc9886a7a18cabb1d9f964b94240d55338b3c8ba0b4600a8a8f"
   },
   {
+   "path": "_evidence/r67_subjeq.py",
+   "class": "frozen",
+   "role": "R72 交付面",
+   "size": 6114,
+   "sha256": "adfcf8915d36f209adc39029abd7c5e374b1b8c351ecabf4d1badf215c58c4af"
+  },
+  {
    "path": "_evidence/r67_theory.py",
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
@@ -2745,8 +2752,8 @@
    "path": "tools/plot_paper.py",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 12181,
-   "sha256": "6f2d43c651e0982c635888ef758de86443b9956b17837afe63971fc565535e9b"
+   "size": 12631,
+   "sha256": "5b7ce33f37ae685822074e3b1788d12b391b39dbaefda2c51e9abe6f5f07dba2"
   },
   {
    "path": "tools/verify_release.py",
@@ -3425,6 +3432,13 @@
    "sha256": "086afc52a2ccc706a418deb20080638c479c71748ae04b2aacf8de5e0c880bd9"
   },
   {
+   "path": "_evidence/r62_out/R67_SUBJEQ.json",
+   "class": "frozen",
+   "role": "R72 交付面",
+   "size": 7123,
+   "sha256": "0b2911b1e7839d868d0f7afd832451ad2cae324fe496205fc678c82954c0e0fb"
+  },
+  {
    "path": "_evidence/r62_out/R75MAP.json",
    "class": "frozen",
    "role": "R72 交付面",
@@ -3449,8 +3463,15 @@
    "path": "_evidence/r62_out/R77B_DECODERS.json",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 60888,
-   "sha256": "0ca640abf8902e88ba719fae839d321422ee33ccb4d848e18794199a6640cf1f"
+   "size": 60905,
+   "sha256": "25100678c2ae852e158c50cea2bbebaff737e927e26e04bfcbc7799ac34fb393"
+  },
+  {
+   "path": "_evidence/r62_out/R77B_DEC_POINT_K12_F1.json",
+   "class": "frozen",
+   "role": "R72 交付面",
+   "size": 2402,
+   "sha256": "cc064dbb67e9234106a798e84ae939b83e253684e2a67920691051e5e9d81ca3"
   },
   {
    "path": "_evidence/r62_out/R77B_DEC_SUB2X2_K3.json",
@@ -3478,7 +3499,7 @@
    "class": "frozen",
    "role": "R72 交付面",
    "size": 69899,
-   "sha256": "d6dd89b290abc24a53b71870f058313d2f4510ff3c10de19d18c6d1cf8b91a74"
+   "sha256": "1eadbbec15ebe5552c8e36552674f55205548cdc9b626e19623cd4af36990ab0"
   },
   {
    "path": "_evidence/r62_out/R77B_TOPO.json",
@@ -3878,8 +3899,8 @@
    "path": ".gitignore",
    "class": "support",
    "role": "仓库支撑文件",
-   "size": 7265,
-   "sha256": "f7ba35c1ef375bd6710ca8672885a7cdfe50253be89ac7698bff399e73d63b18"
+   "size": 7455,
+   "sha256": "a0eed281039c1758050768495dfb5e3fd1d07354c079fb73f7e63f3f1f5d9eba"
   },
   {
    "path": "AGENTS.md",
@@ -3906,8 +3927,8 @@
    "path": "ASSET_MANIFEST.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 28025,
-   "sha256": "ca5b164bac5a1dbc90194ad5a32f7115f266bf493419912fb712a75fde35037d"
+   "size": 28485,
+   "sha256": "533d6b20acd696d9414dda3fb0a621071c18c140141e27e8843cccc403136a8d"
   },
   {
    "path": "COAUTHOR_GUIDE.md",
@@ -3927,8 +3948,8 @@
    "path": "FIGURE_GUIDE.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 10802,
-   "sha256": "bc045c58c446521f618a04ba03d909cdbb7e4a0b6db49334f107fb595777fecc"
+   "size": 12427,
+   "sha256": "1f051f521edc232d428e4287689b340c39b2c9f562f4711b03415c26339beae1"
   },
   {
    "path": "HANDOFF.md",
@@ -3941,8 +3962,8 @@
    "path": "KNOWLEDGE.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 11736,
-   "sha256": "5202caf70b0240cd1b65a4b44692ab3d1c218434940034a4f0a81ccaf0be7621"
+   "size": 11932,
+   "sha256": "5220a24aa7c9b0907de4ce9e2567c0de09461f122048e00f77a65fd0c2a3665c"
   },
   {
    "path": "LICENSE",
@@ -3955,15 +3976,15 @@
    "path": "LIMITATIONS_AND_FAILURES.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 19917,
-   "sha256": "1b8423cf86047f20a348dcaa6fb00f5ad469842b9f75a4c6b33137362d4351a3"
+   "size": 21274,
+   "sha256": "2c926776732bafe24fe8b214cd1a088d99d852ef12b69387370540b834297b2a"
   },
   {
    "path": "PAPER_GUIDE.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 9310,
-   "sha256": "4b97e2f1209baa7fa973168690bcc1ac793ba6750e5a9935abb2edfc99541cd6"
+   "size": 10681,
+   "sha256": "a1ab37f062bbd783e750506e07826b1c005fe5ff0eddaff0c3d1af968c260d6a"
   },
   {
    "path": "PROJECT_OVERVIEW.md",
@@ -3976,8 +3997,8 @@
    "path": "README.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 12377,
-   "sha256": "34f030815f0829c485db9cb154e9b7d7252830148f0d12b434b6f2dea182f655"
+   "size": 12845,
+   "sha256": "8bb08c302b4add7404a015f92b72cf71d16c38ac375ea9a10e6b9aad686b6356"
   },
   {
    "path": "REPRODUCIBILITY.md",
@@ -4004,8 +4025,8 @@
    "path": "VERIFIED_DATA_MASTER.md",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 44029,
-   "sha256": "8ea258460f06ca9aaf7e64544f5282eb43e8663f339439a7ec552591d3a1836c"
+   "size": 44862,
+   "sha256": "406d09c39d484cc1a3ae1990986f17c56f2af51620968c8eb19e938afea8e91f"
   },
   {
    "path": "_archive/history/A0_PROTOCOL_R18_2026-11-24.md",
@@ -4452,8 +4473,8 @@
    "path": "_release/ASSET_MANIFEST.json",
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
-   "size": 70204,
-   "sha256": "a160a3b7ea51316d50995b592684d62e10e7649ad6682e88502ba9c72b44a3b7"
+   "size": 68926,
+   "sha256": "1947492c29715b823d536ff999d757fcc313948dcc1db7b8200db2f391cb62eb"
   },
   {
    "path": "_release/DATA_SPLITS.json",
@@ -4487,8 +4508,8 @@
    "path": "_release/FIGDATA77.json",
    "class": "history",
    "role": "历史证据（探索/退役/失败）",
-   "size": 1559514,
-   "sha256": "2408424b3407362c931ab75eacfd05a530eaada8cb761b8d19d698b8609277b2"
+   "size": 1559548,
+   "sha256": "093809f8fdb892ee44faa66fadaef2583e06ec3483c6ad1c4dd8c45dff524c5c"
   },
   {
    "path": "_release/FIGDATA77C.json",
@@ -4508,8 +4529,8 @@
    "path": "_release/P56_Paper_Figure_Data.xlsx",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 31906,
-   "sha256": "d4c8cecc4a2f2be8827c1d06f0948f29bc1fb0168a753de4ddd4b958861a590a"
+   "size": 31905,
+   "sha256": "8770f0426e4b9de4293c8cca63aa64cb7bfc5a50437aea9c987b1e2ac8cad514"
   },
   {
    "path": "_release/PAPER_TABLE77.json",
@@ -4887,21 +4908,21 @@
    "class": "frozen",
    "role": "R72 交付面",
    "size": 209,
-   "sha256": "47b6b9780cf227706418aedbbc8cc2aa40e838e73d0bc743c6ae1be7a654731c"
+   "sha256": "a3a240e3de0ba13068bc8eac50fbf2917a8e93783b9d9475ca250e2233ae7b6d"
   },
   {
    "path": "_release/figures/G0a_budget.png",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 79135,
-   "sha256": "7254523c032147970da2d6d73dc1f0b35b0e61536fab7be42265a5c5ad3c6261"
+   "size": 84394,
+   "sha256": "262f5f88201d8a15bb22001af3c51cd9e60e253ab4144fc251a7e3e8376c1b27"
   },
   {
    "path": "_release/figures/G0a_budget.svg",
    "class": "frozen",
    "role": "R72 交付面",
-   "size": 11780,
-   "sha256": "4646a26bf9a22fc6ad315b3168eb909af4438bc4bc9bf3de5fb6bdbdf928b97b"
+   "size": 11239,
+   "sha256": "5de53be6cc17adb8711cb67c47ce2a2ae4593778b520430ff45e61a689c3f72d"
   },
   {
    "path": "_release/figures/G0b_paired_delta.csv",

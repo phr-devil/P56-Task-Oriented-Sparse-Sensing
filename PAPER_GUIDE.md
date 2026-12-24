@@ -104,6 +104,20 @@ N-01..N-05。写法：**现象 + 机制 + 为什么不是没调好**。
 | 独立数据集复现 | 主体等权 2.809 vs 3.191/3.463/3.327（13 人） | C5, T6/T7 | `R77C_BEDPRESS_V2.json` |
 | 粒度无净增益 | +0.136 / +0.047 / +0.026；最终布局全 `region_mean` | C6, T4, T5 | `R77C_STATS_V2.json` |
 | 交互代理失效 | ρ=0.111–0.276 | 正文 | `R77C_IACS_V2.json` |
+| 固定预算粒度排序（描述性） | B=12, ridge, 5 折：`region_mean` 17.387 < `region_stats` 18.231 < `sub2x2` 18.445 ≪ `point` 18.770 px | Fig4a / Excel | `R77B_DECODERS.json`、`R77B_DEC_SUB2X2_K3.json`、`point_k12_f1.json` |
+| 预算曲线 / 配对差统一口径 | 主体等权 `frame_err`，102 主体；k=2/5/6 的 95% CI 跨零 | G0a/G0b / Fig3b/Fig3d | `R67_SUBJEQ.json` |
+
+**补充写作口径（2026-12-24）**
+
+1. **粒度排序只作描述**：同一 12 标量预算下四粒度五折均值顺序为
+   `region_mean < region_stats < sub2x2 ≪ point`（`point` 的 k=12 ridge 缺失折已补算为 5 折；
+   k=24 仅 1 折、不入图）。不得写成"统计显著优于"，不得宣称 `region_mean` 全局最优；
+   与 `LIMITATIONS_AND_FAILURES.md` L22/L28 一致。
+2. **Fig3b/Fig3d 同口径**：均用 `R67_SUBJEQ.json`（先按主体取 `frame_err` 均值，再 102 主体等权；
+   随机基线为 5 种子主体均值）。因此 `mean(energy) − mean(plain)` 与主体配对差均值逐 k 相等。
+   `FINAL67.table.*.err_px` 是关节等权 5 折均值，不能与 `delta_px` 直接相减。
+3. **不要写"所有预算下显著优于能量序"**：Fig3d 的 9 个预算点中 k=2、5、6 的 95% CI 跨零
+   （k=5 点估计为负）；只能逐预算报"点估计 + 95% CI"，显著结论仅限 CI 不含 0 的 7 个点。
 
 ---
 

@@ -197,6 +197,20 @@ H_OPT 的 41%–46% 不得当作 H_TEST 的泛化改善率——后者只有 12.
 - 所有敏感性实例未进入布局选择、训练或调参；结论条件于冻结布局与完整外层测试折，
   不外推到新扰动分布或实体硬件。
 
+### L28｜Fig4a 粒度曲线：Point k=12 已补齐 5 折；k=24 仅 1 折（登记为不完整）
+- **已修复**：`R77B_DECODERS.json` 的 `point`、k=12、`ridge` 原先只有 4 折（缺 f1）；
+  2026-12-24 按 `_evidence/r77b_dec.py` 原协议（同数据划分、同预处理、同能量 top-12 布局规则、
+  同岭参数/α 选择、同评价）补算折 1，机器记录 `_evidence/r62_out/R77B_DEC_POINT_K12_F1.json`
+  （缓存原文 `_evidence/r77b_dec_cache/point_k12_f1.json` 的入库副本），
+  并重算 `curves_cr/curves_cs/rows/kind_paired`。最终 B=12 五折均值：
+  `point(12 点) 18.7703 ± 0.4808`；其余三粒度不变（`region_mean` 17.3871 ± 0.5100、
+  `region_stats` 18.2314 ± 0.6087、`sub2x2` 18.4446 ± 0.7013）。四者均为 5 折。
+- **描述性排序**（B=12、ridge、5 折均值）：`region_mean < region_stats < sub2x2 ≪ point`；
+  未做粒度两两显著性检验，**不得**写成统计显著，也**不得**宣称 `region_mean` 全局最优。
+- **仍不完整（仅登记）**：`point/region_mean/region_stats/sub2x2/full` 的 k=24 均只有折 0
+  （`n_folds=1`，历史上按计划只跑 f0），未进入 Fig4a/论文图表或核心结论；不补算、不外推其
+  SD/显著性。`point` k=12 的 `mlp` 仍为 4 折（本次只授权补 ridge），但 `mlp` 不在 Fig4a 中。
+
 ---
 
 ## 3. 失败方法（F）——保留为阴性证据

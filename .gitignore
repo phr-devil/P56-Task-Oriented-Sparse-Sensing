@@ -201,6 +201,9 @@ _evidence/r62_out/*
 !_evidence/r62_out/R77C_COVERAGE.json
 # R77-B 口径自检产物（不用于结论，但 ASSET_MANIFEST 登记，需在库内）
 !_evidence/r62_out/R77B_TOPO_SMOKE.json
+# 2026-12-24 定向修复：Fig4a Point k=12 Ridge 缺失折 f1 机读记录 + Fig3 主体等权预算曲线
+!_evidence/r62_out/R77B_DEC_POINT_K12_F1.json
+!_evidence/r62_out/R67_SUBJEQ.json
 
 # --- 杂项 ---
 *.log

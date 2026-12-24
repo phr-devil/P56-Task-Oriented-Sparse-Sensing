@@ -4,13 +4,13 @@
 > 机器可读版：`_release/ASSET_MANIFEST.json`（逐文件 sha256）。冲突时以 JSON 为准。
 > 仓库面（每个入仓文件，含历史档案）：`_release/REPO_MANIFEST.json`，由 `tools/build_manifest.py` 生成。
 
-**生成日期**：2026-12-16　**版本**：`main`（唯一正式版本）
+**生成日期**：2026-12-24　**版本**：`main`（唯一正式版本）
 
 | 分组 | 数量 | 含义 |
 |---|---|---|
-| code | 75 | 结果脚本与工具（`_evidence/`、`p_b/`、`tools/`） |
+| code | 76 | 结果脚本与工具（`_evidence/`、`p_b/`、`tools/`） |
 | tests | 10 | 协议测试（`p_b/tests/`） |
-| artifacts | 199 | 交付产物（`_release/`：图数据、面板、表格、权重索引、划分） |
+| artifacts | 202 | 交付产物（`_release/`：图数据、面板、表格、权重索引、划分） |
 | docs | 21 | 交付文档（根目录 + 数据/理论 README） |
 | reports | 见 REPO_MANIFEST | 轮次证据报告（`_evidence/R*_RESULTS_*.md`） |
 
@@ -30,17 +30,17 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | `ARCHIVE_INDEX.md` | 3782 | `38724a2af96df9de` |
 | `COAUTHOR_GUIDE.md` | 6235 | `84c2d46ed9f09bb4` |
 | `ERRATA_INDEX.md` | 27187 | `da4a2bfc82529b2e` |
-| `FIGURE_GUIDE.md` | 10802 | `bc045c58c446521f` |
+| `FIGURE_GUIDE.md` | 12427 | `1f051f521edc232d` |
 | `HANDOFF.md` | 5923 | `1076f3c85c1c5486` |
-| `KNOWLEDGE.md` | 11736 | `5202caf70b0240cd` |
-| `LIMITATIONS_AND_FAILURES.md` | 19917 | `1b8423cf86047f20` |
-| `PAPER_GUIDE.md` | 9310 | `4b97e2f1209baa7f` |
+| `KNOWLEDGE.md` | 11932 | `5220a24aa7c9b090` |
+| `LIMITATIONS_AND_FAILURES.md` | 21274 | `2c926776732bafe2` |
+| `PAPER_GUIDE.md` | 10681 | `a1ab37f062bbd783` |
 | `PROJECT_OVERVIEW.md` | 10591 | `ac5f04816aeae817` |
-| `README.md` | 12170 | `9c84891404cf0e89` |
+| `README.md` | 12845 | `8bb08c302b4add74` |
 | `REPRODUCIBILITY.md` | 13826 | `5deb294508e599e7` |
 | `STATE.md` | 6264 | `27cf488bf8da240d` |
 | `TASKSPEC_v1.md` | 42486 | `f7e2b131fcd56a9d` |
-| `VERIFIED_DATA_MASTER.md` | 44029 | `8ea258460f06ca9a` |
+| `VERIFIED_DATA_MASTER.md` | 44862 | `406d09c39d484cc1` |
 | `_data_staging/README.md` | 5743 | `9970a79fafbae4cb` |
 | `_data_staging/tools/README.md` | 3461 | `379dc2f42ccf37fb` |
 | `manifest.json` | 14756 | `2340683406c15bb9` |
@@ -51,7 +51,7 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | 组 | 文件 |
 |---|---|
 | 协议/模型 | `protocol.py` |
-| 证据脚本 | `r32_slp_cache.py`, `r55_data.py`, `r55_models.py`, `r55_sparse.py`, `r56_lib.py`, `r63_audit.py`, `r63_flip.py`, `r63_japi3.py`, `r63_layout.py`, `r65_layout.py`, `r65_oof.py`, `r66_oof2.py`, `r67_final.py`, `r67_sel.py`, `r68_lib.py`, `r68_pool.py`, `r68_valid.py`, `r69_eval.py`, `r69_lib.py`, `r70_lib.py`, `r70_sig.py`, `r71_alg.py`, `r71_alg4.py`, `r71_design.py`, `r71_fail.py`, `r71_final.py`, `r71_ledger.py`, `r71_lib.py`, `r71_pert.py`, `r71_pert_ana.py`, `r71_stat.py`, `r72_audit.py`, `r72_pack.py`, `r72_restat.py`, `r72_xdec.py`, `r72_xdec_ana.py`, `r75_errata.py`, `r75_fixed.py`, `r77_bench.py`, `r77_c3.py`, `r77_contract.py`, `r77_fig.py`, `r77_measure.py`, `r77_models.py`, `r77_prep.py`, `r77_semantics.py`, `r77_stats.py`, `r77_train.py`, `r77b_dec.py`, `r77b_eval.py`, `r77b_gran_transfer.py`, `r77b_pert.py`, `r77b_stats.py`, `r77b_theory.py`, `r77b_train.py`, `r77c_bedpress.py`, `r77c_common.py`, `r77c_confirm.py`, `r77c_coverage.py`, `r77c_derive.py`, `r77c_fast.py`, `r77c_fig.py`, `r77c_iacs.py`, `r77c_joint.py`, `r77c_mlp_pos.py`, `r77c_pert.py`, `r77c_shared.py`, `r77c_shared_run.py`, `r77c_stats.py`, `r77c_transfer.py` |
+| 证据脚本 | `r32_slp_cache.py`, `r55_data.py`, `r55_models.py`, `r55_sparse.py`, `r56_lib.py`, `r63_audit.py`, `r63_flip.py`, `r63_japi3.py`, `r63_layout.py`, `r65_layout.py`, `r65_oof.py`, `r66_oof2.py`, `r67_final.py`, `r67_sel.py`, `r67_subjeq.py`, `r68_lib.py`, `r68_pool.py`, `r68_valid.py`, `r69_eval.py`, `r69_lib.py`, `r70_lib.py`, `r70_sig.py`, `r71_alg.py`, `r71_alg4.py`, `r71_design.py`, `r71_fail.py`, `r71_final.py`, `r71_ledger.py`, `r71_lib.py`, `r71_pert.py`, `r71_pert_ana.py`, `r71_stat.py`, `r72_audit.py`, `r72_pack.py`, `r72_restat.py`, `r72_xdec.py`, `r72_xdec_ana.py`, `r75_errata.py`, `r75_fixed.py`, `r77_bench.py`, `r77_c3.py`, `r77_contract.py`, `r77_fig.py`, `r77_measure.py`, `r77_models.py`, `r77_prep.py`, `r77_semantics.py`, `r77_stats.py`, `r77_train.py`, `r77b_dec.py`, `r77b_eval.py`, `r77b_gran_transfer.py`, `r77b_pert.py`, `r77b_stats.py`, `r77b_theory.py`, `r77b_train.py`, `r77c_bedpress.py`, `r77c_common.py`, `r77c_confirm.py`, `r77c_coverage.py`, `r77c_derive.py`, `r77c_fast.py`, `r77c_fig.py`, `r77c_iacs.py`, `r77c_joint.py`, `r77c_mlp_pos.py`, `r77c_pert.py`, `r77c_shared.py`, `r77c_shared_run.py`, `r77c_stats.py`, `r77c_transfer.py` |
 | 工具 | `build_figdata.py`, `build_manifest.py`, `plot_paper.py`, `verify_release.py` |
 
 ## 测试
@@ -105,13 +105,15 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | `_evidence/r62_out/PERT71_f3.json` | 四类扰动 16 布局（R71，5 折） | 445837 | `506778232d6c4dc7` |
 | `_evidence/r62_out/PERT71_f4.json` | 四类扰动 16 布局（R71，5 折） | 445574 | `a65a2217c18752ec` |
 | `_evidence/r62_out/PERTANA71.json` | 四类扰动分解与排序一致性 | 9883 | `b01ea11e09edb56e` |
+| `_evidence/r62_out/R67_SUBJEQ.json` | 预算曲线主体等权统一口径（Fig3b/3d；与 FINAL67 delta/CI 一致） | 7123 | `0b2911b1e7839d86` |
 | `_evidence/r62_out/R75MAP.json` | R75 14 通道映射 + 溯源 + 两种校验机制 | 19554 | `96c26c4340a90b30` |
 | `_evidence/r62_out/R77BENCH.json` | 多粒度 × 多解码器小规模真实前向 | 5142 | `267dffd506c95dba` |
 | `_evidence/r62_out/R77B_C3.json` | C3 欧氏/平方双口径 + 形状诊断（真实模型） | 278979 | `d4017d7a43ae0301` |
-| `_evidence/r62_out/R77B_DECODERS.json` | 多粒度 × 多解码器（C-R/C-S 双口径 + 主体配对） | 60888 | `0ca640abf8902e88` |
+| `_evidence/r62_out/R77B_DECODERS.json` | 多粒度 × 多解码器（C-R/C-S 双口径 + 主体配对） | 60905 | `25100678c2ae852e` |
+| `_evidence/r62_out/R77B_DEC_POINT_K12_F1.json` | Point k=12 折 1 补算机读记录（缓存副本，入库） | 2402 | `cc064dbb67e92341` |
 | `_evidence/r62_out/R77B_GRAN_TRANSFER.json` | 布局迁移：单区价值排序跨粒度一致性 | 88669 | `445834eeb54c81d2` |
 | `_evidence/r62_out/R77B_PERT.json` | 12 扰动条件（契约合法观测 + 两解码器同读数） | 288999 | `66891634149663ba` |
-| `_evidence/r62_out/R77B_STATS.json` | 统一统计：预定义族 + Holm + 预设容差判等效 | 69899 | `d6dd89b290abc24a` |
+| `_evidence/r62_out/R77B_STATS.json` | 统一统计：预定义族 + Holm + 预设容差判等效 | 69899 | `1eadbbec15ebe555` |
 | `_evidence/r62_out/R77B_TOPO.json` | 拓扑 × 归一化受控训练矩阵（L0/L1/A1/I1） | 509034 | `4f8597627a79edb4` |
 | `_evidence/r62_out/R77B_TOPO_SMOKE.json` | 拓扑评估单折冒烟（口径自检用，不用于结论） | 57612 | `9137276031173271` |
 | `_evidence/r62_out/R77C3.json` | C3 代数分解 + 形状条件诊断 | 5366 | `d1203b6db2004e35` |
@@ -155,6 +157,7 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | `_evidence/r62_out/XDECANA77.json` | 交叉解码器分析（R77-A 修正 pp 分母；不覆盖 XDECANA72） | 254641 | `7600b50548aea271` |
 | `_release/FIGDATA.json` | 唯一图数据入口（paper 17 面板 + r77 7 面板，由 build_figdata.py 生成） | 177493 | `19f75735f24a11ab` |
 | `_release/FIGDATA77C.json` | R77 面板图数据派生快照（与 FIGDATA.json.r77 同源；不是入口） | 72666 | `3d0e59ef4e58dd41` |
+| `_release/P56_Paper_Figure_Data.xlsx` | 论文绘图数据 Excel（21 个分图 Sheet，Origin 可直接复制） | 31905 | `8770f0426e4b9de4` |
 | `_release/figures/C1_joint.png` | 交付图快照 C1_joint.png（.png） | 52107 | `9931339d3e99ab69` |
 | `_release/figures/C1_joint.svg` | 交付图快照 C1_joint.svg（.svg） | 27149 | `8127cf0ebb811a0a` |
 | `_release/figures/C2_transfer.png` | 交付图快照 C2_transfer.png（.png） | 66633 | `650f251ebaf8014f` |
@@ -205,9 +208,9 @@ python tools/verify_release.py --data   # 追加数据缓存 sha256
 | `_release/figures/F9_kstar.csv` | 交付图快照 F9_kstar.csv（.csv） | 863 | `c64ded1a280e529b` |
 | `_release/figures/F9_kstar.png` | 交付图快照 F9_kstar.png（.png） | 83832 | `aaa788bc1138e45c` |
 | `_release/figures/F9_kstar.svg` | 交付图快照 F9_kstar.svg（.svg） | 21143 | `3692f5da100007ee` |
-| `_release/figures/G0a_budget.csv` | 交付图快照 G0a_budget.csv（.csv） | 209 | `47b6b9780cf22770` |
-| `_release/figures/G0a_budget.png` | 交付图快照 G0a_budget.png（.png） | 79135 | `7254523c03214797` |
-| `_release/figures/G0a_budget.svg` | 交付图快照 G0a_budget.svg（.svg） | 11780 | `4646a26bf9a22fc6` |
+| `_release/figures/G0a_budget.csv` | 交付图快照 G0a_budget.csv（.csv） | 209 | `a3a240e3de0ba130` |
+| `_release/figures/G0a_budget.png` | 交付图快照 G0a_budget.png（.png） | 84394 | `262f5f88201d8a15` |
+| `_release/figures/G0a_budget.svg` | 交付图快照 G0a_budget.svg（.svg） | 11239 | `5de53be6cc17adb8` |
 | `_release/figures/G0b_paired_delta.csv` | 交付图快照 G0b_paired_delta.csv（.csv） | 585 | `4219a833dc8963e3` |
 | `_release/figures/G0b_paired_delta.png` | 交付图快照 G0b_paired_delta.png（.png） | 57099 | `45ad09d0372b6fd4` |
 | `_release/figures/G0b_paired_delta.svg` | 交付图快照 G0b_paired_delta.svg（.svg） | 13478 | `ceac73567ad00429` |
